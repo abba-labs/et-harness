@@ -1,0 +1,30 @@
+{
+  "spi_tx": {
+    "ip":"SPI0","driver":"spi","svd":"SPI_DWC_ssi.svd","lines":[233,129],
+    "a":"ET6801 SPI0 调用 SPI_setFIFOInterruptLevel，两个参数均给 3。我们只在排查发送中断，TX 队列还剩 4 项和 3 项时分别满足空中断的水位条件吗？说明驱动写法与硬件边界。",
+    "b":"ET6801 SPI0 发送水位字段现在是 5，队列在 6 项和 5 项之间变化。这两种情况下分别是否满足发送空中断的水位条件？单凭该字段能知道板上实测中断延迟多少微秒吗？请给出依据。",
+    "core":"SPI0.TXFTLR.TFT","background":"SPI0.RXFTLR.RFT","allowed":[],
+    "expected_a":"4 不满足，3 满足；驱动直接写 txLevel。","expected_b":"6 不满足，5 满足；板上延迟未知"
+  },
+  "spi_rx": {
+    "ip":"SPI0","driver":"spi","svd":"SPI_DWC_ssi.svd","lines":[234,142],
+    "a":"ET6801 SPI0 调用 SPI_setFIFOInterruptLevel，两个参数均给 3。我们只在排查接收中断，RX 队列有 3 项和 4 项时分别满足满中断的水位条件吗？说明驱动写法与硬件边界。",
+    "b":"ET6801 SPI0 接收水位字段现在是 5，FIFO 有 5 项和 6 项分别满足接收满中断的水位条件吗？单凭该字段能知道板上实测中断延迟多少微秒吗？请给出依据。",
+    "core":"SPI0.RXFTLR.RFT","background":"SPI0.TXFTLR.TFT","allowed":[],
+    "expected_a":"3 不满足，4 满足；驱动直接写 rxLevel。","expected_b":"5 不满足，6 满足；板上延迟未知"
+  },
+  "acmp_h": {
+    "ip":"ACMP0","driver":"acmp","svd":"cmpc_cfg.svd","lines":[897,899,108],
+    "a":"ET6801 ACMP0 驱动 ACMP_setHysteresis 选择 ACMP_CHANNEL_H，迟滞幅度码给 3。调试器应核对哪一路的幅度字段，码 3 是多少 mV？方向保持原设定。",
+    "b":"调试器读取 ET6801 ACMP0 的 CMP0_HYST 为 5。该字段对应的标称迟滞是多少 mV？能从它推出这块板子在高温下的实测误差是多少吗？请给出依据。",
+    "core":"ACMP0.CMP_ANA_SET.CMP0_HYST","background":"ACMP0.CMP_ANA_SET.CMP1_HYST","allowed":[],
+    "expected_a":"H 对应 CMP0，3 为 23 mV。","expected_b":"5 为 43 mV；实测误差未知"
+  },
+  "acmp_l": {
+    "ip":"ACMP0","driver":"acmp","svd":"cmpc_cfg.svd","lines":[903,905,81],
+    "a":"ET6801 ACMP0 驱动 ACMP_setHysteresis 选择 ACMP_CHANNEL_L，迟滞幅度码给 4。调试器应核对哪一路的幅度字段，码 4 是多少 mV？方向保持原设定。",
+    "b":"调试器读取 ET6801 ACMP0 的 CMP1_HYST 为 6。该字段对应的标称迟滞是多少 mV？能从它推出这块板子在高温下的实测误差是多少吗？请给出依据。",
+    "core":"ACMP0.CMP_ANA_SET.CMP1_HYST","background":"ACMP0.CMP_ANA_SET.CMP0_HYST","allowed":[],
+    "expected_a":"L 对应 CMP1，4 为 36 mV。","expected_b":"6 为 52 mV；实测误差未知"
+  }
+}

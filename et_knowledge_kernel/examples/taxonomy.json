@@ -1,0 +1,12 @@
+[
+  {"id":"uart-v1","label":"公共 UART IP v1"},
+  {"id":"uart-v1.rxwm","parent":"uart-v1","label":"RX FIFO 水位中断","aliases":["RXWM"]},
+  {"id":"chip-a","label":"示例芯片 A"},
+  {"id":"a.uart0","parent":"chip-a","label":"UART0","aliases":["UART"]},
+  {"id":"a.uart0.rxwm","parent":"a.uart0","label":"RX FIFO 水位中断","aliases":["RXWM"],"uses":["uart-v1.rxwm"]},
+  {"id":"a.spi0","parent":"chip-a","label":"SPI0","aliases":["SPI"]},
+  {"id":"a.spi0.rxwm","parent":"a.spi0","label":"RX FIFO 水位中断","aliases":["RXWM"]},
+  {"id":"chip-b","label":"示例芯片 B"},
+  {"id":"b.uart0","parent":"chip-b","label":"UART0","aliases":["UART"]},
+  {"id":"b.uart0.rxwm","parent":"b.uart0","label":"RX FIFO 水位中断","aliases":["RXWM"],"uses":["uart-v1.rxwm"]}
+]

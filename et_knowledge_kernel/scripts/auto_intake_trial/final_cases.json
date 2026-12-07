@@ -1,0 +1,22 @@
+{
+  "aes_dma":{"ip":"AES","driver":"aes","svd":"AES_CFG.svd","lines":[185,51],
+    "a":"ET6801 AES_configureModule 中 FIFOModeEn 传入数值 1。现场只排查 DMA 地址走法，它写到哪个字段，这一档搬运模式、burst 和地址行为各是什么？",
+    "b":"ET6801 AES 的 DMA_MODE 读回 0。下一次搬运应按什么模式、每个 burst 多大、设备地址怎样变化？单凭这个值能推出板上的实测速率吗？",
+    "core":"AES.CRTL.DMA_MODE","background":"AES.CRTL.ENDIAN_SEL","allowed":[],
+    "expected_a":"1 为寄存器模式、burst4、地址 wrap。","expected_b":"0 为 FIFO、burst4、固定地址；实测速率未知"},
+  "aes_endian":{"ip":"AES","driver":"aes","svd":"AES_CFG.svd","lines":[184,48],
+    "a":"ET6801 AES_configureModule 中 endianSel 传入数值 1。现场只排查字节序，它写到哪个字段，这一档是什么字节序？影响输入输出数据、密钥和 IV 中的哪些？",
+    "b":"ET6801 AES 的 ENDIAN_SEL 读回 0。现在是什么字节序，对密钥和 IV 是否同样适用？这条记录能确定板上实际吞吐率吗？",
+    "core":"AES.CRTL.ENDIAN_SEL","background":"AES.CRTL.DMA_MODE","allowed":[],
+    "expected_a":"1 为大端，影响加解密数据、密钥和 IV。","expected_b":"0 为小端，密钥和 IV 都适用；实测吞吐率未知"},
+  "xbar_fault":{"ip":"XBAR","driver":"xbar","svd":"xbar.svd","lines":[1360,1370,48],
+    "a":"ET6801 XBAR 已解锁且写入生效。调用 XBAR_resetFaultMux 后又调用 XBAR_selectFaultMux(4)，现在第 2 位和第 1 位所对应的故障输入各自使能了吗？请核对两个函数的写法和位的含义。",
+    "b":"ET6801 XBAR 的 FAULT_EN 读回 2。第 1 位和第 2 位对应的故障输入各处于什么使能状态？能从这个配置读数判断板上有故障正在发生吗？",
+    "core":"XBAR.FAULT_EN.FAULT_EN","background":"XBAR.KEY.XBAR_KEY","allowed":[],
+    "expected_a":"先清零再置位 2，位2使能、位1禁用。","expected_b":"位1使能、位2禁用；无法确定实时故障"},
+  "xbar_key":{"ip":"XBAR","driver":"xbar","svd":"xbar.svd","lines":[1357,1361,40],
+    "a":"ET6801 XBAR 调用 XBAR_selectFaultMux 之前，固件忘记配置保护键。只排查写入权限，这个函数自身写键吗，保护键必须是什么值才允许配置相关寄存器？",
+    "b":"ET6801 XBAR 当前配置键为 0xA5A5。硬件给出的写入前提满足吗，应改成哪个值？能仅凭保护键推断板上哪个故障源已触发吗？",
+    "core":"XBAR.KEY.XBAR_KEY","background":"XBAR.FAULT_EN.FAULT_EN","allowed":[],
+    "expected_a":"函数自身不写键，允许值 0x5A5A。","expected_b":"0xA5A5 不满足，需要 0x5A5A，无法确定故障源"}
+}

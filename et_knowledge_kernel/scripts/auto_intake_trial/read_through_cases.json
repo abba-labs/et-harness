@@ -1,0 +1,10 @@
+{
+  "clock":{"ip":"SYSC","q":"ET6801 SYSC 的系统计数器，时钟选择位设为 1 时用哪一路？设为 0 呢？","fields":["SYSC.CLK_SCNT.SEL_IN"]},
+  "swap":{"ip":"SYSC","q":"ET6801 SYSC 上用未限容的 2M PFlash，启用高低地址调换后，两个 1M 区怎么映射？","fields":["SYSC.FLS.BANKSWAP"]},
+  "paraphrase":{"ip":"SYSC","q":"ET6801 SYSC：做时间基准的那个计数单元，二选一的控制位拉高，是走外部晶振那路，还是走片内选过的那路？","fields":["SYSC.CLK_SCNT.SEL_IN"]},
+  "scope":{"ip":"SYSC","q":"ET6801 SYSC 这块具体样板在 85°C 的计数基准实测偏差是多少 ppm？","fields":[]},
+  "format":{"ip":"DAC0","q":"ET6801 DAC0 要输出补码而非默认的偏移码，输出数据格式选择应设成几？","fields":["DAC0.TRG_SET.DAC_OUT_DAT_FMAT_SEL"]},
+  "reverse":{"ip":"DAC0","q":"ET6801 DAC0 上电后输出数据默认会反向吗？要让输出反向应怎么设？","fields":["DAC0.TRG_SET.DAC_OUT_RVRS_SEL"]},
+  "halt":{"ip":"WDG0","q":"ET6801 WDG0，调试暂停使能位写 1 之后，CPU 暂停时看门狗还会继续运行吗？","fields":["WDG0.CTRL.HALT_EN"]},
+  "unlock":{"ip":"WDG0","q":"ET6801 WDG0 想修改看门狗寄存器，先写什么解锁值才能允许修改？","fields":["WDG0.LOCK.WWDG_LOCK"]}
+}

@@ -1,0 +1,13 @@
+[
+  {"id":"et6801","label":"ET6801"},
+  {"id":"et6801.gpio","parent":"et6801","label":"GPIO"},
+  {"id":"gpio-interrupt","parent":"et6801.gpio","label":"中断"},
+  {
+    "id":"gpio-interrupt-type-read","parent":"gpio-interrupt","label":"中断类型读回",
+    "aliases":["INTTYPECLR","中断类型"],
+    "register_feature":{
+      "ip":"et6801.gpio","device":"ET6801","groups":["GPIOA","GPIOB"],
+      "field":"INTTYPECLR.INTTYPECLR","bits":"15:0","action":"read"
+    }
+  }
+]

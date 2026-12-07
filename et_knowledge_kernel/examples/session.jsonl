@@ -1,0 +1,11 @@
+{"op":"observe","item":{"id":"manual","source_ref":"示例公共 UART 手册 §3.1","scope":"uart-v1","text":"接收 FIFO 达到 RXWM 时引发中断。"}}
+{"op":"submit","proposal":{"id":"p-spec","observation":"manual","node":"uart-v1.rxwm","claim":"手册描述，接收 FIFO 达到 RXWM 时中断。","quote":"接收 FIFO 达到 RXWM 时引发中断。"}}
+{"op":"observe","item":{"id":"excerpt","source_ref":"示例摘录 p.7","text":"将 RXWM 写为 4。"}}
+{"op":"lookup","observation":"excerpt"}
+{"op":"inspect","observation":"excerpt"}
+{"op":"observe","item":{"id":"run-a","scope":"chip-a","source_ref":"示例运行 A17 / serial.log 第 24 行","text":"UART0：RXWM=4；第四个字节入队后，IRQ=0。"}}
+{"op":"lookup","observation":"run-a"}
+{"op":"context","node":"a.uart0.rxwm"}
+{"op":"submit","proposal":{"id":"p-run","observation":"run-a","node":"a.uart0.rxwm","claim":"本次记录在第四个字节入队后观察到 IRQ=0。","quote":"第四个字节入队后，IRQ=0","link":{"relation":"conflicts","target":"p-spec","reason":"与手册阈值描述可能冲突，尚不清楚中断使能与采样时机。"}}}
+{"op":"context","node":"a.uart0.rxwm"}
+{"op":"context","node":"b.uart0.rxwm"}

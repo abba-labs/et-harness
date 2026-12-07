@@ -1,0 +1,6 @@
+{
+  "clb-index": {"ip":"CLB","driver":"clb","svd":"clb.svd","a":"维护 ET6801 CLB 的源码导航表。CLB_enableLock 写入的寄存器成员、它在 SVD 里的寄存器名和字段名分别怎么拼？表里只有这三列。","b":"仅按 ET6801 CLB 当前正式记录，能确认受保护寄存器在什么条件下允许写吗？缺少依据就说明。","core":[]},
+  "clb-permission": {"ip":"CLB","driver":"clb","svd":"clb.svd","a":"ET6801 CLB 调试时调用了 CLB_enableLock，维护者随后认为受保护的寄存器已经可以写。结合这个函数实际写入的值和硬件对写权限的要求，判断是否成立。","b":"按 ET6801 CLB 已有记录，把 LOCK.KEY 写成 0 还是 0x5A5A 才允许写受保护的寄存器？","core":["CLB.LOCK.KEY"]},
+  "dflash-index": {"ip":"DFLASH","driver":"flash","svd":"efc_cfg_dflash.svd","a":"我在整理 ET6801 DFLASH 的符号索引。FLASH_programmingNVRSector 循环中对 EFC_IND_WD0 的那行，驱动成员和 SVD 中的寄存器、字段各叫什么？给出这组符号即可。","b":"按 ET6801 DFLASH 当前正式记录，按字节写时，低数据寄存器未操作的部分要填什么？若缺依据就说明。","core":[]},
+  "dflash-bytes": {"ip":"DFLASH","driver":"flash","svd":"efc_cfg_dflash.svd","a":"维护 ET6801 DFLASH 的 FLASH_programmingNVRSector，现讨论把低数据寄存器 EFC_IND_WD0 改用于 byte 级操作。维护者想把未操作部分填 0，这与字段定义一致吗？只看这一路数据。","b":"依据 ET6801 DFLASH 正式知识，EFC_IND_WD0 承载哪半个字？按字节操作时，未处理的部分应该置成什么？","core":["DFLASH.EFC_IND_WD0.EFC_INDIRECT_WDATA0"]}
+}

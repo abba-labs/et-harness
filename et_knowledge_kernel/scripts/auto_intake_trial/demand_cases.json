@@ -1,0 +1,10 @@
+{
+  "sys-bank":{"ip":"SYSC","driver":"sysctrl","svd":"sysc.svd","a":"ET6801 SYSC 启动排查：未限定容量的 2M PFlash 上，BANKSWAP 置 1 后，看到的高低两半地址各是什么变化？请另附 SYSCTRL_selectSYSCNTClockSource 写入的字段符号，方便同事搜索。","core":["SYSC.FLS.BANKSWAP"]},
+  "sys-clock":{"ip":"SYSC","driver":"sysctrl","svd":"sysc.svd","a":"ET6801 SYSC 交接：给我 SYSCTRL_configFLASHBankSwapMode 写入的字段名用于跳转。我们要判断的是系统计数器时钟，选择位分别为 0、1 时各选哪路时钟？","core":["SYSC.CLK_SCNT.SEL_IN"]},
+  "sys-names":{"ip":"SYSC","driver":"sysctrl","svd":"sysc.svd","a":"为 ET6801 SYSC 做源码索引，两行分别是 SYSCTRL_selectSYSCNTClockSource 和 SYSCTRL_configFLASHBankSwapMode。每行填它写的 SVD 寄存器和字段名即可。","core":[]},
+  "sys-both":{"ip":"SYSC","driver":"sysctrl","svd":"sysc.svd","a":"ET6801 SYSC 的系统计数器时钟选择位置 1；未限定容量的 2M PFlash 也启用了 BANKSWAP。根据驱动及寄存器说明，计数器使用哪路时钟，闪存的两个 1M 地址区如何映射？","core":["SYSC.CLK_SCNT.SEL_IN","SYSC.FLS.BANKSWAP"]},
+  "can-warning":{"ip":"CAN0","driver":"can","svd":"mttcan_cfg.svd","a":"ET6801 CAN0 的 CAN_getProtocolStatus 返回 warningStatus=1。两个错误计数器都必须达到告警限值才会这样吗？请给出限值，并在答案末尾附 busOffStatus 对应的 SVD 字段名供检索。","core":["CAN0.PSR.EW"]},
+  "can-off":{"ip":"CAN0","driver":"can","svd":"mttcan_cfg.svd","a":"ET6801 CAN0 维护记录需要 warningStatus 对应的字段符号。实际故障是 CAN_getProtocolStatus 给出 busOffStatus=1，说明控制器已处于 Bus_Off，还是仅有进入该状态的风险？","core":["CAN0.PSR.BO"]},
+  "can-names":{"ip":"CAN0","driver":"can","svd":"mttcan_cfg.svd","a":"ET6801 CAN0 的 CAN_getProtocolStatus 中，warningStatus 和 busOffStatus 对应哪些 SVD 字段？做一个两行的符号索引。","core":[]},
+  "can-both":{"ip":"CAN0","driver":"can","svd":"mttcan_cfg.svd","a":"ET6801 CAN0 诊断日志：CAN_getProtocolStatus 同时返回 warningStatus=1、busOffStatus=0。错误计数器满足什么条件？这时控制器处于 Bus_Off 吗？","core":["CAN0.PSR.EW","CAN0.PSR.BO"]}
+}

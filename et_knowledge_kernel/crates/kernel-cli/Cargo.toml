@@ -1,0 +1,12 @@
+[package]
+name = "kernel-cli"
+version.workspace = true
+edition.workspace = true
+
+[features]
+postgres = []
+
+[dependencies]
+kernel-core = { path = "../kernel-core" }
+serde.workspace = true
+serde_json.workspace = true

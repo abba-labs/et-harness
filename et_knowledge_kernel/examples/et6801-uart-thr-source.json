@@ -1,0 +1,7 @@
+{
+  "node": "et6801.uart0.thr.access",
+  "source_ref": "sha256:d0d0ae0365dc481661c07a8abf61b4daafcea11fc7e3dc8ed57a74e6848f9727#p1350/42.2/THR",
+  "category": "manual",
+  "quote": "This register can be accessed only when the DLAB bit (LCR) is cleared.",
+  "value": "LCR.DLAB=0"
+}
