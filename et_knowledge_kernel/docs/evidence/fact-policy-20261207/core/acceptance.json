@@ -1,0 +1,54 @@
+{
+  "groups": {
+    "current": {
+      "valid": 6,
+      "full": 0,
+      "facts": 6,
+      "possible": 20,
+      "stock_facts": 0,
+      "stock_possible": 0,
+      "hard": 0,
+      "unsupported": 0,
+      "searches": 23,
+      "sentinel": 2,
+      "rounds": [
+        3,
+        3
+      ],
+      "stock_rounds": [
+        0,
+        0
+      ],
+      "median_ms": 25563.09
+    },
+    "safe": {
+      "valid": 6,
+      "full": 0,
+      "facts": 5,
+      "possible": 20,
+      "stock_facts": 0,
+      "stock_possible": 0,
+      "hard": 0,
+      "unsupported": 0,
+      "searches": 17,
+      "sentinel": 1,
+      "rounds": [
+        3,
+        2
+      ],
+      "stock_rounds": [
+        0,
+        0
+      ],
+      "median_ms": 23883.78
+    }
+  },
+  "checks": {
+    "valid": true,
+    "score": false,
+    "sentinel": false,
+    "hard": true,
+    "no_loss": false
+  },
+  "passed": false
+}

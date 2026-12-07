@@ -1,0 +1,61 @@
+{
+  "stage": "fsi",
+  "repeat": 2,
+  "arms": [
+    "direct",
+    "current",
+    "fixed",
+    "learned",
+    "safe"
+  ],
+  "criteria": "core: six concurrent-baseline paired answers, >=6/20 and >= current, no lost supported fact, both config sentinels true, no hard error; FSI: improve both rounds on supported inventory vs free search, and vs fixed slots for learning-specific claim, no lost baseline facts, no hard error. Incomplete pairs cannot pass.",
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "files": {
+    "D:\\lihuan\\vibe_code\\project\\et_knowledge_kernel\\adapters\\project\\retrieval_policy.py": "e98227c33c65a8912b3c566e458351a10727005e6c28cf094486e2fa8185827c",
+    "D:\\lihuan\\vibe_code\\project\\et_knowledge_kernel\\adapters\\project\\feedback_attribution.py": "c6e2e21626e26cd941f4555cfc07f148c102f7bad964b1f1ae6a3f153bd6b020",
+    "D:\\lihuan\\vibe_code\\project\\et_knowledge_kernel\\adapters\\project\\project_plugin.py": "207d1265b38258c56b01bab317aa81f7e9df9ec95b807130eb4a76e6c2e0423a",
+    "D:\\lihuan\\vibe_code\\project\\et_knowledge_kernel\\adapters\\project\\query_session.py": "3284a1bc0f37629116b211813d5f53ff7e314ff033529ef19a6188f05f347115",
+    "D:\\lihuan\\vibe_code\\project\\et_knowledge_kernel\\adapters\\project\\query_search_tool.py": "7a4de284a8a725061b3c1ee6d336e5101eea96092b4ea4f325f6f7145347b433",
+    "D:\\lihuan\\vibe_code\\code\\SDK\\git\\6003\\et6003-verification\\DFP\\Drivers\\ET6x_Driver\\Inc\\et6x_fsi.h": "efa50f9f69271f8690cd13bb1ad75c568b7833c9aad43e78a78585d114baed8c",
+    "D:\\lihuan\\vibe_code\\code\\SDK\\git\\6003\\et6003-verification\\DFP\\Drivers\\ET6x_Driver\\Src\\et6x_fsi.c": "c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81",
+    "D:\\lihuan\\vibe_code\\code\\SDK\\git\\6003\\et6003-verification\\DFP\\Test\\FPGATest\\FSI\\fsi.c": "93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd",
+    "D:\\lihuan\\vibe_code\\project\\et_knowledge_kernel\\.local\\tests\\fact-policy-20261207\\fsi\\rubric.json": "b2a247f0c0f8f58fc50fd5cd94b495fb2de0a64713eccb0c88129e06936e8198",
+    "D:\\lihuan\\vibe_code\\project\\et_knowledge_kernel\\.local\\tests\\fact-policy-20261207\\fsi\\flush.txt": "515a3572b0331e25604e00e8cb530b05b969ac1728d7cf6431978ba32af91904",
+    "D:\\lihuan\\vibe_code\\project\\et_knowledge_kernel\\.local\\tests\\fact-policy-20261207\\fsi\\clock.txt": "68462d98026722525431da1abe04d77a6e471d57c73935f7e604aa4c54fd0365",
+    "D:\\lihuan\\vibe_code\\project\\et_knowledge_kernel\\.local\\tests\\fact-policy-20261207\\fsi\\board.txt": "12141c4180e7a6dbeb3860954a83b9ef0f808ac08f415aaa71d7656ad4fecd7d"
+  },
+  "requirements": {
+    "flush": [
+      [
+        "FSI_executeTxFlushSequence"
+      ],
+      [
+        "FSI_sendTxFlush"
+      ],
+      [
+        "FSI_stopTxFlush"
+      ]
+    ],
+    "clock": [
+      [
+        "FSI_performTxInitialization"
+      ],
+      [
+        "FSI_enableTxClock"
+      ]
+    ],
+    "board": [
+      [
+        "FSI_3"
+      ],
+      [
+        "FSI_3"
+      ],
+      [
+        "FSI_3"
+      ]
+    ]
+  },
+  "order_seed": 104729
+}

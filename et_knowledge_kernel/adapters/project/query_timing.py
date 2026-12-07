@@ -1,11 +1,12 @@
 """Observe CLI events at the host boundary. Offsets are monotonic milliseconds since dispatch."""
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import nullcontext
 import json
 import subprocess
 from time import perf_counter
 
 
-def collect_host(command, out, started, timeout=360, on_event=None):
+def collect_host(command, out, started, timeout=360, on_event=None, stdin=None):
     def drain(stream, raw, timeline):
         observer_error = None
         for number,line in enumerate(stream):
@@ -21,7 +22,8 @@ def collect_host(command, out, started, timeout=360, on_event=None):
         if observer_error is not None:
             raise observer_error
 
-    with (out/"user.txt").open("rb") as task, (out/"host.stderr").open("wb") as err, \
+    source = (out/"user.txt").open("rb") if stdin is None else nullcontext(stdin)
+    with source as task, (out/"host.stderr").open("wb") as err, \
          (out/"host.jsonl").open("wb",buffering=0) as raw, \
          (out/"host-timing.jsonl").open("w",encoding="utf8",buffering=1) as timeline, \
          subprocess.Popen(command,stdin=task,stdout=subprocess.PIPE,stderr=err) as proc:

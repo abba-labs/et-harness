@@ -1,0 +1,2 @@
+# Sealed evidence hashes cover the original line endings.
+*.json -text

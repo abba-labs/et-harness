@@ -88,4 +88,4 @@ def locate(case, meanings):
              "retrieval":"对照首批结果和补查", "answer":"对照草稿和最终交付",
              "source_absence":"保留证据边界", "undetermined":"补齐缺失的回执或来源位置"}
     return dict(id=case["id"], causes=causes, details=details, next_checks=[steps[c] for c in causes],
-                draft=draft, final=final, first=first, later=later)
+                draft=draft, final=final, inventory=inventory, first=first, later=later)

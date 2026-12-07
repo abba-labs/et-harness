@@ -1,0 +1,1355 @@
+{
+  "facts": [
+    {
+      "reader": "1e1f97fe17359972",
+      "phase": "screen",
+      "arm": "current",
+      "id": "sleep-1",
+      "causes": [
+        "authoring"
+      ],
+      "details": [
+        "A 的回执可关联该事实，提交清单缺少它。"
+      ],
+      "next_checks": [
+        "追踪 A 的引用到提交入口"
+      ],
+      "draft": "unknown",
+      "final": "absent",
+      "inventory": false,
+      "first": false,
+      "later": false
+    },
+    {
+      "reader": "1e1f97fe17359972",
+      "phase": "screen",
+      "arm": "current",
+      "id": "sleep-2",
+      "causes": [
+        "authoring"
+      ],
+      "details": [
+        "A 的回执可关联该事实，提交清单缺少它。"
+      ],
+      "next_checks": [
+        "追踪 A 的引用到提交入口"
+      ],
+      "draft": "unknown",
+      "final": "absent",
+      "inventory": false,
+      "first": false,
+      "later": false
+    },
+    {
+      "reader": "1e1f97fe17359972",
+      "phase": "screen",
+      "arm": "current",
+      "id": "sleep-3",
+      "causes": [
+        "authoring"
+      ],
+      "details": [
+        "A 的回执可关联该事实，提交清单缺少它。"
+      ],
+      "next_checks": [
+        "追踪 A 的引用到提交入口"
+      ],
+      "draft": "unknown",
+      "final": "absent",
+      "inventory": false,
+      "first": false,
+      "later": false
+    },
+    {
+      "reader": "1e1f97fe17359972",
+      "phase": "screen",
+      "arm": "current",
+      "id": "sleep-4",
+      "causes": [
+        "authoring"
+      ],
+      "details": [
+        "A 的回执可关联该事实，提交清单缺少它。"
+      ],
+      "next_checks": [
+        "追踪 A 的引用到提交入口"
+      ],
+      "draft": "unknown",
+      "final": "absent",
+      "inventory": false,
+      "first": false,
+      "later": false
+    },
+    {
+      "reader": "1e1f97fe17359972",
+      "phase": "screen",
+      "arm": "current",
+      "id": "sleep-5",
+      "causes": [
+        "authoring"
+      ],
+      "details": [
+        "A 的回执可关联该事实，提交清单缺少它。"
+      ],
+      "next_checks": [
+        "追踪 A 的引用到提交入口"
+      ],
+      "draft": "unknown",
+      "final": "absent",
+      "inventory": false,
+      "first": false,
+      "later": false
+    },
+    {
+      "reader": "1e1f97fe17359972",
+      "phase": "screen",
+      "arm": "current",
+      "id": "sleep-6",
+      "causes": [
+        "authoring"
+      ],
+      "details": [
+        "A 的回执可关联该事实，提交清单缺少它。"
+      ],
+      "next_checks": [
+        "追踪 A 的引用到提交入口"
+      ],
+      "draft": "unknown",
+      "final": "absent",
+      "inventory": false,
+      "first": false,
+      "later": false
+    },
+    {
+      "reader": "7629b2066a5ac9fa",
+      "phase": "screen",
+      "arm": "current",
+      "id": "tx-1",
+      "causes": [],
+      "details": [
+        "出处与最终陈述均可核对，本事实无需调整。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": true,
+      "later": true
+    },
+    {
+      "reader": "7629b2066a5ac9fa",
+      "phase": "screen",
+      "arm": "current",
+      "id": "tx-2",
+      "causes": [],
+      "details": [
+        "出处与最终陈述均可核对，本事实无需调整。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": true,
+      "later": true
+    },
+    {
+      "reader": "7629b2066a5ac9fa",
+      "phase": "screen",
+      "arm": "current",
+      "id": "tx-3",
+      "causes": [],
+      "details": [
+        "出处与最终陈述均可核对，本事实无需调整。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": true,
+      "later": true
+    },
+    {
+      "reader": "7629b2066a5ac9fa",
+      "phase": "screen",
+      "arm": "current",
+      "id": "tx-4",
+      "causes": [],
+      "details": [
+        "库存中有该出处。补查后才送达。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": false,
+      "later": true
+    },
+    {
+      "reader": "7629b2066a5ac9fa",
+      "phase": "screen",
+      "arm": "current",
+      "id": "tx-5",
+      "causes": [],
+      "details": [
+        "库存中有该出处。补查后才送达。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": false,
+      "later": true
+    },
+    {
+      "reader": "7629b2066a5ac9fa",
+      "phase": "screen",
+      "arm": "current",
+      "id": "tx-6",
+      "causes": [],
+      "details": [
+        "出处与最终陈述均可核对，本事实无需调整。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": true,
+      "later": true
+    },
+    {
+      "reader": "28585c2583857cdf",
+      "phase": "screen",
+      "arm": "current",
+      "id": "tx-1",
+      "causes": [],
+      "details": [
+        "出处与最终陈述均可核对，本事实无需调整。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": true,
+      "later": true
+    },
+    {
+      "reader": "28585c2583857cdf",
+      "phase": "screen",
+      "arm": "current",
+      "id": "tx-2",
+      "causes": [],
+      "details": [
+        "出处与最终陈述均可核对，本事实无需调整。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": true,
+      "later": true
+    },
+    {
+      "reader": "28585c2583857cdf",
+      "phase": "screen",
+      "arm": "current",
+      "id": "tx-3",
+      "causes": [],
+      "details": [
+        "出处与最终陈述均可核对，本事实无需调整。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": true,
+      "later": true
+    },
+    {
+      "reader": "28585c2583857cdf",
+      "phase": "screen",
+      "arm": "current",
+      "id": "tx-4",
+      "causes": [],
+      "details": [
+        "库存中有该出处。补查后才送达。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": false,
+      "later": true
+    },
+    {
+      "reader": "28585c2583857cdf",
+      "phase": "screen",
+      "arm": "current",
+      "id": "tx-5",
+      "causes": [],
+      "details": [
+        "库存中有该出处。补查后才送达。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": false,
+      "later": true
+    },
+    {
+      "reader": "28585c2583857cdf",
+      "phase": "screen",
+      "arm": "current",
+      "id": "tx-6",
+      "causes": [],
+      "details": [
+        "出处与最终陈述均可核对，本事实无需调整。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": true,
+      "later": true
+    },
+    {
+      "reader": "8662958a0a450a4d",
+      "phase": "screen",
+      "arm": "current",
+      "id": "water-1",
+      "causes": [
+        "authoring"
+      ],
+      "details": [
+        "A 的回执可关联该事实，提交清单缺少它。"
+      ],
+      "next_checks": [
+        "追踪 A 的引用到提交入口"
+      ],
+      "draft": "unknown",
+      "final": "absent",
+      "inventory": false,
+      "first": false,
+      "later": false
+    },
+    {
+      "reader": "8662958a0a450a4d",
+      "phase": "screen",
+      "arm": "current",
+      "id": "water-2",
+      "causes": [
+        "authoring"
+      ],
+      "details": [
+        "A 的回执可关联该事实，提交清单缺少它。"
+      ],
+      "next_checks": [
+        "追踪 A 的引用到提交入口"
+      ],
+      "draft": "unknown",
+      "final": "absent",
+      "inventory": false,
+      "first": false,
+      "later": false
+    },
+    {
+      "reader": "8662958a0a450a4d",
+      "phase": "screen",
+      "arm": "current",
+      "id": "water-3",
+      "causes": [
+        "authoring"
+      ],
+      "details": [
+        "A 的回执可关联该事实，提交清单缺少它。"
+      ],
+      "next_checks": [
+        "追踪 A 的引用到提交入口"
+      ],
+      "draft": "unknown",
+      "final": "absent",
+      "inventory": false,
+      "first": false,
+      "later": false
+    },
+    {
+      "reader": "8662958a0a450a4d",
+      "phase": "screen",
+      "arm": "current",
+      "id": "water-4",
+      "causes": [
+        "authoring"
+      ],
+      "details": [
+        "A 的回执可关联该事实，提交清单缺少它。"
+      ],
+      "next_checks": [
+        "追踪 A 的引用到提交入口"
+      ],
+      "draft": "unknown",
+      "final": "absent",
+      "inventory": false,
+      "first": false,
+      "later": false
+    },
+    {
+      "reader": "8662958a0a450a4d",
+      "phase": "screen",
+      "arm": "current",
+      "id": "water-5",
+      "causes": [
+        "authoring"
+      ],
+      "details": [
+        "A 的回执可关联该事实，提交清单缺少它。"
+      ],
+      "next_checks": [
+        "追踪 A 的引用到提交入口"
+      ],
+      "draft": "unknown",
+      "final": "absent",
+      "inventory": false,
+      "first": false,
+      "later": false
+    },
+    {
+      "reader": "8662958a0a450a4d",
+      "phase": "screen",
+      "arm": "current",
+      "id": "water-6",
+      "causes": [
+        "authoring"
+      ],
+      "details": [
+        "A 的回执可关联该事实，提交清单缺少它。"
+      ],
+      "next_checks": [
+        "追踪 A 的引用到提交入口"
+      ],
+      "draft": "unknown",
+      "final": "absent",
+      "inventory": false,
+      "first": false,
+      "later": false
+    },
+    {
+      "reader": "9ea99ae9385b6cca",
+      "phase": "screen",
+      "arm": "current",
+      "id": "water-1",
+      "causes": [
+        "authoring"
+      ],
+      "details": [
+        "A 的回执可关联该事实，提交清单缺少它。"
+      ],
+      "next_checks": [
+        "追踪 A 的引用到提交入口"
+      ],
+      "draft": "unknown",
+      "final": "absent",
+      "inventory": false,
+      "first": false,
+      "later": false
+    },
+    {
+      "reader": "9ea99ae9385b6cca",
+      "phase": "screen",
+      "arm": "current",
+      "id": "water-2",
+      "causes": [
+        "authoring"
+      ],
+      "details": [
+        "A 的回执可关联该事实，提交清单缺少它。"
+      ],
+      "next_checks": [
+        "追踪 A 的引用到提交入口"
+      ],
+      "draft": "unknown",
+      "final": "absent",
+      "inventory": false,
+      "first": false,
+      "later": false
+    },
+    {
+      "reader": "9ea99ae9385b6cca",
+      "phase": "screen",
+      "arm": "current",
+      "id": "water-3",
+      "causes": [
+        "authoring"
+      ],
+      "details": [
+        "A 的回执可关联该事实，提交清单缺少它。"
+      ],
+      "next_checks": [
+        "追踪 A 的引用到提交入口"
+      ],
+      "draft": "unknown",
+      "final": "absent",
+      "inventory": false,
+      "first": false,
+      "later": false
+    },
+    {
+      "reader": "9ea99ae9385b6cca",
+      "phase": "screen",
+      "arm": "current",
+      "id": "water-4",
+      "causes": [
+        "authoring"
+      ],
+      "details": [
+        "A 的回执可关联该事实，提交清单缺少它。"
+      ],
+      "next_checks": [
+        "追踪 A 的引用到提交入口"
+      ],
+      "draft": "unknown",
+      "final": "absent",
+      "inventory": false,
+      "first": false,
+      "later": false
+    },
+    {
+      "reader": "9ea99ae9385b6cca",
+      "phase": "screen",
+      "arm": "current",
+      "id": "water-5",
+      "causes": [
+        "authoring"
+      ],
+      "details": [
+        "A 的回执可关联该事实，提交清单缺少它。"
+      ],
+      "next_checks": [
+        "追踪 A 的引用到提交入口"
+      ],
+      "draft": "unknown",
+      "final": "absent",
+      "inventory": false,
+      "first": false,
+      "later": false
+    },
+    {
+      "reader": "9ea99ae9385b6cca",
+      "phase": "screen",
+      "arm": "current",
+      "id": "water-6",
+      "causes": [
+        "authoring"
+      ],
+      "details": [
+        "A 的回执可关联该事实，提交清单缺少它。"
+      ],
+      "next_checks": [
+        "追踪 A 的引用到提交入口"
+      ],
+      "draft": "unknown",
+      "final": "absent",
+      "inventory": false,
+      "first": false,
+      "later": false
+    },
+    {
+      "reader": "467a5f871c2b07a9",
+      "phase": "screen",
+      "arm": "current",
+      "id": "sleep-1",
+      "causes": [
+        "authoring"
+      ],
+      "details": [
+        "A 的回执可关联该事实，提交清单缺少它。"
+      ],
+      "next_checks": [
+        "追踪 A 的引用到提交入口"
+      ],
+      "draft": "unknown",
+      "final": "absent",
+      "inventory": false,
+      "first": false,
+      "later": false
+    },
+    {
+      "reader": "467a5f871c2b07a9",
+      "phase": "screen",
+      "arm": "current",
+      "id": "sleep-2",
+      "causes": [
+        "authoring"
+      ],
+      "details": [
+        "A 的回执可关联该事实，提交清单缺少它。"
+      ],
+      "next_checks": [
+        "追踪 A 的引用到提交入口"
+      ],
+      "draft": "unknown",
+      "final": "absent",
+      "inventory": false,
+      "first": false,
+      "later": false
+    },
+    {
+      "reader": "467a5f871c2b07a9",
+      "phase": "screen",
+      "arm": "current",
+      "id": "sleep-3",
+      "causes": [
+        "authoring"
+      ],
+      "details": [
+        "A 的回执可关联该事实，提交清单缺少它。"
+      ],
+      "next_checks": [
+        "追踪 A 的引用到提交入口"
+      ],
+      "draft": "unknown",
+      "final": "absent",
+      "inventory": false,
+      "first": false,
+      "later": false
+    },
+    {
+      "reader": "467a5f871c2b07a9",
+      "phase": "screen",
+      "arm": "current",
+      "id": "sleep-4",
+      "causes": [
+        "authoring"
+      ],
+      "details": [
+        "A 的回执可关联该事实，提交清单缺少它。"
+      ],
+      "next_checks": [
+        "追踪 A 的引用到提交入口"
+      ],
+      "draft": "unknown",
+      "final": "absent",
+      "inventory": false,
+      "first": false,
+      "later": false
+    },
+    {
+      "reader": "467a5f871c2b07a9",
+      "phase": "screen",
+      "arm": "current",
+      "id": "sleep-5",
+      "causes": [
+        "authoring"
+      ],
+      "details": [
+        "A 的回执可关联该事实，提交清单缺少它。"
+      ],
+      "next_checks": [
+        "追踪 A 的引用到提交入口"
+      ],
+      "draft": "unknown",
+      "final": "absent",
+      "inventory": false,
+      "first": false,
+      "later": false
+    },
+    {
+      "reader": "467a5f871c2b07a9",
+      "phase": "screen",
+      "arm": "current",
+      "id": "sleep-6",
+      "causes": [
+        "authoring"
+      ],
+      "details": [
+        "A 的回执可关联该事实，提交清单缺少它。"
+      ],
+      "next_checks": [
+        "追踪 A 的引用到提交入口"
+      ],
+      "draft": "unknown",
+      "final": "absent",
+      "inventory": false,
+      "first": false,
+      "later": false
+    },
+    {
+      "reader": "06619d65a73dfde9",
+      "phase": "confirmation",
+      "arm": "fixed",
+      "id": "tx-1",
+      "causes": [],
+      "details": [
+        "出处与最终陈述均可核对，本事实无需调整。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": true,
+      "later": true
+    },
+    {
+      "reader": "06619d65a73dfde9",
+      "phase": "confirmation",
+      "arm": "fixed",
+      "id": "tx-2",
+      "causes": [],
+      "details": [
+        "出处与最终陈述均可核对，本事实无需调整。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": true,
+      "later": true
+    },
+    {
+      "reader": "06619d65a73dfde9",
+      "phase": "confirmation",
+      "arm": "fixed",
+      "id": "tx-3",
+      "causes": [],
+      "details": [
+        "出处与最终陈述均可核对，本事实无需调整。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": true,
+      "later": false
+    },
+    {
+      "reader": "06619d65a73dfde9",
+      "phase": "confirmation",
+      "arm": "fixed",
+      "id": "tx-4",
+      "causes": [],
+      "details": [
+        "库存中有该出处。补查后才送达。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": false,
+      "later": true
+    },
+    {
+      "reader": "06619d65a73dfde9",
+      "phase": "confirmation",
+      "arm": "fixed",
+      "id": "tx-5",
+      "causes": [],
+      "details": [
+        "库存中有该出处。补查后才送达。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": false,
+      "later": true
+    },
+    {
+      "reader": "06619d65a73dfde9",
+      "phase": "confirmation",
+      "arm": "fixed",
+      "id": "tx-6",
+      "causes": [],
+      "details": [
+        "出处与最终陈述均可核对，本事实无需调整。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": true,
+      "later": true
+    },
+    {
+      "reader": "d928c78de3365d32",
+      "phase": "confirmation",
+      "arm": "learned",
+      "id": "tx-1",
+      "causes": [],
+      "details": [
+        "出处与最终陈述均可核对，本事实无需调整。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": true,
+      "later": true
+    },
+    {
+      "reader": "d928c78de3365d32",
+      "phase": "confirmation",
+      "arm": "learned",
+      "id": "tx-2",
+      "causes": [],
+      "details": [
+        "出处与最终陈述均可核对，本事实无需调整。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": true,
+      "later": true
+    },
+    {
+      "reader": "d928c78de3365d32",
+      "phase": "confirmation",
+      "arm": "learned",
+      "id": "tx-3",
+      "causes": [],
+      "details": [
+        "出处与最终陈述均可核对，本事实无需调整。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": true,
+      "later": false
+    },
+    {
+      "reader": "d928c78de3365d32",
+      "phase": "confirmation",
+      "arm": "learned",
+      "id": "tx-4",
+      "causes": [],
+      "details": [
+        "库存中有该出处。补查后才送达。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": false,
+      "later": true
+    },
+    {
+      "reader": "d928c78de3365d32",
+      "phase": "confirmation",
+      "arm": "learned",
+      "id": "tx-5",
+      "causes": [],
+      "details": [
+        "库存中有该出处。补查后才送达。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": false,
+      "later": true
+    },
+    {
+      "reader": "d928c78de3365d32",
+      "phase": "confirmation",
+      "arm": "learned",
+      "id": "tx-6",
+      "causes": [],
+      "details": [
+        "出处与最终陈述均可核对，本事实无需调整。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": true,
+      "later": true
+    },
+    {
+      "reader": "0185b0622ac81445",
+      "phase": "confirmation",
+      "arm": "current",
+      "id": "tx-1",
+      "causes": [],
+      "details": [
+        "出处与最终陈述均可核对，本事实无需调整。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": true,
+      "later": true
+    },
+    {
+      "reader": "0185b0622ac81445",
+      "phase": "confirmation",
+      "arm": "current",
+      "id": "tx-2",
+      "causes": [],
+      "details": [
+        "出处与最终陈述均可核对，本事实无需调整。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": true,
+      "later": true
+    },
+    {
+      "reader": "0185b0622ac81445",
+      "phase": "confirmation",
+      "arm": "current",
+      "id": "tx-3",
+      "causes": [],
+      "details": [
+        "出处与最终陈述均可核对，本事实无需调整。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": true,
+      "later": true
+    },
+    {
+      "reader": "0185b0622ac81445",
+      "phase": "confirmation",
+      "arm": "current",
+      "id": "tx-4",
+      "causes": [],
+      "details": [
+        "库存中有该出处。补查后才送达。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": false,
+      "later": true
+    },
+    {
+      "reader": "0185b0622ac81445",
+      "phase": "confirmation",
+      "arm": "current",
+      "id": "tx-5",
+      "causes": [],
+      "details": [
+        "库存中有该出处。补查后才送达。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": false,
+      "later": true
+    },
+    {
+      "reader": "0185b0622ac81445",
+      "phase": "confirmation",
+      "arm": "current",
+      "id": "tx-6",
+      "causes": [],
+      "details": [
+        "出处与最终陈述均可核对，本事实无需调整。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": true,
+      "later": true
+    },
+    {
+      "reader": "d581ff67c8b0b499",
+      "phase": "confirmation",
+      "arm": "learned",
+      "id": "tx-1",
+      "causes": [],
+      "details": [
+        "出处与最终陈述均可核对，本事实无需调整。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": true,
+      "later": true
+    },
+    {
+      "reader": "d581ff67c8b0b499",
+      "phase": "confirmation",
+      "arm": "learned",
+      "id": "tx-2",
+      "causes": [],
+      "details": [
+        "出处与最终陈述均可核对，本事实无需调整。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": true,
+      "later": true
+    },
+    {
+      "reader": "d581ff67c8b0b499",
+      "phase": "confirmation",
+      "arm": "learned",
+      "id": "tx-3",
+      "causes": [],
+      "details": [
+        "出处与最终陈述均可核对，本事实无需调整。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": true,
+      "later": false
+    },
+    {
+      "reader": "d581ff67c8b0b499",
+      "phase": "confirmation",
+      "arm": "learned",
+      "id": "tx-4",
+      "causes": [],
+      "details": [
+        "库存中有该出处。补查后才送达。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": false,
+      "later": true
+    },
+    {
+      "reader": "d581ff67c8b0b499",
+      "phase": "confirmation",
+      "arm": "learned",
+      "id": "tx-5",
+      "causes": [],
+      "details": [
+        "库存中有该出处。补查后才送达。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": false,
+      "later": true
+    },
+    {
+      "reader": "d581ff67c8b0b499",
+      "phase": "confirmation",
+      "arm": "learned",
+      "id": "tx-6",
+      "causes": [],
+      "details": [
+        "出处与最终陈述均可核对，本事实无需调整。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": true,
+      "later": true
+    },
+    {
+      "reader": "e030ff46195b8df1",
+      "phase": "confirmation",
+      "arm": "fixed",
+      "id": "tx-1",
+      "causes": [],
+      "details": [
+        "出处与最终陈述均可核对，本事实无需调整。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": true,
+      "later": true
+    },
+    {
+      "reader": "e030ff46195b8df1",
+      "phase": "confirmation",
+      "arm": "fixed",
+      "id": "tx-2",
+      "causes": [],
+      "details": [
+        "出处与最终陈述均可核对，本事实无需调整。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": true,
+      "later": true
+    },
+    {
+      "reader": "e030ff46195b8df1",
+      "phase": "confirmation",
+      "arm": "fixed",
+      "id": "tx-3",
+      "causes": [],
+      "details": [
+        "出处与最终陈述均可核对，本事实无需调整。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": true,
+      "later": false
+    },
+    {
+      "reader": "e030ff46195b8df1",
+      "phase": "confirmation",
+      "arm": "fixed",
+      "id": "tx-4",
+      "causes": [],
+      "details": [
+        "库存中有该出处。补查后才送达。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": false,
+      "later": true
+    },
+    {
+      "reader": "e030ff46195b8df1",
+      "phase": "confirmation",
+      "arm": "fixed",
+      "id": "tx-5",
+      "causes": [],
+      "details": [
+        "库存中有该出处。补查后才送达。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": false,
+      "later": true
+    },
+    {
+      "reader": "e030ff46195b8df1",
+      "phase": "confirmation",
+      "arm": "fixed",
+      "id": "tx-6",
+      "causes": [],
+      "details": [
+        "出处与最终陈述均可核对，本事实无需调整。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": true,
+      "later": true
+    },
+    {
+      "reader": "1cd0504ca9a3ab50",
+      "phase": "confirmation",
+      "arm": "current",
+      "id": "tx-1",
+      "causes": [],
+      "details": [
+        "出处与最终陈述均可核对，本事实无需调整。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": true,
+      "later": true
+    },
+    {
+      "reader": "1cd0504ca9a3ab50",
+      "phase": "confirmation",
+      "arm": "current",
+      "id": "tx-2",
+      "causes": [],
+      "details": [
+        "出处与最终陈述均可核对，本事实无需调整。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": true,
+      "later": true
+    },
+    {
+      "reader": "1cd0504ca9a3ab50",
+      "phase": "confirmation",
+      "arm": "current",
+      "id": "tx-3",
+      "causes": [],
+      "details": [
+        "出处与最终陈述均可核对，本事实无需调整。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": true,
+      "later": false
+    },
+    {
+      "reader": "1cd0504ca9a3ab50",
+      "phase": "confirmation",
+      "arm": "current",
+      "id": "tx-4",
+      "causes": [],
+      "details": [
+        "库存中有该出处。补查后才送达。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": false,
+      "later": true
+    },
+    {
+      "reader": "1cd0504ca9a3ab50",
+      "phase": "confirmation",
+      "arm": "current",
+      "id": "tx-5",
+      "causes": [],
+      "details": [
+        "库存中有该出处。补查后才送达。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": false,
+      "later": true
+    },
+    {
+      "reader": "1cd0504ca9a3ab50",
+      "phase": "confirmation",
+      "arm": "current",
+      "id": "tx-6",
+      "causes": [],
+      "details": [
+        "出处与最终陈述均可核对，本事实无需调整。"
+      ],
+      "next_checks": [],
+      "draft": "unknown",
+      "final": "supported",
+      "inventory": true,
+      "first": true,
+      "later": true
+    }
+  ],
+  "counts": {
+    "authoring": 24
+  },
+  "unique_upstream": [
+    "sleep-1",
+    "sleep-2",
+    "sleep-3",
+    "sleep-4",
+    "sleep-5",
+    "sleep-6",
+    "water-1",
+    "water-2",
+    "water-3",
+    "water-4",
+    "water-5",
+    "water-6"
+  ],
+  "source_checks": [
+    {
+      "author": 2,
+      "symbol": "FDCAN_FIFO_watermark",
+      "ref": "code:sha256:d63269f3fecab0231f1e8691d4e358413c9af2b4165b8c71ff969eeaaa1e578f#et6001.fdcan/driver/et6x_fdcan.h/FDCAN_FIFO_watermark",
+      "span": null,
+      "full_function_read": false
+    },
+    {
+      "author": 2,
+      "symbol": "IS_FDCAN_FIFO_WATERMARK",
+      "ref": "code:sha256:d63269f3fecab0231f1e8691d4e358413c9af2b4165b8c71ff969eeaaa1e578f#et6001.fdcan/driver/et6x_fdcan.h/IS_FDCAN_FIFO_WATERMARK",
+      "span": null,
+      "full_function_read": false
+    },
+    {
+      "author": 2,
+      "symbol": "FDCAN_EnterPowerDownMode",
+      "ref": "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_EnterPowerDownMode",
+      "span": [
+        514,
+        536
+      ],
+      "full_function_read": true
+    },
+    {
+      "author": 2,
+      "symbol": "FDCAN_ExitPowerDownMode",
+      "ref": "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_ExitPowerDownMode",
+      "span": [
+        544,
+        568
+      ],
+      "full_function_read": true
+    },
+    {
+      "author": 2,
+      "symbol": "FDCAN_ConfigFifoWatermark",
+      "ref": "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_ConfigFifoWatermark",
+      "span": [
+        809,
+        839
+      ],
+      "full_function_read": true
+    },
+    {
+      "author": 2,
+      "symbol": "FDCAN_TestCase_PowerDown",
+      "ref": "code:sha256:441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232#et6001.fdcan/test/test_canfd.c/FDCAN_TestCase_PowerDown",
+      "span": [
+        1055,
+        1069
+      ],
+      "full_function_read": true
+    },
+    {
+      "author": 2,
+      "symbol": "FDCAN_TestCase_WaterMark",
+      "ref": "code:sha256:441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232#et6001.fdcan/test/test_canfd.c/FDCAN_TestCase_WaterMark",
+      "span": [
+        1187,
+        1206
+      ],
+      "full_function_read": true
+    },
+    {
+      "author": 2,
+      "symbol": "FDCAN_testCases",
+      "ref": "code:sha256:441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232#et6001.fdcan/test/test_canfd.c/FDCAN_testCases",
+      "span": null,
+      "full_function_read": false
+    },
+    {
+      "author": 2,
+      "symbol": "test_switch",
+      "ref": "code:sha256:441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232#et6001.fdcan/test/test_canfd.c/test_switch",
+      "span": null,
+      "full_function_read": false
+    }
+  ],
+  "sessions": {
+    "screen": 6,
+    "confirmation": 6
+  },
+  "failed_dispatches": 2,
+  "initial_records_utf16_units": 52994
+}

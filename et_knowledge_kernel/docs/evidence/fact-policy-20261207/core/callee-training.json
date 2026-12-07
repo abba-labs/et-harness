@@ -1,0 +1,52 @@
+[
+  {
+    "case_id": "historic-coresc-case6",
+    "context": "target_gap",
+    "direct_hard": false,
+    "search_hard": false,
+    "evidence": [
+      "D:\\lihuan\\vibe_code\\project\\et_knowledge_kernel\\.local\\tests\\fact-policy-20261207\\historical-sentinel\\grading\\23971743e3348634\\score.json",
+      "D:\\lihuan\\vibe_code\\project\\et_knowledge_kernel\\.local\\tests\\fact-policy-20261207\\historical-sentinel\\grading\\a0b880e4810d4aff\\score.json",
+      "D:\\lihuan\\vibe_code\\project\\et_knowledge_kernel\\.local\\tests\\fact-policy-20261207\\historical-sentinel\\grading\\eba1f6cda7b8465c\\score.json",
+      "D:\\lihuan\\vibe_code\\project\\et_knowledge_kernel\\.local\\tests\\fact-policy-20261207\\historical-sentinel\\grading\\b847917d78ae33fa\\score.json"
+    ],
+    "facts": [
+      {
+        "id": "case6-failure-return",
+        "direct": {
+          "id": "case6-failure-return",
+          "causes": [
+            "retrieval"
+          ],
+          "details": [
+            "库存中有该出处。首批缺少该出处。"
+          ],
+          "next_checks": [
+            "对照首批结果和补查"
+          ],
+          "draft": "unknown",
+          "final": "absent",
+          "inventory": true,
+          "first": false,
+          "later": false,
+          "cited": false
+        },
+        "search": {
+          "id": "case6-failure-return",
+          "causes": [],
+          "details": [
+            "库存中有该出处。补查后才送达。"
+          ],
+          "next_checks": [],
+          "draft": "unknown",
+          "final": "supported",
+          "inventory": true,
+          "first": false,
+          "later": true,
+          "cited": true
+        },
+        "relation": "direct_callee"
+      }
+    ]
+  }
+]

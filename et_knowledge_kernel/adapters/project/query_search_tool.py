@@ -29,7 +29,7 @@ def source_scope(node, current, catalog_configured):
     return scope
 
 
-def search(config, kernel, node, query, out, origin, *, initial_limit=None):
+def search(config, kernel, node, query, out, origin, *, initial_limit=None, policy=None):
     if not isinstance(node,str) or not 1 <= len(node) <= 500 or not isinstance(query, str) or not 1 <= len(query.strip()) <= 500:
         raise ValueError("Select a listed node and supply a short search topic")
     started = perf_counter()
@@ -42,6 +42,7 @@ def search(config, kernel, node, query, out, origin, *, initial_limit=None):
         return cached[key]
 
     store = RegisteredSearch(dict(config, svd_file=None), request)
+    store.prefetch_policy = policy
     records = store.begin_nodes(query, [node])
     groups = getattr(store, "group_scopes", [])
     features = store.feature_scopes
@@ -66,6 +67,21 @@ def search(config, kernel, node, query, out, origin, *, initial_limit=None):
             raise ValueError("Invalid initial delivery limit")
         records = dict(list(records.items())[:initial_limit])
     result = dict(source_scope=scope,records=records)
+    coverage = None
+    if policy and policy.get("schema")==2:
+        missing = store.candidate_keys - records.keys()
+        current = request("current",node=node,limit=64)
+        bounded = (list(config["peripherals"])==[node] and not groups and not features
+                   and not config.get("svd_catalog") and not config.get("source","").startswith("svd:")
+                   and not current.get("available_children") and not current.get("source_answers")
+                   and len(current["proposals"])<64)
+        ids = {c["proposal"]["id"] for c in current["proposals"]}
+        complete = bounded and ids==set(records)==store.candidate_keys
+        coverage = dict(has_more=True if missing else False if complete else None,
+                        ip=config["peripherals"].get(node,""),chip=node.partition(".")[0],
+                        missing_candidates=len(missing),prefetch=store.prefetch_receipt,known_names=store.known_targets,
+                        target_features=policy.get("target_features") or 1)
+        result["coverage"] = coverage
     event = dict(node=node, query=query, origin=origin, **result, ms=(perf_counter()-started)*1000)
     with (out/"search.jsonl").open("a", encoding="utf8") as log:
         log.write(json.dumps(event, ensure_ascii=False)+"\n")

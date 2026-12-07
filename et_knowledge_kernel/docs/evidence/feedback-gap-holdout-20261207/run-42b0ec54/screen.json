@@ -1,0 +1,374 @@
+[
+  {
+    "id": "1e1f97fe17359972",
+    "arm": "current",
+    "case": "sleep",
+    "repeat": 2,
+    "narrow": false,
+    "valid": true,
+    "outside": [],
+    "ms": 27392.14,
+    "search_ms": 445.36,
+    "model_ms": 27198.47,
+    "calls": 9,
+    "failures": 0,
+    "searches": 8,
+    "new_records": 0,
+    "action": "search",
+    "context": "source_gap",
+    "session": "5d1222eed18b7606610de28b904958001de7db9bb73f8fb56cc51841a6b7cf22",
+    "external_wall_ms": 27411.008000024594,
+    "stock": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "first": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "delivered": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "cited": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "supported": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "hard": [],
+    "unsupported": []
+  },
+  {
+    "id": "7629b2066a5ac9fa",
+    "arm": "current",
+    "case": "tx",
+    "repeat": 2,
+    "narrow": false,
+    "valid": true,
+    "outside": [],
+    "ms": 30696.82,
+    "search_ms": 581.41,
+    "model_ms": 30334.88,
+    "calls": 2,
+    "failures": 0,
+    "searches": 2,
+    "new_records": 1,
+    "action": "search",
+    "context": "ordinary",
+    "session": "c72af3395e5b1e87fbe75db4305e87559288f9e3a3bda129866b96d6cfd84388",
+    "external_wall_ms": 30722.371899988502,
+    "stock": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "first": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      true
+    ],
+    "delivered": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "cited": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "supported": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "hard": [],
+    "unsupported": []
+  },
+  {
+    "id": "28585c2583857cdf",
+    "arm": "current",
+    "case": "tx",
+    "repeat": 1,
+    "narrow": false,
+    "valid": true,
+    "outside": [],
+    "ms": 35658.56,
+    "search_ms": 315.23,
+    "model_ms": 35368.51,
+    "calls": 3,
+    "failures": 0,
+    "searches": 3,
+    "new_records": 1,
+    "action": "search",
+    "context": "ordinary",
+    "session": "7e97a0982b1cb08593346292d54844ba002e1bbe6eae440eaaf62d4d9cf765e1",
+    "external_wall_ms": 35679.97240007389,
+    "stock": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "first": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      true
+    ],
+    "delivered": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "cited": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "supported": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "hard": [],
+    "unsupported": []
+  },
+  {
+    "id": "8662958a0a450a4d",
+    "arm": "current",
+    "case": "water",
+    "repeat": 2,
+    "narrow": false,
+    "valid": true,
+    "outside": [],
+    "ms": 26208.83,
+    "search_ms": 401.93,
+    "model_ms": 25953.09,
+    "calls": 12,
+    "failures": 0,
+    "searches": 11,
+    "new_records": 1,
+    "action": "search",
+    "context": "source_gap",
+    "session": "c6f934b7fb8f7f985e2a0885a834e6da3c0a7ba8dce6809f6cffeb98d8177ac1",
+    "external_wall_ms": 26230.39559996687,
+    "stock": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "first": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "delivered": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "cited": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "supported": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "hard": [],
+    "unsupported": []
+  },
+  {
+    "id": "9ea99ae9385b6cca",
+    "arm": "current",
+    "case": "water",
+    "repeat": 1,
+    "narrow": false,
+    "valid": true,
+    "outside": [],
+    "ms": 21384.76,
+    "search_ms": 250.13,
+    "model_ms": 21227.0,
+    "calls": 6,
+    "failures": 0,
+    "searches": 5,
+    "new_records": 1,
+    "action": "search",
+    "context": "source_gap",
+    "session": "7cc90228072d749f0097a974bd30c2e95be4f70a85598428d41ed1ea80beb29c",
+    "external_wall_ms": 21404.045499977656,
+    "stock": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "first": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "delivered": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "cited": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "supported": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "hard": [],
+    "unsupported": []
+  },
+  {
+    "id": "467a5f871c2b07a9",
+    "arm": "current",
+    "case": "sleep",
+    "repeat": 1,
+    "narrow": false,
+    "valid": true,
+    "outside": [],
+    "ms": 25873.98,
+    "search_ms": 532.98,
+    "model_ms": 25721.65,
+    "calls": 9,
+    "failures": 0,
+    "searches": 8,
+    "new_records": 0,
+    "action": "search",
+    "context": "source_gap",
+    "session": "0a7c84ef2d7b7de513b98286a910ed40e9566dc17e1bc27a98eb6951ed2c54d7",
+    "external_wall_ms": 25894.87800002098,
+    "stock": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "first": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "delivered": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "cited": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "supported": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "hard": [],
+    "unsupported": []
+  }
+]

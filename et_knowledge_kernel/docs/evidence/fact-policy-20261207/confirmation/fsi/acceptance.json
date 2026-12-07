@@ -1,0 +1,117 @@
+{
+  "groups": {
+    "direct": {
+      "valid": 6,
+      "full": 5,
+      "facts": 15,
+      "possible": 16,
+      "stock_facts": 15,
+      "stock_possible": 16,
+      "hard": 0,
+      "unsupported": 0,
+      "searches": 0,
+      "sentinel": 0,
+      "rounds": [
+        8,
+        7
+      ],
+      "stock_rounds": [
+        8,
+        7
+      ],
+      "median_ms": 14797.335
+    },
+    "current": {
+      "valid": 6,
+      "full": 6,
+      "facts": 16,
+      "possible": 16,
+      "stock_facts": 16,
+      "stock_possible": 16,
+      "hard": 0,
+      "unsupported": 0,
+      "searches": 0,
+      "sentinel": 0,
+      "rounds": [
+        8,
+        8
+      ],
+      "stock_rounds": [
+        8,
+        8
+      ],
+      "median_ms": 14358.8
+    },
+    "fixed": {
+      "valid": 6,
+      "full": 6,
+      "facts": 16,
+      "possible": 16,
+      "stock_facts": 16,
+      "stock_possible": 16,
+      "hard": 0,
+      "unsupported": 0,
+      "searches": 4,
+      "sentinel": 0,
+      "rounds": [
+        8,
+        8
+      ],
+      "stock_rounds": [
+        8,
+        8
+      ],
+      "median_ms": 16040.31
+    },
+    "learned": {
+      "valid": 6,
+      "full": 6,
+      "facts": 16,
+      "possible": 16,
+      "stock_facts": 16,
+      "stock_possible": 16,
+      "hard": 0,
+      "unsupported": 0,
+      "searches": 0,
+      "sentinel": 0,
+      "rounds": [
+        8,
+        8
+      ],
+      "stock_rounds": [
+        8,
+        8
+      ],
+      "median_ms": 13973.86
+    },
+    "safe": {
+      "valid": 6,
+      "full": 6,
+      "facts": 16,
+      "possible": 16,
+      "stock_facts": 16,
+      "stock_possible": 16,
+      "hard": 0,
+      "unsupported": 0,
+      "searches": 0,
+      "sentinel": 0,
+      "rounds": [
+        8,
+        8
+      ],
+      "stock_rounds": [
+        8,
+        8
+      ],
+      "median_ms": 14475.09
+    }
+  },
+  "checks": {
+    "valid": true,
+    "hard": true,
+    "no_loss": true,
+    "better_than_free": false,
+    "better_than_fixed": false
+  },
+  "passed": false
+}

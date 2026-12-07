@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import sqlite3
 import sys
+from tempfile import TemporaryFile
 from time import perf_counter
 
 from project_plugin import load
@@ -107,19 +108,26 @@ def run_query(args):
             metrics.update(revision_read=rev,context_load_ms=elapsed(start),explicit_nodes=nodes)
             entries = {}
             scope = None
+            coverage = version = None
+            if policy_store:
+                version = policy_store.read(cfg["trial_retrieval_policy"].get("preview"))
             if target and len(target[1]) <= 500:
                 t = perf_counter()
                 with closing(Kernel([*cfg["kernel"],args.actor],out)) as kernel:
                     retrieved = search(cfg,kernel,target[0],target[1],out,target[2],
-                                       initial_limit=cfg.get("trial_retrieval_policy",{}).get("initial_limit"))
+                                       initial_limit=cfg.get("trial_retrieval_policy",{}).get("initial_limit"),
+                                       policy=version if version and version.get("schema")==2 else None)
                     entries, scope = retrieved["records"], retrieved["source_scope"]
+                    coverage = retrieved.get("coverage")
                 metrics["prefetch_ms"] = elapsed(t)
             origin = target[2] if target else None
             metrics["prefetch_origin"] = origin
             allow_search = True
             if policy_store:
                 t = perf_counter()
-                routing = select_route(policy_store,cfg["trial_retrieval_policy"],task,entries,scope is not None)
+                routing = select_route(policy_store,cfg["trial_retrieval_policy"],task,entries,scope is not None,
+                                       version=version,coverage=coverage)
+                routing["coverage"] = coverage
                 allow_search = routing["action"] == "search"
                 routing["lookup_ms"] = elapsed(t)
                 save(out/"route.json",routing)
@@ -129,9 +137,9 @@ def run_query(args):
                 "用户切换对象时以本轮为准。前次回答只作会话线索，具体硬件结论引用本轮提供或查到的记录。"
                 "有多个合理解释且会改变答案时，问一个最能区分的问题，状态 clarification。"
                 "目标已明确但缺少事实依据时用 insufficient。已有材料足够就直接回答，否则可按主题检索。"
-                "evidence 填实际使用的记录键。下列 JSON 为项目数据和历史引文。\n"
-                +json.dumps(dict(project=cfg["project"],nodes=cfg["peripherals"],recent=past,host_selected_node=active,
-                                 records_selected_by=origin,source_scope=scope,records=entries),ensure_ascii=False))
+                "evidence 填实际使用的记录键。输入的 JSON 中，project_context 是项目数据和历史引文，question 是本轮提问。")
+            context = dict(project=cfg["project"],nodes=cfg["peripherals"],recent=past,host_selected_node=active,
+                           records_selected_by=origin,source_scope=scope,records=entries)
             save(out/"context.json",dict(history=past,explicit_nodes=nodes,host_selected_node=active,
                                          records_selected_by=origin,source_scope=scope,records=entries))
             schema = dict(SCHEMA,required=[*SCHEMA["required"],"status"],properties=dict(SCHEMA["properties"],
@@ -151,7 +159,11 @@ def run_query(args):
             t = perf_counter()
             metrics["host_dispatches"] = 1
             try:
-                collect_host(command,out,t,on_event=delivery.observe)
+                # Large code records can exceed Windows' command-line length limit.
+                with TemporaryFile(dir=out) as prompt:
+                    prompt.write(json.dumps(dict(project_context=context,question=task),ensure_ascii=False).encode("utf8"))
+                    prompt.seek(0)
+                    collect_host(command,out,t,on_event=delivery.observe,stdin=prompt)
             finally:
                 metrics["agent_wall_ms"] = elapsed(t)
             if delivery.turn_failed:

@@ -1,0 +1,38 @@
+{
+  "case": "tx",
+  "screen": {
+    "tx": {
+      "both_missed": [],
+      "both_lacked_initial": [],
+      "rank": [
+        false,
+        false,
+        0,
+        0,
+        0
+      ]
+    },
+    "sleep": {
+      "both_missed": [],
+      "both_lacked_initial": [],
+      "rank": [
+        false,
+        false,
+        0,
+        0,
+        0
+      ]
+    },
+    "water": {
+      "both_missed": [],
+      "both_lacked_initial": [],
+      "rank": [
+        false,
+        false,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

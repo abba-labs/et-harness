@@ -94,7 +94,7 @@ def replay(root,ident,folder,question,response):
         config=folder.parent/"B.json"
     args=SimpleNamespace(config=config,task=task,output=out,actor="replay",query_session=ident,
                          model="recorded-output",effort="medium",delivery_events=True)
-    def transport(command,dest,start,*,on_event):
+    def transport(command,dest,start,*,on_event,stdin):
         (dest/"search.jsonl").write_bytes((folder/"search.jsonl").read_bytes())
         # Preserve the actual turn's project selection/history together with its
         # search records. The synthetic candidate is the only injected variable.

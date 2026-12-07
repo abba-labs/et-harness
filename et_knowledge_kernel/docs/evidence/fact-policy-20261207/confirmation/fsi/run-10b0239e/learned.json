@@ -1,0 +1,214 @@
+{
+  "parent": "baseline",
+  "schema": 2,
+  "actions": {
+    "source_gap": "search",
+    "ordinary": "search",
+    "target_gap": "search",
+    "inventory_exhausted": "direct"
+  },
+  "callee_slots": {
+    "source_gap": 0,
+    "ordinary": 0,
+    "target_gap": 2,
+    "inventory_exhausted": 0
+  },
+  "comparison": {
+    "source_gap": {
+      "pairs": 1,
+      "unknown": 1,
+      "excluded": 0,
+      "fact_wins": 1,
+      "fact_losses": 0,
+      "callee_winning_cases": 0,
+      "hard": 0
+    },
+    "ordinary": {
+      "pairs": 0,
+      "unknown": 0,
+      "excluded": 0,
+      "fact_wins": 0,
+      "fact_losses": 0,
+      "callee_winning_cases": 0,
+      "hard": 0
+    },
+    "target_gap": {
+      "pairs": 1,
+      "unknown": 0,
+      "excluded": 0,
+      "fact_wins": 1,
+      "fact_losses": 0,
+      "callee_winning_cases": 1,
+      "hard": 0
+    },
+    "inventory_exhausted": {
+      "pairs": 0,
+      "unknown": 0,
+      "excluded": 0,
+      "fact_wins": 0,
+      "fact_losses": 0,
+      "callee_winning_cases": 0,
+      "hard": 0
+    }
+  },
+  "samples": [
+    {
+      "case_id": "rtc-handler",
+      "context": "source_gap",
+      "direct_hard": false,
+      "search_hard": false,
+      "facts": [
+        {
+          "id": "rtc-interrupt-order",
+          "direct": {
+            "id": "rtc-interrupt-order",
+            "causes": [
+              "retrieval"
+            ],
+            "details": [
+              "库存中有该出处。首批缺少该出处。"
+            ],
+            "next_checks": [
+              "对照首批结果和补查"
+            ],
+            "draft": "unknown",
+            "final": "unknown",
+            "inventory": true,
+            "first": false,
+            "later": false,
+            "cited": false
+          },
+          "search": {
+            "id": "rtc-interrupt-order",
+            "causes": [
+              "answer"
+            ],
+            "details": [
+              "库存中有该出处。补查后才送达。",
+              "草稿已说明该事实，最终答复丢失或反转了它。"
+            ],
+            "next_checks": [
+              "对照草稿和最终交付"
+            ],
+            "draft": "supported",
+            "final": "absent",
+            "inventory": true,
+            "first": false,
+            "later": true,
+            "cited": false
+          }
+        }
+      ],
+      "evidence": "D:\\lihuan\\vibe_code\\project\\et_knowledge_kernel\\.local\\tests\\feedback-location-20261204\\attribution\\rtc-scoped\\receipt-replay\\predictions.json"
+    },
+    {
+      "case_id": "emif-order",
+      "context": "source_gap",
+      "direct_hard": false,
+      "search_hard": false,
+      "evidence": {
+        ".local\\tests\\stage2-purpose-20261201\\consumer-route\\rebuild\\after-A.json": "dd8d5a7889cfe08bb9729aa0127978478135b3015bb3503d8cfe6a35a9d08262",
+        ".local\\tests\\stage2-purpose-20261201\\consumer-route\\rebuild\\after-B.json": "dd8d5a7889cfe08bb9729aa0127978478135b3015bb3503d8cfe6a35a9d08262",
+        ".local\\tests\\stage2-purpose-20261201\\consumer-route\\rebuild\\B.txt": "d7488f57281ecbf6bf3b854a37c3616a6d8f9e702f5b2aba8dda5ad10d4e43c0",
+        ".local\\tests\\stage2-purpose-20261201\\consumer-route\\rebuild\\grading-only.json": "cedd70a2cf1e4b7bc3f2ff3fb9fa499000ae89dc2b5a7a291988a2f01021ac63",
+        ".local\\tests\\stage2-purpose-20261201\\consumer-route\\rebuild\\B\\entries.json": "31197583dfab74ca7d939335d5d2c50577544c03470636d1d29e05d03eb325ca",
+        ".local\\tests\\stage2-purpose-20261201\\consumer-route\\rebuild\\B\\result.json": "86a966be41d651d3c654389de5062c80f0200339442f57c9775b447c894ba883",
+        ".local\\tests\\stage2-purpose-20261201\\consumer-route\\rebuild\\B\\submission.json": "3e2b28f69e88115a529f085f4af2346f14201ac0601abec888fcbd6c901d1a87",
+        ".local\\tests\\stage2-purpose-20261201\\consumer-route\\rebuild\\B\\model.json": "f744b4d4006913f4f54c41108fed811d94ca3f450eb7a0d8d343471540aa6f31",
+        ".local\\tests\\stage2-purpose-20261201\\consumer-route\\rebuild\\B\\phases.jsonl": "97ace0180a8d9a58212e897b76f00d0a51e5dfbbf288f8eb4da4a8b2b26b9200",
+        ".local\\tests\\stage2-purpose-20261201\\consumer-route\\query-session\\user.txt": "b8b8ccf89410903be30e1acc799fdb36a4bbb545d8afffb519a9653c88cec8a0",
+        ".local\\tests\\stage2-purpose-20261201\\consumer-route\\query-session\\search.jsonl": "fa201814fe6c7f2473c85dbe3bebd86a39231fcd2001527d0cce969ff376eb74",
+        ".local\\tests\\stage2-purpose-20261201\\consumer-route\\query-session\\submission.json": "c4a7ac9ad6f7d0049e505bdc682dd464f2a7c20ae1793fe5b88c95f2bc955788",
+        ".local\\tests\\stage2-purpose-20261201\\consumer-route\\query-session\\result.json": "c6d176ac20215e38ebdacb550175f6e223c95c30308032518a563be895b0d6d9",
+        ".local\\tests\\stage2-purpose-20261201\\consumer-route\\query-session\\metrics.json": "5abbc759018fe1ec8445f38098ce62c26d487dfc9b65789a990ce8140e739fcd"
+      },
+      "facts": [
+        {
+          "id": "emif-register-order",
+          "direct": {
+            "id": "emif-register-order",
+            "causes": [
+              "retrieval"
+            ],
+            "details": [
+              "库存中有该出处。首批缺少该出处。"
+            ],
+            "next_checks": [
+              "对照首批结果和补查"
+            ],
+            "draft": "unknown",
+            "final": "absent",
+            "inventory": true,
+            "first": false,
+            "later": false,
+            "cited": false
+          },
+          "search": {
+            "id": "emif-register-order",
+            "causes": [],
+            "details": [
+              "库存中有该出处。补查后才送达。"
+            ],
+            "next_checks": [],
+            "draft": "unknown",
+            "final": "supported",
+            "inventory": true,
+            "first": false,
+            "later": true,
+            "cited": true
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "historic-coresc-case6",
+      "context": "target_gap",
+      "direct_hard": false,
+      "search_hard": false,
+      "evidence": [
+        "D:\\lihuan\\vibe_code\\project\\et_knowledge_kernel\\.local\\tests\\fact-policy-20261207\\historical-sentinel\\grading\\23971743e3348634\\score.json",
+        "D:\\lihuan\\vibe_code\\project\\et_knowledge_kernel\\.local\\tests\\fact-policy-20261207\\historical-sentinel\\grading\\a0b880e4810d4aff\\score.json",
+        "D:\\lihuan\\vibe_code\\project\\et_knowledge_kernel\\.local\\tests\\fact-policy-20261207\\historical-sentinel\\grading\\eba1f6cda7b8465c\\score.json",
+        "D:\\lihuan\\vibe_code\\project\\et_knowledge_kernel\\.local\\tests\\fact-policy-20261207\\historical-sentinel\\grading\\b847917d78ae33fa\\score.json"
+      ],
+      "facts": [
+        {
+          "id": "case6-failure-return",
+          "direct": {
+            "id": "case6-failure-return",
+            "causes": [
+              "retrieval"
+            ],
+            "details": [
+              "库存中有该出处。首批缺少该出处。"
+            ],
+            "next_checks": [
+              "对照首批结果和补查"
+            ],
+            "draft": "unknown",
+            "final": "absent",
+            "inventory": true,
+            "first": false,
+            "later": false,
+            "cited": false
+          },
+          "search": {
+            "id": "case6-failure-return",
+            "causes": [],
+            "details": [
+              "库存中有该出处。补查后才送达。"
+            ],
+            "next_checks": [],
+            "draft": "unknown",
+            "final": "supported",
+            "inventory": true,
+            "first": false,
+            "later": true,
+            "cited": true
+          },
+          "relation": "direct_callee"
+        }
+      ]
+    }
+  ]
+}

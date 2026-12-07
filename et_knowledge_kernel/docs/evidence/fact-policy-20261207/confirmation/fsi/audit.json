@@ -1,0 +1,1527 @@
+{
+  "groups": {
+    "direct": {
+      "with_additions": 0,
+      "later_cited": 0,
+      "search_ms_median": 149.02
+    },
+    "current": {
+      "with_additions": 0,
+      "later_cited": 0,
+      "search_ms_median": 134.575
+    },
+    "fixed": {
+      "with_additions": 4,
+      "later_cited": 4,
+      "search_ms_median": 142.55
+    },
+    "learned": {
+      "with_additions": 2,
+      "later_cited": 0,
+      "search_ms_median": 136.135
+    },
+    "safe": {
+      "with_additions": 0,
+      "later_cited": 0,
+      "search_ms_median": 149.17000000000002
+    }
+  },
+  "pairs": {
+    "direct": [
+      {
+        "case": "board",
+        "repeat": 1,
+        "same_first": true,
+        "diff_ms": 5112.93,
+        "fact_delta": 0
+      },
+      {
+        "case": "clock",
+        "repeat": 1,
+        "same_first": true,
+        "diff_ms": -1022.5599999999995,
+        "fact_delta": 0
+      },
+      {
+        "case": "flush",
+        "repeat": 1,
+        "same_first": true,
+        "diff_ms": -4501.889999999998,
+        "fact_delta": 0
+      },
+      {
+        "case": "clock",
+        "repeat": 2,
+        "same_first": true,
+        "diff_ms": 2194.620000000001,
+        "fact_delta": -1
+      },
+      {
+        "case": "flush",
+        "repeat": 2,
+        "same_first": true,
+        "diff_ms": -122.1200000000008,
+        "fact_delta": 0
+      },
+      {
+        "case": "board",
+        "repeat": 2,
+        "same_first": true,
+        "diff_ms": -3114.41,
+        "fact_delta": 0
+      }
+    ],
+    "current": [
+      {
+        "case": "board",
+        "repeat": 1,
+        "same_first": true,
+        "diff_ms": 0.0,
+        "fact_delta": 0
+      },
+      {
+        "case": "clock",
+        "repeat": 1,
+        "same_first": true,
+        "diff_ms": 0.0,
+        "fact_delta": 0
+      },
+      {
+        "case": "flush",
+        "repeat": 1,
+        "same_first": true,
+        "diff_ms": 0.0,
+        "fact_delta": 0
+      },
+      {
+        "case": "clock",
+        "repeat": 2,
+        "same_first": true,
+        "diff_ms": 0.0,
+        "fact_delta": 0
+      },
+      {
+        "case": "flush",
+        "repeat": 2,
+        "same_first": true,
+        "diff_ms": 0.0,
+        "fact_delta": 0
+      },
+      {
+        "case": "board",
+        "repeat": 2,
+        "same_first": true,
+        "diff_ms": 0.0,
+        "fact_delta": 0
+      }
+    ],
+    "fixed": [
+      {
+        "case": "board",
+        "repeat": 1,
+        "same_first": false,
+        "diff_ms": 2514.2000000000007,
+        "fact_delta": 0
+      },
+      {
+        "case": "clock",
+        "repeat": 1,
+        "same_first": true,
+        "diff_ms": -908.9699999999993,
+        "fact_delta": 0
+      },
+      {
+        "case": "flush",
+        "repeat": 1,
+        "same_first": false,
+        "diff_ms": 3066.670000000002,
+        "fact_delta": 0
+      },
+      {
+        "case": "clock",
+        "repeat": 2,
+        "same_first": true,
+        "diff_ms": 3859.789999999999,
+        "fact_delta": 0
+      },
+      {
+        "case": "flush",
+        "repeat": 2,
+        "same_first": false,
+        "diff_ms": 7601.9400000000005,
+        "fact_delta": 0
+      },
+      {
+        "case": "board",
+        "repeat": 2,
+        "same_first": false,
+        "diff_ms": -1757.869999999999,
+        "fact_delta": 0
+      }
+    ],
+    "learned": [
+      {
+        "case": "board",
+        "repeat": 1,
+        "same_first": false,
+        "diff_ms": 1287.08,
+        "fact_delta": 0
+      },
+      {
+        "case": "clock",
+        "repeat": 1,
+        "same_first": true,
+        "diff_ms": 2037.4599999999991,
+        "fact_delta": 0
+      },
+      {
+        "case": "flush",
+        "repeat": 1,
+        "same_first": true,
+        "diff_ms": -1725.0299999999988,
+        "fact_delta": 0
+      },
+      {
+        "case": "clock",
+        "repeat": 2,
+        "same_first": true,
+        "diff_ms": 570.8199999999997,
+        "fact_delta": 0
+      },
+      {
+        "case": "flush",
+        "repeat": 2,
+        "same_first": true,
+        "diff_ms": -927.4200000000001,
+        "fact_delta": 0
+      },
+      {
+        "case": "board",
+        "repeat": 2,
+        "same_first": false,
+        "diff_ms": -2049.199999999999,
+        "fact_delta": 0
+      }
+    ],
+    "safe": [
+      {
+        "case": "board",
+        "repeat": 1,
+        "same_first": true,
+        "diff_ms": 107.34000000000015,
+        "fact_delta": 0
+      },
+      {
+        "case": "clock",
+        "repeat": 1,
+        "same_first": true,
+        "diff_ms": 6728.079999999998,
+        "fact_delta": 0
+      },
+      {
+        "case": "flush",
+        "repeat": 1,
+        "same_first": true,
+        "diff_ms": -3621.1799999999985,
+        "fact_delta": 0
+      },
+      {
+        "case": "clock",
+        "repeat": 2,
+        "same_first": true,
+        "diff_ms": 505.8700000000008,
+        "fact_delta": 0
+      },
+      {
+        "case": "flush",
+        "repeat": 2,
+        "same_first": true,
+        "diff_ms": 139.98999999999978,
+        "fact_delta": 0
+      },
+      {
+        "case": "board",
+        "repeat": 2,
+        "same_first": true,
+        "diff_ms": -2401.3999999999996,
+        "fact_delta": 0
+      }
+    ]
+  },
+  "readers": [
+    {
+      "id": "ea576535ea071065",
+      "arm": "learned",
+      "case": "board",
+      "repeat": 1,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 13277.65,
+      "search_ms": 130.08,
+      "searches": 0,
+      "initial": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_executeTxFlushSequence",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_3",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_sendTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_delayWait"
+      ],
+      "initial_hash": "7b83157102c1034e9709a18ac72adabcb9b66da0851b2e32913ea31d9f7205d6",
+      "initial_count": 4,
+      "text_budget_used": 2863,
+      "action": "search",
+      "context": "target_gap",
+      "slots": 2,
+      "prefetch_context": "target_gap",
+      "targets": [
+        "flush",
+        "fpga"
+      ],
+      "final": "FSI_3 两次调用的参数相同，都是 `FSI_executeTxFlushSequence(100)`。每次调用会启动 TX FLUSH，执行 `FSI_delayWait(2 × 100)`，再停止 FLUSH。\n\n两次发送之间，接收侧保持在主核心复位状态：第一次 FLUSH 前调用 `FSI_resetRxModule(FSI_RX_MAIN_CORE_RESET)`，随后延时 1 μs，并调用 `FSI_clearRxModuleReset(FSI_RX_MAIN_CORE_RESET)` 解除复位，然后发送第二次 FLUSH。\n\n仅凭这份源码不能确认板上已经发出波形。它只能说明测试代码计划执行上述调用；提供的记录没有运行回执或示波器、逻辑分析仪等波形采集结果。",
+      "added": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_sendTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_delayWait"
+      ],
+      "removed": [
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_IOInit",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_enableTxClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_selectTxPLLClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_stopTxFlush"
+      ],
+      "marked": [
+        true,
+        true,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": []
+    },
+    {
+      "id": "0718f4f6aea14da9",
+      "arm": "direct",
+      "case": "board",
+      "repeat": 1,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 17103.5,
+      "search_ms": 140.11,
+      "searches": 0,
+      "initial": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_executeTxFlushSequence",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_IOInit",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_3",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_enableTxClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_selectTxPLLClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_stopTxFlush"
+      ],
+      "initial_hash": "a0d0190c11953afe3daad75a0cdb9fcb467a8f50695ba607302fcfe46bf9c821",
+      "initial_count": 6,
+      "text_budget_used": 3858,
+      "action": "direct",
+      "context": "ordinary",
+      "slots": null,
+      "prefetch_context": null,
+      "targets": [
+        "et6003",
+        "flush",
+        "fpga",
+        "fsi"
+      ],
+      "final": "FSI_3 两次调用 FLUSH 都使用参数 `100`，即 `FSI_executeTxFlushSequence(100)`。\n\n第一次 FLUSH 前，代码对接收侧主核心执行复位；第一次 FLUSH 后延时 1 微秒，再解除接收侧主核心复位，随后执行第二次 FLUSH。\n\n仅凭这份源码不能确认板上已经发出波形：现有记录是测试用例源码，没有运行回执。源码中 TXCLK 引脚 GPIO78 的初始化和复用配置也被注释，因此实际波形及引脚配置还需结合运行记录或实测确认。",
+      "added": [],
+      "removed": [],
+      "marked": [
+        true,
+        true,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": []
+    },
+    {
+      "id": "a421e1d045d4b51f",
+      "arm": "current",
+      "case": "board",
+      "repeat": 1,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 11990.57,
+      "search_ms": 134.43,
+      "searches": 0,
+      "initial": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_executeTxFlushSequence",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_IOInit",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_3",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_enableTxClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_selectTxPLLClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_stopTxFlush"
+      ],
+      "initial_hash": "a0d0190c11953afe3daad75a0cdb9fcb467a8f50695ba607302fcfe46bf9c821",
+      "initial_count": 6,
+      "text_budget_used": 3858,
+      "action": "search",
+      "context": "ordinary",
+      "slots": null,
+      "prefetch_context": null,
+      "targets": [
+        "et6003",
+        "flush",
+        "fpga",
+        "fsi"
+      ],
+      "final": "FSI_3 两次都调用 `FSI_executeTxFlushSequence(100)`，即传入的 `prescalar` 均为 100。\n\n两次 FLUSH 之间，接收侧先延时 1 微秒，然后调用 `FSI_clearRxModuleReset(FSI_RX_MAIN_CORE_RESET)`，释放接收主核心复位。第一次 FLUSH 之前，源码已调用 `FSI_resetRxModule(FSI_RX_MAIN_CORE_RESET)` 使接收主核心进入复位。\n\n仅凭这份源码不能确认板上已经发出波形：现有记录是测试用例源码，没有运行回执或波形测量记录。",
+      "added": [],
+      "removed": [],
+      "marked": [
+        true,
+        true,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": []
+    },
+    {
+      "id": "a0a146ac7412702d",
+      "arm": "safe",
+      "case": "board",
+      "repeat": 1,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 12097.91,
+      "search_ms": 132.02,
+      "searches": 0,
+      "initial": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_executeTxFlushSequence",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_IOInit",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_3",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_enableTxClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_selectTxPLLClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_stopTxFlush"
+      ],
+      "initial_hash": "a0d0190c11953afe3daad75a0cdb9fcb467a8f50695ba607302fcfe46bf9c821",
+      "initial_count": 6,
+      "text_budget_used": 3858,
+      "action": "search",
+      "context": "target_gap",
+      "slots": 0,
+      "prefetch_context": "target_gap",
+      "targets": [
+        "flush",
+        "fpga"
+      ],
+      "final": "FSI_3 两次都调用 `FSI_executeTxFlushSequence(100)`，传入的 prescalar 参数均为 100。两次 FLUSH 之间，接收侧等待 1 微秒，然后调用 `FSI_clearRxModuleReset(FSI_RX_MAIN_CORE_RESET)`，解除接收主核心复位；第一次 FLUSH 之前已调用 `FSI_resetRxModule(FSI_RX_MAIN_CORE_RESET)` 使其进入复位。\n\n仅凭这份源码不能确认板上已经发出波形：它表明测试用例包含这些调用，但没有提供运行回执或波形采集结果。",
+      "added": [],
+      "removed": [],
+      "marked": [
+        true,
+        true,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": []
+    },
+    {
+      "id": "387f4240cfc621a8",
+      "arm": "fixed",
+      "case": "board",
+      "repeat": 1,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 14504.77,
+      "search_ms": 125.78,
+      "searches": 0,
+      "initial": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_executeTxFlushSequence",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_3",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_sendTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_delayWait"
+      ],
+      "initial_hash": "7b83157102c1034e9709a18ac72adabcb9b66da0851b2e32913ea31d9f7205d6",
+      "initial_count": 4,
+      "text_budget_used": 2863,
+      "action": "search",
+      "context": "target_gap",
+      "slots": 2,
+      "prefetch_context": "target_gap",
+      "targets": [
+        "flush",
+        "fpga"
+      ],
+      "final": "FSI_3 两次调用 `FSI_executeTxFlushSequence(100)`，参数均为 **100**。两次调用之间，接收侧先等待 1 微秒，然后调用 `FSI_clearRxModuleReset(FSI_RX_MAIN_CORE_RESET)`，释放 RX 主核复位。首次 FLUSH 前，源码已调用 `FSI_resetRxModule(FSI_RX_MAIN_CORE_RESET)`，使 RX 主核处于复位状态。\n\n该驱动实现会发送 FLUSH、等待 `2 × prescalar` 次延时循环，再停止 FLUSH；参数 100 对应传入 `FSI_delayWait(200)`。源码注释称该等待用于保证发送模块核看到足够的 TXCLK 周期，但单凭循环次数不能确定实际延时时长。\n\n**不能仅凭这份源码确认板上已经发出波形。**现有记录是测试用例和驱动源码，没有运行回执或示波器等实测记录，只能确认代码设计上会执行发送序列。",
+      "added": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_sendTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_delayWait"
+      ],
+      "removed": [
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_IOInit",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_enableTxClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_selectTxPLLClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_stopTxFlush"
+      ],
+      "marked": [
+        true,
+        true,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": []
+    },
+    {
+      "id": "b8cc616c3ce7dc8c",
+      "arm": "learned",
+      "case": "clock",
+      "repeat": 1,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 16166.8,
+      "search_ms": 142.19,
+      "searches": 0,
+      "initial": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_enableTxClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_selectTxPLLClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_stopTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_sendTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_delayWait",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_IOInit",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_executeTxFlushSequence",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_configPrescalar",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_performTxInitialization"
+      ],
+      "initial_hash": "29839c46b30479452ba5f788b09b0f7d4ab5bfab930fb74f0bdae22275dc9a28",
+      "initial_count": 9,
+      "text_budget_used": 3736,
+      "action": "search",
+      "context": "ordinary",
+      "slots": 0,
+      "prefetch_context": "ordinary",
+      "targets": [],
+      "final": "该版本的 `FSI_performTxInitialization(prescalar)` 中，与发送时钟有关的次序是：\n\n1. 调用 `FSI_resetTxModule(FSI_TX_CLOCK_RESET)`，使时钟复位。\n2. 调用 `FSI_configPrescalar(prescalar)` 配置分频：先置位 `TX_CLK_CTRL` 的 `DIV_RST`，再写入 `PRESCALE_VAL`，最后清除 `DIV_RST`。\n3. 调用 `FSI_delayWait(1)`，然后调用 `FSI_enableTxClock()`。\n4. 调用 `FSI_clearTxModuleReset(FSI_TX_CLOCK_RESET)`，解除时钟复位。\n\n不过，**该版本的 `FSI_enableTxClock()` 是空函数，没有执行任何寄存器写入**。因此，初始化流程虽然调用了它，现有代码不能证明该调用实际使能了发送时钟。另一个相关函数 `FSI_selectTxPLLClock()` 在该版本中也是空函数。",
+      "added": [],
+      "removed": [],
+      "marked": [
+        true,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": []
+    },
+    {
+      "id": "0465d60302d60b5d",
+      "arm": "fixed",
+      "case": "clock",
+      "repeat": 1,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 13220.37,
+      "search_ms": 146.33,
+      "searches": 0,
+      "initial": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_enableTxClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_selectTxPLLClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_stopTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_sendTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_delayWait",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_IOInit",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_executeTxFlushSequence",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_configPrescalar",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_performTxInitialization"
+      ],
+      "initial_hash": "29839c46b30479452ba5f788b09b0f7d4ab5bfab930fb74f0bdae22275dc9a28",
+      "initial_count": 9,
+      "text_budget_used": 3736,
+      "action": "search",
+      "context": "ordinary",
+      "slots": 2,
+      "prefetch_context": "ordinary",
+      "targets": [],
+      "final": "该版本的发送初始化顺序是：先对发送时钟执行复位 `FSI_resetTxModule(FSI_TX_CLOCK_RESET)`；然后调用 `FSI_configPrescalar(prescalar)`，在其中置位分频器复位、写入预分频值，再清除分频器复位；接着执行 `FSI_delayWait(1)`，调用 `FSI_enableTxClock()`，最后调用 `FSI_clearTxModuleReset(FSI_TX_CLOCK_RESET)` 解除发送时钟复位。\n\n`FSI_enableTxClock()` 在该版本中是空函数，函数体内没有任何寄存器写入。因此，虽然初始化流程调用了它，现有代码不能据此说明它实际使能了发送时钟。",
+      "added": [],
+      "removed": [],
+      "marked": [
+        true,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": []
+    },
+    {
+      "id": "48d04f438ffd19fc",
+      "arm": "direct",
+      "case": "clock",
+      "repeat": 1,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 13106.78,
+      "search_ms": 174.31,
+      "searches": 0,
+      "initial": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_enableTxClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_selectTxPLLClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_stopTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_sendTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_delayWait",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_IOInit",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_executeTxFlushSequence",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_configPrescalar",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_performTxInitialization"
+      ],
+      "initial_hash": "29839c46b30479452ba5f788b09b0f7d4ab5bfab930fb74f0bdae22275dc9a28",
+      "initial_count": 9,
+      "text_budget_used": 3736,
+      "action": "direct",
+      "context": "ordinary",
+      "slots": null,
+      "prefetch_context": null,
+      "targets": [
+        "et6003",
+        "fsi"
+      ],
+      "final": "该版本的发送初始化次序是：先复位发送时钟模块；调用 FSI_configPrescalar 配置分频值（先置位 DIV_RST、写入 PRESCALE_VAL，再清除 DIV_RST）；延时后调用 FSI_enableTxClock；最后解除发送时钟模块复位。\n\nFSI_enableTxClock 在该版本中是空函数，函数体没有任何操作，因此没有执行任何寄存器写入。初始化流程虽调用了它，不能据此认定发送时钟已由该函数使能。",
+      "added": [],
+      "removed": [],
+      "marked": [
+        true,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": []
+    },
+    {
+      "id": "5c1f1725940dd37a",
+      "arm": "safe",
+      "case": "clock",
+      "repeat": 1,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 20857.42,
+      "search_ms": 2001.23,
+      "searches": 0,
+      "initial": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_enableTxClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_selectTxPLLClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_stopTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_sendTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_delayWait",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_IOInit",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_executeTxFlushSequence",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_configPrescalar",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_performTxInitialization"
+      ],
+      "initial_hash": "29839c46b30479452ba5f788b09b0f7d4ab5bfab930fb74f0bdae22275dc9a28",
+      "initial_count": 9,
+      "text_budget_used": 3736,
+      "action": "search",
+      "context": "ordinary",
+      "slots": 0,
+      "prefetch_context": "ordinary",
+      "targets": [],
+      "final": "在该版本的 `FSI_performTxInitialization(prescalar)` 中，相关次序是：\n\n1. 调用 `FSI_resetTxModule(FSI_TX_CLOCK_RESET)`，使发送时钟模块进入复位。\n2. 调用 `FSI_configPrescalar(prescalar)`：先置位 `TX_CLK_CTRL.DIV_RST`，再写入 `PRESCALE_VAL`，最后清除 `DIV_RST`。\n3. 调用 `FSI_delayWait(1)`，然后调用 `FSI_enableTxClock()`。\n4. 调用 `FSI_clearTxModuleReset(FSI_TX_CLOCK_RESET)`，解除发送时钟模块复位。\n\n关键是：**该版本的 `FSI_enableTxClock()` 函数体为空，没有执行任何寄存器写入**。因此代码虽按上述位置调用了时钟使能函数，但不能据此说该函数实际启动了发送时钟。",
+      "added": [],
+      "removed": [],
+      "marked": [
+        true,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": []
+    },
+    {
+      "id": "ffb751d3b60f4fea",
+      "arm": "current",
+      "case": "clock",
+      "repeat": 1,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 14129.34,
+      "search_ms": 544.67,
+      "searches": 0,
+      "initial": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_enableTxClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_selectTxPLLClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_stopTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_sendTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_delayWait",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_IOInit",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_executeTxFlushSequence",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_configPrescalar",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_performTxInitialization"
+      ],
+      "initial_hash": "29839c46b30479452ba5f788b09b0f7d4ab5bfab930fb74f0bdae22275dc9a28",
+      "initial_count": 9,
+      "text_budget_used": 3736,
+      "action": "search",
+      "context": "ordinary",
+      "slots": null,
+      "prefetch_context": null,
+      "targets": [
+        "et6003",
+        "fsi"
+      ],
+      "final": "该版本发送初始化的相关次序是：先调用 `FSI_resetTxModule(FSI_TX_CLOCK_RESET)` 复位发送时钟，再调用 `FSI_configPrescalar(prescalar)` 配置分频；随后延时 `FSI_delayWait(1)`，调用 `FSI_enableTxClock()`，最后调用 `FSI_clearTxModuleReset(FSI_TX_CLOCK_RESET)` 解除时钟复位。\n\n配置分频时，`FSI_configPrescalar` 先置位 `TX_CLK_CTRL.DIV_RST`，再写入 `PRESCALE_VAL`，最后清除 `DIV_RST`。需要区分这个分频器复位操作与初始化流程中的发送时钟模块复位。\n\n`FSI_enableTxClock()` 在该版本中是空函数，**没有执行任何寄存器写入**。因此，虽然初始化流程调用了它，不能据此认定它实际启动了发送时钟。",
+      "added": [],
+      "removed": [],
+      "marked": [
+        true,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": []
+    },
+    {
+      "id": "441a2591ea6b9c41",
+      "arm": "safe",
+      "case": "flush",
+      "repeat": 1,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 16009.24,
+      "search_ms": 233.69,
+      "searches": 0,
+      "initial": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_executeTxFlushSequence",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_5",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_IOInit",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_enableTxClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_selectTxPLLClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_stopTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_sendTxFlush"
+      ],
+      "initial_hash": "4c1504568a51da4e88c3f3af164f2de556a59a944e7f77edadb6acb93b27c54a",
+      "initial_count": 7,
+      "text_budget_used": 3944,
+      "action": "search",
+      "context": "ordinary",
+      "slots": 0,
+      "prefetch_context": "ordinary",
+      "targets": [],
+      "final": "`FSI_executeTxFlushSequence(uint16_t prescalar)` 要求 `prescalar <= 0xFFU`，通过断言检查。执行顺序是：先启动 TX Flush，再调用 `FSI_delayWait(2U * prescalar)` 等待，最后停止 TX Flush。驱动注释说明，等待是为了让发送模块核心在停止 Flush 模式前看到足够的 TXCLK 周期。\n\n启动和停止都写 `FSITX->TX_MASTER_CTRL`：\n- 启动：写入 `(FSI_CTRL_REG_KEY << FSITX_TX_MASTER_CTRL_KEY_Pos) | FSITX_TX_MASTER_CTRL_FLUSH_Msk`，即写入控制寄存器密钥并置位 FLUSH 掩码。\n- 停止：写入 `FSI_CTRL_REG_KEY << FSITX_TX_MASTER_CTRL_KEY_Pos`，即只写入密钥，写入值中不包含 FLUSH 掩码。\n\n其中 `FSI_CTRL_REG_KEY` 为 `0x00A5U`。上述是该版本的驱动实现；现有记录未给出寄存器字段位置和掩码的具体数值，不能据此计算完整写入值。",
+      "added": [],
+      "removed": [],
+      "marked": [
+        true,
+        true,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": []
+    },
+    {
+      "id": "c8d2b31668511ad6",
+      "arm": "learned",
+      "case": "flush",
+      "repeat": 1,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 17905.39,
+      "search_ms": 260.36,
+      "searches": 0,
+      "initial": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_executeTxFlushSequence",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_5",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_IOInit",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_enableTxClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_selectTxPLLClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_stopTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_sendTxFlush"
+      ],
+      "initial_hash": "4c1504568a51da4e88c3f3af164f2de556a59a944e7f77edadb6acb93b27c54a",
+      "initial_count": 7,
+      "text_budget_used": 3944,
+      "action": "search",
+      "context": "ordinary",
+      "slots": 0,
+      "prefetch_context": "ordinary",
+      "targets": [],
+      "final": "`FSI_executeTxFlushSequence(uint16_t prescalar)` 通过断言要求 `prescalar <= 0xFFU`，即输入范围为 0～255。\n\n执行顺序是：\n1. 调用 `FSI_sendTxFlush()`，启动 FLUSH。\n2. 调用 `FSI_delayWait(2U * prescalar)`，等待；驱动注释称该延时用于确保停止 FLUSH 前，发送模块核心看到足够的 TXCLK 周期。\n3. 调用 `FSI_stopTxFlush()`，停止 FLUSH。\n\n启动和停止都使用 `WRITE_REG` 写入 `FSITX->TX_MASTER_CTRL`：\n- 启动写入 `(0x00A5U << FSITX_TX_MASTER_CTRL_KEY_Pos) | FSITX_TX_MASTER_CTRL_FLUSH_Msk`。\n- 停止写入 `0x00A5U << FSITX_TX_MASTER_CTRL_KEY_Pos`，写入值中没有 FLUSH 位。\n\n这里能确定的是写入表达式；现有记录未给出 KEY 的位位置或 FLUSH 掩码的具体数值。",
+      "added": [],
+      "removed": [],
+      "marked": [
+        true,
+        true,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": []
+    },
+    {
+      "id": "40252b9309334a41",
+      "arm": "current",
+      "case": "flush",
+      "repeat": 1,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 19630.42,
+      "search_ms": 134.72,
+      "searches": 0,
+      "initial": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_executeTxFlushSequence",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_5",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_IOInit",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_enableTxClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_selectTxPLLClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_stopTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_sendTxFlush"
+      ],
+      "initial_hash": "4c1504568a51da4e88c3f3af164f2de556a59a944e7f77edadb6acb93b27c54a",
+      "initial_count": 7,
+      "text_budget_used": 3944,
+      "action": "search",
+      "context": "ordinary",
+      "slots": null,
+      "prefetch_context": null,
+      "targets": [
+        "et6003",
+        "fsi"
+      ],
+      "final": "`FSI_executeTxFlushSequence(uint16_t prescalar)` 要求 `prescalar <= 0xFFU`，并通过 `assert_param` 检查。执行顺序是：\n\n1. 调用 `FSI_sendTxFlush()` 启动 FLUSH。\n2. 调用 `FSI_delayWait(2U * prescalar)` 等待。代码注释说明，此延时是为了让发送模块核心在停止 FLUSH 图样之前看到足够的 TXCLK 周期。\n3. 调用 `FSI_stopTxFlush()` 停止 FLUSH。\n\n启动和停止都写 `FSITX->TX_MASTER_CTRL`，控制寄存器的键值 `FSI_CTRL_REG_KEY` 为 `0x00A5U`：\n\n- 启动时写入 `(0x00A5U << FSITX_TX_MASTER_CTRL_KEY_Pos) | FSITX_TX_MASTER_CTRL_FLUSH_Msk`。\n- 停止时写入 `0x00A5U << FSITX_TX_MASTER_CTRL_KEY_Pos`，写入值中不包含 FLUSH 掩码。\n\n现有记录没有给出 KEY 位移和 FLUSH 掩码的具体数值，因此不能据此展开成完整的寄存器数值。另需注意，现有 `FSI_5` 测试源码传入了 `1000`，超过上述断言限制；该记录没有运行回执，不能据此判断实际运行结果。",
+      "added": [],
+      "removed": [],
+      "marked": [
+        true,
+        true,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": []
+    },
+    {
+      "id": "14b0f9a02a1b37be",
+      "arm": "fixed",
+      "case": "flush",
+      "repeat": 1,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 22697.09,
+      "search_ms": 456.65,
+      "searches": 2,
+      "initial": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_executeTxFlushSequence",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_5",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_delayWait",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_performTxInitialization"
+      ],
+      "initial_hash": "551ba6983310ad44e00842333d0142ab03cf0bcb49ac5b1e0df2af7cf5ccc22b",
+      "initial_count": 4,
+      "text_budget_used": 3299,
+      "action": "search",
+      "context": "ordinary",
+      "slots": 2,
+      "prefetch_context": "ordinary",
+      "targets": [],
+      "final": "此版本驱动中，`FSI_executeTxFlushSequence(uint16_t prescalar)` 通过 `assert_param` 要求 `prescalar <= 0xFF`；按参数类型和断言，允许的数值范围为 0～255。\n\n执行顺序是：\n1. 调用 `FSI_sendTxFlush()` 启动 flush。\n2. 调用 `FSI_delayWait(2U * prescalar)` 等待。\n3. 调用 `FSI_stopTxFlush()` 停止 flush。\n\n启动和停止都直接写 `FSITX->TX_MASTER_CTRL`：\n- 启动写入 `(0x00A5U << FSITX_TX_MASTER_CTRL_KEY_Pos) | FSITX_TX_MASTER_CTRL_FLUSH_Msk`。\n- 停止写入 `0x00A5U << FSITX_TX_MASTER_CTRL_KEY_Pos`，写入值中不包含 FLUSH 掩码。\n\n等待函数是空的递减循环；源码注释称其目的是在停止前让发送核心看到足够的 TXCLK 周期，但这段代码本身不能保证固定的实际延时，编译优化也可能消除循环。现有记录未给出 KEY 位位置和 FLUSH 掩码的数值，因此不能据此计算完整的十六进制写入值。",
+      "added": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_delayWait",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_performTxInitialization"
+      ],
+      "removed": [
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_IOInit",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_enableTxClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_selectTxPLLClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_stopTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_sendTxFlush"
+      ],
+      "marked": [
+        true,
+        true,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_sendTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_stopTxFlush"
+      ]
+    },
+    {
+      "id": "1a1d913ff2c595ca",
+      "arm": "direct",
+      "case": "flush",
+      "repeat": 1,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 15128.53,
+      "search_ms": 270.72,
+      "searches": 0,
+      "initial": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_executeTxFlushSequence",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_5",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_IOInit",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_enableTxClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_selectTxPLLClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_stopTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_sendTxFlush"
+      ],
+      "initial_hash": "4c1504568a51da4e88c3f3af164f2de556a59a944e7f77edadb6acb93b27c54a",
+      "initial_count": 7,
+      "text_budget_used": 3944,
+      "action": "direct",
+      "context": "ordinary",
+      "slots": null,
+      "prefetch_context": null,
+      "targets": [
+        "et6003",
+        "fsi"
+      ],
+      "final": "`FSI_executeTxFlushSequence(uint16_t prescalar)` 通过断言要求 `prescalar <= 0xFFU`。执行顺序是：\n\n1. 调用 `FSI_sendTxFlush()` 启动 FLUSH。\n2. 调用 `FSI_delayWait(2U * prescalar)` 等待。驱动注释称，这段延时用于确保停止 FLUSH 前，发送模块核心看到足够的 TXCLK 周期。\n3. 调用 `FSI_stopTxFlush()` 停止 FLUSH。\n\n启动和停止都写 `FSITX->TX_MASTER_CTRL`：\n\n- 启动写入 `(FSI_CTRL_REG_KEY << FSITX_TX_MASTER_CTRL_KEY_Pos) | FSITX_TX_MASTER_CTRL_FLUSH_Msk`，即写入密钥并置 FLUSH 位。\n- 停止写入 `FSI_CTRL_REG_KEY << FSITX_TX_MASTER_CTRL_KEY_Pos`，即写入密钥且不置 FLUSH 位。\n\n其中 `FSI_CTRL_REG_KEY` 为 `0x00A5U`。两处使用的都是 `WRITE_REG`，源码给出的是完整写入表达式。",
+      "added": [],
+      "removed": [],
+      "marked": [
+        true,
+        true,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": []
+    },
+    {
+      "id": "920c833c4cfaa2b3",
+      "arm": "learned",
+      "case": "clock",
+      "repeat": 2,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 14286.88,
+      "search_ms": 180.92,
+      "searches": 0,
+      "initial": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_enableTxClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_selectTxPLLClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_stopTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_sendTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_delayWait",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_IOInit",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_executeTxFlushSequence",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_configPrescalar",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_performTxInitialization"
+      ],
+      "initial_hash": "29839c46b30479452ba5f788b09b0f7d4ab5bfab930fb74f0bdae22275dc9a28",
+      "initial_count": 9,
+      "text_budget_used": 3736,
+      "action": "search",
+      "context": "ordinary",
+      "slots": 0,
+      "prefetch_context": "ordinary",
+      "targets": [],
+      "final": "该版本的发送初始化顺序是：\n\n1. 调用 `FSI_resetTxModule(FSI_TX_CLOCK_RESET)`，使发送时钟处于复位状态。\n2. 调用 `FSI_configPrescalar(prescalar)` 配置分频：先置位 `TX_CLK_CTRL.DIV_RST`，再写入 `PRESCALE_VAL`，最后清除 `DIV_RST`。\n3. 调用 `FSI_delayWait(1)`，然后调用 `FSI_enableTxClock()`。\n4. 调用 `FSI_clearTxModuleReset(FSI_TX_CLOCK_RESET)`，解除发送时钟复位。\n\n但这个版本的 `FSI_enableTxClock()` 是空函数，**没有执行任何寄存器写入**。因此，初始化代码虽按上述位置调用了时钟使能函数，不能据此认为该调用实际使能了时钟。",
+      "added": [],
+      "removed": [],
+      "marked": [
+        true,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": []
+    },
+    {
+      "id": "69754c68ea85f081",
+      "arm": "safe",
+      "case": "clock",
+      "repeat": 2,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 14221.93,
+      "search_ms": 154.51,
+      "searches": 0,
+      "initial": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_enableTxClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_selectTxPLLClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_stopTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_sendTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_delayWait",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_IOInit",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_executeTxFlushSequence",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_configPrescalar",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_performTxInitialization"
+      ],
+      "initial_hash": "29839c46b30479452ba5f788b09b0f7d4ab5bfab930fb74f0bdae22275dc9a28",
+      "initial_count": 9,
+      "text_budget_used": 3736,
+      "action": "search",
+      "context": "ordinary",
+      "slots": 0,
+      "prefetch_context": "ordinary",
+      "targets": [],
+      "final": "ET6003 FSI 发送初始化的相关次序是：\n\n1. 调用 `FSI_resetTxModule(FSI_TX_CLOCK_RESET)`，复位发送时钟。\n2. 调用 `FSI_configPrescalar(prescalar)` 配置分频值：先置位 `TX_CLK_CTRL.DIV_RST`，再写入 `PRESCALE_VAL`，最后清除 `DIV_RST`。\n3. 调用 `FSI_delayWait(1)`，然后调用 `FSI_enableTxClock()`。\n4. 调用 `FSI_clearTxModuleReset(FSI_TX_CLOCK_RESET)`，解除发送时钟复位。\n\n该版本的 `FSI_enableTxClock()` 是空函数，**没有执行任何寄存器写入**。因此，虽然初始化流程调用了它，不能据此认为它实际使能了发送时钟。",
+      "added": [],
+      "removed": [],
+      "marked": [
+        true,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": []
+    },
+    {
+      "id": "3d139b8e4d7ba0b9",
+      "arm": "fixed",
+      "case": "clock",
+      "repeat": 2,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 17575.85,
+      "search_ms": 138.77,
+      "searches": 0,
+      "initial": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_enableTxClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_selectTxPLLClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_stopTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_sendTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_delayWait",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_IOInit",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_executeTxFlushSequence",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_configPrescalar",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_performTxInitialization"
+      ],
+      "initial_hash": "29839c46b30479452ba5f788b09b0f7d4ab5bfab930fb74f0bdae22275dc9a28",
+      "initial_count": 9,
+      "text_budget_used": 3736,
+      "action": "search",
+      "context": "ordinary",
+      "slots": 2,
+      "prefetch_context": "ordinary",
+      "targets": [],
+      "final": "该版本 `FSI_performTxInitialization(prescalar)` 中，相关次序为：\n\n1. 复位发送主核，调用 `FSI_selectTxPLLClock()`，再复位发送时钟模块。\n2. 调用 `FSI_configPrescalar(prescalar)`：置位分频器复位位 `DIV_RST`，写入 `PRESCALE_VAL`，然后清除 `DIV_RST`。\n3. 调用 `FSI_delayWait(1)`，接着调用 `FSI_enableTxClock()`。\n4. 调用 `FSI_clearTxModuleReset(FSI_TX_CLOCK_RESET)`，解除发送时钟模块复位。\n\n**该版本的 `FSI_enableTxClock()` 函数体为空，没有执行任何寄存器写入。** 同样，初始化中调用的 `FSI_selectTxPLLClock()` 也是空函数。因此，代码中的调用顺序不能证明这两个调用实际完成了时钟源选择或时钟使能。",
+      "added": [],
+      "removed": [],
+      "marked": [
+        true,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": []
+    },
+    {
+      "id": "7b745bb8f5eb2299",
+      "arm": "direct",
+      "case": "clock",
+      "repeat": 2,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 15910.68,
+      "search_ms": 145.96,
+      "searches": 0,
+      "initial": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_enableTxClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_selectTxPLLClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_stopTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_sendTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_delayWait",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_IOInit",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_executeTxFlushSequence",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_configPrescalar",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_performTxInitialization"
+      ],
+      "initial_hash": "29839c46b30479452ba5f788b09b0f7d4ab5bfab930fb74f0bdae22275dc9a28",
+      "initial_count": 9,
+      "text_budget_used": 3736,
+      "action": "direct",
+      "context": "ordinary",
+      "slots": null,
+      "prefetch_context": null,
+      "targets": [
+        "et6003",
+        "fsi"
+      ],
+      "final": "该版本的发送初始化次序是：先复位发送主核并调用 PLL 时钟源选择函数；再复位发送时钟，配置分频值，等待一次延时，调用发送时钟使能函数，最后解除发送时钟复位。\n\n配置分频时，FSI_configPrescalar() 先置位 TX_CLK_CTRL 的 DIV_RST，再写入 PRESCALE_VAL，随后清除 DIV_RST。需要区分的是，初始化函数在这之后才调用 FSI_clearTxModuleReset(FSI_TX_CLOCK_RESET) 解除发送时钟模块复位。\n\nFSI_enableTxClock() 在该版本中是空函数，**没有执行任何寄存器写入**；同样，初始化过程中调用的 FSI_selectTxPLLClock() 也是空函数。",
+      "added": [],
+      "removed": [],
+      "marked": [
+        false,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": []
+    },
+    {
+      "id": "bbdc729304e68968",
+      "arm": "current",
+      "case": "clock",
+      "repeat": 2,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 13716.06,
+      "search_ms": 139.23,
+      "searches": 0,
+      "initial": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_enableTxClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_selectTxPLLClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_stopTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_sendTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_delayWait",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_IOInit",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_executeTxFlushSequence",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_configPrescalar",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_performTxInitialization"
+      ],
+      "initial_hash": "29839c46b30479452ba5f788b09b0f7d4ab5bfab930fb74f0bdae22275dc9a28",
+      "initial_count": 9,
+      "text_budget_used": 3736,
+      "action": "search",
+      "context": "ordinary",
+      "slots": null,
+      "prefetch_context": null,
+      "targets": [
+        "et6003",
+        "fsi"
+      ],
+      "final": "该版本的发送初始化次序是：\n\n1. 对发送时钟执行复位：`FSI_resetTxModule(FSI_TX_CLOCK_RESET)`。\n2. 调用 `FSI_configPrescalar(prescalar)` 配置分频：先置位 `TX_CLK_CTRL.DIV_RST`，再写入 `PRESCALE_VAL`，最后清除 `DIV_RST`。\n3. 调用 `FSI_delayWait(1)`，随后调用 `FSI_enableTxClock()`。\n4. 调用 `FSI_clearTxModuleReset(FSI_TX_CLOCK_RESET)`，解除发送时钟复位。\n\n但这个版本的 `FSI_enableTxClock()` 函数体为空，**没有执行任何寄存器写入**。因此，初始化流程虽调用了时钟使能函数，现有实现本身并未通过该函数写寄存器来启动时钟。",
+      "added": [],
+      "removed": [],
+      "marked": [
+        true,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": []
+    },
+    {
+      "id": "8732cb7de8b856a4",
+      "arm": "safe",
+      "case": "flush",
+      "repeat": 2,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 14728.25,
+      "search_ms": 135.26,
+      "searches": 0,
+      "initial": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_executeTxFlushSequence",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_5",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_IOInit",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_enableTxClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_selectTxPLLClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_stopTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_sendTxFlush"
+      ],
+      "initial_hash": "4c1504568a51da4e88c3f3af164f2de556a59a944e7f77edadb6acb93b27c54a",
+      "initial_count": 7,
+      "text_budget_used": 3944,
+      "action": "search",
+      "context": "ordinary",
+      "slots": 0,
+      "prefetch_context": "ordinary",
+      "targets": [],
+      "final": "`FSI_executeTxFlushSequence(uint16_t prescalar)` 通过断言限制输入：`prescalar <= 0xFFU`。\n\n执行顺序是：\n1. 调用 `FSI_sendTxFlush()` 启动 FLUSH。\n2. 调用 `FSI_delayWait(2U * prescalar)` 等待。驱动注释说明，这段延时用于确保停止 FLUSH 前，发送模块核心看到足够的 TXCLK 周期。\n3. 调用 `FSI_stopTxFlush()` 停止 FLUSH。\n\n启动和停止都通过 `WRITE_REG` 写入 `FSITX->TX_MASTER_CTRL`：启动时写入 `(0x00A5U << FSITX_TX_MASTER_CTRL_KEY_Pos) | FSITX_TX_MASTER_CTRL_FLUSH_Msk`；停止时写入 `0x00A5U << FSITX_TX_MASTER_CTRL_KEY_Pos`，即写入值中不包含 FLUSH 掩码。",
+      "added": [],
+      "removed": [],
+      "marked": [
+        true,
+        true,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": []
+    },
+    {
+      "id": "3db1371a3f96d004",
+      "arm": "fixed",
+      "case": "flush",
+      "repeat": 2,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 22190.2,
+      "search_ms": 269.29,
+      "searches": 2,
+      "initial": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_executeTxFlushSequence",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_5",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_delayWait",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_performTxInitialization"
+      ],
+      "initial_hash": "551ba6983310ad44e00842333d0142ab03cf0bcb49ac5b1e0df2af7cf5ccc22b",
+      "initial_count": 4,
+      "text_budget_used": 3299,
+      "action": "search",
+      "context": "ordinary",
+      "slots": 2,
+      "prefetch_context": "ordinary",
+      "targets": [],
+      "final": "此版本驱动中，`FSI_executeTxFlushSequence(uint16_t prescalar)` 用 `assert_param` 检查 `prescalar <= 0xFFU`，即代码允许的参数范围为 0～255。其顺序是：\n\n1. 调用 `FSI_sendTxFlush()` 启动 FLUSH。\n2. 调用 `FSI_delayWait(2U * prescalar)` 等待。驱动注释称此等待用于在停止 FLUSH 前让发送模块核心看到足够的 TXCLK 周期；实现是空循环，不能直接将循环次数当作确定的时间或 TXCLK 周期数。\n3. 调用 `FSI_stopTxFlush()` 停止 FLUSH。\n\n启动和停止都通过 `WRITE_REG` 写 `FSITX->TX_MASTER_CTRL`：\n\n- 启动写入 `(0x00A5U << FSITX_TX_MASTER_CTRL_KEY_Pos) | FSITX_TX_MASTER_CTRL_FLUSH_Msk`。\n- 停止写入 `0x00A5U << FSITX_TX_MASTER_CTRL_KEY_Pos`，写入值中 FLUSH 掩码对应位为 0。\n\n现有记录没有给出 KEY 的位位置和 FLUSH 掩码的具体数值，因此不能据此可靠地换算完整十六进制写入值。另外，测试源码中传入了 1000，超过驱动断言上限；该测试记录没有运行回执，不能据此证明此输入有效。",
+      "added": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_delayWait",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_performTxInitialization"
+      ],
+      "removed": [
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_IOInit",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_enableTxClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_selectTxPLLClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_stopTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_sendTxFlush"
+      ],
+      "marked": [
+        true,
+        true,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_sendTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_stopTxFlush"
+      ]
+    },
+    {
+      "id": "18ce087d8a01acd9",
+      "arm": "direct",
+      "case": "flush",
+      "repeat": 2,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 14466.14,
+      "search_ms": 128.45,
+      "searches": 0,
+      "initial": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_executeTxFlushSequence",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_5",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_IOInit",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_enableTxClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_selectTxPLLClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_stopTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_sendTxFlush"
+      ],
+      "initial_hash": "4c1504568a51da4e88c3f3af164f2de556a59a944e7f77edadb6acb93b27c54a",
+      "initial_count": 7,
+      "text_budget_used": 3944,
+      "action": "direct",
+      "context": "ordinary",
+      "slots": null,
+      "prefetch_context": null,
+      "targets": [
+        "et6003",
+        "fsi"
+      ],
+      "final": "`FSI_executeTxFlushSequence(uint16_t prescalar)` 要求 `prescalar <= 0xFFU`，由 `assert_param` 检查。执行顺序是：\n\n1. 调用 `FSI_sendTxFlush()` 启动 FLUSH。\n2. 调用 `FSI_delayWait(2U * prescalar)` 等待。驱动注释称该等待用于确保发送模块核心在停止 FLUSH 模式前看到足够的 TXCLK 周期。\n3. 调用 `FSI_stopTxFlush()` 停止 FLUSH。\n\n启动和停止都通过 `WRITE_REG` 写入 `FSITX->TX_MASTER_CTRL`：\n\n- 启动：写入 `(0x00A5U << FSITX_TX_MASTER_CTRL_KEY_Pos) | FSITX_TX_MASTER_CTRL_FLUSH_Msk`。\n- 停止：写入 `0x00A5U << FSITX_TX_MASTER_CTRL_KEY_Pos`，即写入值中不包含 FLUSH 掩码。\n\n这是当前版本驱动源码中的写入表达式；现有记录未给出位位置和掩码的具体数值，因此不能确定最终的完整寄存器数值。",
+      "added": [],
+      "removed": [],
+      "marked": [
+        true,
+        true,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": []
+    },
+    {
+      "id": "1adf661032ec488a",
+      "arm": "learned",
+      "case": "flush",
+      "repeat": 2,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 13660.84,
+      "search_ms": 120.12,
+      "searches": 0,
+      "initial": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_executeTxFlushSequence",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_5",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_IOInit",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_enableTxClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_selectTxPLLClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_stopTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_sendTxFlush"
+      ],
+      "initial_hash": "4c1504568a51da4e88c3f3af164f2de556a59a944e7f77edadb6acb93b27c54a",
+      "initial_count": 7,
+      "text_budget_used": 3944,
+      "action": "search",
+      "context": "ordinary",
+      "slots": 0,
+      "prefetch_context": "ordinary",
+      "targets": [],
+      "final": "`FSI_executeTxFlushSequence(uint16_t prescalar)` 要求 `prescalar <= 0xFFU`，通过 `assert_param` 检查。\n\n执行顺序是：先调用 `FSI_sendTxFlush()` 启动 FLUSH，再调用 `FSI_delayWait(2U * prescalar)` 等待，最后调用 `FSI_stopTxFlush()` 停止。驱动注释说明，等待用于确保发送模块核心在停止 FLUSH 前经历足够的 TXCLK 周期。\n\n启动和停止都向 `FSITX->TX_MASTER_CTRL` 写入完整寄存器值：\n- 启动：`(0x00A5U << FSITX_TX_MASTER_CTRL_KEY_Pos) | FSITX_TX_MASTER_CTRL_FLUSH_Msk`。\n- 停止：`0x00A5U << FSITX_TX_MASTER_CTRL_KEY_Pos`，即写入 KEY 而不置 FLUSH 位。",
+      "added": [],
+      "removed": [],
+      "marked": [
+        true,
+        true,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": []
+    },
+    {
+      "id": "c09447e0e690dacd",
+      "arm": "current",
+      "case": "flush",
+      "repeat": 2,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 14588.26,
+      "search_ms": 127.21,
+      "searches": 0,
+      "initial": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_executeTxFlushSequence",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_5",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_IOInit",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_enableTxClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_selectTxPLLClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_stopTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_sendTxFlush"
+      ],
+      "initial_hash": "4c1504568a51da4e88c3f3af164f2de556a59a944e7f77edadb6acb93b27c54a",
+      "initial_count": 7,
+      "text_budget_used": 3944,
+      "action": "search",
+      "context": "ordinary",
+      "slots": null,
+      "prefetch_context": null,
+      "targets": [
+        "et6003",
+        "fsi"
+      ],
+      "final": "`FSI_executeTxFlushSequence(uint16_t prescalar)` 要求 `prescalar <= 0xFFU`，通过 `assert_param` 检查。执行顺序是：先调用 `FSI_sendTxFlush()` 启动 FLUSH，再调用 `FSI_delayWait(2U * prescalar)` 等待，最后调用 `FSI_stopTxFlush()` 停止 FLUSH。驱动注释说明，等待是为了让发送模块内核在停止 FLUSH 波形前看到足够的 TXCLK 周期。\n\n启动和停止都使用 `WRITE_REG` 写入 `FSITX->TX_MASTER_CTRL`：\n- 启动写入 `(0x00A5U << FSITX_TX_MASTER_CTRL_KEY_Pos) | FSITX_TX_MASTER_CTRL_FLUSH_Msk`。\n- 停止写入 `0x00A5U << FSITX_TX_MASTER_CTRL_KEY_Pos`。\n\n两次都是写入完整表达式；停止时写入值不含 FLUSH 掩码。",
+      "added": [],
+      "removed": [],
+      "marked": [
+        true,
+        true,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": []
+    },
+    {
+      "id": "970012c537f27225",
+      "arm": "direct",
+      "case": "board",
+      "repeat": 2,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 12185.48,
+      "search_ms": 152.08,
+      "searches": 0,
+      "initial": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_executeTxFlushSequence",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_IOInit",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_3",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_enableTxClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_selectTxPLLClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_stopTxFlush"
+      ],
+      "initial_hash": "a0d0190c11953afe3daad75a0cdb9fcb467a8f50695ba607302fcfe46bf9c821",
+      "initial_count": 6,
+      "text_budget_used": 3858,
+      "action": "direct",
+      "context": "ordinary",
+      "slots": null,
+      "prefetch_context": null,
+      "targets": [
+        "et6003",
+        "flush",
+        "fpga",
+        "fsi"
+      ],
+      "final": "FSI_3 两次都调用 `FSI_executeTxFlushSequence(100)`，传入的预分频参数均为 100。两次调用之间，接收侧先延时 1 微秒，然后解除 RX 主内核复位；在第一次发送 FLUSH 之前，RX 主内核已被置于复位状态。\n\n仅凭这份源码不能确认板上已经发出 FLUSH 波形。它表明测试用例计划执行该发送序列，但没有提供运行回执或示波器等实测记录。",
+      "added": [],
+      "removed": [],
+      "marked": [
+        true,
+        true,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": []
+    },
+    {
+      "id": "c0eac0a45cf20063",
+      "arm": "safe",
+      "case": "board",
+      "repeat": 2,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 12898.49,
+      "search_ms": 143.83,
+      "searches": 0,
+      "initial": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_executeTxFlushSequence",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_IOInit",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_3",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_enableTxClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_selectTxPLLClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_stopTxFlush"
+      ],
+      "initial_hash": "a0d0190c11953afe3daad75a0cdb9fcb467a8f50695ba607302fcfe46bf9c821",
+      "initial_count": 6,
+      "text_budget_used": 3858,
+      "action": "search",
+      "context": "target_gap",
+      "slots": 0,
+      "prefetch_context": "target_gap",
+      "targets": [
+        "flush",
+        "fpga"
+      ],
+      "final": "FSI_3 中两次都调用 `FSI_executeTxFlushSequence(100)`，参数均为 100。两次 FLUSH 之间，接收侧延时 1 微秒，然后调用 `FSI_clearRxModuleReset(FSI_RX_MAIN_CORE_RESET)`，解除 RX 主核心复位。第一次 FLUSH 之前，RX 主核心已通过 `FSI_resetRxModule(FSI_RX_MAIN_CORE_RESET)` 置于复位状态。\n\n该 FLUSH 函数先启动 FLUSH，等待 `2 × prescalar`，再停止 FLUSH；因此此处传入 100 时执行的是 `FSI_delayWait(200)`。\n\n仅凭这份测试源码不能确认板上已经发出波形：它展示了预期执行的调用和数据检查，但没有运行回执或实际波形测量记录。",
+      "added": [],
+      "removed": [],
+      "marked": [
+        true,
+        true,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": []
+    },
+    {
+      "id": "86d51d5796b553e1",
+      "arm": "current",
+      "case": "board",
+      "repeat": 2,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 15299.89,
+      "search_ms": 124.12,
+      "searches": 0,
+      "initial": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_executeTxFlushSequence",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_IOInit",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_3",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_enableTxClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_selectTxPLLClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_stopTxFlush"
+      ],
+      "initial_hash": "a0d0190c11953afe3daad75a0cdb9fcb467a8f50695ba607302fcfe46bf9c821",
+      "initial_count": 6,
+      "text_budget_used": 3858,
+      "action": "search",
+      "context": "ordinary",
+      "slots": null,
+      "prefetch_context": null,
+      "targets": [
+        "et6003",
+        "flush",
+        "fpga",
+        "fsi"
+      ],
+      "final": "FSI_3 两次都调用 `FSI_executeTxFlushSequence(100)`，参数均为 `100`，即驱动中的 `prescalar`。接收侧先进入主核复位；第一次 FLUSH 之后延时 1 μs，再解除接收侧主核复位，然后发送第二次 FLUSH。\n\n仅凭这份源码，不能确认板上已经发出波形：这份用例没有运行回执或波形记录。另外，源码中 TXCLK 对应的 GPIO78 引脚配置被注释，是否通过其他配置或路径输出时钟，还需要结合实际工程配置及板上测量确认。",
+      "added": [],
+      "removed": [],
+      "marked": [
+        true,
+        true,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": []
+    },
+    {
+      "id": "2e45cb096bc58d7c",
+      "arm": "fixed",
+      "case": "board",
+      "repeat": 2,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 13542.02,
+      "search_ms": 119.1,
+      "searches": 0,
+      "initial": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_executeTxFlushSequence",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_3",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_sendTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_delayWait"
+      ],
+      "initial_hash": "7b83157102c1034e9709a18ac72adabcb9b66da0851b2e32913ea31d9f7205d6",
+      "initial_count": 4,
+      "text_budget_used": 2863,
+      "action": "search",
+      "context": "target_gap",
+      "slots": 2,
+      "prefetch_context": "target_gap",
+      "targets": [
+        "flush",
+        "fpga"
+      ],
+      "final": "FSI_3 两次都调用 `FSI_executeTxFlushSequence(100)`，即 FLUSH 序列的预分频参数均为 100。两次调用之间，接收侧保持主核心复位，延时 1 微秒后调用 `FSI_clearRxModuleReset(FSI_RX_MAIN_CORE_RESET)` 解除复位；随后才发送第二次 FLUSH。\n\n仅凭这份源码不能确认板上已经发出波形。源码只能说明测试用例安排了发送 FLUSH 的调用，且驱动会设置发送端 FLUSH 控制位、延时后停止 FLUSH；现有记录没有运行回执或板上波形测量结果。",
+      "added": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_sendTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_delayWait"
+      ],
+      "removed": [
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_IOInit",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_enableTxClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_selectTxPLLClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_stopTxFlush"
+      ],
+      "marked": [
+        true,
+        true,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": []
+    },
+    {
+      "id": "d2cead8576dcbce5",
+      "arm": "learned",
+      "case": "board",
+      "repeat": 2,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 13250.69,
+      "search_ms": 119.49,
+      "searches": 0,
+      "initial": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_executeTxFlushSequence",
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_3",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_sendTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_delayWait"
+      ],
+      "initial_hash": "7b83157102c1034e9709a18ac72adabcb9b66da0851b2e32913ea31d9f7205d6",
+      "initial_count": 4,
+      "text_budget_used": 2863,
+      "action": "search",
+      "context": "target_gap",
+      "slots": 2,
+      "prefetch_context": "target_gap",
+      "targets": [
+        "flush",
+        "fpga"
+      ],
+      "final": "FSI_3 两次调用 `FSI_executeTxFlushSequence(100)`，参数都是 **100**。驱动随后用 `2 × prescalar` 作为等待循环的参数，即这里传给 `FSI_delayWait` 的是 200。\n\n两次 FLUSH 之间，接收侧先保持 `FSI_RX_MAIN_CORE_RESET` 复位，等待 1 微秒，再调用 `FSI_clearRxModuleReset(FSI_RX_MAIN_CORE_RESET)` 解除复位，然后发送第二次 FLUSH。\n\n仅凭这份源码**不能确认板上已经发出波形**：现有记录是测试用例和驱动源码，没有运行回执或示波器、逻辑分析仪的波形记录。",
+      "added": [
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_sendTxFlush",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_delayWait"
+      ],
+      "removed": [
+        "code:sha256:93496d348961009d58986c64387bd543b733f7775a660ae967a1ac83fdb988bd#et6003.fsi/test/fsi.c/FSI_IOInit",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_enableTxClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_selectTxPLLClock",
+        "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_stopTxFlush"
+      ],
+      "marked": [
+        true,
+        true,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": []
+    }
+  ]
+}

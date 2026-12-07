@@ -1,0 +1,15 @@
+{
+  "restore": "run-00ff4701",
+  "files": {
+    "D:\\lihuan\\vibe_code\\project\\et_knowledge_kernel\\scripts\\auto_intake_trial\\fdcan_feedback_holdout.py": "7a40706e8e7edddd15732f17c9079a13d20aa34152c2d49e51e0baa3b8a580ec",
+    "D:\\lihuan\\vibe_code\\project\\et_knowledge_kernel\\adapters\\project\\query_session.py": "404401b8637662ff4bf5328b7212be36ccdc4bd9c4d6c8bbb6f4ce517a06264a",
+    "D:\\lihuan\\vibe_code\\project\\et_knowledge_kernel\\adapters\\project\\query_timing.py": "0914b04ba4098e4788b7a298713b17e86d0f2e90ebbd2e761b019bcf646df80c",
+    "D:\\lihuan\\vibe_code\\project\\et_knowledge_kernel\\.local\\tests\\feedback-gap-holdout-20261207\\protocol.json": "b2e2bf4a94d6862e059b232e7059661a80dbb542c20ca05275b853a51e007198",
+    "D:\\lihuan\\vibe_code\\project\\et_knowledge_kernel\\.local\\tests\\feedback-gap-holdout-20261207\\initial-runner.py": "0fd2d9a003d5f40e92375531b0770a98d54e99a6950ef0b0491ce3e7ff29807a",
+    "D:\\lihuan\\vibe_code\\project\\et_knowledge_kernel\\.local\\tests\\feedback-gap-holdout-20261207\\run-00ff4701\\inventory.json": "4cf4513818fcbe1d47b6abd97f36e3084a178869d7f7473f51c13d2734230b79",
+    "D:\\lihuan\\vibe_code\\project\\et_knowledge_kernel\\.local\\tests\\feedback-gap-holdout-20261207\\run-00ff4701\\versions.json": "38636125478b70fe1edc0ba81ca7f1469d100fcd645d944f16cd7341a45426eb",
+    "D:\\lihuan\\vibe_code\\project\\et_knowledge_kernel\\.local\\tests\\feedback-gap-holdout-20261207\\run-00ff4701\\author-1\\A\\kernel.jsonl": "7e11c54ea7b99f15f4320764e1cca9531af4838a425f4962c10a6398740d137c",
+    "D:\\lihuan\\vibe_code\\project\\et_knowledge_kernel\\.local\\tests\\feedback-gap-holdout-20261207\\run-00ff4701\\author-2\\A\\kernel.jsonl": "c64c0dd2224efd16df039575eec1666f3dc00fed744d535c32974461c7e41c0f"
+  },
+  "reason": "Transport all arms over stdin after WinError 206; restore identical stock and versions; discard all six first-attempt screens and rerun every screen and confirmation prospectively."
+}

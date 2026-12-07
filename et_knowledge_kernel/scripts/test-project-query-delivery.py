@@ -86,7 +86,10 @@ class DeliveryTest(unittest.TestCase):
         self.console = StringIO()
 
     def run_turn(self,streamed,submitted,*,rc=0,complete=True,receipt=None,failed=False):
-        def transport(command,out,start,*,on_event):
+        def transport(command,out,start,*,on_event,stdin):
+            packet = json.load(stdin)
+            self.assertEqual(packet["question"], (out/"user.txt").read_text(encoding="utf8"))
+            self.assertEqual(packet["project_context"]["records"], host.load(out/"context.json")["records"])
             host.save(out/"submission.json",submitted)
             records = {"known":dict(node="chip.ip",ref="document#field")}
             (out/"search.jsonl").write_text(json.dumps(dict(origin="agent",node="chip.ip",records=records,ms=1))+"\n")

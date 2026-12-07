@@ -72,6 +72,67 @@ def add_named_sources(selected, rows, task, slots, unused):
             unused -= size
 
 
+def linked_callees(selected, rows):
+    """Find pinned definitions called by selected code; require a unique target."""
+    from code_sources import MASK
+    symbols = {}
+    for key,row in rows:
+        symbol = row.get("code_span",{}).get("symbol")
+        if symbol:
+            symbols.setdefault((row.get("node"),symbol),[]).append(key)
+    result = {}
+    for caller, row in selected.items():
+        if not row.get("code_span"):
+            continue
+        body = row["text"].partition("{")[2]
+        calls = set(re.findall(r"(?<![.>\w])([A-Za-z_]\w*)\s*\(",MASK.sub(" ",body)))
+        for key,target in rows:
+            sym = target.get("code_span",{}).get("symbol")
+            if key in selected or symbols.get((row.get("node"),sym)) != [key]:
+                continue
+            verified = any(s["source_ref"]==row["ref"] for s in target.get("call_sites",[]))
+            # In a single pinned file a unique directly named function is unambiguous.
+            same_file = target["ref"].rsplit("/",1)[0] == row["ref"].rsplit("/",1)[0]
+            external = not re.search(r"\bstatic\b",target["text"].split("{",1)[0])
+            if verified or (sym in calls and (same_file or external)):
+                result.setdefault(caller,[]).append(key)
+    return result
+
+
+def prefetch_callees(selected, rows, task, slots):
+    if not slots:
+        return selected
+    by_key = dict(rows)
+    edges = linked_callees(selected,rows)
+    names = set(re.findall(r"[A-Za-z_]\w*",task))
+    keep = {k for k,r in selected.items() if r.get("code_span",{}).get("symbol") in names
+            or r.get("kind")=="conflict" or r.get("update")}
+    result = dict(selected)
+    budget = min(4000,sum(len(k)+len(r["text"]) for k,r in selected.items()))
+    used = 0
+    for caller, targets in edges.items():
+        if caller not in result:
+            continue
+        for target in targets:
+            if target in result:
+                continue
+            trial = dict(result)
+            trial[target] = by_key[target]
+            for victim in reversed(result):
+                if len(trial)<=len(selected) and sum(len(k)+len(r["text"]) for k,r in trial.items())<=budget:
+                    break
+                if victim!=caller and victim not in keep:
+                    trial.pop(victim)
+            if len(trial)>len(selected) or sum(len(k)+len(r["text"]) for k,r in trial.items())>budget:
+                continue
+            result = trial
+            keep.update((caller,target))
+            used += 1
+            if used>=slots:
+                return result
+    return result
+
+
 class ProjectPlugin:
     def __init__(self, config, request):
         self.config = config
@@ -285,6 +346,20 @@ class ProjectPlugin:
         local_source_budget = 3600
         if not config.get("svd_file") and not config.get("resources"):
             add_named_sources(entries, rows, task, 12, local_source_budget)
+        if getattr(self,"prefetch_policy",None):
+            from retrieval_policy import definition_names, observe_context
+            self.candidate_keys = set(dict(rows))
+            mentioned = {w.casefold() for w in re.findall(r"[A-Za-z_][A-Za-z0-9_.]*",task)}
+            self.known_targets = sorted(mentioned & definition_names(r for _,r in rows))
+            node = nodes[0] if len(nodes)==1 else ""
+            provisional = dict(has_more=True if self.candidate_keys-set(entries) else None,
+                               ip=config["peripherals"].get(node,""),chip=node.partition(".")[0],
+                               known_names=self.known_targets,target_features=self.prefetch_policy.get("target_features") or 1)
+            ctx = observe_context(task,entries,provisional)["context"]
+            slots = (self.prefetch_policy.get("callee_slots") or {}).get(ctx,0)
+            original = list(entries)
+            entries = prefetch_callees(entries,rows,task,slots)
+            self.prefetch_receipt = dict(context=ctx,slots=slots,before=original,after=list(entries))
         for entry in entries.values():
             ref = entry.get("ref")
             if ref not in layouts:

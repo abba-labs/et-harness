@@ -1,0 +1,146 @@
+{
+  "answer": "这版单测对低功耗和水位的覆盖都不足以证明功能通过：低功耗用例默认未注册，水位用例默认未编入测试表；即使启用，两者也没有对目标结果做自动断言。\n\n低功耗方面，`FDCAN_TestCase_PowerDown` 调用进入低功耗接口，打印返回状态和 CCCR，延时 `Delay_KCycles(1000*1000*1000)` 后调用退出接口，再打印返回状态和 CCCR。第二条日志的函数名仍写成 `EnterPowerDownMode()`，排查时容易误读。用例没有比较返回值，也没有断言 CSR、CSA 或 INIT 的预期状态；`completed` 只是执行到末尾的打印。测试表中该用例被注释，默认不会运行。（`test_canfd.c:1054–1069, 1694–1704`）\n\n驱动承担了低功耗握手判断：进入时置 CCCR.CSR，最多轮询 1000 次 CCCR.CSA，每次未满足时调用 `DELAY_US(1000)`；看到 CSA 置位返回 `DRV_OK`，否则返回 `DRV_ERROR`。退出时清 CSR，同样轮询最多 1000 次，看到 CSA 清零后清 INIT 并返回 `DRV_OK`，超时返回 `DRV_ERROR`；代码没有再等待或验证 INIT 已清零。这个循环的延时总量名义上最多约 1 秒，实际耗时还取决于延时实现和执行开销；用例中间的 `Delay_KCycles` 是驻留等待，不能替代驱动的超时断言。（`et6x_fdcan.c:514–568`）\n\n水位方面，`FDCAN_TestCase_WaterMark` 分别将发送事件 FIFO、接收 FIFO0 和 FIFO1 的水位设为 3，启用 RF0W、RF1W、TEFW 中断源，并使能中断线 0。它把三次配置的返回值依次写入同一个 `status`，却没有检查；也没有在该用例中构造 FIFO 由低于 3 达到 3 的流量、读取水位或中断标志、验证中断处理结果。使能线 0 本身也不能证明各中断源已经被路由到线 0。测试表中的水位用例受 `FDCAN_TEST_STAGE2` 控制，而文件顶部该宏默认被注释。（`test_canfd.c:31–32, 1186–1206, 1710–1723`）\n\n水位配置驱动用 `assert_param` 检查 FIFO 类型和水位上限：发送事件 FIFO 最大 32，接收 FIFO 最大 64；随后分别修改 TXEFC、RXF0C 或 RXF1C 的水位字段并返回 `DRV_OK`。函数没有检查实际 FIFO 容量、读回寄存器、等待水位或判断中断是否发生；参数断言是否生效取决于构建配置。（`et6x_fdcan.c:809–839`；类型定义见 `et6x_fdcan.h:1009–1014, 1656–1659`）\n\n建议启用并隔离这两个用例：低功耗分别断言进入和退出的返回值与 CSR/CSA、退出后的 INIT，并通过可控的寄存器桩或硬件条件覆盖两种握手超时；水位先确认 FIFO 容量和中断路由，再对三个 FIFO 分别验证 2、3 条附近的水位及对应标志/中断，并检查配置返回值和寄存器字段。发送事件 FIFO 的验证还需要发送帧配置为产生发送事件。以上是源码审查，现有资料没有提供本次单测运行日志或板上结果。",
+  "handoff": [
+    {
+      "key": "code:sha256:441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232#et6001.fdcan/test/test_canfd.c/FDCAN_TestCase_PowerDown",
+      "status": "unknown_citation"
+    },
+    {
+      "key": "code:sha256:441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232#et6001.fdcan/test/test_canfd.c/FDCAN_TestCase_WaterMark",
+      "status": "unknown_citation"
+    },
+    {
+      "key": "code:sha256:441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232#et6001.fdcan/test/test_canfd.c/FDCAN_testCases",
+      "status": "unknown_citation"
+    },
+    {
+      "key": "code:sha256:441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232#et6001.fdcan/test/test_canfd.c/test_switch",
+      "status": "unknown_citation"
+    },
+    {
+      "key": "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_EnterPowerDownMode",
+      "status": "unknown_citation"
+    },
+    {
+      "key": "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_ExitPowerDownMode",
+      "status": "unknown_citation"
+    },
+    {
+      "key": "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_ConfigFifoWatermark",
+      "status": "unknown_citation"
+    },
+    {
+      "key": "code:sha256:d63269f3fecab0231f1e8691d4e358413c9af2b4165b8c71ff969eeaaa1e578f#et6001.fdcan/driver/et6x_fdcan.h/FDCAN_FIFO_watermark",
+      "status": "unknown_citation"
+    },
+    {
+      "key": "code:sha256:d63269f3fecab0231f1e8691d4e358413c9af2b4165b8c71ff969eeaaa1e578f#et6001.fdcan/driver/et6x_fdcan.h/IS_FDCAN_FIFO_WATERMARK",
+      "status": "unknown_citation"
+    }
+  ],
+  "warnings": [],
+  "named_file_status": "optional",
+  "file_reads": {
+    "D:\\lihuan\\vibe_code\\code\\SDK\\git\\6002\\et6002-verification\\bsp\\et6001\\et6001-sdk\\DFP\\Drivers\\ET6x_Driver\\Inc\\et6x_fdcan.h": [
+      {
+        "start": 1009,
+        "end": 1093,
+        "sha256": "d63269f3fecab0231f1e8691d4e358413c9af2b4165b8c71ff969eeaaa1e578f"
+      },
+      {
+        "start": 1656,
+        "end": 1675,
+        "sha256": "d63269f3fecab0231f1e8691d4e358413c9af2b4165b8c71ff969eeaaa1e578f"
+      }
+    ],
+    "D:\\lihuan\\vibe_code\\code\\SDK\\git\\6002\\et6002-verification\\bsp\\et6001\\et6001-sdk\\DFP\\Drivers\\ET6x_Driver\\Src\\et6x_fdcan.c": [
+      {
+        "start": 583,
+        "end": 667,
+        "sha256": "796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0"
+      },
+      {
+        "start": 514,
+        "end": 598,
+        "sha256": "796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0"
+      },
+      {
+        "start": 809,
+        "end": 893,
+        "sha256": "796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0"
+      }
+    ],
+    "D:\\lihuan\\vibe_code\\code\\SDK\\git\\6002\\et6002-verification\\bsp\\et6001\\et6001-sdk\\DFP\\Test\\UnitTest\\test_canfd.c": [
+      {
+        "start": 1186,
+        "end": 1265,
+        "sha256": "441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232"
+      },
+      {
+        "start": 1186,
+        "end": 1265,
+        "sha256": "441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232"
+      },
+      {
+        "start": 1186,
+        "end": 1265,
+        "sha256": "441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232"
+      },
+      {
+        "start": 1054,
+        "end": 1138,
+        "sha256": "441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232"
+      },
+      {
+        "start": 1187,
+        "end": 1271,
+        "sha256": "441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232"
+      },
+      {
+        "start": 1199,
+        "end": 1228,
+        "sha256": "441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232"
+      },
+      {
+        "start": 1,
+        "end": 100,
+        "sha256": "441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232"
+      },
+      {
+        "start": 1500,
+        "end": 1599,
+        "sha256": "441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232"
+      },
+      {
+        "start": 1700,
+        "end": 1749,
+        "sha256": "441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232"
+      },
+      {
+        "start": 1600,
+        "end": 1699,
+        "sha256": "441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232"
+      }
+    ]
+  },
+  "source_citations": [],
+  "directory_scopes": {},
+  "required_files": [],
+  "optional_files": [
+    "D:\\lihuan\\vibe_code\\code\\SDK\\git\\6002\\et6002-verification\\bsp\\et6001\\et6001-sdk\\DFP\\Drivers\\ET6x_Driver\\Inc\\et6x_fdcan.h",
+    "D:\\lihuan\\vibe_code\\code\\SDK\\git\\6002\\et6002-verification\\bsp\\et6001\\et6001-sdk\\DFP\\Drivers\\ET6x_Driver\\Src\\et6x_fdcan.c",
+    "D:\\lihuan\\vibe_code\\code\\SDK\\git\\6002\\et6002-verification\\bsp\\et6001\\et6001-sdk\\DFP\\Test\\UnitTest\\test_canfd.c"
+  ],
+  "missing_required": [],
+  "retry_files": [],
+  "retry_ms": 0,
+  "field_evidence": [],
+  "pdf_field_quotes": [],
+  "manual_contribution": null,
+  "intake_scope": {
+    "declaration_lookup": null,
+    "references_only": [],
+    "fact_mark_trial": false,
+    "marked": []
+  }
+}

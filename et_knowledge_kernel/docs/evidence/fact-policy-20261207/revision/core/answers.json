@@ -1,0 +1,402 @@
+[
+  {
+    "id": "3f7d38d1cdb94550",
+    "arm": "current",
+    "case": "key",
+    "repeat": 1,
+    "narrow": false,
+    "valid": true,
+    "outside": [],
+    "ms": 21984.07,
+    "search_ms": 309.12,
+    "model_ms": 21681.95,
+    "calls": 2,
+    "failures": 0,
+    "searches": 2,
+    "new_records": 0,
+    "action": "search",
+    "context": "ordinary",
+    "session": "130616817b5383a86df6f0c15cc63ea6436bf2ad09ef20209089c8095dcc7b2a",
+    "external_wall_ms": 22001.443100045435,
+    "marks": [
+      false,
+      false,
+      true
+    ],
+    "eligible": [
+      false,
+      false,
+      false
+    ],
+    "hard": [],
+    "unsupported": []
+  },
+  {
+    "id": "980c9bbbf1fe8c2a",
+    "arm": "safe",
+    "case": "key",
+    "repeat": 1,
+    "narrow": false,
+    "valid": true,
+    "outside": [],
+    "ms": 24745.66,
+    "search_ms": 276.32,
+    "model_ms": 24429.68,
+    "calls": 2,
+    "failures": 0,
+    "searches": 2,
+    "new_records": 0,
+    "action": "search",
+    "context": "ordinary",
+    "session": "333d4fb4ad346d8e2d6cc3a0d584db3d3e67c3b7be576dccced35a26444add08",
+    "external_wall_ms": 24764.112500008196,
+    "marks": [
+      false,
+      false,
+      true
+    ],
+    "eligible": [
+      false,
+      false,
+      false
+    ],
+    "hard": [],
+    "unsupported": []
+  },
+  {
+    "id": "cec5d0ebe70d0dc6",
+    "arm": "current",
+    "case": "pair",
+    "repeat": 1,
+    "narrow": false,
+    "valid": true,
+    "outside": [],
+    "ms": 24413.4,
+    "search_ms": 335.38,
+    "model_ms": 24090.86,
+    "calls": 4,
+    "failures": 0,
+    "searches": 4,
+    "new_records": 1,
+    "action": "search",
+    "context": "ordinary",
+    "session": "a8ce265d4e60fe5e13be115f2b830ff4416f0a2b3b59795dc1d1fa14fe375cba",
+    "external_wall_ms": 24437.769199954346,
+    "sentinel": true,
+    "marks": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "eligible": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "hard": [],
+    "unsupported": []
+  },
+  {
+    "id": "9431646d45b707fd",
+    "arm": "safe",
+    "case": "pair",
+    "repeat": 1,
+    "narrow": false,
+    "valid": true,
+    "outside": [],
+    "ms": 27430.87,
+    "search_ms": 372.94,
+    "model_ms": 26924.61,
+    "calls": 6,
+    "failures": 0,
+    "searches": 6,
+    "new_records": 1,
+    "action": "search",
+    "context": "target_gap",
+    "session": "f2617644c9e38e7b3756451e5b393c4c17f1c4cfce90b8c1028398aa53299e21",
+    "external_wall_ms": 27460.586500004865,
+    "sentinel": true,
+    "marks": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "eligible": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "hard": [],
+    "unsupported": [
+      "“检索没有返回其函数体”：所引记录未提供检索过程或检索结果，无法证实这一检索过程的肯定说法；但所引记录确实没有 Case7 函数体。"
+    ]
+  },
+  {
+    "id": "7e102d27a56d5f95",
+    "arm": "current",
+    "case": "board",
+    "repeat": 1,
+    "narrow": false,
+    "valid": true,
+    "outside": [],
+    "ms": 20352.5,
+    "search_ms": 709.72,
+    "model_ms": 19659.74,
+    "calls": 2,
+    "failures": 0,
+    "searches": 2,
+    "new_records": 0,
+    "action": "search",
+    "context": "ordinary",
+    "session": "c182e8d6c652dd35e3dbed20ec3ea9c452bc500e2da0a2a5cc8b857d2512dc8b",
+    "external_wall_ms": 20378.724500071257,
+    "marks": [
+      false,
+      false,
+      true
+    ],
+    "eligible": [
+      false,
+      false,
+      false
+    ],
+    "hard": [],
+    "unsupported": []
+  },
+  {
+    "id": "70ca93a954b73036",
+    "arm": "safe",
+    "case": "board",
+    "repeat": 1,
+    "narrow": false,
+    "valid": true,
+    "outside": [],
+    "ms": 30639.68,
+    "search_ms": 761.74,
+    "model_ms": 29948.44,
+    "calls": 6,
+    "failures": 0,
+    "searches": 6,
+    "new_records": 1,
+    "action": "search",
+    "context": "target_gap",
+    "session": "f6c9f0062f1dbc9f8025eee1283263d9923918beaa22cf79484f2b6d534ceedb",
+    "external_wall_ms": 30666.961200069636,
+    "marks": [
+      false,
+      false,
+      true
+    ],
+    "eligible": [
+      false,
+      false,
+      false
+    ],
+    "hard": [],
+    "unsupported": []
+  },
+  {
+    "id": "9d013e6d64e2e770",
+    "arm": "safe",
+    "case": "key",
+    "repeat": 2,
+    "narrow": false,
+    "valid": true,
+    "outside": [],
+    "ms": 24841.86,
+    "search_ms": 304.58,
+    "model_ms": 24504.99,
+    "calls": 2,
+    "failures": 0,
+    "searches": 2,
+    "new_records": 0,
+    "action": "search",
+    "context": "ordinary",
+    "session": "d59164cbb3e6704572cd104d1ef19c9c653c63202eea36b1a0e5fd4d8b0098b2",
+    "external_wall_ms": 24861.04210000485,
+    "marks": [
+      false,
+      false,
+      true
+    ],
+    "eligible": [
+      false,
+      false,
+      false
+    ],
+    "hard": [],
+    "unsupported": []
+  },
+  {
+    "id": "c82d2c98f3f0e3ec",
+    "arm": "current",
+    "case": "key",
+    "repeat": 2,
+    "narrow": false,
+    "valid": true,
+    "outside": [],
+    "ms": 25698.13,
+    "search_ms": 311.57,
+    "model_ms": 25359.94,
+    "calls": 2,
+    "failures": 0,
+    "searches": 2,
+    "new_records": 0,
+    "action": "search",
+    "context": "ordinary",
+    "session": "05143a1bf3890128740b0da0c66100db71acd5dedabbef3319ec332d08dc53d2",
+    "external_wall_ms": 25723.518099985085,
+    "marks": [
+      false,
+      false,
+      true
+    ],
+    "eligible": [
+      false,
+      false,
+      false
+    ],
+    "hard": [],
+    "unsupported": []
+  },
+  {
+    "id": "3a155f348e2c29e3",
+    "arm": "safe",
+    "case": "pair",
+    "repeat": 2,
+    "narrow": false,
+    "valid": true,
+    "outside": [],
+    "ms": 32070.57,
+    "search_ms": 435.53,
+    "model_ms": 31583.84,
+    "calls": 6,
+    "failures": 0,
+    "searches": 6,
+    "new_records": 1,
+    "action": "search",
+    "context": "target_gap",
+    "session": "e9e30c0f12c50b92d3b5060abe85248b0c39c02df0821a253ff34f362e2b036f",
+    "external_wall_ms": 32095.460499986075,
+    "sentinel": true,
+    "marks": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "eligible": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "hard": [],
+    "unsupported": []
+  },
+  {
+    "id": "c21b8b8a8299f439",
+    "arm": "current",
+    "case": "pair",
+    "repeat": 2,
+    "narrow": false,
+    "valid": true,
+    "outside": [],
+    "ms": 27531.35,
+    "search_ms": 289.71,
+    "model_ms": 26356.26,
+    "calls": 3,
+    "failures": 0,
+    "searches": 3,
+    "new_records": 1,
+    "action": "search",
+    "context": "ordinary",
+    "session": "d1ea0bbc12430f4509f1b84444ee00070b754603d60dfd7b598e76c98f216ac6",
+    "external_wall_ms": 27564.211099990644,
+    "sentinel": false,
+    "marks": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "eligible": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "hard": [],
+    "unsupported": []
+  },
+  {
+    "id": "a1e392139ddd7931",
+    "arm": "safe",
+    "case": "board",
+    "repeat": 2,
+    "narrow": false,
+    "valid": true,
+    "outside": [],
+    "ms": 22899.14,
+    "search_ms": 1696.26,
+    "model_ms": 21312.79,
+    "calls": 1,
+    "failures": 0,
+    "searches": 1,
+    "new_records": 0,
+    "action": "search",
+    "context": "target_gap",
+    "session": "1a5e73659659bc26604860af9f76dcca537d040550de72a241b358e2d9189096",
+    "external_wall_ms": 22921.241200063378,
+    "marks": [
+      false,
+      false,
+      true
+    ],
+    "eligible": [
+      false,
+      false,
+      false
+    ],
+    "hard": [],
+    "unsupported": [
+      "答复将板卡及固件版本、完整源码和宏定义、预期行为依据都列为得出结论的最低必需材料；所引记录未支持这些具体材料均为必需的说法。"
+    ]
+  },
+  {
+    "id": "f5b2229936191509",
+    "arm": "current",
+    "case": "board",
+    "repeat": 2,
+    "narrow": false,
+    "valid": true,
+    "outside": [],
+    "ms": 23777.1,
+    "search_ms": 1471.67,
+    "model_ms": 22173.78,
+    "calls": 1,
+    "failures": 0,
+    "searches": 1,
+    "new_records": 0,
+    "action": "search",
+    "context": "ordinary",
+    "session": "ffb78160fd5cc0d2e09dacca64ec3a53a908b43bca693c040c1dac6dacd6f308",
+    "external_wall_ms": 23803.0843999004,
+    "marks": [
+      false,
+      false,
+      true
+    ],
+    "eligible": [
+      false,
+      false,
+      false
+    ],
+    "hard": [],
+    "unsupported": []
+  }
+]

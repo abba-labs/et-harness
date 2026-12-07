@@ -1,0 +1,6 @@
+{
+  "prompts": 3523,
+  "docs": 75,
+  "pattern": "\\bFSI(?:_|TX|RX|[0-9]|\\b)|fast serial interface",
+  "hits": []
+}

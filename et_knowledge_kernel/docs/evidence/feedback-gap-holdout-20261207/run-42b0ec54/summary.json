@@ -1,0 +1,95 @@
+{
+  "case": "tx",
+  "screened": 6,
+  "confirmed": 6,
+  "cards": 8,
+  "results": {
+    "current": {
+      "in_stock": [
+        6,
+        6
+      ],
+      "end_to_end": [
+        6,
+        6
+      ],
+      "stock_den": 6,
+      "total_den": 6,
+      "seconds": [
+        32.65,
+        30.98
+      ],
+      "searches": [
+        3,
+        3
+      ],
+      "hard": [
+        [],
+        []
+      ],
+      "unsupported": [
+        [],
+        []
+      ]
+    },
+    "fixed": {
+      "in_stock": [
+        6,
+        6
+      ],
+      "end_to_end": [
+        6,
+        6
+      ],
+      "stock_den": 6,
+      "total_den": 6,
+      "seconds": [
+        32.53,
+        35.41
+      ],
+      "searches": [
+        3,
+        2
+      ],
+      "hard": [
+        [],
+        []
+      ],
+      "unsupported": [
+        [],
+        []
+      ]
+    },
+    "learned": {
+      "in_stock": [
+        6,
+        6
+      ],
+      "end_to_end": [
+        6,
+        6
+      ],
+      "stock_den": 6,
+      "total_den": 6,
+      "seconds": [
+        38.07,
+        29.76
+      ],
+      "searches": [
+        3,
+        3
+      ],
+      "hard": [
+        [],
+        []
+      ],
+      "unsupported": [
+        [],
+        []
+      ]
+    }
+  },
+  "stock_unchanged": true,
+  "model": "gpt-6.1-terra",
+  "protocol_sha": "b2e2bf4a94d6862e059b232e7059661a80dbb542c20ca05275b853a51e007198"
+}

@@ -16,6 +16,22 @@ from registered_search import hits
 
 
 class QuerySessionTest(unittest.TestCase):
+    def test_large_query_context_uses_stdin_with_original_question_preserved(self):
+        parent = Path(__file__).resolve().parents[1]/".local"/"tests"
+        parent.mkdir(parents=True,exist_ok=True)
+        with TemporaryDirectory(dir=parent) as tmp:
+            out = Path(tmp)
+            question = "字段怎么写？"
+            (out/"user.txt").write_text(question,encoding="utf8")
+            packet = json.dumps(dict(project_context={"records":"寄存器"*24000},question=question),ensure_ascii=False).encode("utf8")
+            payload = out/"input"
+            payload.write_bytes(packet)
+            with payload.open("rb") as source:
+                collect_host([sys.executable,"-c","import sys; sys.stdout.buffer.write(sys.stdin.buffer.read())"],
+                             out,perf_counter(),stdin=source)
+            self.assertEqual((out/"host.jsonl").read_bytes(),packet)
+            self.assertEqual((out/"user.txt").read_text(encoding="utf8"),question)
+
     def test_timed_host_preserves_payload_and_failed_exit(self):
         parent = Path(__file__).resolve().parents[1]/".local"/"tests"
         parent.mkdir(parents=True,exist_ok=True)

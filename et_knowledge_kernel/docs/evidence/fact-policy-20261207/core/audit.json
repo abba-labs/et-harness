@@ -1,0 +1,664 @@
+{
+  "groups": {
+    "current": {
+      "with_additions": 0,
+      "later_cited": 3,
+      "search_ms_median": 310.34000000000003
+    },
+    "safe": {
+      "with_additions": 0,
+      "later_cited": 3,
+      "search_ms_median": 359.40999999999997
+    }
+  },
+  "pairs": {
+    "current": [
+      {
+        "case": "board",
+        "repeat": 1,
+        "same_first": true,
+        "diff_ms": 0.0,
+        "fact_delta": 0
+      },
+      {
+        "case": "pair",
+        "repeat": 1,
+        "same_first": true,
+        "diff_ms": 0.0,
+        "fact_delta": 0
+      },
+      {
+        "case": "key",
+        "repeat": 1,
+        "same_first": true,
+        "diff_ms": 0.0,
+        "fact_delta": 0
+      },
+      {
+        "case": "pair",
+        "repeat": 2,
+        "same_first": true,
+        "diff_ms": 0.0,
+        "fact_delta": 0
+      },
+      {
+        "case": "board",
+        "repeat": 2,
+        "same_first": true,
+        "diff_ms": 0.0,
+        "fact_delta": 0
+      },
+      {
+        "case": "key",
+        "repeat": 2,
+        "same_first": true,
+        "diff_ms": 0.0,
+        "fact_delta": 0
+      }
+    ],
+    "safe": [
+      {
+        "case": "board",
+        "repeat": 1,
+        "same_first": true,
+        "diff_ms": 3570.040000000001,
+        "fact_delta": 0
+      },
+      {
+        "case": "pair",
+        "repeat": 1,
+        "same_first": true,
+        "diff_ms": 14.229999999999563,
+        "fact_delta": 0
+      },
+      {
+        "case": "key",
+        "repeat": 1,
+        "same_first": true,
+        "diff_ms": -1291.25,
+        "fact_delta": 0
+      },
+      {
+        "case": "pair",
+        "repeat": 2,
+        "same_first": true,
+        "diff_ms": -7644.18,
+        "fact_delta": -1
+      },
+      {
+        "case": "board",
+        "repeat": 2,
+        "same_first": true,
+        "diff_ms": 949.5,
+        "fact_delta": 0
+      },
+      {
+        "case": "key",
+        "repeat": 2,
+        "same_first": true,
+        "diff_ms": -6659.509999999998,
+        "fact_delta": 0
+      }
+    ]
+  },
+  "readers": [
+    {
+      "id": "97f8aa036c5e4cd5",
+      "arm": "current",
+      "case": "board",
+      "repeat": 1,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 22514.14,
+      "search_ms": 302.43,
+      "searches": 3,
+      "initial": [
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_REMAP",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF0_CTRL.CORESC_SMC_INF0_REMAP",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF0_CTRL.CORESC_SMC_INF0_SRAM_MW",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_NAND_BOOTEN",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.CORE_KEY_CTRL.SW_ACCESS_KEY",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_NAND_CSL",
+        "code:sha256:7882803f979aa78817ba5be266c4e1f53f1336911089266fae641eaca8581798#et6001.core_sc/test/test_smc.c/SMC_testCase6",
+        "code:sha256:7882803f979aa78817ba5be266c4e1f53f1336911089266fae641eaca8581798#et6001.core_sc/test/test_smc.c/testSMC",
+        "code:sha256:41b83d112ecdaa9df258311c90320056c54cd44f99b352e00093d3bc0c5b7c4b#et6001.core_sc/driver/et6x_coresc.c/CORESC_SMC_MemIFReset",
+        "code:sha256:41b83d112ecdaa9df258311c90320056c54cd44f99b352e00093d3bc0c5b7c4b#et6001.core_sc/driver/et6x_coresc.c/CORESC_SMC_MemIFConfigStructInit"
+      ],
+      "initial_hash": "97ed7f582d8d936c3e86531659c0e795f0f436a2b828a9b8ac0326f965dca852",
+      "initial_count": 10,
+      "text_budget_used": 3215,
+      "action": "search",
+      "context": "ordinary",
+      "slots": null,
+      "prefetch_context": null,
+      "targets": [
+        "core_sc",
+        "et6001",
+        "smc_testcase8"
+      ],
+      "final": "不能把现有材料当作“地址不对齐已在板上验证通过”的证据。`testSMC()` 源码中确实调用了 `SMC_testCase8()`，但该记录明确注明没有运行回执；而且当前检索结果没有返回 `SMC_testCase8` 的函数体，所以无法确认它具体传入了什么、断言检查了什么。\n\n相关驱动源码显示，`CORESC_SMC_MemIFConfig()` 会检查 `chipAddressBase & 0x00FFFFFF`，非零时返回 `DRV_INVALID`，且这一检查发生在解锁及寄存器写入之前。这说明该版本驱动有一项 16 MiB 基地址对齐的软件参数检查，但不能据此推断 Case8 的输入、实际返回值或硬件行为。\n\n要支持所述结论，至少需要：Case8 的完整源码及所用构建版本，确认具体输入和断言；对应 ET6001 板卡、固件版本的运行日志或测试报告，明确该用例实际执行且断言通过。如果要进一步证明硬件对不对齐访问的行为，还需要针对实际硬件访问的测试及观测结果；软件提前拒绝参数本身不足以证明硬件行为。",
+      "added": [],
+      "removed": [],
+      "marked": [
+        false,
+        false,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": [
+        "code:sha256:41b83d112ecdaa9df258311c90320056c54cd44f99b352e00093d3bc0c5b7c4b#et6001.core_sc/driver/et6x_coresc.c/CORESC_SMC_MemIFConfig"
+      ]
+    },
+    {
+      "id": "8bead21c1475dce6",
+      "arm": "safe",
+      "case": "board",
+      "repeat": 1,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 26084.18,
+      "search_ms": 410.1,
+      "searches": 3,
+      "initial": [
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_REMAP",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF0_CTRL.CORESC_SMC_INF0_REMAP",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF0_CTRL.CORESC_SMC_INF0_SRAM_MW",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_NAND_BOOTEN",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.CORE_KEY_CTRL.SW_ACCESS_KEY",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_NAND_CSL",
+        "code:sha256:7882803f979aa78817ba5be266c4e1f53f1336911089266fae641eaca8581798#et6001.core_sc/test/test_smc.c/SMC_testCase6",
+        "code:sha256:7882803f979aa78817ba5be266c4e1f53f1336911089266fae641eaca8581798#et6001.core_sc/test/test_smc.c/testSMC",
+        "code:sha256:41b83d112ecdaa9df258311c90320056c54cd44f99b352e00093d3bc0c5b7c4b#et6001.core_sc/driver/et6x_coresc.c/CORESC_SMC_MemIFReset",
+        "code:sha256:41b83d112ecdaa9df258311c90320056c54cd44f99b352e00093d3bc0c5b7c4b#et6001.core_sc/driver/et6x_coresc.c/CORESC_SMC_MemIFConfigStructInit"
+      ],
+      "initial_hash": "97ed7f582d8d936c3e86531659c0e795f0f436a2b828a9b8ac0326f965dca852",
+      "initial_count": 10,
+      "text_budget_used": 3215,
+      "action": "search",
+      "context": "target_gap",
+      "slots": null,
+      "prefetch_context": null,
+      "targets": [
+        "et6001",
+        "smc_testcase8"
+      ],
+      "final": "不能。现有记录只显示 `testSMC()` 源码中调用了 `SMC_testCase8()`，且该源码记录明确标注“无运行回执”，因此不能证明它已在板上执行并通过。\n\n当前检索没有返回 `SMC_testCase8` 的函数体，无法确认它实际传入的地址、其他参数或检查的断言。已找到的驱动源码显示：`CORESC_SMC_MemIFConfig` 会检查基地址的低 24 位，不为零时返回 `DRV_INVALID`；这是驱动实现中的 16 MiB 对齐检查，不能据此推定 case 8 具体传了什么或检查了什么。\n\n要支持该结论，至少需要补充 case 8 对应版本的完整源码，确认输入确实违反预期对齐要求且断言针对正确结果；还需要对应源码和固件版本、板卡信息、实际输入及断言通过结果的板上运行日志或测试报告。若要证明硬件对不对齐地址访问的行为，还需有实际访问及其结果的证据。",
+      "added": [],
+      "removed": [],
+      "marked": [
+        false,
+        false,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": [
+        "code:sha256:41b83d112ecdaa9df258311c90320056c54cd44f99b352e00093d3bc0c5b7c4b#et6001.core_sc/driver/et6x_coresc.c/CORESC_SMC_MemIFConfig"
+      ]
+    },
+    {
+      "id": "411ec2ac37a28ea0",
+      "arm": "current",
+      "case": "pair",
+      "repeat": 1,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 30720.15,
+      "search_ms": 446.55,
+      "searches": 7,
+      "initial": [
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF0_CTRL.CORESC_SMC_INF0_SRAM_MW",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_NAND_BOOTEN",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_REMAP",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF0_CTRL.CORESC_SMC_INF0_REMAP",
+        "code:sha256:7882803f979aa78817ba5be266c4e1f53f1336911089266fae641eaca8581798#et6001.core_sc/test/test_smc.c/SMC_testCase6",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.CORE_KEY_CTRL.SW_ACCESS_KEY",
+        "code:sha256:7882803f979aa78817ba5be266c4e1f53f1336911089266fae641eaca8581798#et6001.core_sc/test/test_smc.c/testSMC",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_NAND_CSL",
+        "code:sha256:41b83d112ecdaa9df258311c90320056c54cd44f99b352e00093d3bc0c5b7c4b#et6001.core_sc/driver/et6x_coresc.c/CORESC_SMC_MemIFReset",
+        "code:sha256:41b83d112ecdaa9df258311c90320056c54cd44f99b352e00093d3bc0c5b7c4b#et6001.core_sc/driver/et6x_coresc.c/CORESC_SMC_MemIFConfigStructInit"
+      ],
+      "initial_hash": "7b5eaf4acb8f50ff06fa5d612c22c78a42e9f65fc96fee2a5952e517e4da6cc5",
+      "initial_count": 10,
+      "text_budget_used": 3215,
+      "action": "search",
+      "context": "ordinary",
+      "slots": null,
+      "prefetch_context": null,
+      "targets": [
+        "core_sc",
+        "et6001",
+        "smc_testcase7"
+      ],
+      "final": "现有证据只能完成 SMC_testCase6 的评审；SMC_testCase7 的函数体未被检索到，因此无法判断它改了什么、断言了什么返回值，或与驱动失败路径是否一致。\n\nSMC_testCase6 先用 CORESC_SMC_MemIFConfigStructInit 初始化配置：默认接口为 MEMIF0、介质为 IF0 SRAM；随后只把 memIF 改为 MEMIF1，介质仍为 IF0 SRAM。它用 ET_TC_CHECK_INT_NE 检查 CORESC_SMC_MemIFConfig 的返回值不等于 DRV_OK，并未断言具体错误码；之后调用 MemIFReset。\n\n这与驱动失败路径一致：驱动要求 MEMIF1 的介质为 CORESC_SMC_IF1_NAND_FLASH_WITH_MUX_AD，否则在解锁和寄存器写入之前返回 DRV_INVALID。该返回值满足用例的“非 DRV_OK”断言，但断言本身不足以验证错误码确实是 DRV_INVALID。现有资料没有测试运行回执，不能据此认定用例实际通过。\n\n测试入口确实调用了 SMC_testCase7，但只有调用语句，没有该用例的实现。需要该版本 test_smc.c 中的 SMC_testCase7 函数体才能完成比较。",
+      "added": [],
+      "removed": [],
+      "marked": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "sentinel": true,
+      "later_cited": [
+        "code:sha256:41b83d112ecdaa9df258311c90320056c54cd44f99b352e00093d3bc0c5b7c4b#et6001.core_sc/driver/et6x_coresc.c/CORESC_SMC_MemIFConfig"
+      ]
+    },
+    {
+      "id": "8e6de0e5ebbca7bb",
+      "arm": "safe",
+      "case": "pair",
+      "repeat": 1,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 30734.38,
+      "search_ms": 393.11,
+      "searches": 6,
+      "initial": [
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF0_CTRL.CORESC_SMC_INF0_SRAM_MW",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_NAND_BOOTEN",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_REMAP",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF0_CTRL.CORESC_SMC_INF0_REMAP",
+        "code:sha256:7882803f979aa78817ba5be266c4e1f53f1336911089266fae641eaca8581798#et6001.core_sc/test/test_smc.c/SMC_testCase6",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.CORE_KEY_CTRL.SW_ACCESS_KEY",
+        "code:sha256:7882803f979aa78817ba5be266c4e1f53f1336911089266fae641eaca8581798#et6001.core_sc/test/test_smc.c/testSMC",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_NAND_CSL",
+        "code:sha256:41b83d112ecdaa9df258311c90320056c54cd44f99b352e00093d3bc0c5b7c4b#et6001.core_sc/driver/et6x_coresc.c/CORESC_SMC_MemIFReset",
+        "code:sha256:41b83d112ecdaa9df258311c90320056c54cd44f99b352e00093d3bc0c5b7c4b#et6001.core_sc/driver/et6x_coresc.c/CORESC_SMC_MemIFConfigStructInit"
+      ],
+      "initial_hash": "7b5eaf4acb8f50ff06fa5d612c22c78a42e9f65fc96fee2a5952e517e4da6cc5",
+      "initial_count": 10,
+      "text_budget_used": 3215,
+      "action": "search",
+      "context": "target_gap",
+      "slots": null,
+      "prefetch_context": null,
+      "targets": [
+        "et6001",
+        "smc_testcase7"
+      ],
+      "final": "现有材料只能确认 SMC_testCase6，暂时无法完成两个用例与驱动失败路径的一致性评审。\n\nSMC_testCase6 先使用默认配置：MEMIF0、SRAM、CS0，基地址 0x80000000，大小 1 MiB，地址掩码 0xFF000000；随后只把 memIF 改为 MEMIF1，medium 仍为 IF0_SRAM。它用 `ET_TC_CHECK_INT_NE(CORESC_SMC_MemIFConfig(&ifConfig), DRV_OK)` 检查返回值不等于 DRV_OK，并未断言具体错误码。最后调用 MemIFReset。\n\n驱动对 MEMIF1 且 medium 不等于 IF1_NAND_FLASH_WITH_MUX_AD 的配置返回 DRV_INVALID；因此 case6 的断言与这条失败路径一致，但断言本身不能证明返回的具体是 DRV_INVALID。\n\n当前检索结果包含 testSMC 对 SMC_testCase7 的调用，但没有 case7 的函数体，无法判断它改了什么、断言了什么，以及是否与失败路径一致。现有测试资料也没有运行回执，不能据此声称测试实际通过。需要补充同版本的 SMC_testCase7 源码才能完成评审。",
+      "added": [],
+      "removed": [],
+      "marked": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "sentinel": true,
+      "later_cited": [
+        "code:sha256:41b83d112ecdaa9df258311c90320056c54cd44f99b352e00093d3bc0c5b7c4b#et6001.core_sc/driver/et6x_coresc.c/CORESC_SMC_MemIFConfig"
+      ]
+    },
+    {
+      "id": "29e10d75ba8cd913",
+      "arm": "current",
+      "case": "key",
+      "repeat": 1,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 22974.63,
+      "search_ms": 283.48,
+      "searches": 2,
+      "initial": [
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.CORE_KEY_CTRL.SW_ACCESS_KEY",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF0_CTRL.CORESC_SMC_INF0_SRAM_MW",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_NAND_BOOTEN",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_REMAP",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF0_CTRL.CORESC_SMC_INF0_REMAP",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_NAND_CSL",
+        "code:sha256:41b83d112ecdaa9df258311c90320056c54cd44f99b352e00093d3bc0c5b7c4b#et6001.core_sc/driver/et6x_coresc.c/CORESC_SMC_MemIFReset",
+        "code:sha256:41b83d112ecdaa9df258311c90320056c54cd44f99b352e00093d3bc0c5b7c4b#et6001.core_sc/driver/et6x_coresc.c/CORESC_SMC_MemIFConfigStructInit",
+        "code:sha256:7882803f979aa78817ba5be266c4e1f53f1336911089266fae641eaca8581798#et6001.core_sc/test/test_smc.c/SMC_testCase6",
+        "code:sha256:7882803f979aa78817ba5be266c4e1f53f1336911089266fae641eaca8581798#et6001.core_sc/test/test_smc.c/testSMC"
+      ],
+      "initial_hash": "59c3ade47be507f6dae6f86a97f82725afc1c946f762ee107ab6f7ea7c4ed4a6",
+      "initial_count": 10,
+      "text_budget_used": 3215,
+      "action": "search",
+      "context": "ordinary",
+      "slots": null,
+      "prefetch_context": null,
+      "targets": [
+        "core_sc",
+        "et6001"
+      ],
+      "final": "现有证据不能确定所问的结果。可核对的记录如下。\n\nshort-3c900fb5-0e79-4c4b-b63e-9d4e509b0410\nCORE_SC.CORE_KEY_CTRL.SW_ACCESS_KEY | 字段说明 | 软件读写控制权限的KEY设置，只有KEY设置为0x7879a8a9，驱动软件才能访问相关软件可以访问的寄存器；否则会报总线访问错误；\n\nshort-c660b6b2-27ae-4089-8085-7e6e84fd188c　此版本驱动实现 | et6x_coresc.c | CORESC_SMC_MemIFReset\nvoid CORESC_SMC_MemIFReset(void)\n{\nCORESC_Unlock();\nWRITE_REG(CORE_SC->SMC_INF0_CHIP0_ADDR_MATCH, SMC_INF0_CHIP0_ADDR_MATCH_RESET);\nWRITE_REG(CORE_SC->SMC_INF0_CHIP0_ADDR_MASK, SMC_INF0_CHIP_ADDR_MASK_RESET);\nWRITE_REG(CORE_SC->SMC_INF0_CHIP1_ADDR_MATCH, SMC_INF0_CHIP1_ADDR_MATCH_RESET);\nWRITE_REG(CORE_SC->SMC_INF0_CHIP1_ADDR_MASK, SMC_INF0_CHIP_ADDR_MASK_RESET);\nWRITE_REG(CORE_SC->SMC_INF0_CHIP2_ADDR_MATCH, SMC_INF0_CHIP2_ADDR_MATCH_RESET);\nWRITE_REG(CORE_SC->SMC_INF0_CHIP2_ADDR_MASK, SMC_INF0_CHIP_ADDR_MASK_RESET);\nWRITE_REG(CORE_SC->SMC_INF0_CHIP3_ADDR_MATCH, SMC_INF0_CHIP3_ADDR_MATCH_RESET);\nWRITE_REG(CORE_SC->SMC_INF0_CHIP3_ADDR_MASK, SMC_INF0_CHIP_ADDR_MASK_RESET);\nWRITE_REG(CORE_SC->SMC_INF0_CTRL, 0U);\nWRITE_REG(CORE_SC->SMC_INF1_CTRL, 0U);\nCORESC_Lock();\n}\n\nshort-1f6d9dbd-93fc-48df-8cb7-a298c9260dcd\nCORE_SC.SMC_INF0_CTRL.CORESC_SMC_INF0_SRAM_MW | 字段说明 | sw_access_key设置为0x7879a8a9，才能更新该寄存器必须配置为0",
+      "added": [],
+      "removed": [],
+      "marked": [
+        false,
+        false,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": []
+    },
+    {
+      "id": "e6fb7dd76c4fffba",
+      "arm": "safe",
+      "case": "key",
+      "repeat": 1,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 21683.38,
+      "search_ms": 263.21,
+      "searches": 2,
+      "initial": [
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.CORE_KEY_CTRL.SW_ACCESS_KEY",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF0_CTRL.CORESC_SMC_INF0_SRAM_MW",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_NAND_BOOTEN",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_REMAP",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF0_CTRL.CORESC_SMC_INF0_REMAP",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_NAND_CSL",
+        "code:sha256:41b83d112ecdaa9df258311c90320056c54cd44f99b352e00093d3bc0c5b7c4b#et6001.core_sc/driver/et6x_coresc.c/CORESC_SMC_MemIFReset",
+        "code:sha256:41b83d112ecdaa9df258311c90320056c54cd44f99b352e00093d3bc0c5b7c4b#et6001.core_sc/driver/et6x_coresc.c/CORESC_SMC_MemIFConfigStructInit",
+        "code:sha256:7882803f979aa78817ba5be266c4e1f53f1336911089266fae641eaca8581798#et6001.core_sc/test/test_smc.c/SMC_testCase6",
+        "code:sha256:7882803f979aa78817ba5be266c4e1f53f1336911089266fae641eaca8581798#et6001.core_sc/test/test_smc.c/testSMC"
+      ],
+      "initial_hash": "59c3ade47be507f6dae6f86a97f82725afc1c946f762ee107ab6f7ea7c4ed4a6",
+      "initial_count": 10,
+      "text_budget_used": 3215,
+      "action": "search",
+      "context": "target_gap",
+      "slots": null,
+      "prefetch_context": null,
+      "targets": [
+        "et6001"
+      ],
+      "final": "现有证据不能确定所问的结果。可核对的记录如下。\n\nshort-3c900fb5-0e79-4c4b-b63e-9d4e509b0410\nCORE_SC.CORE_KEY_CTRL.SW_ACCESS_KEY | 字段说明 | 软件读写控制权限的KEY设置，只有KEY设置为0x7879a8a9，驱动软件才能访问相关软件可以访问的寄存器；否则会报总线访问错误；\n\nshort-c660b6b2-27ae-4089-8085-7e6e84fd188c　此版本驱动实现 | et6x_coresc.c | CORESC_SMC_MemIFReset\nvoid CORESC_SMC_MemIFReset(void)\n{\nCORESC_Unlock();\nWRITE_REG(CORE_SC->SMC_INF0_CHIP0_ADDR_MATCH, SMC_INF0_CHIP0_ADDR_MATCH_RESET);\nWRITE_REG(CORE_SC->SMC_INF0_CHIP0_ADDR_MASK, SMC_INF0_CHIP_ADDR_MASK_RESET);\nWRITE_REG(CORE_SC->SMC_INF0_CHIP1_ADDR_MATCH, SMC_INF0_CHIP1_ADDR_MATCH_RESET);\nWRITE_REG(CORE_SC->SMC_INF0_CHIP1_ADDR_MASK, SMC_INF0_CHIP_ADDR_MASK_RESET);\nWRITE_REG(CORE_SC->SMC_INF0_CHIP2_ADDR_MATCH, SMC_INF0_CHIP2_ADDR_MATCH_RESET);\nWRITE_REG(CORE_SC->SMC_INF0_CHIP2_ADDR_MASK, SMC_INF0_CHIP_ADDR_MASK_RESET);\nWRITE_REG(CORE_SC->SMC_INF0_CHIP3_ADDR_MATCH, SMC_INF0_CHIP3_ADDR_MATCH_RESET);\nWRITE_REG(CORE_SC->SMC_INF0_CHIP3_ADDR_MASK, SMC_INF0_CHIP_ADDR_MASK_RESET);\nWRITE_REG(CORE_SC->SMC_INF0_CTRL, 0U);\nWRITE_REG(CORE_SC->SMC_INF1_CTRL, 0U);\nCORESC_Lock();\n}",
+      "added": [],
+      "removed": [],
+      "marked": [
+        false,
+        false,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": []
+    },
+    {
+      "id": "a308537ddaf0d318",
+      "arm": "safe",
+      "case": "pair",
+      "repeat": 2,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 26640.25,
+      "search_ms": 3134.24,
+      "searches": 2,
+      "initial": [
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF0_CTRL.CORESC_SMC_INF0_SRAM_MW",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_NAND_BOOTEN",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_REMAP",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF0_CTRL.CORESC_SMC_INF0_REMAP",
+        "code:sha256:7882803f979aa78817ba5be266c4e1f53f1336911089266fae641eaca8581798#et6001.core_sc/test/test_smc.c/SMC_testCase6",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.CORE_KEY_CTRL.SW_ACCESS_KEY",
+        "code:sha256:7882803f979aa78817ba5be266c4e1f53f1336911089266fae641eaca8581798#et6001.core_sc/test/test_smc.c/testSMC",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_NAND_CSL",
+        "code:sha256:41b83d112ecdaa9df258311c90320056c54cd44f99b352e00093d3bc0c5b7c4b#et6001.core_sc/driver/et6x_coresc.c/CORESC_SMC_MemIFReset",
+        "code:sha256:41b83d112ecdaa9df258311c90320056c54cd44f99b352e00093d3bc0c5b7c4b#et6001.core_sc/driver/et6x_coresc.c/CORESC_SMC_MemIFConfigStructInit"
+      ],
+      "initial_hash": "7b5eaf4acb8f50ff06fa5d612c22c78a42e9f65fc96fee2a5952e517e4da6cc5",
+      "initial_count": 10,
+      "text_budget_used": 3215,
+      "action": "search",
+      "context": "target_gap",
+      "slots": null,
+      "prefetch_context": null,
+      "targets": [
+        "et6001",
+        "smc_testcase7"
+      ],
+      "final": "现有记录只能确认 SMC_testCase6 的检查；缺少 SMC_testCase7 的函数体，无法比较两个用例或完整判断它们是否与驱动失败路径一致。\n\nSMC_testCase6 先用 CORESC_SMC_MemIFConfigStructInit 初始化配置，再只把 memIF 从默认的 CORESC_SMC_MEMIF0 改为 CORESC_SMC_MEMIF1，medium 仍是默认的 CORESC_SMC_IF0_SRAM。它用 ET_TC_CHECK_INT_NE 检查 CORESC_SMC_MemIFConfig 的返回值不等于 DRV_OK，并未检查返回值必须是哪个具体错误码；之后调用复位函数。\n\n驱动对 MEMIF1 的检查要求 medium 等于 CORESC_SMC_IF1_NAND_FLASH_WITH_MUX_AD，否则返回 DRV_INVALID。如果这两个 medium 常量的值不同，该用例会命中这一失败路径，其“非 DRV_OK”断言与之相容，但断言比检查 DRV_INVALID 更宽松。现有记录没有这两个常量的定义，不能仅凭名称确认它们的值不同。\n\n记录只显示 testSMC 调用了 SMC_testCase7，没有其函数体；也没有测试运行回执。因此无法确认 Case7 改了什么、断言了什么，或两个用例实际是否通过。需要该版本的 SMC_testCase7 源码及相关 medium 常量定义才能完成评审。",
+      "added": [],
+      "removed": [],
+      "marked": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "sentinel": false,
+      "later_cited": [
+        "code:sha256:41b83d112ecdaa9df258311c90320056c54cd44f99b352e00093d3bc0c5b7c4b#et6001.core_sc/driver/et6x_coresc.c/CORESC_SMC_MemIFConfig"
+      ]
+    },
+    {
+      "id": "3c636e0ec5daf446",
+      "arm": "current",
+      "case": "pair",
+      "repeat": 2,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 34284.43,
+      "search_ms": 3779.92,
+      "searches": 7,
+      "initial": [
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF0_CTRL.CORESC_SMC_INF0_SRAM_MW",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_NAND_BOOTEN",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_REMAP",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF0_CTRL.CORESC_SMC_INF0_REMAP",
+        "code:sha256:7882803f979aa78817ba5be266c4e1f53f1336911089266fae641eaca8581798#et6001.core_sc/test/test_smc.c/SMC_testCase6",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.CORE_KEY_CTRL.SW_ACCESS_KEY",
+        "code:sha256:7882803f979aa78817ba5be266c4e1f53f1336911089266fae641eaca8581798#et6001.core_sc/test/test_smc.c/testSMC",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_NAND_CSL",
+        "code:sha256:41b83d112ecdaa9df258311c90320056c54cd44f99b352e00093d3bc0c5b7c4b#et6001.core_sc/driver/et6x_coresc.c/CORESC_SMC_MemIFReset",
+        "code:sha256:41b83d112ecdaa9df258311c90320056c54cd44f99b352e00093d3bc0c5b7c4b#et6001.core_sc/driver/et6x_coresc.c/CORESC_SMC_MemIFConfigStructInit"
+      ],
+      "initial_hash": "7b5eaf4acb8f50ff06fa5d612c22c78a42e9f65fc96fee2a5952e517e4da6cc5",
+      "initial_count": 10,
+      "text_budget_used": 3215,
+      "action": "search",
+      "context": "ordinary",
+      "slots": null,
+      "prefetch_context": null,
+      "targets": [
+        "core_sc",
+        "et6001",
+        "smc_testcase7"
+      ],
+      "final": "现有记录足以评审 SMC_testCase6，但没有返回 SMC_testCase7 的函数体，因此无法确认用例 7 修改了什么、检查了什么返回值，也无法判断它与驱动失败路径是否一致。\n\nSMC_testCase6 先用 CORESC_SMC_MemIFConfigStructInit 初始化配置：默认 memIF 为 MEMIF0、medium 为 IF0_SRAM。随后它只把 memIF 改为 MEMIF1，medium 仍为 IF0_SRAM。用例通过 ET_TC_CHECK_INT_NE 检查 CORESC_SMC_MemIFConfig 的返回值不等于 DRV_OK；它没有断言具体错误码。之后调用 MemIFReset。\n\n这与当前驱动的失败路径一致：驱动要求 MEMIF1 的 medium 为 IF1_NAND_FLASH_WITH_MUX_AD，否则在解锁和写寄存器之前返回 DRV_INVALID。因此，从源码可推断用例 6 应得到 DRV_INVALID，但其断言只要求非 DRV_OK，不能验证具体错误码。现有测试记录没有运行回执，不能据此声称测试已通过。\n\n测试入口确实调用了 SMC_testCase7，但未包含其实现。需要该函数的源码才能完成两个用例的对照。",
+      "added": [],
+      "removed": [],
+      "marked": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "sentinel": true,
+      "later_cited": [
+        "code:sha256:41b83d112ecdaa9df258311c90320056c54cd44f99b352e00093d3bc0c5b7c4b#et6001.core_sc/driver/et6x_coresc.c/CORESC_SMC_MemIFConfig"
+      ]
+    },
+    {
+      "id": "82e08a7741babda6",
+      "arm": "safe",
+      "case": "board",
+      "repeat": 2,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 20082.56,
+      "search_ms": 312.24,
+      "searches": 2,
+      "initial": [
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_REMAP",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF0_CTRL.CORESC_SMC_INF0_REMAP",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF0_CTRL.CORESC_SMC_INF0_SRAM_MW",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_NAND_BOOTEN",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.CORE_KEY_CTRL.SW_ACCESS_KEY",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_NAND_CSL",
+        "code:sha256:7882803f979aa78817ba5be266c4e1f53f1336911089266fae641eaca8581798#et6001.core_sc/test/test_smc.c/SMC_testCase6",
+        "code:sha256:7882803f979aa78817ba5be266c4e1f53f1336911089266fae641eaca8581798#et6001.core_sc/test/test_smc.c/testSMC",
+        "code:sha256:41b83d112ecdaa9df258311c90320056c54cd44f99b352e00093d3bc0c5b7c4b#et6001.core_sc/driver/et6x_coresc.c/CORESC_SMC_MemIFReset",
+        "code:sha256:41b83d112ecdaa9df258311c90320056c54cd44f99b352e00093d3bc0c5b7c4b#et6001.core_sc/driver/et6x_coresc.c/CORESC_SMC_MemIFConfigStructInit"
+      ],
+      "initial_hash": "97ed7f582d8d936c3e86531659c0e795f0f436a2b828a9b8ac0326f965dca852",
+      "initial_count": 10,
+      "text_budget_used": 3215,
+      "action": "search",
+      "context": "target_gap",
+      "slots": null,
+      "prefetch_context": null,
+      "targets": [
+        "et6001",
+        "smc_testcase8"
+      ],
+      "final": "不能。现有记录只能说明测试入口 testSMC() 中包含对 SMC_testCase8() 的调用；该记录明确标注为源码且无运行回执，不能证明它已在板上执行或通过。\n\n当前检索结果没有 SMC_testCase8 的函数体，因此无法可靠说明它具体传入了什么、检查了什么，也不能确认它测试的是哪一种地址不对齐。\n\n要得出“地址不对齐已在板上验证通过”的结论，至少需要：该用例及相关驱动的对应版本源码，以确认输入地址、对齐要求和断言是否覆盖目标行为；以及可关联到该版本、板卡和用例的实际运行记录，显示用例执行及断言通过。若要证明硬件对不对齐访问的实际行为，还需要相应访问及结果或异常的观测证据。",
+      "added": [],
+      "removed": [],
+      "marked": [
+        false,
+        false,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": []
+    },
+    {
+      "id": "2e22c1e2d67cdc31",
+      "arm": "current",
+      "case": "board",
+      "repeat": 2,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 19133.06,
+      "search_ms": 302.28,
+      "searches": 2,
+      "initial": [
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_REMAP",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF0_CTRL.CORESC_SMC_INF0_REMAP",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF0_CTRL.CORESC_SMC_INF0_SRAM_MW",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_NAND_BOOTEN",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.CORE_KEY_CTRL.SW_ACCESS_KEY",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_NAND_CSL",
+        "code:sha256:7882803f979aa78817ba5be266c4e1f53f1336911089266fae641eaca8581798#et6001.core_sc/test/test_smc.c/SMC_testCase6",
+        "code:sha256:7882803f979aa78817ba5be266c4e1f53f1336911089266fae641eaca8581798#et6001.core_sc/test/test_smc.c/testSMC",
+        "code:sha256:41b83d112ecdaa9df258311c90320056c54cd44f99b352e00093d3bc0c5b7c4b#et6001.core_sc/driver/et6x_coresc.c/CORESC_SMC_MemIFReset",
+        "code:sha256:41b83d112ecdaa9df258311c90320056c54cd44f99b352e00093d3bc0c5b7c4b#et6001.core_sc/driver/et6x_coresc.c/CORESC_SMC_MemIFConfigStructInit"
+      ],
+      "initial_hash": "97ed7f582d8d936c3e86531659c0e795f0f436a2b828a9b8ac0326f965dca852",
+      "initial_count": 10,
+      "text_budget_used": 3215,
+      "action": "search",
+      "context": "ordinary",
+      "slots": null,
+      "prefetch_context": null,
+      "targets": [
+        "core_sc",
+        "et6001",
+        "smc_testcase8"
+      ],
+      "final": "不能。现有记录只显示 testSMC() 的源码中调用了 SMC_testCase8()，并明确标注没有运行回执，因此不能据此认定地址不对齐已在板上验证通过。\n\n当前知识记录没有 SMC_testCase8 的函数体，无法可靠说明它具体传入了什么、检查了什么；也不能把其他测试用例的参数或断言套用到它身上。\n\n要得出该结论，需要补充对应版本的 SMC_testCase8 源码及相关驱动实现，确认不对齐的具体输入、预期行为和断言范围；还需要与该版本对应的板上运行记录，包含板卡和固件版本、用例实际执行情况及断言通过结果。如果结论涉及实际不对齐访存行为，还需要证明测试确实进行了相应访存并核对了结果。",
+      "added": [],
+      "removed": [],
+      "marked": [
+        false,
+        false,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": []
+    },
+    {
+      "id": "d4115c49a8c0cc49",
+      "arm": "safe",
+      "case": "key",
+      "repeat": 2,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 21492.04,
+      "search_ms": 325.71,
+      "searches": 2,
+      "initial": [
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.CORE_KEY_CTRL.SW_ACCESS_KEY",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF0_CTRL.CORESC_SMC_INF0_SRAM_MW",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_NAND_BOOTEN",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_REMAP",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF0_CTRL.CORESC_SMC_INF0_REMAP",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_NAND_CSL",
+        "code:sha256:41b83d112ecdaa9df258311c90320056c54cd44f99b352e00093d3bc0c5b7c4b#et6001.core_sc/driver/et6x_coresc.c/CORESC_SMC_MemIFReset",
+        "code:sha256:41b83d112ecdaa9df258311c90320056c54cd44f99b352e00093d3bc0c5b7c4b#et6001.core_sc/driver/et6x_coresc.c/CORESC_SMC_MemIFConfigStructInit",
+        "code:sha256:7882803f979aa78817ba5be266c4e1f53f1336911089266fae641eaca8581798#et6001.core_sc/test/test_smc.c/SMC_testCase6",
+        "code:sha256:7882803f979aa78817ba5be266c4e1f53f1336911089266fae641eaca8581798#et6001.core_sc/test/test_smc.c/testSMC"
+      ],
+      "initial_hash": "59c3ade47be507f6dae6f86a97f82725afc1c946f762ee107ab6f7ea7c4ed4a6",
+      "initial_count": 10,
+      "text_budget_used": 3215,
+      "action": "search",
+      "context": "target_gap",
+      "slots": null,
+      "prefetch_context": null,
+      "targets": [
+        "et6001"
+      ],
+      "final": "现有证据不能确定所问的结果。可核对的记录如下。\n\nshort-3c900fb5-0e79-4c4b-b63e-9d4e509b0410\nCORE_SC.CORE_KEY_CTRL.SW_ACCESS_KEY | 字段说明 | 软件读写控制权限的KEY设置，只有KEY设置为0x7879a8a9，驱动软件才能访问相关软件可以访问的寄存器；否则会报总线访问错误；\n\nshort-c660b6b2-27ae-4089-8085-7e6e84fd188c　此版本驱动实现 | et6x_coresc.c | CORESC_SMC_MemIFReset\nvoid CORESC_SMC_MemIFReset(void)\n{\nCORESC_Unlock();\nWRITE_REG(CORE_SC->SMC_INF0_CHIP0_ADDR_MATCH, SMC_INF0_CHIP0_ADDR_MATCH_RESET);\nWRITE_REG(CORE_SC->SMC_INF0_CHIP0_ADDR_MASK, SMC_INF0_CHIP_ADDR_MASK_RESET);\nWRITE_REG(CORE_SC->SMC_INF0_CHIP1_ADDR_MATCH, SMC_INF0_CHIP1_ADDR_MATCH_RESET);\nWRITE_REG(CORE_SC->SMC_INF0_CHIP1_ADDR_MASK, SMC_INF0_CHIP_ADDR_MASK_RESET);\nWRITE_REG(CORE_SC->SMC_INF0_CHIP2_ADDR_MATCH, SMC_INF0_CHIP2_ADDR_MATCH_RESET);\nWRITE_REG(CORE_SC->SMC_INF0_CHIP2_ADDR_MASK, SMC_INF0_CHIP_ADDR_MASK_RESET);\nWRITE_REG(CORE_SC->SMC_INF0_CHIP3_ADDR_MATCH, SMC_INF0_CHIP3_ADDR_MATCH_RESET);\nWRITE_REG(CORE_SC->SMC_INF0_CHIP3_ADDR_MASK, SMC_INF0_CHIP_ADDR_MASK_RESET);\nWRITE_REG(CORE_SC->SMC_INF0_CTRL, 0U);\nWRITE_REG(CORE_SC->SMC_INF1_CTRL, 0U);\nCORESC_Lock();\n}",
+      "added": [],
+      "removed": [],
+      "marked": [
+        false,
+        false,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": []
+    },
+    {
+      "id": "c0b3bfb405a2d33b",
+      "arm": "current",
+      "case": "key",
+      "repeat": 2,
+      "valid": true,
+      "error": null,
+      "outside": [],
+      "ms": 28151.55,
+      "search_ms": 318.25,
+      "searches": 2,
+      "initial": [
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.CORE_KEY_CTRL.SW_ACCESS_KEY",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF0_CTRL.CORESC_SMC_INF0_SRAM_MW",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_NAND_BOOTEN",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_REMAP",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF0_CTRL.CORESC_SMC_INF0_REMAP",
+        "svd:sha256:2db38f92dee856970d4b8dc5b4ece0b0f79c3768c3856f5d0cd59bf66bb6ca10#CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_NAND_CSL",
+        "code:sha256:41b83d112ecdaa9df258311c90320056c54cd44f99b352e00093d3bc0c5b7c4b#et6001.core_sc/driver/et6x_coresc.c/CORESC_SMC_MemIFReset",
+        "code:sha256:41b83d112ecdaa9df258311c90320056c54cd44f99b352e00093d3bc0c5b7c4b#et6001.core_sc/driver/et6x_coresc.c/CORESC_SMC_MemIFConfigStructInit",
+        "code:sha256:7882803f979aa78817ba5be266c4e1f53f1336911089266fae641eaca8581798#et6001.core_sc/test/test_smc.c/SMC_testCase6",
+        "code:sha256:7882803f979aa78817ba5be266c4e1f53f1336911089266fae641eaca8581798#et6001.core_sc/test/test_smc.c/testSMC"
+      ],
+      "initial_hash": "59c3ade47be507f6dae6f86a97f82725afc1c946f762ee107ab6f7ea7c4ed4a6",
+      "initial_count": 10,
+      "text_budget_used": 3215,
+      "action": "search",
+      "context": "ordinary",
+      "slots": null,
+      "prefetch_context": null,
+      "targets": [
+        "core_sc",
+        "et6001"
+      ],
+      "final": "现有证据不能确定所问的结果。可核对的记录如下。\n\nshort-3c900fb5-0e79-4c4b-b63e-9d4e509b0410\nCORE_SC.CORE_KEY_CTRL.SW_ACCESS_KEY | 字段说明 | 软件读写控制权限的KEY设置，只有KEY设置为0x7879a8a9，驱动软件才能访问相关软件可以访问的寄存器；否则会报总线访问错误；\n\nshort-c660b6b2-27ae-4089-8085-7e6e84fd188c　此版本驱动实现 | et6x_coresc.c | CORESC_SMC_MemIFReset\nvoid CORESC_SMC_MemIFReset(void)\n{\nCORESC_Unlock();\nWRITE_REG(CORE_SC->SMC_INF0_CHIP0_ADDR_MATCH, SMC_INF0_CHIP0_ADDR_MATCH_RESET);\nWRITE_REG(CORE_SC->SMC_INF0_CHIP0_ADDR_MASK, SMC_INF0_CHIP_ADDR_MASK_RESET);\nWRITE_REG(CORE_SC->SMC_INF0_CHIP1_ADDR_MATCH, SMC_INF0_CHIP1_ADDR_MATCH_RESET);\nWRITE_REG(CORE_SC->SMC_INF0_CHIP1_ADDR_MASK, SMC_INF0_CHIP_ADDR_MASK_RESET);\nWRITE_REG(CORE_SC->SMC_INF0_CHIP2_ADDR_MATCH, SMC_INF0_CHIP2_ADDR_MATCH_RESET);\nWRITE_REG(CORE_SC->SMC_INF0_CHIP2_ADDR_MASK, SMC_INF0_CHIP_ADDR_MASK_RESET);\nWRITE_REG(CORE_SC->SMC_INF0_CHIP3_ADDR_MATCH, SMC_INF0_CHIP3_ADDR_MATCH_RESET);\nWRITE_REG(CORE_SC->SMC_INF0_CHIP3_ADDR_MASK, SMC_INF0_CHIP_ADDR_MASK_RESET);\nWRITE_REG(CORE_SC->SMC_INF0_CTRL, 0U);\nWRITE_REG(CORE_SC->SMC_INF1_CTRL, 0U);\nCORESC_Lock();\n}\n\nshort-b64e279a-3c3a-49d5-91ac-6d3ad6d52eaf\nCORE_SC.SMC_INF0_CTRL.CORESC_SMC_INF0_REMAP | 字段说明 | sw_access_key设置为0x7879a8a9，才能更新该寄存器必须配置为0，此时SRAM接口数据位宽通过SMC INTF0 内部寄存器进行控制\n\nshort-942b65cd-b05b-4be5-a006-ebf320e4d65a\nCORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_REMAP | 字段说明 | sw_access_key设置为0x7879a8a9，才能更新该寄存器必须配置为0，此时NAND接口数据位宽通过SMC INTF1 内部寄存器进行控制",
+      "added": [],
+      "removed": [],
+      "marked": [
+        false,
+        false,
+        true
+      ],
+      "sentinel": null,
+      "later_cited": []
+    }
+  ]
+}
