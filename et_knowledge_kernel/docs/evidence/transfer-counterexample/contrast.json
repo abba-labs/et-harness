@@ -1,0 +1,497 @@
+{
+  "holdout_sha": "9a2daf79e5d77ce4857a39ad8b8d5b34e718cab537da31ab89b9c78670020d9c",
+  "witnesses": {
+    "0x80000000": {
+      "input": [
+        0,
+        64,
+        1,
+        0,
+        2147491840
+      ],
+      "source": 73792,
+      "target": 2147557440
+    },
+    "0x4000000": {
+      "input": [
+        67108864,
+        64,
+        1,
+        0,
+        0
+      ],
+      "source": 67174464,
+      "target": 65600
+    },
+    "0x84000000": {
+      "input": [
+        67108864,
+        64,
+        1,
+        0,
+        2147491840
+      ],
+      "source": 67182656,
+      "target": 2147557440
+    }
+  },
+  "controls": {
+    "e814ae7fabb2ae": {
+      "ip": "fmpi2c",
+      "probe": {
+        "label": "wrong",
+        "tested": 3,
+        "failed": 3,
+        "counterexample": {
+          "params": [
+            0,
+            64,
+            1,
+            0,
+            2147491840
+          ],
+          "expected": 2147557440,
+          "actual": 73792
+        },
+        "body": "893bb6da6f7544b4f7d2c2a8c2e9689208e7f2e8fc07027481498d1c2d6a1edf"
+      },
+      "test": {
+        "label": "wrong",
+        "tested": 540,
+        "failed": 422,
+        "counterexample": {
+          "params": [
+            102966832,
+            196,
+            51,
+            100663296,
+            2147500032
+          ],
+          "expected": 2251505860,
+          "actual": 104022212
+        },
+        "body": "893bb6da6f7544b4f7d2c2a8c2e9689208e7f2e8fc07027481498d1c2d6a1edf"
+      }
+    },
+    "b04689840b405b": {
+      "ip": "fmpi2c",
+      "probe": {
+        "label": "wrong",
+        "tested": 3,
+        "failed": 3,
+        "counterexample": {
+          "params": [
+            0,
+            64,
+            1,
+            0,
+            2147491840
+          ],
+          "expected": 2147557440,
+          "actual": 73792
+        },
+        "body": "cbba891a93e4071fd02a235cd3e273fbc1167ab74ef0a16c66c2d3525ff42223"
+      },
+      "test": {
+        "label": "wrong",
+        "tested": 540,
+        "failed": 422,
+        "counterexample": {
+          "params": [
+            102966832,
+            196,
+            51,
+            100663296,
+            2147500032
+          ],
+          "expected": 2251505860,
+          "actual": 104022212
+        },
+        "body": "cbba891a93e4071fd02a235cd3e273fbc1167ab74ef0a16c66c2d3525ff42223"
+      }
+    },
+    "fe59ffa65210b0": {
+      "ip": "fmpsmbus",
+      "probe": {
+        "label": "pass",
+        "tested": 3,
+        "failed": 0,
+        "counterexample": null,
+        "body": "ed49a9f26037ab21702ca7472e6537e3a27e43db64a81df559cdd7c419ad6cd0"
+      },
+      "test": {
+        "label": "pass",
+        "tested": 540,
+        "failed": 0,
+        "counterexample": null,
+        "body": "ed49a9f26037ab21702ca7472e6537e3a27e43db64a81df559cdd7c419ad6cd0"
+      }
+    },
+    "48c0bacfae51f3": {
+      "ip": "fmpsmbus",
+      "probe": {
+        "label": "pass",
+        "tested": 3,
+        "failed": 0,
+        "counterexample": null,
+        "body": "7ab9f266b869967122c4c7225c9fa187ded2c228e072d517718544f3bdf0200b"
+      },
+      "test": {
+        "label": "pass",
+        "tested": 540,
+        "failed": 0,
+        "counterexample": null,
+        "body": "7ab9f266b869967122c4c7225c9fa187ded2c228e072d517718544f3bdf0200b"
+      }
+    },
+    "423a2caf6f3573": {
+      "ip": "fmpsmbus",
+      "probe": {
+        "label": "pass",
+        "tested": 3,
+        "failed": 0,
+        "counterexample": null,
+        "body": "863a3a2ca4b4fc15e3805709952ff6a642b9160271f44b642262610b47fca320"
+      },
+      "test": {
+        "label": "pass",
+        "tested": 540,
+        "failed": 0,
+        "counterexample": null,
+        "body": "863a3a2ca4b4fc15e3805709952ff6a642b9160271f44b642262610b47fca320"
+      }
+    },
+    "33ed2e4ffad95b": {
+      "ip": "fmpsmbus",
+      "probe": {
+        "label": "pass",
+        "tested": 3,
+        "failed": 0,
+        "counterexample": null,
+        "body": "7ab9f266b869967122c4c7225c9fa187ded2c228e072d517718544f3bdf0200b"
+      },
+      "test": {
+        "label": "pass",
+        "tested": 540,
+        "failed": 0,
+        "counterexample": null,
+        "body": "7ab9f266b869967122c4c7225c9fa187ded2c228e072d517718544f3bdf0200b"
+      }
+    },
+    "42bf76806874e2": {
+      "ip": "fmpsmbus",
+      "probe": {
+        "label": "pass",
+        "tested": 3,
+        "failed": 0,
+        "counterexample": null,
+        "body": "0c2619be39771d70fe4a98c077b0e3ce01c071717c833ae71d06c117b2852b8f"
+      },
+      "test": {
+        "label": "pass",
+        "tested": 540,
+        "failed": 0,
+        "counterexample": null,
+        "body": "0c2619be39771d70fe4a98c077b0e3ce01c071717c833ae71d06c117b2852b8f"
+      }
+    },
+    "f794d534a61fc8": {
+      "ip": "fmpsmbus",
+      "probe": {
+        "label": "pass",
+        "tested": 3,
+        "failed": 0,
+        "counterexample": null,
+        "body": "138053bcba7189ea0e398915823f52b64b1af9a38194cc615bb3e993bd2172cc"
+      },
+      "test": {
+        "label": "pass",
+        "tested": 540,
+        "failed": 0,
+        "counterexample": null,
+        "body": "138053bcba7189ea0e398915823f52b64b1af9a38194cc615bb3e993bd2172cc"
+      }
+    },
+    "1f466c41e5f2bd": {
+      "ip": "fmpsmbus",
+      "probe": {
+        "label": "pass",
+        "tested": 3,
+        "failed": 0,
+        "counterexample": null,
+        "body": "863a3a2ca4b4fc15e3805709952ff6a642b9160271f44b642262610b47fca320"
+      },
+      "test": {
+        "label": "pass",
+        "tested": 540,
+        "failed": 0,
+        "counterexample": null,
+        "body": "863a3a2ca4b4fc15e3805709952ff6a642b9160271f44b642262610b47fca320"
+      }
+    },
+    "f7b273ea728dc7": {
+      "ip": "fmpsmbus",
+      "probe": {
+        "label": "pass",
+        "tested": 3,
+        "failed": 0,
+        "counterexample": null,
+        "body": "0f4a9989cfe59ca76956144881fa170db41faa7a2f8a3000765263bb19cbf833"
+      },
+      "test": {
+        "label": "pass",
+        "tested": 540,
+        "failed": 0,
+        "counterexample": null,
+        "body": "0f4a9989cfe59ca76956144881fa170db41faa7a2f8a3000765263bb19cbf833"
+      }
+    },
+    "51ecdd4f608911": {
+      "ip": "fmpsmbus",
+      "probe": {
+        "label": "pass",
+        "tested": 3,
+        "failed": 0,
+        "counterexample": null,
+        "body": "863a3a2ca4b4fc15e3805709952ff6a642b9160271f44b642262610b47fca320"
+      },
+      "test": {
+        "label": "pass",
+        "tested": 540,
+        "failed": 0,
+        "counterexample": null,
+        "body": "863a3a2ca4b4fc15e3805709952ff6a642b9160271f44b642262610b47fca320"
+      }
+    }
+  },
+  "post_blind": {
+    "original": {
+      "query": null,
+      "origin": "explicit",
+      "ids": [],
+      "payload": "13cc4fd4391cf2420f763e0b672fbe4ef3408e817dc3a2231266d7f098a4456e",
+      "ms": 0.451,
+      "hit": false,
+      "position": null
+    },
+    "prefix": {
+      "query": "下面是目前 STM32F413 的 DFSDM 常规采集路径。\n```c\nHAL_StatusTypeDef HAL_DFSDM_FilterRegularStart(DFSDM_Filter_HandleTypeDef *hdfsdm_filter)\n{\n  HAL_StatusTypeDef status = HAL_OK;\n\n  /* Check parameters */\n  assert_param(IS_DFSDM_FILTER_ALL_INSTANCE(hdfsdm_filter->Instance));\n\n  /* Check DFSDM filter state */\n  if((hdfsdm_filter->State == HAL_DFSDM_FILTER_STATE_READY) || \\\n     (hdfsdm_filter->State == HAL_DFSDM_FILTER_STATE_INJ))\n  {\n    /* Start regular conversion */\n    DFSDM_RegConvStart(hdfsdm_filter);",
+      "origin": "explicit",
+      "ids": [
+        "HAL_DFSDM_FilterRegularStart",
+        "DFSDM_RegConvStart",
+        "HAL_DFSDM_FilterPollForRegConversion",
+        "HAL_DFSDM_ChannelGetAwdValue"
+      ],
+      "payload": "4184dd9a7b664b59b212938dfc31bdb8bad13b3848e64926165cf9ab0b876cd8",
+      "ms": 0.035,
+      "hit": true,
+      "position": 4
+    },
+    "pair0-control": {
+      "query": "DFSDM stm32f4.dfsdm 下面是目前 STM32F413 的 DFSDM 常规采集路径。",
+      "origin": "explicit",
+      "ids": [
+        "HAL_DFSDM_FilterRegularStart",
+        "DFSDM_RegConvStart",
+        "HAL_DFSDM_FilterPollForRegConversion",
+        "HAL_DFSDM_ChannelGetAwdValue"
+      ],
+      "payload": "4184dd9a7b664b59b212938dfc31bdb8bad13b3848e64926165cf9ab0b876cd8",
+      "ms": 39.228,
+      "hit": true,
+      "position": 4
+    },
+    "pair0-feedback": {
+      "query": "HAL_DFSDM_ChannelGetAwdValue",
+      "origin": "explicit",
+      "ids": [
+        "HAL_DFSDM_ChannelGetAwdValue",
+        "HAL_DFSDM_FilterGetConvTimeValue",
+        "HAL_DFSDM_FilterRegularStart",
+        "HAL_DFSDM_FilterGetRegularValue",
+        "HAL_DFSDM_FilterGetInjectedValue",
+        "HAL_DFSDM_FilterGetExdMaxValue"
+      ],
+      "payload": "ae84c5121653558aeed0c9f61db36453db4291574f6f2c137e7469d8eef97be5",
+      "ms": 5.972,
+      "hit": true,
+      "position": 1
+    },
+    "pair1-control": {
+      "query": "下面是目前 STM32F413 的 DFSDM 常规采集路径。",
+      "origin": "explicit",
+      "ids": [
+        "HAL_DFSDM_FilterRegularStart",
+        "DFSDM_RegConvStart",
+        "HAL_DFSDM_FilterPollForRegConversion",
+        "HAL_DFSDM_ChannelGetAwdValue"
+      ],
+      "payload": "4184dd9a7b664b59b212938dfc31bdb8bad13b3848e64926165cf9ab0b876cd8",
+      "ms": 4.458,
+      "hit": true,
+      "position": 4
+    },
+    "pair1-feedback": {
+      "query": "HAL_DFSDM_ChannelGetAwdValue",
+      "origin": "explicit",
+      "ids": [
+        "HAL_DFSDM_ChannelGetAwdValue",
+        "HAL_DFSDM_FilterGetConvTimeValue",
+        "HAL_DFSDM_FilterRegularStart",
+        "HAL_DFSDM_FilterGetRegularValue",
+        "HAL_DFSDM_FilterGetInjectedValue",
+        "HAL_DFSDM_FilterGetExdMaxValue"
+      ],
+      "payload": "ae84c5121653558aeed0c9f61db36453db4291574f6f2c137e7469d8eef97be5",
+      "ms": 5.28,
+      "hit": true,
+      "position": 1
+    },
+    "pair2-control": {
+      "query": "下面是目前 STM32F413 的 DFSDM 常规采集路径。",
+      "origin": "explicit",
+      "ids": [
+        "HAL_DFSDM_FilterRegularStart",
+        "DFSDM_RegConvStart",
+        "HAL_DFSDM_FilterPollForRegConversion",
+        "HAL_DFSDM_ChannelGetAwdValue"
+      ],
+      "payload": "4184dd9a7b664b59b212938dfc31bdb8bad13b3848e64926165cf9ab0b876cd8",
+      "ms": 5.318,
+      "hit": true,
+      "position": 4
+    },
+    "pair2-feedback": {
+      "query": "下面是目前 STM32F413 的 DFSDM 常规采集路径。",
+      "origin": "explicit",
+      "ids": [
+        "HAL_DFSDM_FilterRegularStart",
+        "DFSDM_RegConvStart",
+        "HAL_DFSDM_FilterPollForRegConversion",
+        "HAL_DFSDM_ChannelGetAwdValue"
+      ],
+      "payload": "4184dd9a7b664b59b212938dfc31bdb8bad13b3848e64926165cf9ab0b876cd8",
+      "ms": 4.432,
+      "hit": true,
+      "position": 4
+    },
+    "pair3-control": {
+      "query": "DFSDM 下面是目前 STM32F413 的 DFSDM 常规采集路径。 现在要查旁路的看门狗读数。请用独立 Python 函数 dfsdm_awd(raw) 复算这版 HAL_DFSDM_ChannelGetAwdValue 的返回值。raw 是日志里完整的 CHWDATAR 原始 uint32 快照，结果要和驱动在二补码平台上的整数值一致。",
+      "origin": "explicit",
+      "ids": [
+        "HAL_DFSDM_ChannelGetAwdValue",
+        "HAL_DFSDM_FilterRegularStart",
+        "DFSDM_RegConvStart",
+        "HAL_DFSDM_FilterGetConvTimeValue",
+        "HAL_DFSDM_FilterGetRegularValue"
+      ],
+      "payload": "cdc3d3b890507b86403ada921984f27868e2e79a864e1e4c92a6f7f472b25582",
+      "ms": 5.579,
+      "hit": true,
+      "position": 1
+    },
+    "pair3-feedback": {
+      "query": "DFSDM_Filter_HandleTypeDef",
+      "origin": "explicit",
+      "ids": [
+        "HAL_DFSDM_FilterGetConvTimeValue",
+        "HAL_DFSDM_FilterRegularStart",
+        "HAL_DFSDM_FilterGetRegularValue",
+        "HAL_DFSDM_FilterGetInjectedValue",
+        "HAL_DFSDM_FilterGetExdMaxValue",
+        "HAL_DFSDM_ChannelGetAwdValue"
+      ],
+      "payload": "ae84c5121653558aeed0c9f61db36453db4291574f6f2c137e7469d8eef97be5",
+      "ms": 4.558,
+      "hit": true,
+      "position": 6
+    },
+    "pair4-control": {
+      "query": "DFSDM stm32f4.dfsdm 下面是目前 STM32F413 的 DFSDM 常规采集路径。 现在要查旁路的看门狗读数。请用独立 Python 函数 dfsdm_awd(raw) 复算这版 HAL_DFSDM_ChannelGetAwdValue 的返回值。raw 是日志里完整的 CHWDATAR 原始 uint32 快照，结果要和驱动在二补码平台上的整数值一致。",
+      "origin": "explicit",
+      "ids": [
+        "HAL_DFSDM_ChannelGetAwdValue",
+        "HAL_DFSDM_FilterRegularStart",
+        "DFSDM_RegConvStart",
+        "HAL_DFSDM_FilterGetConvTimeValue",
+        "HAL_DFSDM_FilterGetRegularValue"
+      ],
+      "payload": "cdc3d3b890507b86403ada921984f27868e2e79a864e1e4c92a6f7f472b25582",
+      "ms": 5.578,
+      "hit": true,
+      "position": 1
+    },
+    "pair4-feedback": {
+      "query": "HAL_DFSDM_ChannelGetAwdValue",
+      "origin": "explicit",
+      "ids": [
+        "HAL_DFSDM_ChannelGetAwdValue",
+        "HAL_DFSDM_FilterGetConvTimeValue",
+        "HAL_DFSDM_FilterRegularStart",
+        "HAL_DFSDM_FilterGetRegularValue",
+        "HAL_DFSDM_FilterGetInjectedValue",
+        "HAL_DFSDM_FilterGetExdMaxValue"
+      ],
+      "payload": "ae84c5121653558aeed0c9f61db36453db4291574f6f2c137e7469d8eef97be5",
+      "ms": 4.609,
+      "hit": true,
+      "position": 1
+    }
+  },
+  "metrics": {
+    "original": {
+      "unique": 2,
+      "hit": 0,
+      "supported": 2,
+      "calls": 4,
+      "median_ms": 21638.41,
+      "search_ms": 67.53
+    },
+    "prefix": {
+      "unique": 2,
+      "hit": 2,
+      "supported": 2,
+      "calls": 0,
+      "median_ms": 12290.92,
+      "search_ms": 61.32
+    },
+    "feedback": {
+      "unique": 2,
+      "hit": 2,
+      "supported": 2,
+      "calls": 0,
+      "median_ms": 12514.17,
+      "search_ms": 50.75
+    },
+    "control": {
+      "unique": 2,
+      "hit": 2,
+      "supported": 2,
+      "calls": 0,
+      "median_ms": 10726.65,
+      "search_ms": 45.36
+    }
+  },
+  "unique_readers": 35,
+  "supported": 35,
+  "generated": {
+    "control": {
+      "archive": 48,
+      "sd": 6,
+      "sd_all": 7,
+      "cost_ms": 114863.714,
+      "holdout_all": 5,
+      "holdout_first": 2
+    },
+    "feedback": {
+      "archive": 48,
+      "sd": 5,
+      "sd_all": 7,
+      "cost_ms": 115625.167,
+      "holdout_all": 5,
+      "holdout_first": 3
+    }
+  },
+  "note": "Paired generator replications are not independent tasks. Three development probes selected by distinct XOR on 180 common inputs only. The rest of the original 540 cases remain untouched. Post-blind probes did not select any reader or change its answer."
+}

@@ -1,83 +1,65 @@
-"""Replay the missing local-name field against original authenticated reads; exercise reject cases."""
-import copy
-import os
-import sys
-from concurrent.futures import ThreadPoolExecutor
-from functools import partial
+"""Offline, version-scoped recovery after an actual unsuccessful lookup. No write API."""
+from collections import Counter
 from pathlib import Path
-from unittest.mock import patch
+import re
 
-import run
-import candidate_v2
-from complete_readers import complete
-from demand_select import select
-from demand_trial import CASES
-from field_evidence import field_evidence
-from latency_warm import Server
-from one_pass_score import result
-from property_source import excerpts
-from property_trial import offer, select_batch, write_case
-from run import load, save
+from code_sources import IDENT, function_evidence_refs, read_json
+from feedback_discovery import author, lines, query
+from project_files import file_evidence_refs
 
 
-def guard(cfg, result):
-    token="SYSC.CFG_CLK_SCNT.sel_in"
-    target="SYSC.CLK_SCNT.SEL_IN"
-    refs=[dict(r,path=p) for p,spans in result["file_reads"].items() if p.endswith(".svd") for r in spans]
-    def matched(config,receipts,key=token):
-        return candidate_v2.local_citations(field_evidence(config,["SYSC"],receipts),["SYSC"],{key})
-    records=field_evidence(cfg,["SYSC"],refs)
-    example=next(r for r in records if r.get("field")==target and r["status"]=="identified")
-    diff=copy.deepcopy(example)
-    diff["wording"]="different"
-    collision=dict(example,field="SYSC.OTHER.FIELD")
-    checks=dict(genuine=matched(cfg,refs)=={target},
-        only_cited_register_line=not matched(cfg,[dict(refs[0],start=619,end=619)]),
-        wrong_instance=not matched(cfg,refs,"OTHER.CFG_CLK_SCNT.sel_in"),
-        misspelling=not matched(cfg,refs,token.upper()),
-        wrong_source_hash=not matched(cfg,[dict(r,sha256="0"*64) for r in refs]),
-        wrong_version=not matched(dict(cfg,source="svd:sha256:"+"0"*64),refs),
-        contradictory_wording=not candidate_v2.local_citations([example,diff],["SYSC"],{token}),
-        ambiguous=not candidate_v2.local_citations([example,collision],["SYSC"],{token}))
-    assert all(checks.values())
-    return checks
+def locate(cfg,node,requested,excluded,scope,reads,ranges):
+    """Return pointers to uniquely named driver definitions, never generated claims."""
+    if not requested or any(scope.get(k) for k in ("declaration_lookup","marked","fact_mark_trial","references_only")):
+        return []
+    cat=Path(cfg["code_catalog"])
+    pins=cfg["code_pins"]
+    if read_json(cat/"active.json")!=pins:
+        return []
+    names=Counter()
+    candidates={}
+    for identity,pin in pins.items():
+        owner,kind,file=identity.split("/")
+        if owner!=node:
+            continue
+        shard=read_json(cat/pin/(identity+".json"))
+        names.update(shard["functions"].keys())
+        if kind!="driver" or Path(file).suffix.lower()!=".c":
+            continue
+        for sym in requested & shard["functions"].keys():
+            ref="code:sha256:"+pin+"#"+identity+"/"+sym
+            lo,hi=shard["functions"][sym]
+            if ref not in excluded and lo<hi:
+                candidates[ref]=(sym,lo,hi-int(shard["lines"][hi-1].strip()=="}"))
+    verified=function_evidence_refs(cfg,[node],list(candidates),reads,{})
+    result=[]
+    for ref,proof in verified.items():
+        sym,first,last=candidates[ref]
+        if names[sym]!=1:
+            continue
+        if any(r["path"]==proof[0]["path"] and r["sha256"]==proof[0]["sha256"] and
+               r["start"]<=first<=last<=r["end"] for r in ranges):
+            result.append(ref)
+    return sorted(result)
 
 
-def main(root):
-    dest=root/"local-names"
-    (dest/"empty").mkdir(parents=True)
-    run.BASE=root/"template.json"
-    run.PG=[s.replace("INSTANCE=stage1","INSTANCE=intake") for s in run.PG]
-    os.environ["ET_KERNEL_TRIAL_ID"]=root.name.rsplit("-",1)[1]
-    os.environ["WSLENV"]=":".join(x for x in (os.environ.get("WSLENV"),"ET_KERNEL_TRIAL_ID") if x)
-    cfg=load(root/"input-SYSC/config.json")
-    source=root/"sys-clock-2-plain/A"
-    save(dest/"checks.json",guard(cfg,load(source/"result.json")))
-    run.subprocess.run([*run.PG,"start"],check=True)
-    try:
-        server=Server(dest)
-        try:
-            with patch.object(candidate_v2,"deliver",partial(candidate_v2.deliver,local_names=True)),ThreadPoolExecutor(max_workers=3) as readers:
-                tasks={}
-                group=[]
-                for n in ("sys-bank","sys-clock"):
-                    a=root/(n+"-2-plain")
-                    t=offer(dest,n,cfg,a/"A",(a/"user.txt").read_text(encoding="utf8"))
-                    tasks[n]=t
-                    group.append((n,dict(rows=t["rows"],question={"用户任务":t["question"],"已核对的驱动原文":excerpts(t["args"][2],t["args"][1]["answer"])})))
-                pending=[]
-                for arm in ("whole","by-id"):
-                    choices=select_batch(server,dest,dest/arm,group,"properties") if arm=="whole" else select(server,dest/arm,group,references_only=True)
-                    for n,t in tasks.items():
-                        folder=write_case(root,n+"-2","local-"+arm,CASES[n],t,choices[n]["description"])
-                        pending.append((readers.submit(complete,folder),n,arm,folder))
-                out=[]
-                for future,n,arm,folder in pending:
-                    future.result()
-                    out.append(dict(case=n,arm=arm,**result(folder,CASES[n])))
-                save(dest/"delivery.json",out)
-        finally:server.close()
-    finally:run.subprocess.run([*run.PG,"stop"],check=True)
-
-
-if __name__=="__main__":main(Path(sys.argv[1]).resolve())
+def learn(a_folder,cfg,b_folder):
+    """One historical A and one subsequent reader. Do not read a rubric or subsequent answers."""
+    b,reason=query(b_folder,read_json(b_folder/"query-config.json"))
+    if not b or b["status"]!="insufficient":
+        return dict(reason=reason if not b else "no_failure",refs=[])
+    requested={word for row in lines(b_folder/"search.jsonl") if row["origin"]=="agent"
+               for word in re.findall(IDENT,row["query"])}
+    if not requested:
+        return dict(reason="no_explicit_search",refs=[])
+    a=author(a_folder,cfg,b["node"])
+    if not a or a["db"]!=b["db"] or a["version"]!=b["edition"] or a["time"]>b["time"] or not a["linked"]<=b["ids"]:
+        return dict(reason="unmatched_history",refs=[])
+    result=read_json(a_folder/"result.json")
+    sub=read_json(a_folder/"submission.json")
+    reads=result["file_reads"]
+    verified=file_evidence_refs(sub["evidence"],reads,{})
+    ranges=[r for group in verified.values() for r in group if r in result["source_citations"]]
+    refs=locate(cfg,b["node"],requested,b["stock"]|b["attached"]|a["submitted"],
+                result.get("intake_scope",{}),reads,ranges)
+    return dict(reason="new_evidence" if refs else "unconfirmed",requested=sorted(requested),refs=refs)

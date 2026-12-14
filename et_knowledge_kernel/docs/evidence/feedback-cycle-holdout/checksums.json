@@ -1,0 +1,13 @@
+{
+  "scripts/auto_intake_trial/audit_pvd.py": "65b2359702f5507c97d160accea99cb744e1d8becbba78cd4605d6faa7113a57",
+  "scripts/auto_intake_trial/holdout_cycle.py": "17f24c80db053c0d18c61e382242f30a9f5e4f182b31d38344dfa60b7a27b55f",
+  "scripts/auto_intake_trial/pick_cycle.py": "a3f9b743185729e97fc5ebf89d2d575b081d4a5d7726e066776ec6a901fcec8d",
+  "scripts/auto_intake_trial/probe_pvd.py": "32359653bd2dcb455630ec5d34ba728ce602ecbae215b417916e8b86195fe936",
+  ".local/holdout-pvd/manifest.json": "6d1521d88a04b8dd51d14b8d4dc3812d1c98b33ad21f76605d4f99898d3fbcbb",
+  "docs/evidence/feedback-cycle-holdout/assignment.json": "3e8ff7bad84505f8cd2c18ac2714d75609e33f3f4d2f9db2a7998ff03a58cac0",
+  "docs/evidence/feedback-cycle-holdout/catalog.json": "704996114bd3284f0770f80f03e6103842dee4867c1ad23b34843e3a065076b2",
+  "docs/evidence/feedback-cycle-holdout/choice.json": "35bed0b8d48e86e8f850e3c7e551a2e02ae1c998082615d4ff9dfeafb6d8a517",
+  "docs/evidence/feedback-cycle-holdout/frozen.json": "9318f4750906874bc527b50b71292a0b31b860dd51949969f473ba36505db96d",
+  "docs/evidence/feedback-cycle-holdout/plan.json": "49c25404b11fa1652f9b3824b9e29a08c72d8b048dbadfd4a91297c666bdac49",
+  "docs/evidence/feedback-cycle-holdout/results.json": "744f17e75c4042b60fb08f80ae5101c1dc1fc25e98e428a70fc05b54bf17415f"
+}

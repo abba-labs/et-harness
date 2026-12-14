@@ -1,0 +1,46 @@
+[
+  {
+    "pcd": [
+      "STM32F407 的 HAL_PCD_WKUP_IRQHandler 如何区分两类控制器并操作 PR，对另一条同时请求中断的线有什么影响，改用 |= 又会怎样？",
+      "在 STM32F407 中，HAL_PCD_WKUP_IRQHandler 根据什么区分两类控制器、分别操作 PR 的哪一位；若另一条线同时请求中断会受什么影响，把操作改成 |= 会怎样？"
+    ],
+    "rcc": [
+      "STM32F407 的 HAL_RCC_NMI_IRQHandler 检测到异常后，能否对同一状态位写 1 消除中断，实际操作哪一位，写 0 会怎样？",
+      "在 STM32F407 上，HAL_RCC_NMI_IRQHandler 检测到异常后，是通过对检测用的状态比特置 1 来消除中断吗；实际操作哪个比特，给该比特写 0 会发生什么？"
+    ],
+    "mmc": [
+      "HAL_MMC_GetCardState 中 MMC_SendStatus 报错且不改变输出参数时，函数会返回错误码吗，ErrorCode 和最终状态值分别是什么？",
+      "如果 HAL_MMC_GetCardState 调用的 MMC_SendStatus 报错并保持输出参数原样，HAL_MMC_GetCardState 会不会返回错误码，ErrorCode 如何变化，最后返回什么状态值？"
+    ],
+    "pcd_sw": [
+      "HAL_PCD_WKUP_IRQHandler 在 CID 的 bit8 分别为 0 和 1 时调用哪个宏，一次处理会同时调用两个宏吗？",
+      "在 HAL_PCD_WKUP_IRQHandler 中，CID 的 bit8 为 0 时调用哪个宏、为 1 时调用哪个宏；同一次中断处理可能把两个宏都调用吗？"
+    ],
+    "rcc_sw": [
+      "HAL_RCC_NMI_IRQHandler 的检测条件为假时会调用 CSSCallback 吗，为真时两个调用的顺序是什么，之后会复查吗？",
+      "在 HAL_RCC_NMI_IRQHandler 中，如果检测条件不成立，是否执行 CSSCallback；条件成立时两个调用先后如何，处理过程中会再次检查该条件吗？"
+    ]
+  },
+  {
+    "pcd": [
+      "STM32F407 的 HAL_PCD_WKUP_IRQHandler 是根据什么条件走不同分支的？各分支怎么操作寄存器，同时有其他唤醒事件时会不会影响到它们，如果改成先读出再或回去有什么风险？",
+      "在 STM32F407 的 HAL_PCD_WKUP_IRQHandler 里，两个分支分别怎么判断、怎么读写寄存器？处理时碰上其他唤醒事件会不会被波及，换成读出来做或运算再写回会有什么危险？"
+    ],
+    "rcc": [
+      "STM32F407 的 HAL_RCC_NMI_IRQHandler 检测异常时看哪个位，清异常要写哪个位？是不是在原位写 1，写 0 有没有用？",
+      "在 STM32F407 的 HAL_RCC_NMI_IRQHandler 里，判断异常和清除异常分别用哪一位？清除时是直接给原位写 1 吗，如果写 0 能起作用吗？"
+    ],
+    "mmc": [
+      "STM32F407 的 HAL_MMC_GetCardState 调用 MMC_SendStatus 失败，并且输出值保持原样时，之前记录的 ErrorCode 会变成什么？最后返回的是错误码还是其他数值？",
+      "在 STM32F407 的 HAL_MMC_GetCardState 中，如果 MMC_SendStatus 调用失败且没有改动输出值，原先的 ErrorCode 会怎样，函数最终返回错误码还是别的值？"
+    ],
+    "pcd_sw": [
+      "STM32F407 的 HAL_PCD_WKUP_IRQHandler 里，CID bit8 取 0 和取 1 时分别选择哪个宏？一次处理有没有可能两个宏都执行？",
+      "在 STM32F407 的 HAL_PCD_WKUP_IRQHandler 中，CID bit8 的两个取值各对应哪个宏，单次处理能同时走到两个宏吗？"
+    ],
+    "rcc_sw": [
+      "STM32F407 的 HAL_RCC_NMI_IRQHandler 里，条件不成立时还会调用 CSSCallback 吗？条件成立时两个调用谁先谁后，中间还会再判断一次吗？",
+      "在 STM32F407 的 HAL_RCC_NMI_IRQHandler 中，如果条件没满足，CSSCallback 还执行不执行？满足条件后那两个调用按什么顺序进行，是否还要经过一次判断？"
+    ]
+  }
+]

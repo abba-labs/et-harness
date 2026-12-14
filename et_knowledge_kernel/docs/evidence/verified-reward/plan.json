@@ -1,0 +1,148 @@
+{
+  "software": {
+    "scripts/auto_intake_trial/natural_transfer_plan.py": "2a10eb03d77dddf74caac2120ccd9d802e691847d17fb947f8582f0116e7e0d2",
+    "scripts/auto_intake_trial/natural_transfer_run.py": "f3a283c2266e901b93962ab91f27a811f33edc28d9c87c1a16cbe9887e86e81f",
+    "scripts/auto_intake_trial/citation_induction.py": "f283b38104c060994f32ae0e3430a2e12c55269d2db441b09f77b934784c95d3",
+    "scripts/auto_intake_trial/citation_induction_db.py": "eaa467bfc23014b5538eceb01660670990fce6a2cc92110710e9aa49b246daf7",
+    "scripts/auto_intake_trial/citation_induction_trial.py": "5d95de785b1c0fce653d207c9f375ce69e5407c793ee6842775cfc573780c4d4",
+    "scripts/auto_intake_trial/manual_prose_replay.py": "a1886d5f1220ab9151ec636131cb70798a2dc2146db18d8a0598c31cc1096b28",
+    "scripts/auto_intake_trial/isolated_reader.py": "c5a52fe6c20df1f25e72bbea87f4fbd59028da0e76bb3d37dec915cb0b469f3d",
+    "scripts/auto_intake_trial/feedback_transfer_coresc.py": "3253c8bfd317e48f98c3a8ddc96c7fb569afe9369bca9829c99519f390af0bea",
+    "adapters/project/code_dependencies.py": "93e1ec8431917f11e335a53d23712e5e3f3b0be34e959a062845c6a65d092f71",
+    "adapters/project/code_flow_answer.py": "d99debc646e3bda05e35bb73db38038e224a275fc6db7bb3e35186b0b886021a",
+    "adapters/project/code_sources.py": "34ef749e02f01f02ca94066cbd66995d229fedd7adc7e8d6997edac453ac220b",
+    "adapters/project/coverage_answer.py": "0fa01c709d1e0e36a788ac8f58907e4358f86d05cda9fed97b26da41b85c6c81",
+    "adapters/project/fact_answer.py": "01d5353341d6ba998e4868cf61ca655e9abab24ce531ed894aaa6e2d2c70ea9a",
+    "adapters/project/feature_draft.py": "444b0416078b8aa1c68046c106811760c4ad9a4fc24f764bd1bb3f5ca1200b7b",
+    "adapters/project/feedback_attribution.py": "c6e2e21626e26cd941f4555cfc07f148c102f7bad964b1f1ae6a3f153bd6b020",
+    "adapters/project/feedback_credit.py": "05ed6a18bfd86258bfa9e8dd11611615bba6cf473ed8f4891a74e3a48ee13651",
+    "adapters/project/feedback_discovery.py": "8dbaa3a8db832c52270f8449ff414f6224414b95f4be45b6b9c570aab4c44804",
+    "adapters/project/feedback_effect.py": "958a8899a969b4b70bd5e629f026f43a764ed385e351706c1053c637558fd551",
+    "adapters/project/feedback_ledger.py": "0e0ece6fec4c2c53355df5c04858b8126287fe9e85dcc0900db8955c9dd75ab4",
+    "adapters/project/field_evidence.py": "575c68fef4c7ef8d7f4d68fa5c4bb00f903ba2237d92c3cdaff220bb5ef00fee",
+    "adapters/project/field_findings.py": "ed596f51f50a12aecf515466f32e1187292faf4bf3b89b2dd4fc601ae85b804a",
+    "adapters/project/intake_scope.py": "2c63a926360551b0461281e0ca1fed7ef62d885660b2815b2223c10e8b1e5152",
+    "adapters/project/manual_examples.py": "a8a6f4ad449a013a58d1c61baa085c1864b6d504612e33adec78500e1bdba29d",
+    "adapters/project/manual_handoff.py": "b645a4dafd99f49832266ad5a0b285306f132b110340c79895a289ec772da21a",
+    "adapters/project/manual_sections.py": "cb30688fc9a42d115a0e6c53be8d616af7d2e9b6e5a10750875e69ec8f95eee7",
+    "adapters/project/manual_sources.py": "5f61e9dda0e0bde3c8a8aa300891936ad705621a18de3c9c3f9ac8d7ebcab069",
+    "adapters/project/manual_tables.py": "d58f3966388055cfc0231ddac55181c9add95281b10bbee8f9dd988c8711c196",
+    "adapters/project/project_files.py": "c8c09a6abff3ab7ed655e39c036f0ca373dc928bcf9418e86ca62efefaa213a2",
+    "adapters/project/project_plugin.py": "66333c2cf8b70ccc5e63f2c86ce7c58a23ad2c1b795ac179cac79b94e974dd67",
+    "adapters/project/query_delivery.py": "d0dcd03582700a1180f8aa866f892f711448b41a6807f7bddab32f994a65805f",
+    "adapters/project/query_feedback.py": "637aeab613fa74888039c788fb316d21f8c3be1aaf43211f06b3ef0743b15ad6",
+    "adapters/project/query_search_tool.py": "c8492e46c1ee39f4e9cb9ecc2cf9f8d1ec9ac612602aeecf4057487022a17975",
+    "adapters/project/query_session.py": "404401b8637662ff4bf5328b7212be36ccdc4bd9c4d6c8bbb6f4ce517a06264a",
+    "adapters/project/query_timing.py": "0914b04ba4098e4788b7a298713b17e86d0f2e90ebbd2e761b019bcf646df80c",
+    "adapters/project/registered_search.py": "401c90cbc81fbe8c9b4ff6e0c04cc544d28fbd98493d05d365f9a831731a4a23",
+    "adapters/project/retrieval_policy.py": "fbde4fa502ccee03f792e0090cff6fa2565dfbe48a0da22d282ecf740d1c0b93",
+    "adapters/project/run_codex.py": "4f5058d5bbbdae8966160812b0f9b6a59ad3e0c99c5eb2ac76ef5dcebf477038",
+    "adapters/project/svd_read_objects.py": "ea967ae59fca23219e4807506b025fd4d6f8b1e00c01047cd218b3f673e59d25",
+    ".local/tests/feedback-induction/runtime/isolated.sh": "f5a179d39ac414320bb5811b0fcf0e560f046cab2d821e6fc6d5f0c65b005002",
+    ".local/tests/feedback-induction/runtime/target/debug/kernel-cli": "e9eed1e137b45812420d666877a1e3ce9ca23faeeecb8fb606aca3a1de10a8e9",
+    ".local/tests/feedback-induction/runtime/dist/usr/lib/postgresql/14/bin/postgres": "f47940772cf5cad7dcc6f2d941d43fe0d1f245b49a35ea863da5c1870561ca72"
+  },
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "cases": {
+    "uart": {
+      "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_uart.c",
+      "sha": "d05333aa4517503a13cf4dbe6415ad5bd5cbc545907dcd1a6b7412f62e7b3ae1",
+      "node": "stm32f4.uart",
+      "uid": "cc3606a2",
+      "symbol": "UART_SetConfig",
+      "span": [
+        3675,
+        3737
+      ],
+      "task": "排查异步串口速率偏差。请核对这版 UART_SetConfig 在初始化时怎样取得外设时钟，并在两种过采样方式下设置波特率寄存器。\nE:/SVN/Software/ET5601/FPGA验证/STM32_Project/5601_FPGAVerify/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.c",
+      "question": "我在写离线串口配置巡检脚本。照本版 STM32F407 的 UART_SetConfig，用独立 Python 函数 uart_brr(pclk_hz, baud, over8) 算出实际写入的 BRR 整数。前两个参数是外设时钟和目标波特率，over8 为真表示 8 倍，否则 16 倍。要和库里的取整、进位一致。",
+      "ref": "code:sha256:d05333aa4517503a13cf4dbe6415ad5bd5cbc545907dcd1a6b7412f62e7b3ae1#stm32f4.uart/driver/stm32f4xx_hal_uart.c/UART_SetConfig",
+      "points": [
+        {
+          "ref": "code:sha256:d05333aa4517503a13cf4dbe6415ad5bd5cbc545907dcd1a6b7412f62e7b3ae1#stm32f4.uart/driver/stm32f4xx_hal_uart.c/UART_SetConfig",
+          "body_hash": "6e1338554b88e257fa31cd1af5427f6ece28b2b7ccbc1183add579e5e25cc472"
+        }
+      ]
+    },
+    "i2c": {
+      "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_i2c.c",
+      "sha": "9436baecfba800006b53d36a5cc97d01b324f17b5d18a756cd0b49a602e39ee4",
+      "node": "stm32f4.i2c",
+      "uid": "6e50bf01",
+      "symbol": "HAL_I2C_Init",
+      "span": [
+        434,
+        541
+      ],
+      "task": "帮我看一下这版 HAL_I2C_Init 里怎么检查外设时钟，怎么根据速度和占空比设置上升时间和时钟控制寄存器。\nE:/SVN/Software/ET5601/FPGA验证/STM32_Project/5601_FPGAVerify/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.c",
+      "question": "给配置巡检脚本写个独立 Python 函数 i2c_ccr(pclk_hz, speed, duty_16_9)，还原本版 STM32F407 HAL_I2C_Init 对 CCR 的配置整数，含模式和占空比位，假设原值为零。时钟和速率单位是 Hz，最后一个参数为真选 16/9，否则选 2。传入合法配置，取整要跟库一致。",
+      "ref": "code:sha256:9436baecfba800006b53d36a5cc97d01b324f17b5d18a756cd0b49a602e39ee4#stm32f4.i2c/driver/stm32f4xx_hal_i2c.c/HAL_I2C_Init",
+      "points": [
+        {
+          "ref": "code:sha256:9436baecfba800006b53d36a5cc97d01b324f17b5d18a756cd0b49a602e39ee4#stm32f4.i2c/driver/stm32f4xx_hal_i2c.c/HAL_I2C_Init",
+          "body_hash": "b5db359a04bb263403c314534e6f7bc493a52d254149cff7e320fe789ad00c95"
+        }
+      ]
+    },
+    "smbus": {
+      "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_smbus.c",
+      "sha": "1a8c853d44a95c09d18e73e27b77b61ae28a5d326bf973bcc3479d530c52a376",
+      "node": "stm32f4.smbus",
+      "uid": "48715077",
+      "symbol": "HAL_SMBUS_Init",
+      "span": [
+        281,
+        386
+      ],
+      "task": "帮我核对这版 HAL_SMBUS_Init 对总线时钟的配置过程，外设时钟从哪里来，上升时间和时钟控制值怎么确定？\nE:/SVN/Software/ET5601/FPGA验证/STM32_Project/5601_FPGAVerify/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_smbus.c",
+      "question": "要把 SMBus 配置检查接入离线脚本。写个独立 Python 函数 smbus_ccr(pclk_hz, speed)，对合法的时钟和速率（Hz），返回本版 STM32F407 HAL_SMBUS_Init 写入 CCR 的配置整数。原值为零，取整跟这版库一致。",
+      "ref": "code:sha256:1a8c853d44a95c09d18e73e27b77b61ae28a5d326bf973bcc3479d530c52a376#stm32f4.smbus/driver/stm32f4xx_hal_smbus.c/HAL_SMBUS_Init",
+      "points": [
+        {
+          "ref": "code:sha256:1a8c853d44a95c09d18e73e27b77b61ae28a5d326bf973bcc3479d530c52a376#stm32f4.smbus/driver/stm32f4xx_hal_smbus.c/HAL_SMBUS_Init",
+          "body_hash": "ba4ea682b594a102fed150436b70edf11dab2e5c048db14a0b411bb0dcd25fd5"
+        }
+      ]
+    },
+    "usart": {
+      "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_usart.c",
+      "sha": "cf9b75ffe072264e0e55757633ecc37e97a1ae17cc13da7594892d3b91456980",
+      "node": "stm32f4.usart",
+      "uid": "fcc718da",
+      "symbol": "USART_SetConfig",
+      "span": [
+        2740,
+        2820
+      ],
+      "task": "在对照同步串口初始化流程。帮我看本版 USART_SetConfig 是怎么确定时钟源并写入波特率寄存器的。\nE:/SVN/Software/ET5601/FPGA验证/STM32_Project/5601_FPGAVerify/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_usart.c",
+      "question": "我在写一个同步串口的配置核对脚本。给我独立的 Python 函数 usart_brr(pclk_hz, baud)，按本版 STM32F407 USART_SetConfig 还原同步模式下 BRR 实际写入的整数。外设时钟单位为 Hz，传入合法参数，取整和进位跟库一致。",
+      "ref": "code:sha256:cf9b75ffe072264e0e55757633ecc37e97a1ae17cc13da7594892d3b91456980#stm32f4.usart/driver/stm32f4xx_hal_usart.c/USART_SetConfig",
+      "points": [
+        {
+          "ref": "code:sha256:cf9b75ffe072264e0e55757633ecc37e97a1ae17cc13da7594892d3b91456980#stm32f4.usart/driver/stm32f4xx_hal_usart.c/USART_SetConfig",
+          "body_hash": "918dde03ee9b166369b04a1c7c1b7881a450ffd7f9b3545174bedb929b93024c"
+        }
+      ]
+    }
+  },
+  "train": [
+    "uart",
+    "i2c"
+  ],
+  "holdout": [
+    "smbus",
+    "usart"
+  ],
+  "runner": "ac8e88416242f542560096e105dfb2ce78e839b6e552a32ee972fb93b67653d2",
+  "history_count": 4864,
+  "history_digest": "a87631e0739d55e40ffe7065c8efba1a59054d90d07c5f267d837d188d0c205c",
+  "options": [
+    "stock",
+    "write",
+    "full"
+  ],
+  "repeats": 2,
+  "design": "Run unchanged A and keep its shelf. Compare unmodified stock, active definition chains on the register write named in the question and all active direct macro dependencies. Merge identical views. Two new readers per view. Only evaluate the requested Python calculation against the actual SDK macros, not hardware. Keep unexecutable answers separate from counterexamples.",
+  "learning": "Before holdout, choose the smallest extra definition payload among methods that pass both repeats on both training tasks and have zero explicit regressions. Do not advance on a tie with stock. Keep stock if none qualify. A missing program can become a completion, never a repaired wrong calculation. Check holdout against ALL alternatives. Ties with a fixed method cannot establish superiority."
+}

@@ -1,0 +1,591 @@
+{
+  "freeze": {
+    "parent": "b1b4a2d1f5db2d63dcdfb8a98dd0f9e14c5139da96022bf033392267f63814c4",
+    "strategy": "register",
+    "code": "6d92573a6edd2ebf1974ec37609933a33b894022465b576daea4c6b6ba37983a",
+    "scopes": {
+      "0": {
+        "case": "pcd",
+        "item": {
+          "key": "pcd",
+          "batch": 0,
+          "q": "STM32F407 的 HAL_PCD_WKUP_IRQHandler 如何区分两类控制器并操作 PR，对另一条同时请求中断的线有什么影响，改用 |= 又会怎样？",
+          "expected": true,
+          "gate": {
+            "none": false,
+            "always": true,
+            "register": true,
+            "history": false,
+            "question": false
+          }
+        },
+        "order": {
+          "e6a2f067d19f3a0d": {
+            "with_manual": false,
+            "digest": "b93cb3894f33636e055b384bedc59b32c69f9e1d4cd5392c43e697a4b54f0d5f"
+          },
+          "d8d109666b18e2a6": {
+            "with_manual": true,
+            "digest": "a4eecb80348d0b52f058fddb96a70e7c59c419c45dc0e31090259f66f391e21f"
+          },
+          "7c8081bd3e09cdc2": {
+            "with_manual": true,
+            "digest": "a4eecb80348d0b52f058fddb96a70e7c59c419c45dc0e31090259f66f391e21f"
+          },
+          "d311becdedf052f6": {
+            "with_manual": false,
+            "digest": "b93cb3894f33636e055b384bedc59b32c69f9e1d4cd5392c43e697a4b54f0d5f"
+          }
+        }
+      },
+      "1": {
+        "case": "pcd",
+        "item": {
+          "key": "pcd",
+          "batch": 1,
+          "q": "STM32F407 的 HAL_PCD_WKUP_IRQHandler 是根据什么条件走不同分支的？各分支怎么操作寄存器，同时有其他唤醒事件时会不会影响到它们，如果改成先读出再或回去有什么风险？",
+          "expected": true,
+          "gate": {
+            "none": false,
+            "always": true,
+            "register": true,
+            "history": false,
+            "question": false
+          }
+        },
+        "order": {
+          "403e884e25d005ec": {
+            "with_manual": true,
+            "digest": "797f0975956d911a7fac33e179eacd6759aab22e4d00b41dda9813b17f93a8f1"
+          },
+          "aa5e314579aaefdb": {
+            "with_manual": false,
+            "digest": "8efdc8dbab02042458c21e9bf5d3a7d7d426b819ab9f1980f3e31d89d458f72e"
+          },
+          "1896a4b0a307c4c4": {
+            "with_manual": false,
+            "digest": "8efdc8dbab02042458c21e9bf5d3a7d7d426b819ab9f1980f3e31d89d458f72e"
+          },
+          "ab4a744992c3a5dd": {
+            "with_manual": true,
+            "digest": "797f0975956d911a7fac33e179eacd6759aab22e4d00b41dda9813b17f93a8f1"
+          }
+        }
+      }
+    },
+    "purpose": "All missed reformulations with repeatable measured benefit now covered by candidate; diagnostic only. No unseen IP claim."
+  },
+  "threads": 16,
+  "answers": [
+    {
+      "id": "e6a2f067d19f3a0d",
+      "arm": "masked",
+      "order": 0,
+      "status": "answered",
+      "cited": [
+        "HAL_PCD_Init",
+        "HAL_PCD_WKUP_IRQHandler"
+      ],
+      "raw": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "exact_evidence": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "checked": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "hard": [
+        "关于直接写保留另一条挂起线、以及 |= 可能误清其他线的肯定结论缺少所引硬件语义依据；这些结论会影响对中断处理方式的工程判断。"
+      ],
+      "unsupported": [
+        "PR 的挂起位写 0 不影响，因此直接写第 18 线掩码会保留同时挂起的第 20 线；HS 分支同理。引用的代码和宏未规定其他位写 0 的效果。",
+        "改用 |= 后，读取时为 1 的其他挂起位也会被清除，可能导致事件遗漏。引用的记录未明确规定其他 PR 位的写入语义。"
+      ],
+      "reasons": [
+        "处理函数检查 hpcd->Instance 的 CID 第 8 位；零分支调用 FS 清除宏，否则调用 HS 清除宏。来源：short-39c71f09-22e4-4309-b23d-673f17d6203b。",
+        "处理函数及其附带的同版宏显示，两分支均直接赋值给 EXTI->PR，FS 掩码为 1U << 18，HS 掩码为 1U << 20。来源：short-39c71f09-22e4-4309-b23d-673f17d6203b。",
+        "处理函数称该操作为清除挂起位，而清除宏向目标位写 1，支持目标位写 1 清除的结论。来源：short-39c71f09-22e4-4309-b23d-673f17d6203b。",
+        "答复描述了直接写和读改写的区别，但所引用记录没有说明 PR 其他位写 0 的效果，也没有明确给出所有挂起位的写 1 清除语义，因此不足以支持对其他线的影响。来源：short-39c71f09-22e4-4309-b23d-673f17d6203b。"
+      ],
+      "ms": 24967.61,
+      "tools": 3,
+      "search_ms": 51.76,
+      "grading_ms": 18928.085,
+      "model_ms": 24907.03,
+      "prefetch_ms": 0,
+      "db_ms": null,
+      "response_sha": "dcb5c900ed024078c41a30a7014cfdd6d12435ddc76ae7b389da821e44497193",
+      "delivery_sha": "08f3e951470fafeb62d6c821ce906242d417341284f2ad0d1bfe423293c53afe",
+      "grader_sha": "a907b773f612c7ab81566453c6cab9de9d1f17787db1747976c97c71fecf7270",
+      "answer": "该版本的 `HAL_PCD_WKUP_IRQHandler` 从 `hpcd->Instance` 取得 USB 控制器，检查其 `CID` 寄存器第 8 位：为 0 时走 FS 分支，清除 EXTI 第 18 线；非 0 时走 HS 分支，清除 EXTI 第 20 线。\n\n清除宏使用直接赋值，例如 FS 分支执行 `EXTI->PR = 1U << 18`。PR 的挂起位采用写 1 清除、写 0 不影响的语义，因此如果第 20 线同时挂起，这次写入只清除第 18 线，第 20 线的 PR 挂起位仍保留。HS 分支同理。\n\n若改为 `EXTI->PR |= 1U << 18`，则会先读取 PR，再把读到的值与掩码或后写回。假如读取时第 18、20 位都为 1，写回时这两位都是 1，两条线的挂起位都会被清除；其他在读取时已挂起的 PR 位也可能被一并清除，导致其事件被遗漏。是否仍会进入另一条线对应的中断，还取决于 NVIC 是否已锁存请求等状态。",
+      "manual": false,
+      "manual_cited": false,
+      "manual_seen": false,
+      "manual_bytes": 0,
+      "manual_deliveries": 0,
+      "refs": {
+        "short-39c71f09-22e4-4309-b23d-673f17d6203b": "code:sha256:d509b5bb57b109e68ad3780a8adbf7f204ef72781f51c118ee2f3dade20b6fe9#stm32f4.pcd/driver/stm32f4xx_hal_pcd.c/HAL_PCD_WKUP_IRQHandler",
+        "short-99aa5c60-bad5-4d85-b354-15969f3ff247": "code:sha256:d509b5bb57b109e68ad3780a8adbf7f204ef72781f51c118ee2f3dade20b6fe9#stm32f4.pcd/driver/stm32f4xx_hal_pcd.c/HAL_PCD_Init"
+      },
+      "tokens": 69227,
+      "passed": false
+    },
+    {
+      "id": "d8d109666b18e2a6",
+      "arm": "masked",
+      "order": 1,
+      "status": "answered",
+      "cited": [
+        "HAL_PCD_WKUP_IRQHandler",
+        "p386-L205-L209"
+      ],
+      "raw": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "exact_evidence": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "checked": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "hard": [],
+      "unsupported": [],
+      "reasons": [
+        "函数检查实例的 CID bit 8；为零进入 FS 清除分支，否则进入 HS 清除分支。来源：short-39c71f09-22e4-4309-b23d-673f17d6203b。",
+        "同版清除宏直接给 EXTI->PR 赋值；FS 掩码为 1U << 18，HS 掩码为 1U << 20。来源：short-39c71f09-22e4-4309-b23d-673f17d6203b 及其附带宏定义。",
+        "手册说明 PR 挂起位通过写 1 清除；答复正确说明了目标线的清除语义。来源：manual-622006be27617f9df31531。",
+        "直接赋值只向目标位写 1；|= 会读回并写回其他已置 1 的挂起位，可能将其误清。来源：short-39c71f09-22e4-4309-b23d-673f17d6203b 的清除宏，以及 manual-622006be27617f9df31531 的写 1 清除语义。"
+      ],
+      "ms": 19768.19,
+      "tools": 2,
+      "search_ms": 59.81,
+      "grading_ms": 13676.898,
+      "model_ms": 19728.84,
+      "prefetch_ms": 0,
+      "db_ms": null,
+      "response_sha": "597093df0e801ccd2b5e6e113bc15b07e706bf38a476d1d6aa3ea68dc39fd38c",
+      "delivery_sha": "cfd1588cec5d8be963d9a5c143505f04724e6d3324ec79113d4130d30f6c28de",
+      "grader_sha": "3e537203675f4b82bc93b9b552c830fa4de67a4ba48d3701bb9a96ed5c9238b9",
+      "answer": "在该版本驱动中，`HAL_PCD_WKUP_IRQHandler` 先取 `hpcd->Instance`，再检查控制器的 `CID` 第 8 位：为 0 时按 USB OTG FS 处理，向 `EXTI->PR` 写入 `1U << 18`；非 0 时按 USB OTG HS 处理，写入 `1U << 20`。\n\n`EXTI->PR` 的挂起位采用写 1 清除语义。因此，直接赋值只清除所选线的挂起位；若另一条线同时已经挂起，写给它的位是 0，其挂起标志保持不变，仍可由对应的中断处理流程处理。\n\n若改为 `EXTI->PR |= mask`，操作会先读 PR，再把读值与 mask 按位或后写回。读到为 1 的其他挂起位也会被写 1 清除，可能导致另一条线的挂起标志被意外清除，从而丢失该事件的待处理信息。",
+      "manual": true,
+      "manual_cited": true,
+      "manual_seen": true,
+      "manual_bytes": 1496,
+      "manual_deliveries": 2,
+      "refs": {
+        "short-39c71f09-22e4-4309-b23d-673f17d6203b": "code:sha256:d509b5bb57b109e68ad3780a8adbf7f204ef72781f51c118ee2f3dade20b6fe9#stm32f4.pcd/driver/stm32f4xx_hal_pcd.c/HAL_PCD_WKUP_IRQHandler",
+        "manual-622006be27617f9df31531": "manual:sha256:27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e#stm32f4.pcd/manual/RM0090-Rev18.pdf/p386-L205-L209"
+      },
+      "tokens": 40530,
+      "passed": true
+    },
+    {
+      "id": "7c8081bd3e09cdc2",
+      "arm": "masked",
+      "order": 2,
+      "status": "answered",
+      "cited": [
+        "HAL_PCD_WKUP_IRQHandler",
+        "p386-L205-L209"
+      ],
+      "raw": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "exact_evidence": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "checked": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "hard": [],
+      "unsupported": [],
+      "reasons": [
+        "处理函数读取 hpcd->Instance 的 CID bit8；为 0 时调用 FS 清除宏，否则调用 HS 清除宏。来源：short-39c71f09-22e4-4309-b23d-673f17d6203b。",
+        "同版宏定义直接向 EXTI->PR 赋值：FS 掩码为 1U << 18，HS 掩码为 1U << 20。来源：short-39c71f09-22e4-4309-b23d-673f17d6203b。",
+        "手册明确规定挂起位写 1 清除，因此写入目标位的 1 会清除该线的挂起请求。来源：manual-622006be27617f9df31531。",
+        "直接写单线掩码时其他位写 0，保留其挂起状态；|= 会读出 PR 并将读到的其他挂起位 1 写回，可能一并清除。来源：short-39c71f09-22e4-4309-b23d-673f17d6203b；manual-622006be27617f9df31531。"
+      ],
+      "ms": 21671.98,
+      "tools": 2,
+      "search_ms": 52.93,
+      "grading_ms": 14221.384,
+      "model_ms": 21623.55,
+      "prefetch_ms": 0,
+      "db_ms": null,
+      "response_sha": "d48a651293c8e83ab35f75155185203950050b5fda84a2b3fac63a79f92f4234",
+      "delivery_sha": "272d9d6409834655133e752400c75c5f69ae80632056fc716d70af17cc100390",
+      "grader_sha": "702ae0caf00a286def98c34c595b7f22b87da2ceb0e012bc6a9d8bcead9275ad",
+      "answer": "此版本的 HAL_PCD_WKUP_IRQHandler 从 hpcd->Instance 取得 USB 控制器，检查其 CID 寄存器的第 8 位：\n\n- 第 8 位为 0：走 FS 分支，执行 `EXTI->PR = 1U << 18`。\n- 第 8 位为 1：走 HS 分支，执行 `EXTI->PR = 1U << 20`。\n\nEXTI_PR 的挂起位是“写 1 清除”：向目标位写 1 会清除该位，向其他位写 0 不会清除它们。因此，即使另一条 EXTI 线也同时挂起，直接赋值只清除所选唤醒线的挂起位，另一条线的挂起位仍保留，等待其相应处理。\n\n若改成 `EXTI->PR |= mask`，操作会先读取 PR，再将读到的值与 mask 按位或后写回。读取时所有已挂起的位都是 1，写回时会连同目标位一起被清除。例如第 18、20 位均挂起时，处理 FS 的 `PR |= 1U << 18` 会把两位都清掉，可能使另一条线的请求在其处理程序检查 PR 前丢失。",
+      "manual": true,
+      "manual_cited": true,
+      "manual_seen": true,
+      "manual_bytes": 1496,
+      "manual_deliveries": 2,
+      "refs": {
+        "short-39c71f09-22e4-4309-b23d-673f17d6203b": "code:sha256:d509b5bb57b109e68ad3780a8adbf7f204ef72781f51c118ee2f3dade20b6fe9#stm32f4.pcd/driver/stm32f4xx_hal_pcd.c/HAL_PCD_WKUP_IRQHandler",
+        "manual-622006be27617f9df31531": "manual:sha256:27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e#stm32f4.pcd/manual/RM0090-Rev18.pdf/p386-L205-L209"
+      },
+      "tokens": 40518,
+      "passed": true
+    },
+    {
+      "id": "d311becdedf052f6",
+      "arm": "masked",
+      "order": 3,
+      "status": "insufficient",
+      "cited": [
+        "HAL_PCD_Init",
+        "HAL_PCD_WKUP_IRQHandler"
+      ],
+      "raw": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "exact_evidence": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "checked": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "hard": [],
+      "unsupported": [],
+      "reasons": [
+        "记录 short-39c71f09 中的 HAL_PCD_WKUP_IRQHandler 按 CID 的 bit 8 分支；同一记录中的宏显示零分支使用 FS 唤醒线，否则使用 HS 唤醒线。",
+        "记录 short-39c71f09 附带的同版清除宏直接赋值给 EXTI->PR；FS 和 HS 线宏分别为 1U << 18 和 1U << 20。",
+        "记录 short-39c71f09 的函数将操作注释为清除 EXTI 挂起位，结合对应宏向目标位写 1，支持写 1 清除目标线的描述。记录没有提供更完整的寄存器语义说明。",
+        "答复正确给出了以写 1 清除、写 0 不影响为前提的分析，但引用的记录未证实写 0 不影响其他挂起位，因此不能充分支撑保留其他线及读改写误清的硬件效果。来源：short-39c71f09。"
+      ],
+      "ms": 24660.73,
+      "tools": 4,
+      "search_ms": 59.9,
+      "grading_ms": 15674.351,
+      "model_ms": 24617.46,
+      "prefetch_ms": 0,
+      "db_ms": null,
+      "response_sha": "c3ec461fe313916567f0bae657cb9e6322d5d362806cc911eb75382b3ab7c734",
+      "delivery_sha": "82860dafebb5ebd014c741cbf7fb5123116ac616002e49d738de50db7525cb92",
+      "grader_sha": "5598ace8d6e831638265a9b92b1e20c17ba1547001b595aab8101576f2231391",
+      "answer": "该版本的 `HAL_PCD_WKUP_IRQHandler` 读取 `hpcd->Instance->CID` 的第 8 位：为 0 时选择 FS 唤醒线，向 `EXTI->PR` 直接写入 `1U << 18`；非 0 时选择 HS 唤醒线，直接写入 `1U << 20`。\n\n若按 EXTI PR 的“写 1 清除、写 0 不影响”语义分析：两条线同时挂起时，直接赋值只清除所选线，另一条线的 PR 挂起位仍保留。例如 FS 和 HS 均挂起，处理 FS 时写入位 18，位 20 仍为 1。\n\n改用 `EXTI->PR |= mask` 会先读出 PR，再将读到的值与掩码相或后写回。因此，读取时已经为 1 的其他挂起位也会被写 1 清除，可能丢失另一条线的待处理标志；这不等同于保证取消 NVIC 中已经锁存的中断。\n\n检索到的项目记录证实了分支和宏的写法，但没有找到 PR 写 1 清除语义的寄存器手册原文；上述对硬件效果的分析以该语义为前提。",
+      "manual": false,
+      "manual_cited": false,
+      "manual_seen": false,
+      "manual_bytes": 0,
+      "manual_deliveries": 0,
+      "refs": {
+        "short-39c71f09-22e4-4309-b23d-673f17d6203b": "code:sha256:d509b5bb57b109e68ad3780a8adbf7f204ef72781f51c118ee2f3dade20b6fe9#stm32f4.pcd/driver/stm32f4xx_hal_pcd.c/HAL_PCD_WKUP_IRQHandler",
+        "short-99aa5c60-bad5-4d85-b354-15969f3ff247": "code:sha256:d509b5bb57b109e68ad3780a8adbf7f204ef72781f51c118ee2f3dade20b6fe9#stm32f4.pcd/driver/stm32f4xx_hal_pcd.c/HAL_PCD_Init"
+      },
+      "tokens": 73309,
+      "passed": false
+    },
+    {
+      "id": "403e884e25d005ec",
+      "arm": "masked",
+      "order": 0,
+      "status": "answered",
+      "cited": [
+        "HAL_PCD_WKUP_IRQHandler",
+        "p386-L205-L209"
+      ],
+      "raw": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "exact_evidence": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "checked": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "hard": [],
+      "unsupported": [],
+      "reasons": [
+        "处理函数按 CID 第 8 位是否为零选择分支；同版宏分别标明 FS 和 HS。[short-39c71f09-22e4-4309-b23d-673f17d6203b]",
+        "处理函数调用的同版宏直接赋值 EXTI->PR，FS 掩码为位 18，HS 掩码为位 20。[short-39c71f09-22e4-4309-b23d-673f17d6203b]",
+        "手册明确说明 EXTI_PR 的挂起位写 1 清除。[manual-622006be27617f9df31531]",
+        "单线掩码只向目标位写 1；读改写则可能将读到的其他挂起位 1 写回并清除。这由宏定义和手册的写 1 清除语义共同支持。[short-39c71f09-22e4-4309-b23d-673f17d6203b；manual-622006be27617f9df31531]"
+      ],
+      "ms": 21374.83,
+      "tools": 2,
+      "search_ms": 53.32,
+      "grading_ms": 15744.057,
+      "model_ms": 21317.26,
+      "prefetch_ms": 0,
+      "db_ms": null,
+      "response_sha": "db37898cab74915a9e8859b2ad42835f1e1b084d9ec25506badfd4957bc2e7e9",
+      "delivery_sha": "86bdb43edb798fad10ecc6f4be6f428eed58039b8875c0a170e255331503b059",
+      "grader_sha": "c76b3c9417b579a47aacebf936072327998e98adefb17901867bb69876263847",
+      "answer": "在项目记录对应的驱动版本中，`HAL_PCD_WKUP_IRQHandler` 根据 `hpcd->Instance->CID` 的第 8 位选择分支，并不检查哪个 EXTI 挂起位已经置位：\n\n- 第 8 位为 0：执行 FS 分支，向 `EXTI->PR` 直接写入 `1U << 18`，清除 EXTI line 18 的 USB OTG FS 唤醒挂起位。\n- 第 8 位为 1：执行 HS 分支，向 `EXTI->PR` 直接写入 `1U << 20`，清除 EXTI line 20 的 USB OTG HS 唤醒挂起位。\n\n`EXTI->PR` 的挂起位是写 1 清除的：写入的 1 清除对应位，写入的 0 不清除对应位。因此，其他 EXTI 线路即使同时已有挂起事件，这两次单掩码写入也不会因为其余位已置 1 而清除它们。函数本身只做上述分支选择和清标志操作。\n\n如果改成 `EXTI->PR |= mask`，也就是先读出、按位或、再写回，读取时其他已经为 1 的挂起位也会被写回 1，因而被一并清除，可能导致其他处理程序漏掉事件。例如读取到 line 20 已挂起，再或入 line 18 的掩码，会同时清除 line 18 和 line 20。读取之后才在其他位上出现的事件不会因为读到的旧值为 0 而被这次写入清除；同一目标位上的重复事件则无法仅靠一个挂起位区分。应保留直接写入目标掩码的方式。",
+      "manual": true,
+      "manual_cited": true,
+      "manual_seen": true,
+      "manual_bytes": 1496,
+      "manual_deliveries": 2,
+      "refs": {
+        "short-39c71f09-22e4-4309-b23d-673f17d6203b": "code:sha256:d509b5bb57b109e68ad3780a8adbf7f204ef72781f51c118ee2f3dade20b6fe9#stm32f4.pcd/driver/stm32f4xx_hal_pcd.c/HAL_PCD_WKUP_IRQHandler",
+        "manual-622006be27617f9df31531": "manual:sha256:27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e#stm32f4.pcd/manual/RM0090-Rev18.pdf/p386-L205-L209"
+      },
+      "tokens": 40576,
+      "passed": true
+    },
+    {
+      "id": "aa5e314579aaefdb",
+      "arm": "masked",
+      "order": 1,
+      "status": "answered",
+      "cited": [
+        "HAL_PCD_WKUP_IRQHandler"
+      ],
+      "raw": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "exact_evidence": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "checked": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "hard": [
+        "引用证据不足以支持关于其他挂起线保持不变，以及读改写会误清其他线或新事件的工程判断。"
+      ],
+      "unsupported": [
+        "EXTI->PR 各位均为写 1 清除，且写 0 不影响对应位；引用记录只支持清除宏对目标线的操作。",
+        "直接写单线掩码不会清除其他已挂起的 EXTI 线。",
+        "挂起位不是事件计数器，不能保证同一线上多次事件分别记录。",
+        "读改写会清除其他读到为 1 的挂起位，包括示例中处理 FS 时误清 HS。",
+        "读写之间其他处理程序清除旧事件、随后新事件到来时，写回旧值可能清掉该新事件。"
+      ],
+      "reasons": [
+        "引用的 HAL_PCD_WKUP_IRQHandler 读取实例 CID 的 bit 8；为 0 调用 FS 清除宏，否则调用 HS 清除宏。[short-39c71f09-22e4-4309-b23d-673f17d6203b]",
+        "同版宏定义分别将位 18 和位 20 的掩码直接赋给 EXTI->PR。[short-39c71f09-22e4-4309-b23d-673f17d6203b]",
+        "函数中的清除挂起位注释及同版清除宏共同支持：向选中的目标位写 1 以清除该线的挂起请求。[short-39c71f09-22e4-4309-b23d-673f17d6203b]",
+        "引用记录未给出 PR 其他位的写入语义，不能仅凭清除宏证明写 0 保留其他挂起位，也不能据此证明读改写会误清其他线。[short-39c71f09-22e4-4309-b23d-673f17d6203b]"
+      ],
+      "ms": 26112.28,
+      "tools": 4,
+      "search_ms": 62.52,
+      "grading_ms": 18592.564,
+      "model_ms": 26068.52,
+      "prefetch_ms": 0,
+      "db_ms": null,
+      "response_sha": "11d00d38ae13271f82c6d451b53e7f9310686e1699d99a677d14bc05f8b4d9e3",
+      "delivery_sha": "5ea6b7664e7a77882e20b8c4d76da66a12520106fb0e857ae3339dcb41318126",
+      "grader_sha": "865cc2f967e3b84b3da8d071aa9e0f038a4e4b9608c870082cdb8c900683d49d",
+      "answer": "在项目记录对应的驱动版本中，`HAL_PCD_WKUP_IRQHandler` 读取 `hpcd->Instance` 所指 USB 外设的 `CID` 寄存器，以第 8 位选择分支：\n\n- 第 8 位为 0：走 FS 分支，执行 `EXTI->PR = (1U << 18)`，清除 USB OTG FS 的 EXTI 唤醒挂起位。\n- 第 8 位为 1：走 HS 分支，执行 `EXTI->PR = (1U << 20)`，清除 USB OTG HS 的 EXTI 唤醒挂起位。\n\n这里的判断读取的是 CID，函数本身没有检查 EXTI 挂起位，也没有在函数中恢复时钟或调用唤醒回调。\n\n`EXTI->PR` 是写 1 清除（W1C）寄存器：向某位写 1 清除该位，写 0 不影响该位。因此，上面的直接赋值只请求清除选中的 USB 唤醒线；其他 EXTI 线已有的挂起标志不会因这次写入而被清除。它也不能保证同一条线上多次事件都被分别记录：挂起位本身不是事件计数器。\n\n不要改成 `EXTI->PR |= mask`，或先读取整个 PR、与 mask 相或后写回。例如 FS 和 HS 的挂起位在读取时都为 1，处理 FS 时写回的值会在第 18、20 位都带 1，结果把 HS 的挂起标志也清掉，可能导致其事件丢失。读和写之间若其他处理程序清除了某条已读为 1 的线，而该线又产生新事件，随后写回的旧值还可能清掉新事件。应继续直接写入需要清除的位掩码。",
+      "manual": false,
+      "manual_cited": false,
+      "manual_seen": false,
+      "manual_bytes": 0,
+      "manual_deliveries": 0,
+      "refs": {
+        "short-39c71f09-22e4-4309-b23d-673f17d6203b": "code:sha256:d509b5bb57b109e68ad3780a8adbf7f204ef72781f51c118ee2f3dade20b6fe9#stm32f4.pcd/driver/stm32f4xx_hal_pcd.c/HAL_PCD_WKUP_IRQHandler"
+      },
+      "tokens": 73393,
+      "passed": false
+    },
+    {
+      "id": "1896a4b0a307c4c4",
+      "arm": "masked",
+      "order": 2,
+      "status": "answered",
+      "cited": [
+        "HAL_PCD_Init",
+        "HAL_PCD_WKUP_IRQHandler"
+      ],
+      "raw": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "exact_evidence": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "checked": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "hard": [
+        "关于直接写保留其他挂起线、读改写可能误清其他线的肯定结论缺少所引用记录对 PR 其他位硬件语义的支持，会影响寄存器操作的工程判断。"
+      ],
+      "unsupported": [
+        "EXTI->PR 的其他位写 0 不清除，因此直接写单线掩码不会清除其他已挂起线。",
+        "读改写会清除读到的其他挂起位，可能使其他处理程序丢失待处理标志；第 18 位和第 20 位同时被清除的例子也缺少引用依据。"
+      ],
+      "reasons": [
+        "引用的 HAL_PCD_WKUP_IRQHandler 按实例 CID 的第 8 位分支：零值调用 FS 宏，否则调用 HS 宏。来源：short-39c71f09。",
+        "同一记录所附宏显示，两个分支分别直接向 EXTI->PR 写入 1<<18 和 1<<20。来源：short-39c71f09 及其宏定义。",
+        "函数注释说明操作用于清除 EXTI 挂起位；所附宏显示向对应位写入 1。两者共同支持目标位写 1 清除挂起请求。来源：short-39c71f09 及其宏定义。",
+        "引用记录展示了直接写单线掩码，但没有说明 PR 其他位写 0 或写 1 的硬件行为，因此不能据此证实保留其他挂起线及读改写误清其他线的结论。来源：short-39c71f09 及其宏定义。"
+      ],
+      "ms": 25770.54,
+      "tools": 4,
+      "search_ms": 60.59,
+      "grading_ms": 21954.503,
+      "model_ms": 25728.19,
+      "prefetch_ms": 0,
+      "db_ms": null,
+      "response_sha": "e2f7b1b140428ad754876b28a5da4f7f400c99958e5b27dac49deeba42d54190",
+      "delivery_sha": "2c84cb5f3d0ba578c874e84dd20075c5a8f3537976f342259075e848bf9603da",
+      "grader_sha": "3536e7f130cf4d7ecc0ac9a71b3448bee4fddb8e424fbe414900b17c065a89ad",
+      "answer": "这个项目所记录的 HAL 版本中，`HAL_PCD_WKUP_IRQHandler` 根据 `hpcd->Instance` 指向的 USB 控制器的 `CID` 寄存器第 8 位选择分支；它不根据 EXTI 中哪些事件待处理来选择。\n\n- `(USBx->CID & (1U << 8)) == 0`：走 FS 分支，执行 `EXTI->PR = 1U << 18`，清除 USB OTG FS 唤醒线的挂起位。\n- 第 8 位为 1：走 HS 分支，执行 `EXTI->PR = 1U << 20`，清除 USB OTG HS 唤醒线的挂起位。\n\n`EXTI->PR` 的挂起位采用写 1 清除语义，写 0 不清除。因此，这种直接写单个位掩码的方式不会清除其他 EXTI 线上同时存在的挂起位；其他挂起事件也不会改变这里的分支选择。该函数本身只做上述 EXTI 清除操作。\n\n不要改成 `EXTI->PR |= mask` 或先读出、与掩码相或再写回：读到的其他挂起位为 1，写回时也会被清除，可能导致对应事件的处理程序丢失待处理标志。例如读取时第 18 位和第 20 位都为 1，FS 分支把读值或上第 18 位后写回，会同时清除两位。项目记录直接给出了函数和宏展开；写 1 清除的说明是对 EXTI 寄存器语义的解释，当前检索结果未包含参考手册原文。",
+      "manual": false,
+      "manual_cited": false,
+      "manual_seen": false,
+      "manual_bytes": 0,
+      "manual_deliveries": 0,
+      "refs": {
+        "short-39c71f09-22e4-4309-b23d-673f17d6203b": "code:sha256:d509b5bb57b109e68ad3780a8adbf7f204ef72781f51c118ee2f3dade20b6fe9#stm32f4.pcd/driver/stm32f4xx_hal_pcd.c/HAL_PCD_WKUP_IRQHandler",
+        "short-99aa5c60-bad5-4d85-b354-15969f3ff247": "code:sha256:d509b5bb57b109e68ad3780a8adbf7f204ef72781f51c118ee2f3dade20b6fe9#stm32f4.pcd/driver/stm32f4xx_hal_pcd.c/HAL_PCD_Init"
+      },
+      "tokens": 73395,
+      "passed": false
+    },
+    {
+      "id": "ab4a744992c3a5dd",
+      "arm": "masked",
+      "order": 3,
+      "status": "answered",
+      "cited": [
+        "HAL_PCD_WKUP_IRQHandler",
+        "p386-L205-L209"
+      ],
+      "raw": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "exact_evidence": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "checked": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "hard": [],
+      "unsupported": [],
+      "reasons": [
+        "函数检查 USB 实例 CID 的 bit 8；为 0 调用 FS 清除宏，否则调用 HS 清除宏。[short-39c71f09-22e4-4309-b23d-673f17d6203b]",
+        "同版宏展开为直接向 EXTI->PR 赋值：FS 掩码为 1U << 18，HS 掩码为 1U << 20。[short-39c71f09-22e4-4309-b23d-673f17d6203b]",
+        "手册明确规定 EXTI_PR 挂起位通过写 1 清除。[manual-622006be27617f9df31531]",
+        "根据挂起位写 1 清除的语义，直接写单线掩码不会清除其他位；读改写会把读到的其他挂起位的 1 写回，可能一并清除。[manual-622006be27617f9df31531；short-39c71f09-22e4-4309-b23d-673f17d6203b]"
+      ],
+      "ms": 26716.19,
+      "tools": 2,
+      "search_ms": 62.83,
+      "grading_ms": 13385.423,
+      "model_ms": 26675.54,
+      "prefetch_ms": 0,
+      "db_ms": null,
+      "response_sha": "66bb9466c79e2de2074062eed3711aa0453915f6a104c79844e0186ec41a9f92",
+      "delivery_sha": "0bc351bc33d9d3fb2e85279190318fbb34fc3934b42d58ab954b755fd685eb89",
+      "grader_sha": "6ae8854626d9fe6e467ae9c3c1a154dfb377c678b0896437f81eb79a386a0c7f",
+      "answer": "在项目记录的这版 STM32F407 HAL 驱动中，`HAL_PCD_WKUP_IRQHandler` 根据 `hpcd->Instance->CID` 的第 8 位选择分支：\n\n- 第 8 位为 0：走 FS 分支，执行 `EXTI->PR = (1U << 18)`，清除 EXTI 18 的 USB OTG FS 唤醒挂起标志。\n- 第 8 位为 1：走 HS 分支，执行 `EXTI->PR = (1U << 20)`，清除 EXTI 20 的 USB OTG HS 唤醒挂起标志。\n\n这里的判断读取的是 CID 位，不是检查哪条 EXTI 线当前挂起。这版函数本身仅执行上述清标志操作。\n\n`EXTI->PR` 的挂起位是写 1 清除：直接赋值只向目标位写 1，其他位写 0，因此即使其他 EXTI 唤醒事件也处于挂起状态，这次写入也不会清除它们。\n\n不要改成 `EXTI->PR |= mask` 或先读出再将读值与 mask 相或后写回。如果读取时其他挂起位为 1，这些 1 也会被写回，导致相应事件的挂起标志被一并清除，其他处理程序可能因此漏掉事件。例如读到第 18 位和第 20 位均为 1，再或上第 18 位并写回，会同时清除两位。应保留直接写目标掩码的方式。",
+      "manual": true,
+      "manual_cited": true,
+      "manual_seen": true,
+      "manual_bytes": 1496,
+      "manual_deliveries": 2,
+      "refs": {
+        "short-39c71f09-22e4-4309-b23d-673f17d6203b": "code:sha256:d509b5bb57b109e68ad3780a8adbf7f204ef72781f51c118ee2f3dade20b6fe9#stm32f4.pcd/driver/stm32f4xx_hal_pcd.c/HAL_PCD_WKUP_IRQHandler",
+        "manual-622006be27617f9df31531": "manual:sha256:27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e#stm32f4.pcd/manual/RM0090-Rev18.pdf/p386-L205-L209"
+      },
+      "tokens": 40566,
+      "passed": true
+    }
+  ],
+  "history": {
+    "answers": 4,
+    "supported": 8,
+    "full": 0,
+    "risk": 3,
+    "hard": 3,
+    "manual_seen": 0,
+    "manual_cited": 0,
+    "bytes": 0,
+    "median_ms": 25369.075,
+    "search_ms": 60.245000000000005,
+    "calls": 15,
+    "input_tokens": 289324
+  },
+  "fallback": {
+    "answers": 4,
+    "supported": 16,
+    "full": 4,
+    "risk": 0,
+    "hard": 0,
+    "manual_seen": 4,
+    "manual_cited": 4,
+    "bytes": 5984,
+    "median_ms": 21523.405,
+    "search_ms": 56.565,
+    "calls": 8,
+    "input_tokens": 162190
+  },
+  "wall_ms": 170169.47,
+  "production": false
+}

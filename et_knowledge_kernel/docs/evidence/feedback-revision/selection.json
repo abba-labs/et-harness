@@ -1,0 +1,1340 @@
+{
+  "records": {
+    "parent": {
+      "tasks": {
+        "uart": {
+          "ordered": [
+            "UART_BRR_SAMPLING16",
+            "UART_BRR_SAMPLING8",
+            "UART_DIVMANT_SAMPLING8",
+            "UART_DIVMANT_SAMPLING16",
+            "UART_DIVFRAQ_SAMPLING8",
+            "UART_DIVFRAQ_SAMPLING16",
+            "UART_DIV_SAMPLING16",
+            "UART_DIV_SAMPLING8",
+            "IS_UART_BAUDRATE",
+            "USART_CR1_OVER8",
+            "UART_OVERSAMPLING_8",
+            "IS_UART_MODE",
+            "USART_CR1_M",
+            "IS_UART_STOPBITS",
+            "USART_CR1_PS",
+            "USART_CR1_PCE",
+            "IS_UART_PARITY",
+            "USART_CR1_TE",
+            "USART_CR1_RE",
+            "UART_PARITY_ODD",
+            "UART_PARITY_EVEN",
+            "UART_STOPBITS_1",
+            "UART_PARITY_NONE",
+            "UART_STOPBITS_2",
+            "USART_CR1_OVER8_Msk",
+            "USART_CR1_RE_Msk",
+            "USART_CR1_M_Msk",
+            "USART_CR1_TE_Msk",
+            "USART_CR1_PCE_Msk",
+            "USART_CR1_PS_Msk",
+            "USART_CR1_OVER8_Pos",
+            "USART_CR1_M_Pos"
+          ],
+          "selected": [
+            "IS_UART_BAUDRATE",
+            "IS_UART_MODE",
+            "IS_UART_PARITY",
+            "IS_UART_STOPBITS",
+            "UART_BRR_SAMPLING16",
+            "UART_BRR_SAMPLING8",
+            "UART_DIVFRAQ_SAMPLING16",
+            "UART_DIVFRAQ_SAMPLING8",
+            "UART_DIVMANT_SAMPLING16",
+            "UART_DIVMANT_SAMPLING8",
+            "UART_DIV_SAMPLING16",
+            "UART_DIV_SAMPLING8",
+            "UART_OVERSAMPLING_8",
+            "UART_PARITY_EVEN",
+            "UART_PARITY_NONE",
+            "UART_PARITY_ODD",
+            "UART_STOPBITS_1",
+            "UART_STOPBITS_2",
+            "USART_CR1_M",
+            "USART_CR1_M_Msk",
+            "USART_CR1_M_Pos",
+            "USART_CR1_OVER8",
+            "USART_CR1_OVER8_Msk",
+            "USART_CR1_OVER8_Pos",
+            "USART_CR1_PCE",
+            "USART_CR1_PCE_Msk",
+            "USART_CR1_PS",
+            "USART_CR1_PS_Msk",
+            "USART_CR1_RE",
+            "USART_CR1_RE_Msk",
+            "USART_CR1_TE",
+            "USART_CR1_TE_Msk"
+          ],
+          "chars": 3969,
+          "ms": 505.879,
+          "missing": []
+        },
+        "i2c": {
+          "ordered": [
+            "I2C_CCR_CCR",
+            "I2C_CCR_FS",
+            "I2C_CCR_DUTY",
+            "MODIFY_REG",
+            "I2C_SPEED",
+            "I2C_CCR_DUTY_Msk",
+            "READ_REG",
+            "I2C_CCR_FS_Msk",
+            "I2C_CCR_CCR_Msk",
+            "WRITE_REG",
+            "I2C_SPEED_STANDARD",
+            "I2C_SPEED_FAST",
+            "I2C_MIN_PCLK_FREQ",
+            "I2C_DUTYCYCLE_16_9",
+            "I2C_CCR_DUTY_Pos",
+            "I2C_CCR_CALCULATION",
+            "I2C_DUTYCYCLE_2",
+            "I2C_CCR_CCR_Pos",
+            "I2C_CCR_FS_Pos",
+            "IS_I2C_CLOCK_SPEED",
+            "IS_I2C_DUTY_CYCLE",
+            "I2C_MIN_PCLK_FREQ_FAST",
+            "I2C_MIN_PCLK_FREQ_STANDARD",
+            "I2C_TRISE_TRISE",
+            "I2C_RISE_TIME",
+            "ATOMIC_SETH_BIT",
+            "ATOMIC_CLEARH_BIT",
+            "__IO",
+            "IS_I2C_OWN_ADDRESS2"
+          ],
+          "selected": [
+            "ATOMIC_CLEARH_BIT",
+            "ATOMIC_SETH_BIT",
+            "I2C_CCR_CALCULATION",
+            "I2C_CCR_CCR",
+            "I2C_CCR_CCR_Msk",
+            "I2C_CCR_CCR_Pos",
+            "I2C_CCR_DUTY",
+            "I2C_CCR_DUTY_Msk",
+            "I2C_CCR_DUTY_Pos",
+            "I2C_CCR_FS",
+            "I2C_CCR_FS_Msk",
+            "I2C_CCR_FS_Pos",
+            "I2C_DUTYCYCLE_16_9",
+            "I2C_DUTYCYCLE_2",
+            "I2C_MIN_PCLK_FREQ",
+            "I2C_MIN_PCLK_FREQ_FAST",
+            "I2C_MIN_PCLK_FREQ_STANDARD",
+            "I2C_RISE_TIME",
+            "I2C_SPEED",
+            "I2C_SPEED_FAST",
+            "I2C_SPEED_STANDARD",
+            "I2C_TRISE_TRISE",
+            "IS_I2C_CLOCK_SPEED",
+            "IS_I2C_DUTY_CYCLE",
+            "IS_I2C_OWN_ADDRESS2",
+            "MODIFY_REG",
+            "READ_REG",
+            "WRITE_REG",
+            "__IO"
+          ],
+          "chars": 3994,
+          "ms": 372.285,
+          "missing": []
+        },
+        "smbus": {
+          "ordered": [
+            "SMBUS_SPEED_STANDARD",
+            "I2C_CCR_CCR",
+            "I2C_CCR_FS",
+            "I2C_CCR_DUTY",
+            "MODIFY_REG",
+            "READ_REG",
+            "WRITE_REG",
+            "I2C_CCR_DUTY_Msk",
+            "I2C_CCR_FS_Msk",
+            "I2C_CCR_CCR_Msk",
+            "IS_SMBUS_CLOCK_SPEED",
+            "I2C_CCR_CCR_Pos",
+            "I2C_CCR_FS_Pos",
+            "I2C_CCR_DUTY_Pos",
+            "ATOMIC_SETH_BIT",
+            "ATOMIC_CLEARH_BIT",
+            "ATOMIC_SET_BIT",
+            "ATOMIC_CLEAR_BIT",
+            "ATOMIC_MODIFY_REG",
+            "ATOMIC_MODIFYH_REG",
+            "IS_SMBUS_OWN_ADDRESS2"
+          ],
+          "selected": [
+            "ATOMIC_CLEARH_BIT",
+            "ATOMIC_CLEAR_BIT",
+            "ATOMIC_MODIFYH_REG",
+            "ATOMIC_MODIFY_REG",
+            "ATOMIC_SETH_BIT",
+            "ATOMIC_SET_BIT",
+            "I2C_CCR_CCR",
+            "I2C_CCR_CCR_Msk",
+            "I2C_CCR_CCR_Pos",
+            "I2C_CCR_DUTY",
+            "I2C_CCR_DUTY_Msk",
+            "I2C_CCR_DUTY_Pos",
+            "I2C_CCR_FS",
+            "I2C_CCR_FS_Msk",
+            "I2C_CCR_FS_Pos",
+            "IS_SMBUS_CLOCK_SPEED",
+            "IS_SMBUS_OWN_ADDRESS2",
+            "MODIFY_REG",
+            "READ_REG",
+            "SMBUS_SPEED_STANDARD",
+            "WRITE_REG"
+          ],
+          "chars": 3987,
+          "ms": 421.847,
+          "missing": []
+        },
+        "usart": {
+          "ordered": [
+            "USART_BRR",
+            "USART_DIVMANT",
+            "USART_DIVFRAQ",
+            "USART_DIV",
+            "IS_USART_BAUDRATE",
+            "USART_CR2_LBCL",
+            "USART_CR1_M",
+            "USART_CLOCK_ENABLE",
+            "USART_CR2_STOP",
+            "IS_USART_MODE",
+            "CLEAR_BIT",
+            "USART_CR2_CPHA",
+            "USART_CR2_CLKEN",
+            "USART_CR2_CPOL",
+            "USART_CR1_PS",
+            "USART_CR1_PCE",
+            "USART_CR1_OVER8",
+            "IS_USART_PHASE",
+            "IS_USART_POLARITY",
+            "IS_USART_WORD_LENGTH",
+            "IS_USART_LASTBIT",
+            "USART_CR3_RTSE",
+            "USART_CR3_CTSE",
+            "IS_USART_PARITY",
+            "USART_CR1_TE",
+            "USART_CR1_RE",
+            "IS_USART_INSTANCE",
+            "__HAL_SMBUS_CLEAR_STOPFLAG",
+            "USART_MODE_TX_RX",
+            "USART_PARITY_ODD"
+          ],
+          "selected": [
+            "CLEAR_BIT",
+            "IS_USART_BAUDRATE",
+            "IS_USART_INSTANCE",
+            "IS_USART_LASTBIT",
+            "IS_USART_MODE",
+            "IS_USART_PARITY",
+            "IS_USART_PHASE",
+            "IS_USART_POLARITY",
+            "IS_USART_WORD_LENGTH",
+            "USART_BRR",
+            "USART_CLOCK_ENABLE",
+            "USART_CR1_M",
+            "USART_CR1_OVER8",
+            "USART_CR1_PCE",
+            "USART_CR1_PS",
+            "USART_CR1_RE",
+            "USART_CR1_TE",
+            "USART_CR2_CLKEN",
+            "USART_CR2_CPHA",
+            "USART_CR2_CPOL",
+            "USART_CR2_LBCL",
+            "USART_CR2_STOP",
+            "USART_CR3_CTSE",
+            "USART_CR3_RTSE",
+            "USART_DIV",
+            "USART_DIVFRAQ",
+            "USART_DIVMANT",
+            "USART_MODE_TX_RX",
+            "USART_PARITY_ODD",
+            "__HAL_SMBUS_CLEAR_STOPFLAG"
+          ],
+          "chars": 3977,
+          "ms": 569.032,
+          "missing": []
+        },
+        "raw": {
+          "ordered": [
+            "CARD_SDHC_SDXC",
+            "CARD_SDSC",
+            "BLOCKSIZE",
+            "__HAL_SD_CLEAR_FLAG",
+            "HAL_SD_ERROR_UNSUPPORTED_FEATURE",
+            "SDIO_STATIC_FLAGS",
+            "SDIO_FLAG_SDIOIT",
+            "SDIO_FLAG_DATAEND",
+            "SDIO_FLAG_RXOVERR",
+            "SDIO_FLAG_CMDREND",
+            "SDIO_FLAG_DBCKEND",
+            "SDIO_FLAG_CMDSENT",
+            "SDIO_FLAG_CTIMEOUT",
+            "SDIO_FLAG_DTIMEOUT",
+            "SDIO_FLAG_TXUNDERR",
+            "SDIO_FLAG_DCRCFAIL",
+            "SDIO_FLAG_CCRCFAIL",
+            "__SDIO_CLEAR_FLAG",
+            "SDMMC_ERROR_UNSUPPORTED_FEATURE",
+            "SDIO_STA_SDIOIT",
+            "SDIO",
+            "SDIO_BASE",
+            "APB2PERIPH_BASE",
+            "SDIO_STA_SDIOIT_Msk",
+            "SDIO_STA_SDIOIT_Pos",
+            "PERIPH_BASE",
+            "SDIO_STA_DCRCFAIL",
+            "SDIO_STA_CMDREND",
+            "SDIO_STA_DBCKEND",
+            "SDIO_STA_CCRCFAIL",
+            "CRC",
+            "CRC_BASE",
+            "AHB1PERIPH_BASE",
+            "SDIO_STA_DCRCFAIL_Msk",
+            "SDIO_STA_DCRCFAIL_Pos",
+            "SDIO_STA_CMDREND_Msk",
+            "SDIO_STA_CMDREND_Pos",
+            "SDIO_STA_CCRCFAIL_Msk",
+            "SDIO_STA_CCRCFAIL_Pos",
+            "SDIO_STA_DBCKEND_Msk",
+            "SDIO_STA_DBCKEND_Pos",
+            "HAL_SD_CARD_TRANSFER"
+          ],
+          "selected": [
+            "AHB1PERIPH_BASE",
+            "APB2PERIPH_BASE",
+            "BLOCKSIZE",
+            "CARD_SDHC_SDXC",
+            "CARD_SDSC",
+            "CRC",
+            "CRC_BASE",
+            "HAL_SD_CARD_TRANSFER",
+            "HAL_SD_ERROR_UNSUPPORTED_FEATURE",
+            "PERIPH_BASE",
+            "SDIO",
+            "SDIO_BASE",
+            "SDIO_FLAG_CCRCFAIL",
+            "SDIO_FLAG_CMDREND",
+            "SDIO_FLAG_CMDSENT",
+            "SDIO_FLAG_CTIMEOUT",
+            "SDIO_FLAG_DATAEND",
+            "SDIO_FLAG_DBCKEND",
+            "SDIO_FLAG_DCRCFAIL",
+            "SDIO_FLAG_DTIMEOUT",
+            "SDIO_FLAG_RXOVERR",
+            "SDIO_FLAG_SDIOIT",
+            "SDIO_FLAG_TXUNDERR",
+            "SDIO_STATIC_FLAGS",
+            "SDIO_STA_CCRCFAIL",
+            "SDIO_STA_CCRCFAIL_Msk",
+            "SDIO_STA_CCRCFAIL_Pos",
+            "SDIO_STA_CMDREND",
+            "SDIO_STA_CMDREND_Msk",
+            "SDIO_STA_CMDREND_Pos",
+            "SDIO_STA_DBCKEND",
+            "SDIO_STA_DBCKEND_Msk",
+            "SDIO_STA_DBCKEND_Pos",
+            "SDIO_STA_DCRCFAIL",
+            "SDIO_STA_DCRCFAIL_Msk",
+            "SDIO_STA_DCRCFAIL_Pos",
+            "SDIO_STA_SDIOIT",
+            "SDIO_STA_SDIOIT_Msk",
+            "SDIO_STA_SDIOIT_Pos",
+            "SDMMC_ERROR_UNSUPPORTED_FEATURE",
+            "__HAL_SD_CLEAR_FLAG",
+            "__SDIO_CLEAR_FLAG"
+          ],
+          "chars": 3972,
+          "ms": 520.784,
+          "missing": []
+        },
+        "known": {
+          "ordered": [
+            "BLOCKSIZE",
+            "CARD_SDHC_SDXC",
+            "CARD_SDSC",
+            "__HAL_SD_CLEAR_FLAG",
+            "HAL_SD_ERROR_UNSUPPORTED_FEATURE",
+            "SDIO_STATIC_FLAGS",
+            "SDIO_FLAG_SDIOIT",
+            "SDIO_FLAG_DATAEND",
+            "SDIO_FLAG_RXOVERR",
+            "SDIO_FLAG_CMDREND",
+            "SDIO_FLAG_DBCKEND",
+            "SDIO_FLAG_CMDSENT",
+            "SDIO_FLAG_CTIMEOUT",
+            "SDIO_FLAG_DTIMEOUT",
+            "SDIO_FLAG_TXUNDERR",
+            "SDIO_FLAG_DCRCFAIL",
+            "SDIO_FLAG_CCRCFAIL",
+            "__SDIO_CLEAR_FLAG",
+            "SDMMC_ERROR_UNSUPPORTED_FEATURE",
+            "SDIO_STA_SDIOIT",
+            "SDIO",
+            "SDIO_BASE",
+            "APB2PERIPH_BASE",
+            "SDIO_STA_SDIOIT_Msk",
+            "SDIO_STA_SDIOIT_Pos",
+            "PERIPH_BASE",
+            "SDIO_STA_DCRCFAIL",
+            "SDIO_STA_CMDREND",
+            "SDIO_STA_DBCKEND",
+            "SDIO_STA_CCRCFAIL",
+            "CRC",
+            "CRC_BASE",
+            "AHB1PERIPH_BASE",
+            "SDIO_STA_DCRCFAIL_Msk",
+            "SDIO_STA_DCRCFAIL_Pos",
+            "SDIO_STA_CMDREND_Msk",
+            "SDIO_STA_CMDREND_Pos",
+            "SDIO_STA_CCRCFAIL_Msk",
+            "SDIO_STA_CCRCFAIL_Pos",
+            "SDIO_STA_DBCKEND_Msk",
+            "SDIO_STA_DBCKEND_Pos",
+            "HAL_SD_CARD_TRANSFER"
+          ],
+          "selected": [
+            "AHB1PERIPH_BASE",
+            "APB2PERIPH_BASE",
+            "BLOCKSIZE",
+            "CARD_SDHC_SDXC",
+            "CARD_SDSC",
+            "CRC",
+            "CRC_BASE",
+            "HAL_SD_CARD_TRANSFER",
+            "HAL_SD_ERROR_UNSUPPORTED_FEATURE",
+            "PERIPH_BASE",
+            "SDIO",
+            "SDIO_BASE",
+            "SDIO_FLAG_CCRCFAIL",
+            "SDIO_FLAG_CMDREND",
+            "SDIO_FLAG_CMDSENT",
+            "SDIO_FLAG_CTIMEOUT",
+            "SDIO_FLAG_DATAEND",
+            "SDIO_FLAG_DBCKEND",
+            "SDIO_FLAG_DCRCFAIL",
+            "SDIO_FLAG_DTIMEOUT",
+            "SDIO_FLAG_RXOVERR",
+            "SDIO_FLAG_SDIOIT",
+            "SDIO_FLAG_TXUNDERR",
+            "SDIO_STATIC_FLAGS",
+            "SDIO_STA_CCRCFAIL",
+            "SDIO_STA_CCRCFAIL_Msk",
+            "SDIO_STA_CCRCFAIL_Pos",
+            "SDIO_STA_CMDREND",
+            "SDIO_STA_CMDREND_Msk",
+            "SDIO_STA_CMDREND_Pos",
+            "SDIO_STA_DBCKEND",
+            "SDIO_STA_DBCKEND_Msk",
+            "SDIO_STA_DBCKEND_Pos",
+            "SDIO_STA_DCRCFAIL",
+            "SDIO_STA_DCRCFAIL_Msk",
+            "SDIO_STA_DCRCFAIL_Pos",
+            "SDIO_STA_SDIOIT",
+            "SDIO_STA_SDIOIT_Msk",
+            "SDIO_STA_SDIOIT_Pos",
+            "SDMMC_ERROR_UNSUPPORTED_FEATURE",
+            "__HAL_SD_CLEAR_FLAG",
+            "__SDIO_CLEAR_FLAG"
+          ],
+          "chars": 3972,
+          "ms": 536.853,
+          "missing": []
+        }
+      },
+      "chars": 23871,
+      "code": "823fd9708b49fec557e390598f204236d5254959e6656365b39b5bee120b8219"
+    },
+    "trace0": {
+      "tasks": {
+        "uart": {
+          "ordered": [
+            "USART6",
+            "USART1",
+            "UART_OVERSAMPLING_8",
+            "UART_BRR_SAMPLING16",
+            "UART_BRR_SAMPLING8",
+            "USART6_BASE",
+            "USART1_BASE",
+            "USART_CR1_OVER8",
+            "UART_DIVMANT_SAMPLING8",
+            "UART_DIVMANT_SAMPLING16",
+            "UART_DIVFRAQ_SAMPLING8",
+            "UART_DIVFRAQ_SAMPLING16",
+            "APB2PERIPH_BASE",
+            "USART_CR1_OVER8_Msk",
+            "UART_DIV_SAMPLING16",
+            "UART_DIV_SAMPLING8",
+            "USART_CR1_OVER8_Pos",
+            "PERIPH_BASE"
+          ],
+          "selected": [
+            "APB2PERIPH_BASE",
+            "PERIPH_BASE",
+            "UART_BRR_SAMPLING16",
+            "UART_BRR_SAMPLING8",
+            "UART_DIVFRAQ_SAMPLING16",
+            "UART_DIVFRAQ_SAMPLING8",
+            "UART_DIVMANT_SAMPLING16",
+            "UART_DIVMANT_SAMPLING8",
+            "UART_DIV_SAMPLING16",
+            "UART_DIV_SAMPLING8",
+            "UART_OVERSAMPLING_8",
+            "USART1",
+            "USART1_BASE",
+            "USART6",
+            "USART6_BASE",
+            "USART_CR1_OVER8",
+            "USART_CR1_OVER8_Msk",
+            "USART_CR1_OVER8_Pos"
+          ],
+          "chars": 2378,
+          "ms": 233.313,
+          "missing": []
+        },
+        "i2c": {
+          "ordered": [],
+          "selected": [],
+          "chars": 0,
+          "ms": 95.843,
+          "missing": [
+            "I2C_CCR_CALCULATION",
+            "I2C_CCR_CCR",
+            "I2C_CCR_CCR_Msk",
+            "I2C_CCR_CCR_Pos",
+            "I2C_CCR_DUTY",
+            "I2C_CCR_DUTY_Msk",
+            "I2C_CCR_DUTY_Pos",
+            "I2C_CCR_FS",
+            "I2C_CCR_FS_Msk",
+            "I2C_CCR_FS_Pos",
+            "I2C_DUTYCYCLE_16_9",
+            "I2C_DUTYCYCLE_2",
+            "I2C_SPEED",
+            "I2C_SPEED_FAST",
+            "I2C_SPEED_STANDARD"
+          ]
+        },
+        "smbus": {
+          "ordered": [],
+          "selected": [],
+          "chars": 0,
+          "ms": 111.372,
+          "missing": [
+            "I2C_CCR_CCR",
+            "I2C_CCR_CCR_Msk",
+            "I2C_CCR_CCR_Pos",
+            "SMBUS_SPEED_STANDARD"
+          ]
+        },
+        "usart": {
+          "ordered": [
+            "USART_BRR",
+            "USART6",
+            "USART1",
+            "USART_DIVMANT",
+            "USART_DIVFRAQ",
+            "USART6_BASE",
+            "USART1_BASE",
+            "USART_DIV",
+            "APB2PERIPH_BASE",
+            "PERIPH_BASE"
+          ],
+          "selected": [
+            "APB2PERIPH_BASE",
+            "PERIPH_BASE",
+            "USART1",
+            "USART1_BASE",
+            "USART6",
+            "USART6_BASE",
+            "USART_BRR",
+            "USART_DIV",
+            "USART_DIVFRAQ",
+            "USART_DIVMANT"
+          ],
+          "chars": 1005,
+          "ms": 225.891,
+          "missing": []
+        },
+        "raw": {
+          "ordered": [
+            "CARD_SDHC_SDXC",
+            "CARD_SDSC",
+            "BLOCKSIZE"
+          ],
+          "selected": [
+            "BLOCKSIZE",
+            "CARD_SDHC_SDXC",
+            "CARD_SDSC"
+          ],
+          "chars": 268,
+          "ms": 127.993,
+          "missing": []
+        },
+        "known": {
+          "ordered": [
+            "CARD_SDHC_SDXC",
+            "CARD_SDSC",
+            "BLOCKSIZE"
+          ],
+          "selected": [
+            "BLOCKSIZE",
+            "CARD_SDHC_SDXC",
+            "CARD_SDSC"
+          ],
+          "chars": 268,
+          "ms": 126.728,
+          "missing": []
+        }
+      },
+      "chars": 3919,
+      "code": "8673e648065a3ffae30351a248407c6728b0b0e31f0ddcbd6dfc815c4365d5ab"
+    },
+    "control0": {
+      "tasks": {
+        "uart": {
+          "ordered": [
+            "USART6",
+            "USART1",
+            "UART_OVERSAMPLING_8",
+            "UART_BRR_SAMPLING16",
+            "UART_BRR_SAMPLING8",
+            "USART6_BASE",
+            "USART1_BASE",
+            "USART_CR1_OVER8",
+            "UART_DIVMANT_SAMPLING16",
+            "UART_DIVMANT_SAMPLING8",
+            "UART_DIVFRAQ_SAMPLING16",
+            "UART_DIVFRAQ_SAMPLING8",
+            "APB2PERIPH_BASE",
+            "USART_CR1_OVER8_Msk",
+            "UART_DIV_SAMPLING16",
+            "UART_DIV_SAMPLING8",
+            "PERIPH_BASE",
+            "USART_CR1_OVER8_Pos"
+          ],
+          "selected": [
+            "APB2PERIPH_BASE",
+            "PERIPH_BASE",
+            "UART_BRR_SAMPLING16",
+            "UART_BRR_SAMPLING8",
+            "UART_DIVFRAQ_SAMPLING16",
+            "UART_DIVFRAQ_SAMPLING8",
+            "UART_DIVMANT_SAMPLING16",
+            "UART_DIVMANT_SAMPLING8",
+            "UART_DIV_SAMPLING16",
+            "UART_DIV_SAMPLING8",
+            "UART_OVERSAMPLING_8",
+            "USART1",
+            "USART1_BASE",
+            "USART6",
+            "USART6_BASE",
+            "USART_CR1_OVER8",
+            "USART_CR1_OVER8_Msk",
+            "USART_CR1_OVER8_Pos"
+          ],
+          "chars": 2378,
+          "ms": 208.19,
+          "missing": []
+        },
+        "i2c": {
+          "ordered": [],
+          "selected": [],
+          "chars": 0,
+          "ms": 96.372,
+          "missing": [
+            "I2C_CCR_CALCULATION",
+            "I2C_CCR_CCR",
+            "I2C_CCR_CCR_Msk",
+            "I2C_CCR_CCR_Pos",
+            "I2C_CCR_DUTY",
+            "I2C_CCR_DUTY_Msk",
+            "I2C_CCR_DUTY_Pos",
+            "I2C_CCR_FS",
+            "I2C_CCR_FS_Msk",
+            "I2C_CCR_FS_Pos",
+            "I2C_DUTYCYCLE_16_9",
+            "I2C_DUTYCYCLE_2",
+            "I2C_SPEED",
+            "I2C_SPEED_FAST",
+            "I2C_SPEED_STANDARD"
+          ]
+        },
+        "smbus": {
+          "ordered": [],
+          "selected": [],
+          "chars": 0,
+          "ms": 113.746,
+          "missing": [
+            "I2C_CCR_CCR",
+            "I2C_CCR_CCR_Msk",
+            "I2C_CCR_CCR_Pos",
+            "SMBUS_SPEED_STANDARD"
+          ]
+        },
+        "usart": {
+          "ordered": [
+            "USART6",
+            "USART1",
+            "USART_BRR",
+            "USART6_BASE",
+            "USART1_BASE",
+            "USART_DIVMANT",
+            "USART_DIVFRAQ",
+            "APB2PERIPH_BASE",
+            "USART_DIV",
+            "PERIPH_BASE"
+          ],
+          "selected": [
+            "APB2PERIPH_BASE",
+            "PERIPH_BASE",
+            "USART1",
+            "USART1_BASE",
+            "USART6",
+            "USART6_BASE",
+            "USART_BRR",
+            "USART_DIV",
+            "USART_DIVFRAQ",
+            "USART_DIVMANT"
+          ],
+          "chars": 1005,
+          "ms": 206.801,
+          "missing": []
+        },
+        "raw": {
+          "ordered": [
+            "BLOCKSIZE",
+            "CARD_SDHC_SDXC",
+            "CARD_SDSC"
+          ],
+          "selected": [
+            "BLOCKSIZE",
+            "CARD_SDHC_SDXC",
+            "CARD_SDSC"
+          ],
+          "chars": 268,
+          "ms": 126.406,
+          "missing": []
+        },
+        "known": {
+          "ordered": [
+            "BLOCKSIZE",
+            "CARD_SDHC_SDXC",
+            "CARD_SDSC"
+          ],
+          "selected": [
+            "BLOCKSIZE",
+            "CARD_SDHC_SDXC",
+            "CARD_SDSC"
+          ],
+          "chars": 268,
+          "ms": 119.764,
+          "missing": []
+        }
+      },
+      "chars": 3919,
+      "code": "8b6a0d0fbe6820782de0e805e0a3e0915bbe36d094efdffd3764aef2c9afa5d8"
+    },
+    "control1": {
+      "tasks": {
+        "uart": {
+          "ordered": [
+            "USART6",
+            "USART1",
+            "UART_OVERSAMPLING_8",
+            "UART_BRR_SAMPLING16",
+            "UART_BRR_SAMPLING8",
+            "USART6_BASE",
+            "USART1_BASE",
+            "UART_DIVMANT_SAMPLING8",
+            "UART_DIVMANT_SAMPLING16",
+            "USART_CR1_OVER8",
+            "UART_DIVFRAQ_SAMPLING8",
+            "UART_DIVFRAQ_SAMPLING16",
+            "APB2PERIPH_BASE",
+            "USART_CR1_OVER8_Msk",
+            "UART_DIV_SAMPLING16",
+            "UART_DIV_SAMPLING8",
+            "USART_CR1_OVER8_Pos",
+            "PERIPH_BASE"
+          ],
+          "selected": [
+            "APB2PERIPH_BASE",
+            "PERIPH_BASE",
+            "UART_BRR_SAMPLING16",
+            "UART_BRR_SAMPLING8",
+            "UART_DIVFRAQ_SAMPLING16",
+            "UART_DIVFRAQ_SAMPLING8",
+            "UART_DIVMANT_SAMPLING16",
+            "UART_DIVMANT_SAMPLING8",
+            "UART_DIV_SAMPLING16",
+            "UART_DIV_SAMPLING8",
+            "UART_OVERSAMPLING_8",
+            "USART1",
+            "USART1_BASE",
+            "USART6",
+            "USART6_BASE",
+            "USART_CR1_OVER8",
+            "USART_CR1_OVER8_Msk",
+            "USART_CR1_OVER8_Pos"
+          ],
+          "chars": 2378,
+          "ms": 108.929,
+          "missing": []
+        },
+        "i2c": {
+          "ordered": [],
+          "selected": [],
+          "chars": 0,
+          "ms": 89.48,
+          "missing": [
+            "I2C_CCR_CALCULATION",
+            "I2C_CCR_CCR",
+            "I2C_CCR_CCR_Msk",
+            "I2C_CCR_CCR_Pos",
+            "I2C_CCR_DUTY",
+            "I2C_CCR_DUTY_Msk",
+            "I2C_CCR_DUTY_Pos",
+            "I2C_CCR_FS",
+            "I2C_CCR_FS_Msk",
+            "I2C_CCR_FS_Pos",
+            "I2C_DUTYCYCLE_16_9",
+            "I2C_DUTYCYCLE_2",
+            "I2C_SPEED",
+            "I2C_SPEED_FAST",
+            "I2C_SPEED_STANDARD"
+          ]
+        },
+        "smbus": {
+          "ordered": [],
+          "selected": [],
+          "chars": 0,
+          "ms": 146.24,
+          "missing": [
+            "I2C_CCR_CCR",
+            "I2C_CCR_CCR_Msk",
+            "I2C_CCR_CCR_Pos",
+            "SMBUS_SPEED_STANDARD"
+          ]
+        },
+        "usart": {
+          "ordered": [
+            "USART_BRR",
+            "USART6",
+            "USART1",
+            "USART_DIVMANT",
+            "USART_DIVFRAQ",
+            "USART6_BASE",
+            "USART1_BASE",
+            "USART_DIV",
+            "APB2PERIPH_BASE",
+            "PERIPH_BASE"
+          ],
+          "selected": [
+            "APB2PERIPH_BASE",
+            "PERIPH_BASE",
+            "USART1",
+            "USART1_BASE",
+            "USART6",
+            "USART6_BASE",
+            "USART_BRR",
+            "USART_DIV",
+            "USART_DIVFRAQ",
+            "USART_DIVMANT"
+          ],
+          "chars": 1005,
+          "ms": 130.036,
+          "missing": []
+        },
+        "raw": {
+          "ordered": [
+            "BLOCKSIZE",
+            "CARD_SDHC_SDXC",
+            "CARD_SDSC",
+            "HAL_SD_ERROR_UNSUPPORTED_FEATURE",
+            "SDMMC_ERROR_UNSUPPORTED_FEATURE"
+          ],
+          "selected": [
+            "BLOCKSIZE",
+            "CARD_SDHC_SDXC",
+            "CARD_SDSC",
+            "HAL_SD_ERROR_UNSUPPORTED_FEATURE",
+            "SDMMC_ERROR_UNSUPPORTED_FEATURE"
+          ],
+          "chars": 559,
+          "ms": 109.176,
+          "missing": []
+        },
+        "known": {
+          "ordered": [
+            "BLOCKSIZE",
+            "CARD_SDHC_SDXC",
+            "CARD_SDSC",
+            "HAL_SD_ERROR_UNSUPPORTED_FEATURE",
+            "SDMMC_ERROR_UNSUPPORTED_FEATURE"
+          ],
+          "selected": [
+            "BLOCKSIZE",
+            "CARD_SDHC_SDXC",
+            "CARD_SDSC",
+            "HAL_SD_ERROR_UNSUPPORTED_FEATURE",
+            "SDMMC_ERROR_UNSUPPORTED_FEATURE"
+          ],
+          "chars": 559,
+          "ms": 103.344,
+          "missing": []
+        }
+      },
+      "chars": 4501,
+      "code": "1088af03f0faeaf963cd44ceea14be3ba3a0780a787bff875d5d936cfde99a31"
+    },
+    "trace1": {
+      "tasks": {
+        "uart": {
+          "ordered": [
+            "USART6",
+            "USART1",
+            "UART_OVERSAMPLING_8",
+            "UART_BRR_SAMPLING16",
+            "UART_BRR_SAMPLING8",
+            "USART6_BASE",
+            "USART1_BASE",
+            "UART_DIVMANT_SAMPLING8",
+            "UART_DIVMANT_SAMPLING16",
+            "USART_CR1_OVER8",
+            "UART_DIVFRAQ_SAMPLING8",
+            "UART_DIVFRAQ_SAMPLING16",
+            "APB2PERIPH_BASE",
+            "USART_CR1_OVER8_Msk",
+            "UART_DIV_SAMPLING16",
+            "UART_DIV_SAMPLING8",
+            "USART_CR1_OVER8_Pos",
+            "PERIPH_BASE"
+          ],
+          "selected": [
+            "APB2PERIPH_BASE",
+            "PERIPH_BASE",
+            "UART_BRR_SAMPLING16",
+            "UART_BRR_SAMPLING8",
+            "UART_DIVFRAQ_SAMPLING16",
+            "UART_DIVFRAQ_SAMPLING8",
+            "UART_DIVMANT_SAMPLING16",
+            "UART_DIVMANT_SAMPLING8",
+            "UART_DIV_SAMPLING16",
+            "UART_DIV_SAMPLING8",
+            "UART_OVERSAMPLING_8",
+            "USART1",
+            "USART1_BASE",
+            "USART6",
+            "USART6_BASE",
+            "USART_CR1_OVER8",
+            "USART_CR1_OVER8_Msk",
+            "USART_CR1_OVER8_Pos"
+          ],
+          "chars": 2378,
+          "ms": 222.888,
+          "missing": []
+        },
+        "i2c": {
+          "ordered": [],
+          "selected": [],
+          "chars": 0,
+          "ms": 120.793,
+          "missing": [
+            "I2C_CCR_CALCULATION",
+            "I2C_CCR_CCR",
+            "I2C_CCR_CCR_Msk",
+            "I2C_CCR_CCR_Pos",
+            "I2C_CCR_DUTY",
+            "I2C_CCR_DUTY_Msk",
+            "I2C_CCR_DUTY_Pos",
+            "I2C_CCR_FS",
+            "I2C_CCR_FS_Msk",
+            "I2C_CCR_FS_Pos",
+            "I2C_DUTYCYCLE_16_9",
+            "I2C_DUTYCYCLE_2",
+            "I2C_SPEED",
+            "I2C_SPEED_FAST",
+            "I2C_SPEED_STANDARD"
+          ]
+        },
+        "smbus": {
+          "ordered": [],
+          "selected": [],
+          "chars": 0,
+          "ms": 126.185,
+          "missing": [
+            "I2C_CCR_CCR",
+            "I2C_CCR_CCR_Msk",
+            "I2C_CCR_CCR_Pos",
+            "SMBUS_SPEED_STANDARD"
+          ]
+        },
+        "usart": {
+          "ordered": [
+            "USART_BRR",
+            "USART6",
+            "USART1",
+            "USART_DIVMANT",
+            "USART_DIVFRAQ",
+            "USART6_BASE",
+            "USART1_BASE",
+            "USART_DIV",
+            "APB2PERIPH_BASE",
+            "PERIPH_BASE"
+          ],
+          "selected": [
+            "APB2PERIPH_BASE",
+            "PERIPH_BASE",
+            "USART1",
+            "USART1_BASE",
+            "USART6",
+            "USART6_BASE",
+            "USART_BRR",
+            "USART_DIV",
+            "USART_DIVFRAQ",
+            "USART_DIVMANT"
+          ],
+          "chars": 1005,
+          "ms": 201.252,
+          "missing": []
+        },
+        "raw": {
+          "ordered": [
+            "BLOCKSIZE",
+            "CARD_SDHC_SDXC",
+            "CARD_SDSC"
+          ],
+          "selected": [
+            "BLOCKSIZE",
+            "CARD_SDHC_SDXC",
+            "CARD_SDSC"
+          ],
+          "chars": 268,
+          "ms": 144.559,
+          "missing": []
+        },
+        "known": {
+          "ordered": [
+            "BLOCKSIZE",
+            "CARD_SDHC_SDXC",
+            "CARD_SDSC"
+          ],
+          "selected": [
+            "BLOCKSIZE",
+            "CARD_SDHC_SDXC",
+            "CARD_SDSC"
+          ],
+          "chars": 268,
+          "ms": 130.75,
+          "missing": []
+        }
+      },
+      "chars": 3919,
+      "code": "979589697a6896616289b5e6c3e9babe2f7813206adf7d75bf140605d8797bee"
+    },
+    "trace2": {
+      "tasks": {
+        "uart": {
+          "ordered": [
+            "UART_BRR_SAMPLING16",
+            "UART_BRR_SAMPLING8",
+            "USART6",
+            "USART1",
+            "UART_OVERSAMPLING_8",
+            "UART_DIVMANT_SAMPLING8",
+            "UART_DIVMANT_SAMPLING16",
+            "UART_DIVFRAQ_SAMPLING8",
+            "UART_DIVFRAQ_SAMPLING16",
+            "USART6_BASE",
+            "USART1_BASE",
+            "USART_CR1_OVER8",
+            "UART_DIV_SAMPLING16",
+            "UART_DIV_SAMPLING8",
+            "APB2PERIPH_BASE",
+            "USART_CR1_OVER8_Msk"
+          ],
+          "selected": [
+            "APB2PERIPH_BASE",
+            "UART_BRR_SAMPLING16",
+            "UART_BRR_SAMPLING8",
+            "UART_DIVFRAQ_SAMPLING16",
+            "UART_DIVFRAQ_SAMPLING8",
+            "UART_DIVMANT_SAMPLING16",
+            "UART_DIVMANT_SAMPLING8",
+            "UART_DIV_SAMPLING16",
+            "UART_DIV_SAMPLING8",
+            "UART_OVERSAMPLING_8",
+            "USART1",
+            "USART1_BASE",
+            "USART6",
+            "USART6_BASE",
+            "USART_CR1_OVER8",
+            "USART_CR1_OVER8_Msk"
+          ],
+          "chars": 2174,
+          "ms": 125.133,
+          "missing": []
+        },
+        "i2c": {
+          "ordered": [],
+          "selected": [],
+          "chars": 0,
+          "ms": 119.503,
+          "missing": [
+            "I2C_CCR_CALCULATION",
+            "I2C_CCR_CCR",
+            "I2C_CCR_CCR_Msk",
+            "I2C_CCR_CCR_Pos",
+            "I2C_CCR_DUTY",
+            "I2C_CCR_DUTY_Msk",
+            "I2C_CCR_DUTY_Pos",
+            "I2C_CCR_FS",
+            "I2C_CCR_FS_Msk",
+            "I2C_CCR_FS_Pos",
+            "I2C_DUTYCYCLE_16_9",
+            "I2C_DUTYCYCLE_2",
+            "I2C_SPEED",
+            "I2C_SPEED_FAST",
+            "I2C_SPEED_STANDARD"
+          ]
+        },
+        "smbus": {
+          "ordered": [],
+          "selected": [],
+          "chars": 0,
+          "ms": 124.631,
+          "missing": [
+            "I2C_CCR_CCR",
+            "I2C_CCR_CCR_Msk",
+            "I2C_CCR_CCR_Pos",
+            "SMBUS_SPEED_STANDARD"
+          ]
+        },
+        "usart": {
+          "ordered": [
+            "USART_BRR",
+            "USART_DIVMANT",
+            "USART_DIVFRAQ",
+            "USART6",
+            "USART1",
+            "USART_DIV",
+            "USART6_BASE",
+            "USART1_BASE",
+            "APB2PERIPH_BASE"
+          ],
+          "selected": [
+            "APB2PERIPH_BASE",
+            "USART1",
+            "USART1_BASE",
+            "USART6",
+            "USART6_BASE",
+            "USART_BRR",
+            "USART_DIV",
+            "USART_DIVFRAQ",
+            "USART_DIVMANT"
+          ],
+          "chars": 880,
+          "ms": 145.03,
+          "missing": []
+        },
+        "raw": {
+          "ordered": [
+            "BLOCKSIZE",
+            "CARD_SDHC_SDXC",
+            "CARD_SDSC"
+          ],
+          "selected": [
+            "BLOCKSIZE",
+            "CARD_SDHC_SDXC",
+            "CARD_SDSC"
+          ],
+          "chars": 268,
+          "ms": 136.811,
+          "missing": []
+        },
+        "known": {
+          "ordered": [
+            "BLOCKSIZE",
+            "CARD_SDHC_SDXC",
+            "CARD_SDSC"
+          ],
+          "selected": [
+            "BLOCKSIZE",
+            "CARD_SDHC_SDXC",
+            "CARD_SDSC"
+          ],
+          "chars": 268,
+          "ms": 114.53,
+          "missing": []
+        }
+      },
+      "chars": 3590,
+      "code": "cc573c52da074e6ca1e65c06deeefaa7c551d18b3278d218a4d13fe50e3f19a5"
+    },
+    "control2": {
+      "tasks": {
+        "uart": {
+          "ordered": [
+            "USART1",
+            "UART_OVERSAMPLING_8",
+            "UART_BRR_SAMPLING16",
+            "UART_BRR_SAMPLING8",
+            "USART1_BASE",
+            "USART_CR1_OVER8",
+            "UART_DIVMANT_SAMPLING8",
+            "UART_DIVMANT_SAMPLING16",
+            "UART_DIVFRAQ_SAMPLING8",
+            "UART_DIVFRAQ_SAMPLING16",
+            "APB2PERIPH_BASE",
+            "USART_CR1_OVER8_Msk",
+            "UART_DIV_SAMPLING16",
+            "UART_DIV_SAMPLING8",
+            "USART_CR1_OVER8_Pos",
+            "PERIPH_BASE"
+          ],
+          "selected": [
+            "APB2PERIPH_BASE",
+            "PERIPH_BASE",
+            "UART_BRR_SAMPLING16",
+            "UART_BRR_SAMPLING8",
+            "UART_DIVFRAQ_SAMPLING16",
+            "UART_DIVFRAQ_SAMPLING8",
+            "UART_DIVMANT_SAMPLING16",
+            "UART_DIVMANT_SAMPLING8",
+            "UART_DIV_SAMPLING16",
+            "UART_DIV_SAMPLING8",
+            "UART_OVERSAMPLING_8",
+            "USART1",
+            "USART1_BASE",
+            "USART_CR1_OVER8",
+            "USART_CR1_OVER8_Msk",
+            "USART_CR1_OVER8_Pos"
+          ],
+          "chars": 2261,
+          "ms": 264.199,
+          "missing": []
+        },
+        "i2c": {
+          "ordered": [
+            "IS_I2C_CLOCK_SPEED",
+            "IS_SMBUS_CLOCK_SPEED"
+          ],
+          "selected": [
+            "IS_I2C_CLOCK_SPEED",
+            "IS_SMBUS_CLOCK_SPEED"
+          ],
+          "chars": 165,
+          "ms": 147.612,
+          "missing": [
+            "I2C_CCR_CALCULATION",
+            "I2C_CCR_CCR",
+            "I2C_CCR_CCR_Msk",
+            "I2C_CCR_CCR_Pos",
+            "I2C_CCR_DUTY",
+            "I2C_CCR_DUTY_Msk",
+            "I2C_CCR_DUTY_Pos",
+            "I2C_CCR_FS",
+            "I2C_CCR_FS_Msk",
+            "I2C_CCR_FS_Pos",
+            "I2C_DUTYCYCLE_16_9",
+            "I2C_DUTYCYCLE_2",
+            "I2C_SPEED",
+            "I2C_SPEED_FAST",
+            "I2C_SPEED_STANDARD"
+          ]
+        },
+        "smbus": {
+          "ordered": [
+            "IS_SMBUS_CLOCK_SPEED",
+            "IS_I2C_CLOCK_SPEED"
+          ],
+          "selected": [
+            "IS_I2C_CLOCK_SPEED",
+            "IS_SMBUS_CLOCK_SPEED"
+          ],
+          "chars": 165,
+          "ms": 146.594,
+          "missing": [
+            "I2C_CCR_CCR",
+            "I2C_CCR_CCR_Msk",
+            "I2C_CCR_CCR_Pos",
+            "SMBUS_SPEED_STANDARD"
+          ]
+        },
+        "usart": {
+          "ordered": [
+            "USART_BRR",
+            "USART1",
+            "USART_DIVMANT",
+            "USART_DIVFRAQ",
+            "USART1_BASE",
+            "USART_DIV",
+            "APB2PERIPH_BASE",
+            "PERIPH_BASE"
+          ],
+          "selected": [
+            "APB2PERIPH_BASE",
+            "PERIPH_BASE",
+            "USART1",
+            "USART1_BASE",
+            "USART_BRR",
+            "USART_DIV",
+            "USART_DIVFRAQ",
+            "USART_DIVMANT"
+          ],
+          "chars": 888,
+          "ms": 227.567,
+          "missing": []
+        },
+        "raw": {
+          "ordered": [
+            "CARD_SDHC_SDXC",
+            "CARD_SDSC",
+            "BLOCKSIZE"
+          ],
+          "selected": [
+            "BLOCKSIZE",
+            "CARD_SDHC_SDXC",
+            "CARD_SDSC"
+          ],
+          "chars": 268,
+          "ms": 148.663,
+          "missing": []
+        },
+        "known": {
+          "ordered": [
+            "CARD_SDHC_SDXC",
+            "CARD_SDSC",
+            "BLOCKSIZE"
+          ],
+          "selected": [
+            "BLOCKSIZE",
+            "CARD_SDHC_SDXC",
+            "CARD_SDSC"
+          ],
+          "chars": 268,
+          "ms": 135.297,
+          "missing": []
+        }
+      },
+      "chars": 4015,
+      "code": "9317e29a92eb6d442ea18c22a2ff10cf539afa32642d6e4994035dab73eb7dfd"
+    }
+  },
+  "choices": {
+    "trace": "parent",
+    "control": "parent"
+  },
+  "plan": "5fd8426e06e19e2f6b00819b1c6e84ed4fc70372006e3df0a9bc30b7338a60b2",
+  "code": "bf0507047b8c4a654331118f4516cf6e4ebdc05c504d58c2062277956abe5896",
+  "generated": "fd94a7803a2aedd75699fe3f8b174e39e56955be7ce59f1a99031b23f47bd3b3",
+  "ms": 9299.306
+}

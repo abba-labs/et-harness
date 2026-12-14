@@ -1,0 +1,568 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "n_threads": 40,
+  "authors": {
+    "uart": {
+      "ms": 26959.039,
+      "thread": "b3a718353dba8ce965c3960d62e751d527644944dffe11c511cf355085f9ff6e",
+      "post_ms": 52.437,
+      "submission": "3919a27e609a857f0f9ca1bb9d3d3c17f7b11b887e748bd3f5da297559549c10",
+      "shelf": "e23e756637f202955a8845d61fd0c864f7636fafce46c687617537662857b230",
+      "stock": {
+        "code:sha256:d05333aa4517503a13cf4dbe6415ad5bd5cbc545907dcd1a6b7412f62e7b3ae1#stm32f4.uart/driver/stm32f4xx_hal_uart.c/UART_SetConfig": "6e1338554b88e257fa31cd1af5427f6ece28b2b7ccbc1183add579e5e25cc472"
+      },
+      "warnings": [],
+      "release": {
+        "id": "cc3606a2",
+        "removed": true,
+        "returncode": 0
+      },
+      "answer": "这版 `HAL_UART_Init` 先禁用 UART，再调用 `UART_SetConfig` 配置通信参数，最后重新使能 UART。\n\n`UART_SetConfig` 按实例选择外设时钟：\n- 如果同时定义了 `USART6`、`UART9` 和 `UART10`，则 USART1、USART6、UART9、UART10 使用 `HAL_RCC_GetPCLK2Freq()`；\n- 否则，如果定义了 `USART6`，则 USART1、USART6 使用 `HAL_RCC_GetPCLK2Freq()`；\n- 否则，USART1 使用 `HAL_RCC_GetPCLK2Freq()`。\n\n各分支中未列出的实例使用 `HAL_RCC_GetPCLK1Freq()`。取得的频率保存到 `pclk`，作为波特率计算的输入。\n\n配置时，函数先按 `huart->Init.OverSampling` 设置 CR1 的 `OVER8` 位，然后写入 BRR：\n- 8 倍过采样：`BRR = UART_BRR_SAMPLING8(pclk, huart->Init.BaudRate)`；\n- 其他情况，即有效配置中的 16 倍过采样：`BRR = UART_BRR_SAMPLING16(pclk, huart->Init.BaudRate)`。\n\n排查速率偏差时，应核对实际 UART 实例对应的 PCLK1 或 PCLK2、初始化时的时钟配置、目标波特率及过采样设置。给出的源文件只展示了宏调用，未展示宏定义；仅凭该文件不能核实 BRR 的具体舍入公式或计算实际误差。"
+    },
+    "i2c": {
+      "ms": 41712.05,
+      "thread": "6ca7c96c0dc8bf410a808d244b9c4aad51219042b4d3fb3fb444ad072c543ee3",
+      "post_ms": 51.315,
+      "submission": "724f2a40a3233582062e1e275a928e7fa4c78dac1e43fda1ec7158e475b66689",
+      "shelf": "7423861cece28793358e56eb8ffba38169834f194aeb2148c7559bc1c69e86c1",
+      "stock": {
+        "code:sha256:9436baecfba800006b53d36a5cc97d01b324f17b5d18a756cd0b49a602e39ee4#stm32f4.i2c/driver/stm32f4xx_hal_i2c.c/HAL_I2C_Init": "b5db359a04bb263403c314534e6f7bc493a52d254149cff7e320fe789ad00c95"
+      },
+      "warnings": [],
+      "release": {
+        "id": "6e50bf01",
+        "removed": true,
+        "returncode": 0
+      },
+      "answer": "这版 `HAL_I2C_Init` 的时钟与时序配置顺序如下：\n\n1. 句柄处于 `HAL_I2C_STATE_RESET` 时，调用 MSP 初始化函数；源码说明需要在 MSP 初始化中使能 I2C 接口时钟。`HAL_I2C_Init` 本身没有直接检查 RCC 中的 I2C 时钟使能位。\n2. 将状态设为 BUSY，关闭并软件复位 I2C，然后通过 `HAL_RCC_GetPCLK1Freq()` 获取 PCLK1 频率。它调用 `I2C_MIN_PCLK_FREQ(pclk1, ClockSpeed)` 检查最低允许频率；宏返回 `1U` 时立即返回 `HAL_ERROR`。这个错误路径发生在关闭外设并设置 BUSY 之后，没有执行函数末尾的重新使能和 READY 状态设置。\n3. 用 `I2C_FREQRANGE(pclk1)` 计算频率范围，写入 `CR2.FREQ`。\n4. 用 `I2C_RISE_TIME(freqrange, ClockSpeed)` 计算并写入 `TRISE` 的上升时间字段。这里的输入是频率范围和目标速度，没有传入占空比。\n5. 用 `I2C_SPEED(pclk1, ClockSpeed, DutyCycle)` 计算并更新 `CCR` 的 `FS`、`DUTY` 和 `CCR` 字段；因此速度和占空比如何映射到寄存器值由该宏决定。之后函数继续配置其他寄存器、使能 I2C，并返回 `HAL_OK`。\n\n资料缺口：当前提供的 `.c` 文件只包含这些宏的调用，没有包含宏定义。因此仅凭此文件无法确认最低 PCLK1 阈值、标准/快速模式的分界、TRISE 的具体公式，或不同占空比下 CCR 的精确计算与取整规则；需要查看这版工程对应头文件中的宏定义才能准确给出。"
+    },
+    "smbus": {
+      "ms": 33067.708,
+      "thread": "62a0cdc10ff37a5f159e534bece392570a17b4d0955c4e85149cab57fd526f5a",
+      "post_ms": 59.649,
+      "submission": "ee5c97395a433edc227b3949ac78f15273095260b347bd5902aaed201cc96607",
+      "shelf": "001da6e0e588e77c57ca398cc10a3584a76b0ab77460df3ea14aa300c7812b2e",
+      "stock": {
+        "code:sha256:1a8c853d44a95c09d18e73e27b77b61ae28a5d326bf973bcc3479d530c52a376#stm32f4.smbus/driver/stm32f4xx_hal_smbus.c/HAL_SMBUS_Init": "ba4ea682b594a102fed150436b70edf11dab2e5c048db14a0b411bb0dcd25fd5"
+      },
+      "warnings": [],
+      "release": {
+        "id": "48715077",
+        "removed": true,
+        "returncode": 0
+      },
+      "answer": "这版 `HAL_SMBUS_Init` 使用 **PCLK1 计算总线时序**，然后依次配置 CR2、TRISE 和 CCR。它读取当前 PCLK1 频率，并不在这段代码里确定系统时钟源或 APB1 分频。\n\n具体过程如下：\n\n1. 当句柄状态为 RESET 时，调用 `HAL_SMBUS_MspInit` 或已注册的 MSP 初始化回调；源码将 GPIO、CLOCK、NVIC 的底层初始化交给该回调。随后将 SMBUS 外设禁用。[307–339 行]\n2. 调用 `HAL_RCC_GetPCLK1Freq()` 取得 PCLK1，再用 `SMBUS_FREQRANGE(pclk1)` 算出 `freqrange`，写入 `CR2.FREQ`。[341–349 行]\n3. 将 `SMBUS_RISE_TIME(freqrange)` 的结果写入 `TRISE` 的上升时间字段。[351–353 行]\n4. 用 `SMBUS_SPEED_STANDARD(pclk1, hsmbus->Init.ClockSpeed)` 计算 CCR 配置，并更新 `CCR` 的 `FS`、`DUTY` 和 `CCR` 字段。这里调用的是标准模式计算宏，目标速率由 `Init.ClockSpeed` 提供。[355–357 行]\n5. 完成其他配置后重新使能外设。[376–377 行]\n\n现有可读取资料仅包含这个 `.c` 文件，**没有这三个宏的定义**，因此不能据此核实它们的确切算式、整数截断或最小值处理，也不能算出本项目的实际寄存器值。还需要同版本的 `stm32f4xx_hal_smbus.h` 中的宏定义，以及项目的 RCC 时钟树配置、MSP 初始化实现和 `Init.ClockSpeed` 设置，才能完成数值核对。"
+    },
+    "usart": {
+      "ms": 27788.377,
+      "thread": "362e7fa1bc33182c084bded5a3d3e8bb4f9a5b8c92db94264c67e19eb35d48ff",
+      "post_ms": 555.292,
+      "submission": "320426160771b4c68b7aa7e729f1ee5d5f324bd12507dc38ec77b39db5a81b8c",
+      "shelf": "2cf78c15f37befe1f7d5339dfbd70abb066660e1efaab26e6b3b310c4b358ebe",
+      "stock": {
+        "code:sha256:cf9b75ffe072264e0e55757633ecc37e97a1ae17cc13da7594892d3b91456980#stm32f4.usart/driver/stm32f4xx_hal_usart.c/USART_SetConfig": "918dde03ee9b166369b04a1c7c1b7881a450ffd7f9b3545174bedb929b93024c"
+      },
+      "warnings": [],
+      "release": {
+        "id": "fcc718da",
+        "removed": true,
+        "returncode": 0
+      },
+      "answer": "本版 `USART_SetConfig` 根据 `husart->Instance` 选择用于计算波特率的外设时钟频率，再将计算结果直接写入该实例的 `BRR`：\n\n- 如果同时定义了 `USART6`、`UART9` 和 `UART10`，则 `USART1`、`USART6`、`UART9`、`UART10` 使用 `HAL_RCC_GetPCLK2Freq()`；\n- 否则，如果定义了 `USART6`，则 `USART1` 和 `USART6` 使用 PCLK2；\n- 如果没有定义 `USART6`，则仅 `USART1` 使用 PCLK2；\n- 上述条件之外的实例使用 `HAL_RCC_GetPCLK1Freq()`。\n\n取到频率后，函数执行 `husart->Instance->BRR = USART_BRR(pclk, husart->Init.BaudRate)`。因此，计算输入是所选 PCLK 的频率和初始化参数中的目标波特率。函数在此之前还将 `CR1.OVER8` 强制置 1，即选择 8 倍过采样。\n\n这里的时钟选择是按实例选择 PCLK1 或 PCLK2 的频率，并非在此函数中配置 RCC 的上游时钟源。所给源文件未展示 `USART_BRR` 宏的定义，因此仅凭当前资料不能确定其具体分频、舍入和 BRR 位字段计算公式。"
+    }
+  },
+  "sizes": {
+    "uart": 2297,
+    "i2c": 4417,
+    "smbus": 4805,
+    "usart": 3562
+  },
+  "primary": {
+    "train": {
+      "stock": {
+        "n": 4,
+        "seen": 2,
+        "cited": 2,
+        "first": 0,
+        "primary": {
+          "missing": 4
+        },
+        "secondary": {
+          "missing": 4
+        },
+        "fresh": {
+          "missing": 4
+        },
+        "ms": 22009.39,
+        "search_ms": 53.78,
+        "calls": 23,
+        "empty": 13,
+        "delivered_bytes": 26420
+      },
+      "write": {
+        "n": 4,
+        "seen": 2,
+        "cited": 2,
+        "first": 0,
+        "primary": {
+          "pass": 2,
+          "missing": 2
+        },
+        "secondary": {
+          "pass": 2,
+          "missing": 2
+        },
+        "fresh": {
+          "pass": 2,
+          "missing": 2
+        },
+        "ms": 22894.98,
+        "search_ms": 52.61,
+        "calls": 12,
+        "empty": 10,
+        "delivered_bytes": 13324
+      },
+      "full": {
+        "n": 4,
+        "seen": 2,
+        "cited": 2,
+        "first": 0,
+        "primary": {
+          "unscored": 1,
+          "pass": 1,
+          "missing": 2
+        },
+        "secondary": {
+          "pass": 2,
+          "missing": 2
+        },
+        "fresh": {
+          "pass": 2,
+          "missing": 2
+        },
+        "ms": 20209.46,
+        "search_ms": 52.58,
+        "calls": 12,
+        "empty": 10,
+        "delivered_bytes": 48120
+      }
+    },
+    "holdout": {
+      "stock": {
+        "n": 4,
+        "seen": 2,
+        "cited": 2,
+        "first": 0,
+        "primary": {
+          "missing": 4
+        },
+        "secondary": {
+          "missing": 4
+        },
+        "fresh": {
+          "missing": 4
+        },
+        "ms": 20564.64,
+        "search_ms": 74.03,
+        "calls": 14,
+        "empty": 5,
+        "delivered_bytes": 35370
+      },
+      "write": {
+        "n": 4,
+        "seen": 2,
+        "cited": 2,
+        "first": 0,
+        "primary": {
+          "missing": 2,
+          "pass": 2
+        },
+        "secondary": {
+          "missing": 2,
+          "pass": 2
+        },
+        "fresh": {
+          "missing": 2,
+          "pass": 2
+        },
+        "ms": 18900.82,
+        "search_ms": 78.88,
+        "calls": 9,
+        "empty": 6,
+        "delivered_bytes": 17043
+      },
+      "full": {
+        "n": 4,
+        "seen": 2,
+        "cited": 2,
+        "first": 0,
+        "primary": {
+          "missing": 2,
+          "pass": 2
+        },
+        "secondary": {
+          "missing": 2,
+          "pass": 2
+        },
+        "fresh": {
+          "missing": 2,
+          "pass": 2
+        },
+        "ms": 19412.03,
+        "search_ms": 75.24,
+        "calls": 11,
+        "empty": 9,
+        "delivered_bytes": 71676
+      }
+    }
+  },
+  "with_fallback": {
+    "train": {
+      "stock": {
+        "n": 4,
+        "seen": 4,
+        "cited": 4,
+        "first": 0,
+        "primary": {
+          "missing": 4
+        },
+        "secondary": {
+          "missing": 4
+        },
+        "fresh": {
+          "missing": 4
+        },
+        "ms": 23986.31,
+        "search_ms": 55.43,
+        "calls": 25,
+        "empty": 13,
+        "delivered_bytes": 35986
+      },
+      "write": {
+        "n": 4,
+        "seen": 4,
+        "cited": 4,
+        "first": 0,
+        "primary": {
+          "pass": 4
+        },
+        "secondary": {
+          "pass": 4
+        },
+        "fresh": {
+          "pass": 4
+        },
+        "ms": 21920.53,
+        "search_ms": 54.93,
+        "calls": 5,
+        "empty": 1,
+        "delivered_bytes": 37286
+      },
+      "full": {
+        "n": 4,
+        "seen": 4,
+        "cited": 4,
+        "first": 0,
+        "primary": {
+          "unscored": 1,
+          "pass": 3
+        },
+        "secondary": {
+          "pass": 4
+        },
+        "fresh": {
+          "pass": 4
+        },
+        "ms": 22512.26,
+        "search_ms": 49.0,
+        "calls": 5,
+        "empty": 1,
+        "delivered_bytes": 122390
+      }
+    },
+    "holdout": {
+      "stock": {
+        "n": 4,
+        "seen": 4,
+        "cited": 4,
+        "first": 2,
+        "primary": {
+          "missing": 4
+        },
+        "secondary": {
+          "missing": 4
+        },
+        "fresh": {
+          "missing": 4
+        },
+        "ms": 19546.99,
+        "search_ms": 73.92,
+        "calls": 13,
+        "empty": 4,
+        "delivered_bytes": 45738
+      },
+      "write": {
+        "n": 4,
+        "seen": 4,
+        "cited": 4,
+        "first": 2,
+        "primary": {
+          "pass": 4
+        },
+        "secondary": {
+          "pass": 4
+        },
+        "fresh": {
+          "pass": 4
+        },
+        "ms": 14344.7,
+        "search_ms": 52.39,
+        "calls": 3,
+        "empty": 0,
+        "delivered_bytes": 37183
+      },
+      "full": {
+        "n": 4,
+        "seen": 4,
+        "cited": 4,
+        "first": 2,
+        "primary": {
+          "pass": 4
+        },
+        "secondary": {
+          "pass": 4
+        },
+        "fresh": {
+          "pass": 4
+        },
+        "ms": 16929.81,
+        "search_ms": 49.4,
+        "calls": 2,
+        "empty": 0,
+        "delivered_bytes": 152586
+      }
+    }
+  },
+  "by_task": {
+    "uart": {
+      "before": [
+        "missing",
+        "missing"
+      ],
+      "after": [
+        "pass",
+        "pass"
+      ],
+      "stable_repair": false,
+      "stable_completion": true,
+      "old_counterexamples": []
+    },
+    "i2c": {
+      "before": [
+        "missing",
+        "missing"
+      ],
+      "after": [
+        "pass",
+        "pass"
+      ],
+      "stable_repair": false,
+      "stable_completion": true,
+      "old_counterexamples": []
+    },
+    "smbus": {
+      "before": [
+        "missing",
+        "missing"
+      ],
+      "after": [
+        "pass",
+        "pass"
+      ],
+      "stable_repair": false,
+      "stable_completion": true,
+      "old_counterexamples": []
+    },
+    "usart": {
+      "before": [
+        "missing",
+        "missing"
+      ],
+      "after": [
+        "pass",
+        "pass"
+      ],
+      "stable_repair": false,
+      "stable_completion": true,
+      "old_counterexamples": []
+    }
+  },
+  "early": {
+    "eligible": {},
+    "choice": "stock",
+    "blocked": [
+      "i2c"
+    ],
+    "scorer": "0711f641bbb0db9d13a92257a9b0a9e735afbf7302c80b63ce8bfc42eedf73b4",
+    "assignment": "17b21987d23a99fe9626bb7c927469aa9d26e4de14eb83e9c8c2be59086f1eb7",
+    "training": "5c4dcc2a4f1908d66c3c876eabf9441297779acd24ac27eeb56a036d2e25d774"
+  },
+  "reselected": {
+    "eligible": {
+      "write": 3800
+    },
+    "choice": "write",
+    "blocked": [],
+    "scorer": "0711f641bbb0db9d13a92257a9b0a9e735afbf7302c80b63ce8bfc42eedf73b4",
+    "assignment": "17b21987d23a99fe9626bb7c927469aa9d26e4de14eb83e9c8c2be59086f1eb7",
+    "training": "bd2cd1672f82d4ddeb6e625e9be54d51b0377ee5315ec4c33f1b68b3d88785ae"
+  },
+  "secondary_choice": {
+    "eligible": {
+      "write": 3800,
+      "full": 14335
+    },
+    "choice": "write",
+    "blocked": []
+  },
+  "controls": {
+    "before": {
+      "vectors": 581,
+      "mutants": 11,
+      "missed": 2,
+      "nominal_missed": 8
+    },
+    "after": {
+      "vectors": 641,
+      "mutants": 11,
+      "missed": 0,
+      "nominal_missed": 8
+    },
+    "extra": 1024,
+    "unit": {
+      "complete": true,
+      "lucky_constant": true,
+      "float": true,
+      "uncertain": true,
+      "arithmetic_error_no_credit": true,
+      "no_side_effects": true,
+      "unbounded_shift": true,
+      "unsupported_guard": true,
+      "secondary_guard": true,
+      "guard_not_ignored": true,
+      "boundary4000": true,
+      "boundary4001": true,
+      "boundary6000": true,
+      "boundary6001": true,
+      "prefix_conflict": true,
+      "multiple": true,
+      "not_source": true,
+      "no_span": true,
+      "payload_bound": true,
+      "existing_match_kept": true,
+      "no_gain": true,
+      "prefer_less": true,
+      "refuse_wrong": true,
+      "no_supported_choice": true,
+      "citation_needed": true
+    }
+  },
+  "score_ms_median": 2.17,
+  "previous": {
+    "actions": {
+      "rx": {
+        "learned": true,
+        "any_macro": true,
+        "n": 67
+      },
+      "pmt": {
+        "learned": true,
+        "any_macro": true,
+        "n": 67
+      },
+      "sample": {
+        "learned": true,
+        "any_macro": true,
+        "n": 21
+      },
+      "status": {
+        "learned": true,
+        "any_macro": true,
+        "n": 21
+      },
+      "fifo": {
+        "learned": true,
+        "any_macro": true,
+        "n": 13
+      },
+      "edge": {
+        "learned": true,
+        "any_macro": true,
+        "n": 13
+      },
+      "mixed": {
+        "learned": true,
+        "any_macro": true,
+        "n": 21
+      },
+      "comment": {
+        "learned": true,
+        "any_macro": true,
+        "n": 13
+      },
+      "getter": {
+        "learned": false,
+        "any_macro": false,
+        "n": 0
+      }
+    },
+    "disagreements": [],
+    "stability_points": 6,
+    "changed": [
+      {
+        "key": "comment",
+        "tag": "c5258efa73d54a77",
+        "old": [
+          "U",
+          "U"
+        ],
+        "repeat": [
+          "C",
+          "U"
+        ]
+      }
+    ]
+  },
+  "same_queries": {
+    "uart": {
+      "calls": 14,
+      "unchanged": 14,
+      "recovered": 0,
+      "empty": 0,
+      "sessions_with_record": 6
+    },
+    "i2c": {
+      "calls": 33,
+      "unchanged": 21,
+      "recovered": 12,
+      "empty": 21,
+      "sessions_with_record": 6
+    },
+    "smbus": {
+      "calls": 26,
+      "unchanged": 10,
+      "recovered": 16,
+      "empty": 10,
+      "sessions_with_record": 6
+    },
+    "usart": {
+      "calls": 14,
+      "unchanged": 14,
+      "recovered": 0,
+      "empty": 0,
+      "sessions_with_record": 6
+    }
+  },
+  "production": false
+}

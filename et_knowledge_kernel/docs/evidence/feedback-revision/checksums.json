@@ -1,0 +1,21 @@
+{
+  "docs/evidence/feedback-revision/answers.json": "ba3673c099214518ad26d6eb96c5b0917449cc96c43ed1efb82042e84b64c1a9",
+  "docs/evidence/feedback-revision/assignment.json": "533a2fb007eab723044ebb1bb017d24366376846074ef48982cc7b5a5ad04e18",
+  "docs/evidence/feedback-revision/iteration.json": "9641125167abd857c8115c8e095af3ed5ef4405346fbd226eb67dfd1c060ba61",
+  "docs/evidence/feedback-revision/oracle.json": "18d245bb33aa707cbe2d56e0ae7331546ffe73d4afde210bba67738687cef6f5",
+  "docs/evidence/feedback-revision/protocol.json": "5fd8426e06e19e2f6b00819b1c6e84ed4fc70372006e3df0a9bc30b7338a60b2",
+  "docs/evidence/feedback-revision/results.json": "bf411941e812e20146f1ad8e47880d5cf33ed94659dec05a8103646affe16d82",
+  "docs/evidence/feedback-revision/second-selection.json": "f74d89e5117b22e2240119f01998873e9c169decebe35cf60052c7726bde7fc4",
+  "docs/evidence/feedback-revision/selection.json": "05c902686a860caa3d6c214ab29072d1455b17467afc7aee9a3fb177cb45492a",
+  "docs/evidence/feedback-revision/sources.json": "21bbfe58a3d813bf70e22f6ef72354bf3a19102e206420abff74e1fe57850e16",
+  "scripts/auto_intake_trial/revise_audit.py": "ce81d1bef1ff1078004d1e9686b45ffce83776dab440cf14ec5dbf00291095f4",
+  "scripts/auto_intake_trial/revise_blind.py": "7877511623d1e5a28497f030be80b76230181cfe2c7a4c7ee28f3c778492d9a4",
+  "scripts/auto_intake_trial/revise_cycle.py": "40723fa436ecd600d716bc979413dcbaf03dff810e4c39d1079d097581b8f7b8",
+  "scripts/auto_intake_trial/revise_reference.py": "b8243d27f1417a715252a530316140ecd33b0a7691a43a5a9a04cc61ee16750b",
+  "scripts/auto_intake_trial/revise_select.py": "bf0507047b8c4a654331118f4516cf6e4ebdc05c504d58c2062277956abe5896",
+  "scripts/auto_intake_trial/revise_transfer.py": "747228188135d4eaf5410bfb340a56fd2c36e35bdb26530799a5cdf7e2d291f5",
+  "scripts/auto_intake_trial/revise_trial.py": "d8900abbcbab95832eb499602a6dc605cf0e41434dcc230497ef689343155c3f",
+  "docs/反馈能否撤回改坏的办法并自行修复.md": "f94d20dcbaa76a0a2d46e05e6134fefe30947bfb220dce2fe62bab40ac63174e",
+  "docs/evidence/feedback-revision/generated.md": "dadbae05aa1fbbe182adfb3114f6efdb2614daf76656b6caf61595f16c26422e",
+  "docs/evidence/feedback-revision/regression.json": "71e2e06519b28f8d149a38d4e0a261ea2eb039ecbec6b2cabf26939b9ecaa14e"
+}

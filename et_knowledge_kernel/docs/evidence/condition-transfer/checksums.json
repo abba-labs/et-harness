@@ -1,0 +1,23 @@
+{
+  "docs/DSI经验换说法与跨条件复用实测.md": "42d0bc14176a74ba8ae2131d2352090f2172213e0181ba6e40b6f46c90fcbab9",
+  "docs/evidence/condition-transfer/bundle.json": "61d3db2fbd4b12d757e8f23f99cb58c2ea133e939f21c1077b055b3e688d4fb0",
+  "docs/evidence/condition-transfer/confirm.json": "5568dfdfb1d8046a42f0619708aff85116f4b79a0d24d448495be28989709286",
+  "docs/evidence/condition-transfer/definitions.json": "d60a04a137c80d8439bb4e8d3aad8f92ee634efca99d29cf649070726bed8391",
+  "docs/evidence/condition-transfer/discovery.json": "6c45d95f10c351f72b033bea6018f8feabc929c0b4088c93d9a3571fe0ab1d50",
+  "docs/evidence/condition-transfer/forward.json": "6e148087eeb4440c6fb13080f86cc1d8c7e8fbc0ef06212cd4e3f1f5cdf8e44a",
+  "docs/evidence/condition-transfer/holdout.json": "1b183dea19be06c63a93f35e83014101c539e42f80645c18653d928d2dd73e66",
+  "docs/evidence/condition-transfer/numeric.json": "c3f6cd1c9f97d3e5efde03b1639aefa19ef0ce8dd5f40d449a6aaa2fcae2a511",
+  "docs/evidence/condition-transfer/oracle.json": "6599f164cd24d3dbc84978c32486ca683c7902183ede4396f733feb669206cca",
+  "docs/evidence/condition-transfer/study.json": "d855f36456e8a38b24e31083e6e52922c87d525298a8eb0680448fef2c5fe542",
+  "scripts/auto_intake_trial/context_audit.py": "6a65c260b7a8d60b48f4d9d811bd567bc39eab4f160f50410ef6a45272bd0030",
+  "scripts/auto_intake_trial/context_bundle.py": "6d165cc04e2c93b0244ef8703eaf36df7e0b82d5ebca5e031b8bdc4b55a9fa0c",
+  "scripts/auto_intake_trial/context_bundle_test.py": "e1c726cefab901730e3839a17439289ea9ff3235983b7d02a9dae0bf3521236f",
+  "scripts/auto_intake_trial/context_experiment.py": "6987448554ff16a1124415e8474864a56d736d4d7b3c219b9652daa12e1e339d",
+  "scripts/auto_intake_trial/context_floor.py": "a520c849f23c4c5dc78ef343fc4152c2cc5b2966b4d4be5e45f5fd3676bd7c8d",
+  "scripts/auto_intake_trial/context_forward.py": "d701f9e4c20cad9e52f049802384a49f3b6e3163dbec0cd3f44f412d39e4bd19",
+  "scripts/auto_intake_trial/context_numbers.py": "7b522f80b44dd48b2ce380b42b60799efa530e272b592b8ea830f4a45d700281",
+  "scripts/auto_intake_trial/context_probe.py": "b7243db3ec1b44260f8147c2dcf3eab4406ab075425585c51c67a5bcf18d43b5",
+  "scripts/auto_intake_trial/context_readers.py": "0c6da86ad4ad31c82222c68d73345c80498069575cdc9d0e743c12454fa2c8a7",
+  "scripts/auto_intake_trial/context_reflect.py": "9fde67bab7c9be389d30d4cdeb21dd0191f66274752241adeb3db4ecf9cd094e",
+  "scripts/auto_intake_trial/context_transfer.py": "24ec7308820e46695d87faf0677ed3a851c20d34ca617f134ad6a597327277b7"
+}

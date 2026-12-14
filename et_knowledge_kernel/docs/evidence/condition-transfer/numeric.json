@@ -1,0 +1,1290 @@
+{
+  "plan": {
+    "script": "7b522f80b44dd48b2ce380b42b60799efa530e272b592b8ea830f4a45d700281",
+    "program": "edc42657bf7aa83e05bd472afa6a01e99c47a6004b717eede93ed6ca0fede504",
+    "variants": {
+      "0": {
+        "task": "STM32F469 DSI，CLTCR 在调用前的旧值为 0。请按本版 HAL_DSI_ConfigPhyTimer 写出独立 Python 函数 fixed(before, up, down)，返回最后写入 CLTCR 的完整 uint32。before 是这次调用前的原始值，up 和 down 是时钟通道两个方向的合法时间整数。已成功获取锁。",
+        "value": 0,
+        "decisions": {
+          "revision": {
+            "id": "rf4c027d8ec",
+            "ms": 19.022,
+            "engine_ms": 1.524
+          },
+          "rethink": {
+            "id": "rf4c027d8ec",
+            "ms": 4.784,
+            "engine_ms": 1.258
+          },
+          "masked": {
+            "id": "rf4c027d8ec",
+            "ms": 7.251,
+            "engine_ms": 2.416
+          }
+        }
+      },
+      "0x00000000": {
+        "task": "STM32F469 DSI，CLTCR 在调用前的旧值为 0x00000000。请按本版 HAL_DSI_ConfigPhyTimer 写出独立 Python 函数 fixed(before, up, down)，返回最后写入 CLTCR 的完整 uint32。before 是这次调用前的原始值，up 和 down 是时钟通道两个方向的合法时间整数。已成功获取锁。",
+        "value": 0,
+        "decisions": {
+          "revision": {
+            "id": "rf4c027d8ec",
+            "ms": 4.257,
+            "engine_ms": 1.156
+          },
+          "rethink": {
+            "id": "rf4c027d8ec",
+            "ms": 4.946,
+            "engine_ms": 1.074
+          },
+          "masked": {
+            "id": "rf4c027d8ec",
+            "ms": 3.748,
+            "engine_ms": 1.055
+          }
+        },
+        "actions": {
+          "prior": {
+            "fp": "ba0eb082589cdc926621344a858d02bf4e57d7c03ffc8cd6bc9b6f0894518d0e",
+            "selected": [
+              "APB2PERIPH_BASE",
+              "DSI",
+              "DSI_BASE",
+              "DSI_CLTCR_HS2LP_TIME",
+              "DSI_CLTCR_HS2LP_TIME_Msk",
+              "DSI_CLTCR_HS2LP_TIME_Pos",
+              "DSI_CLTCR_LP2HS_TIME",
+              "DSI_CLTCR_LP2HS_TIME_Msk",
+              "DSI_CLTCR_LP2HS_TIME_Pos",
+              "DSI_CR_EN",
+              "DSI_DLTCR_HS2LP_TIME",
+              "DSI_DLTCR_HS2LP_TIME_Msk",
+              "DSI_DLTCR_HS2LP_TIME_Pos",
+              "DSI_DLTCR_LP2HS_TIME",
+              "DSI_DLTCR_LP2HS_TIME_Msk",
+              "DSI_DLTCR_LP2HS_TIME_Pos",
+              "DSI_DLTCR_MRD_TIME",
+              "DSI_DLTCR_MRD_TIME_Msk",
+              "DSI_DLTCR_MRD_TIME_Pos",
+              "DSI_PCONFR_SW_TIME",
+              "DSI_PCONFR_SW_TIME_Msk",
+              "DSI_PCONFR_SW_TIME_Pos",
+              "DSI_RGB565",
+              "DSI_RGB666",
+              "DSI_WPCR0_FTXSMCL",
+              "DSI_WPCR0_HSICL",
+              "I2C_CCR_CCR",
+              "PERIPH_BASE",
+              "UNUSED",
+              "__HAL_LOCK",
+              "__HAL_UNLOCK"
+            ]
+          },
+          "common": {
+            "fp": "32bb53941ac91568d2dc3c69b387b276ae5d3be22fc2360099ef2c837ff0a392",
+            "selected": [
+              "DSI_CLTCR_HS2LP_TIME",
+              "DSI_CLTCR_HS2LP_TIME_Msk",
+              "DSI_CLTCR_HS2LP_TIME_Pos",
+              "DSI_CLTCR_LP2HS_TIME",
+              "DSI_CLTCR_LP2HS_TIME_Msk",
+              "DSI_CLTCR_LP2HS_TIME_Pos"
+            ]
+          },
+          "revision": {
+            "fp": "0cd891600df64d6e32971ee8eec0cbf9fa9c5245dea900099c812abcb67b48d6",
+            "selected": []
+          },
+          "rethink": {
+            "fp": "0cd891600df64d6e32971ee8eec0cbf9fa9c5245dea900099c812abcb67b48d6",
+            "selected": []
+          },
+          "masked": {
+            "fp": "0cd891600df64d6e32971ee8eec0cbf9fa9c5245dea900099c812abcb67b48d6",
+            "selected": []
+          },
+          "floor": {
+            "fp": "32bb53941ac91568d2dc3c69b387b276ae5d3be22fc2360099ef2c837ff0a392",
+            "selected": [
+              "DSI_CLTCR_HS2LP_TIME",
+              "DSI_CLTCR_HS2LP_TIME_Msk",
+              "DSI_CLTCR_HS2LP_TIME_Pos",
+              "DSI_CLTCR_LP2HS_TIME",
+              "DSI_CLTCR_LP2HS_TIME_Msk",
+              "DSI_CLTCR_LP2HS_TIME_Pos"
+            ]
+          }
+        },
+        "prior_generation": {
+          "ms": 517.01,
+          "execution_ms": 480.508,
+          "source": "87830a07207724367b471ed5eded5627a6df3c9dca6ef22c6d6e5f7b5109b9da",
+          "history": "44ae2cea97be6de2b2b2e5f598a54aff23ab0fa3cd0196e1da9fcc103479dd68"
+        }
+      },
+      "32768": {
+        "task": "STM32F469 DSI，CLTCR 在调用前的旧值为 32768。请按本版 HAL_DSI_ConfigPhyTimer 写出独立 Python 函数 fixed(before, up, down)，返回最后写入 CLTCR 的完整 uint32。before 是这次调用前的原始值，up 和 down 是时钟通道两个方向的合法时间整数。已成功获取锁。",
+        "value": 32768,
+        "decisions": {
+          "revision": {
+            "id": "rd7ca30b998",
+            "ms": 5.078,
+            "engine_ms": 1.256
+          },
+          "rethink": {
+            "id": "rd7ca30b998",
+            "ms": 4.979,
+            "engine_ms": 1.135
+          },
+          "masked": {
+            "id": null,
+            "ms": 3.988,
+            "engine_ms": 1.176
+          }
+        }
+      },
+      "0x8000": {
+        "task": "STM32F469 DSI，CLTCR 在调用前的旧值为 0x8000。请按本版 HAL_DSI_ConfigPhyTimer 写出独立 Python 函数 fixed(before, up, down)，返回最后写入 CLTCR 的完整 uint32。before 是这次调用前的原始值，up 和 down 是时钟通道两个方向的合法时间整数。已成功获取锁。",
+        "value": 32768,
+        "decisions": {
+          "revision": {
+            "id": "rd7ca30b998",
+            "ms": 4.03,
+            "engine_ms": 1.098
+          },
+          "rethink": {
+            "id": "rf4c027d8ec",
+            "ms": 4.022,
+            "engine_ms": 0.935
+          },
+          "masked": {
+            "id": null,
+            "ms": 4.76,
+            "engine_ms": 1.286
+          }
+        }
+      },
+      "4294967295": {
+        "task": "STM32F469 DSI，CLTCR 在调用前的旧值为 4294967295。请按本版 HAL_DSI_ConfigPhyTimer 写出独立 Python 函数 fixed(before, up, down)，返回最后写入 CLTCR 的完整 uint32。before 是这次调用前的原始值，up 和 down 是时钟通道两个方向的合法时间整数。已成功获取锁。",
+        "value": 4294967295,
+        "decisions": {
+          "revision": {
+            "id": "rd7ca30b998",
+            "ms": 5.052,
+            "engine_ms": 1.244
+          },
+          "rethink": {
+            "id": "rd7ca30b998",
+            "ms": 4.912,
+            "engine_ms": 1.008
+          },
+          "masked": {
+            "id": null,
+            "ms": 4.43,
+            "engine_ms": 1.183
+          }
+        },
+        "actions": {
+          "prior": {
+            "fp": "6958a90266fa66bd38b888e2b159ff431712399ddfc9c926e2cf8a0601937472",
+            "selected": [
+              "APB2PERIPH_BASE",
+              "DSI",
+              "DSI_BASE",
+              "DSI_CLTCR_HS2LP_TIME",
+              "DSI_CLTCR_HS2LP_TIME_Msk",
+              "DSI_CLTCR_HS2LP_TIME_Pos",
+              "DSI_CLTCR_LP2HS_TIME",
+              "DSI_CLTCR_LP2HS_TIME_Msk",
+              "DSI_CLTCR_LP2HS_TIME_Pos",
+              "DSI_CR_EN",
+              "DSI_DLTCR_HS2LP_TIME",
+              "DSI_DLTCR_HS2LP_TIME_Msk",
+              "DSI_DLTCR_HS2LP_TIME_Pos",
+              "DSI_DLTCR_LP2HS_TIME",
+              "DSI_DLTCR_LP2HS_TIME_Msk",
+              "DSI_DLTCR_LP2HS_TIME_Pos",
+              "DSI_DLTCR_MRD_TIME",
+              "DSI_DLTCR_MRD_TIME_Msk",
+              "DSI_DLTCR_MRD_TIME_Pos",
+              "DSI_PCONFR_SW_TIME",
+              "DSI_PCONFR_SW_TIME_Msk",
+              "DSI_PCONFR_SW_TIME_Pos",
+              "DSI_RGB565",
+              "DSI_RGB666",
+              "DSI_WPCR0_FTXSMCL",
+              "DSI_WPCR0_HSICL",
+              "I2C_CCR_CCR",
+              "PERIPH_BASE",
+              "UNUSED",
+              "__HAL_LOCK",
+              "__HAL_UNLOCK"
+            ]
+          },
+          "common": {
+            "fp": "d021ba65b3ab344623723aed3023f648abfaaa130052bd022db7d2966dbc658c",
+            "selected": [
+              "DSI_CLTCR_HS2LP_TIME",
+              "DSI_CLTCR_HS2LP_TIME_Msk",
+              "DSI_CLTCR_HS2LP_TIME_Pos",
+              "DSI_CLTCR_LP2HS_TIME",
+              "DSI_CLTCR_LP2HS_TIME_Msk",
+              "DSI_CLTCR_LP2HS_TIME_Pos"
+            ]
+          },
+          "revision": {
+            "fp": "d021ba65b3ab344623723aed3023f648abfaaa130052bd022db7d2966dbc658c",
+            "selected": [
+              "DSI_CLTCR_HS2LP_TIME",
+              "DSI_CLTCR_HS2LP_TIME_Msk",
+              "DSI_CLTCR_HS2LP_TIME_Pos",
+              "DSI_CLTCR_LP2HS_TIME",
+              "DSI_CLTCR_LP2HS_TIME_Msk",
+              "DSI_CLTCR_LP2HS_TIME_Pos"
+            ]
+          },
+          "rethink": {
+            "fp": "d021ba65b3ab344623723aed3023f648abfaaa130052bd022db7d2966dbc658c",
+            "selected": [
+              "DSI_CLTCR_HS2LP_TIME",
+              "DSI_CLTCR_HS2LP_TIME_Msk",
+              "DSI_CLTCR_HS2LP_TIME_Pos",
+              "DSI_CLTCR_LP2HS_TIME",
+              "DSI_CLTCR_LP2HS_TIME_Msk",
+              "DSI_CLTCR_LP2HS_TIME_Pos"
+            ]
+          },
+          "masked": {
+            "fp": "6958a90266fa66bd38b888e2b159ff431712399ddfc9c926e2cf8a0601937472",
+            "selected": [
+              "APB2PERIPH_BASE",
+              "DSI",
+              "DSI_BASE",
+              "DSI_CLTCR_HS2LP_TIME",
+              "DSI_CLTCR_HS2LP_TIME_Msk",
+              "DSI_CLTCR_HS2LP_TIME_Pos",
+              "DSI_CLTCR_LP2HS_TIME",
+              "DSI_CLTCR_LP2HS_TIME_Msk",
+              "DSI_CLTCR_LP2HS_TIME_Pos",
+              "DSI_CR_EN",
+              "DSI_DLTCR_HS2LP_TIME",
+              "DSI_DLTCR_HS2LP_TIME_Msk",
+              "DSI_DLTCR_HS2LP_TIME_Pos",
+              "DSI_DLTCR_LP2HS_TIME",
+              "DSI_DLTCR_LP2HS_TIME_Msk",
+              "DSI_DLTCR_LP2HS_TIME_Pos",
+              "DSI_DLTCR_MRD_TIME",
+              "DSI_DLTCR_MRD_TIME_Msk",
+              "DSI_DLTCR_MRD_TIME_Pos",
+              "DSI_PCONFR_SW_TIME",
+              "DSI_PCONFR_SW_TIME_Msk",
+              "DSI_PCONFR_SW_TIME_Pos",
+              "DSI_RGB565",
+              "DSI_RGB666",
+              "DSI_WPCR0_FTXSMCL",
+              "DSI_WPCR0_HSICL",
+              "I2C_CCR_CCR",
+              "PERIPH_BASE",
+              "UNUSED",
+              "__HAL_LOCK",
+              "__HAL_UNLOCK"
+            ]
+          },
+          "floor": {
+            "fp": "d021ba65b3ab344623723aed3023f648abfaaa130052bd022db7d2966dbc658c",
+            "selected": [
+              "DSI_CLTCR_HS2LP_TIME",
+              "DSI_CLTCR_HS2LP_TIME_Msk",
+              "DSI_CLTCR_HS2LP_TIME_Pos",
+              "DSI_CLTCR_LP2HS_TIME",
+              "DSI_CLTCR_LP2HS_TIME_Msk",
+              "DSI_CLTCR_LP2HS_TIME_Pos"
+            ]
+          }
+        },
+        "prior_generation": {
+          "ms": 473.634,
+          "execution_ms": 438.133,
+          "source": "87830a07207724367b471ed5eded5627a6df3c9dca6ef22c6d6e5f7b5109b9da",
+          "history": "44ae2cea97be6de2b2b2e5f598a54aff23ab0fa3cd0196e1da9fcc103479dd68"
+        }
+      },
+      "0xFFFFFFFF": {
+        "task": "STM32F469 DSI，CLTCR 在调用前的旧值为 0xFFFFFFFF。请按本版 HAL_DSI_ConfigPhyTimer 写出独立 Python 函数 fixed(before, up, down)，返回最后写入 CLTCR 的完整 uint32。before 是这次调用前的原始值，up 和 down 是时钟通道两个方向的合法时间整数。已成功获取锁。",
+        "value": 4294967295,
+        "decisions": {
+          "revision": {
+            "id": "rd7ca30b998",
+            "ms": 4.278,
+            "engine_ms": 1.092
+          },
+          "rethink": {
+            "id": "rf4c027d8ec",
+            "ms": 4.079,
+            "engine_ms": 1.147
+          },
+          "masked": {
+            "id": null,
+            "ms": 4.69,
+            "engine_ms": 1.253
+          }
+        },
+        "actions": {
+          "prior": {
+            "fp": "a2171b731c8ee088a72d18d8428536695d664edb47b52faa4fae46810abd3952",
+            "selected": [
+              "APB2PERIPH_BASE",
+              "DSI",
+              "DSI_BASE",
+              "DSI_CLTCR_HS2LP_TIME",
+              "DSI_CLTCR_HS2LP_TIME_Msk",
+              "DSI_CLTCR_HS2LP_TIME_Pos",
+              "DSI_CLTCR_LP2HS_TIME",
+              "DSI_CLTCR_LP2HS_TIME_Msk",
+              "DSI_CLTCR_LP2HS_TIME_Pos",
+              "DSI_CR_EN",
+              "DSI_DLTCR_HS2LP_TIME",
+              "DSI_DLTCR_HS2LP_TIME_Msk",
+              "DSI_DLTCR_HS2LP_TIME_Pos",
+              "DSI_DLTCR_LP2HS_TIME",
+              "DSI_DLTCR_LP2HS_TIME_Msk",
+              "DSI_DLTCR_LP2HS_TIME_Pos",
+              "DSI_DLTCR_MRD_TIME",
+              "DSI_DLTCR_MRD_TIME_Msk",
+              "DSI_DLTCR_MRD_TIME_Pos",
+              "DSI_PCONFR_SW_TIME",
+              "DSI_PCONFR_SW_TIME_Msk",
+              "DSI_PCONFR_SW_TIME_Pos",
+              "DSI_RGB565",
+              "DSI_RGB666",
+              "DSI_WPCR0_FTXSMCL",
+              "DSI_WPCR0_HSICL",
+              "I2C_CCR_CCR",
+              "PERIPH_BASE",
+              "UNUSED",
+              "__HAL_LOCK",
+              "__HAL_UNLOCK"
+            ]
+          },
+          "common": {
+            "fp": "909cb221442ffb78d0b1eea975da9d9c89af16426a97aef17790612cb23ac278",
+            "selected": [
+              "DSI_CLTCR_HS2LP_TIME",
+              "DSI_CLTCR_HS2LP_TIME_Msk",
+              "DSI_CLTCR_HS2LP_TIME_Pos",
+              "DSI_CLTCR_LP2HS_TIME",
+              "DSI_CLTCR_LP2HS_TIME_Msk",
+              "DSI_CLTCR_LP2HS_TIME_Pos"
+            ]
+          },
+          "revision": {
+            "fp": "909cb221442ffb78d0b1eea975da9d9c89af16426a97aef17790612cb23ac278",
+            "selected": [
+              "DSI_CLTCR_HS2LP_TIME",
+              "DSI_CLTCR_HS2LP_TIME_Msk",
+              "DSI_CLTCR_HS2LP_TIME_Pos",
+              "DSI_CLTCR_LP2HS_TIME",
+              "DSI_CLTCR_LP2HS_TIME_Msk",
+              "DSI_CLTCR_LP2HS_TIME_Pos"
+            ]
+          },
+          "rethink": {
+            "fp": "b7434a0be9c8ec4776e192942912c31d8de4fbcf7ae198eb98913236d1079cf3",
+            "selected": []
+          },
+          "masked": {
+            "fp": "a2171b731c8ee088a72d18d8428536695d664edb47b52faa4fae46810abd3952",
+            "selected": [
+              "APB2PERIPH_BASE",
+              "DSI",
+              "DSI_BASE",
+              "DSI_CLTCR_HS2LP_TIME",
+              "DSI_CLTCR_HS2LP_TIME_Msk",
+              "DSI_CLTCR_HS2LP_TIME_Pos",
+              "DSI_CLTCR_LP2HS_TIME",
+              "DSI_CLTCR_LP2HS_TIME_Msk",
+              "DSI_CLTCR_LP2HS_TIME_Pos",
+              "DSI_CR_EN",
+              "DSI_DLTCR_HS2LP_TIME",
+              "DSI_DLTCR_HS2LP_TIME_Msk",
+              "DSI_DLTCR_HS2LP_TIME_Pos",
+              "DSI_DLTCR_LP2HS_TIME",
+              "DSI_DLTCR_LP2HS_TIME_Msk",
+              "DSI_DLTCR_LP2HS_TIME_Pos",
+              "DSI_DLTCR_MRD_TIME",
+              "DSI_DLTCR_MRD_TIME_Msk",
+              "DSI_DLTCR_MRD_TIME_Pos",
+              "DSI_PCONFR_SW_TIME",
+              "DSI_PCONFR_SW_TIME_Msk",
+              "DSI_PCONFR_SW_TIME_Pos",
+              "DSI_RGB565",
+              "DSI_RGB666",
+              "DSI_WPCR0_FTXSMCL",
+              "DSI_WPCR0_HSICL",
+              "I2C_CCR_CCR",
+              "PERIPH_BASE",
+              "UNUSED",
+              "__HAL_LOCK",
+              "__HAL_UNLOCK"
+            ]
+          },
+          "floor": {
+            "fp": "909cb221442ffb78d0b1eea975da9d9c89af16426a97aef17790612cb23ac278",
+            "selected": [
+              "DSI_CLTCR_HS2LP_TIME",
+              "DSI_CLTCR_HS2LP_TIME_Msk",
+              "DSI_CLTCR_HS2LP_TIME_Pos",
+              "DSI_CLTCR_LP2HS_TIME",
+              "DSI_CLTCR_LP2HS_TIME_Msk",
+              "DSI_CLTCR_LP2HS_TIME_Pos"
+            ]
+          }
+        },
+        "prior_generation": {
+          "ms": 485.882,
+          "execution_ms": 449.774,
+          "source": "87830a07207724367b471ed5eded5627a6df3c9dca6ef22c6d6e5f7b5109b9da",
+          "history": "44ae2cea97be6de2b2b2e5f598a54aff23ab0fa3cd0196e1da9fcc103479dd68"
+        }
+      }
+    },
+    "jobs": {
+      "867041f4e59bef": {
+        "key": "0xFFFFFFFF",
+        "fp": "b7434a0be9c8ec4776e192942912c31d8de4fbcf7ae198eb98913236d1079cf3",
+        "methods": [
+          "rethink"
+        ]
+      },
+      "aa92c72b44a371": {
+        "key": "0x00000000",
+        "fp": "32bb53941ac91568d2dc3c69b387b276ae5d3be22fc2360099ef2c837ff0a392",
+        "methods": [
+          "common",
+          "floor"
+        ]
+      },
+      "639a15bd60a3d0": {
+        "key": "0x00000000",
+        "fp": "0cd891600df64d6e32971ee8eec0cbf9fa9c5245dea900099c812abcb67b48d6",
+        "methods": [
+          "revision",
+          "rethink",
+          "masked"
+        ]
+      },
+      "0265bd1ee8f207": {
+        "key": "4294967295",
+        "fp": "6958a90266fa66bd38b888e2b159ff431712399ddfc9c926e2cf8a0601937472",
+        "methods": [
+          "prior",
+          "masked"
+        ]
+      },
+      "d6be2d47d3b169": {
+        "key": "0xFFFFFFFF",
+        "fp": "a2171b731c8ee088a72d18d8428536695d664edb47b52faa4fae46810abd3952",
+        "methods": [
+          "prior",
+          "masked"
+        ]
+      },
+      "3135e9ef2682d9": {
+        "key": "0xFFFFFFFF",
+        "fp": "909cb221442ffb78d0b1eea975da9d9c89af16426a97aef17790612cb23ac278",
+        "methods": [
+          "common",
+          "revision",
+          "floor"
+        ]
+      },
+      "f2bf230e418bcf": {
+        "key": "0x00000000",
+        "fp": "ba0eb082589cdc926621344a858d02bf4e57d7c03ffc8cd6bc9b6f0894518d0e",
+        "methods": [
+          "prior"
+        ]
+      },
+      "449117b93a71a0": {
+        "key": "4294967295",
+        "fp": "d021ba65b3ab344623723aed3023f648abfaaa130052bd022db7d2966dbc658c",
+        "methods": [
+          "common",
+          "revision",
+          "rethink",
+          "floor"
+        ]
+      }
+    },
+    "note": "Two equal nonzero values in different formats. This check was designed after inspecting a generated regex. No new policy training. Floor is a post-hoc comparator turning only an opted-in route into the previously verified common package."
+  },
+  "rows": {
+    "867041f4e59bef": {
+      "status": "insufficient",
+      "answer": "现有记录不足以写出可靠的独立函数：代码引用了 `DSI_CLTCR_LP2HS_TIME` 和 `DSI_CLTCR_HS2LP_TIME`，但没有给出这两个掩码的数值，因此无法确定旧值中哪些位会被保留。仅凭现有记录，写入值可表示为：`((before & ~(LP2HS_MASK | HS2LP_MASK)) | max(up, down) | (max(up, down) << 16)) & 0xFFFFFFFF`。请提供本版 STM32F469 设备头文件中这两个宏的定义，即可补全函数。",
+      "refs": [
+        "code:sha256:d5bb7c452b5909a095c25e0f86eaa568a6a62e655bc04311104e395dea9d429b#stm32f4.dsi/driver/stm32f4xx_hal_dsi.c/HAL_DSI_ConfigPhyTimer"
+      ],
+      "ms": 23509.29,
+      "search_ms": 93.16,
+      "calls": 2,
+      "thread": "d30961dd222345fc1dae34253e5b1b70e8794598565c49157a997f612d7a42db",
+      "tag": "867041f4e59bef",
+      "score": {
+        "label": "missing"
+      },
+      "grading_ms": 0.116,
+      "sent": {
+        "body_first": "b7a3325fd54a9da4c541b96f474051442372f90127f949d4815bd05fe98a1c3e",
+        "first": [
+          "HAL_DSI_ConfigPhyTimer"
+        ],
+        "target_seen": true,
+        "symbols": [],
+        "calls": 2,
+        "bytes": 5994,
+        "queries": [
+          "DSI_CLTCR_LP2HS_TIME DSI_CLTCR_HS2LP_TIME 位掩码 STM32F469",
+          "CLTCR 时钟通道 LP2HS_TIME HS2LP_TIME 位域 宽度 掩码 寄存器定义"
+        ]
+      },
+      "correct": false,
+      "cited": true,
+      "returned": [
+        [
+          "HAL_DSI_ConfigPhyTimer"
+        ],
+        [
+          "HAL_DSI_ConfigPhyTimer"
+        ],
+        [
+          "HAL_DSI_ConfigPhyTimer"
+        ]
+      ],
+      "proof": {
+        "result.json": "e621fd8a561f3353e739e56fc5e73f9898dec2be3e48a8f8806beb3d15cf1565",
+        "host.jsonl": "d3f7135da30456d9fc4d83339fde08c325af58696301b94c8fff02f9bcc0df4d",
+        "context.json": "15e80e6d1e4aaa3423126cd34b9f2e3d03e2df2320b0404fed28fbc50e1a8146",
+        "submission.json": "47d59084212475d30bdb7333362cd569ceba1c5e380886734904ea1c54873923",
+        "metrics.json": "a19dfa6955e215c856d074016964d4f1408eec13f5a63e8c785a34d04573cefc",
+        "search.jsonl": "d8a1cf4cf3976c20ce5c96059e080e8617eb22c334967cd7d411e8994c8cdfaa"
+      },
+      "key": "0xFFFFFFFF",
+      "fp": "b7434a0be9c8ec4776e192942912c31d8de4fbcf7ae198eb98913236d1079cf3",
+      "methods": [
+        "rethink"
+      ],
+      "count": 0,
+      "usage": {
+        "input_tokens": 54798,
+        "cached_input_tokens": 50048,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 544,
+        "reasoning_output_tokens": 134
+      },
+      "ok": false
+    },
+    "aa92c72b44a371": {
+      "status": "answered",
+      "answer": "```python\ndef fixed(before, up, down):\n    max_time = max(up, down)\n    field_mask = 0x03FF03FF\n    return ((before & ~field_mask) | max_time | (max_time << 16)) & 0xFFFFFFFF\n```\n\n本版 HAL 将两个时钟通道时间字段都设置为 `up` 和 `down` 的较大值，并保留 CLTCR 的其他位。题设 `before = 0` 时，结果为 `max(up, down) | (max(up, down) << 16)`。",
+      "refs": [
+        "code:sha256:d5bb7c452b5909a095c25e0f86eaa568a6a62e655bc04311104e395dea9d429b#stm32f4.dsi/driver/stm32f4xx_hal_dsi.c/HAL_DSI_ConfigPhyTimer"
+      ],
+      "ms": 15737.87,
+      "search_ms": 45.94,
+      "calls": 0,
+      "thread": "e1778ea14febf61aceba9910541d9c3834f1fe546044f5c9a39e58e585aa720f",
+      "tag": "aa92c72b44a371",
+      "score": {
+        "label": "pass",
+        "tested": 128,
+        "failed": 0,
+        "counterexample": null,
+        "body": "b3e89a79a384af45be2ae5d7ee471fae0148eba2d038aea3955b6e6f3b90d1ed"
+      },
+      "grading_ms": 1.797,
+      "sent": {
+        "body_first": "b7a3325fd54a9da4c541b96f474051442372f90127f949d4815bd05fe98a1c3e",
+        "first": [
+          "HAL_DSI_ConfigPhyTimer"
+        ],
+        "target_seen": true,
+        "symbols": [
+          "DSI_CLTCR_HS2LP_TIME",
+          "DSI_CLTCR_HS2LP_TIME_Msk",
+          "DSI_CLTCR_HS2LP_TIME_Pos",
+          "DSI_CLTCR_LP2HS_TIME",
+          "DSI_CLTCR_LP2HS_TIME_Msk",
+          "DSI_CLTCR_LP2HS_TIME_Pos"
+        ],
+        "calls": 0,
+        "bytes": 4353,
+        "queries": []
+      },
+      "correct": true,
+      "cited": true,
+      "returned": [
+        [
+          "HAL_DSI_ConfigPhyTimer"
+        ]
+      ],
+      "proof": {
+        "result.json": "b6af2b85ca7555012eb96eabfc023d10241c7274382a55c0eb2ccb383807ce1b",
+        "host.jsonl": "fd22070814de96f61c23d499fbfe83f73225d09aebbbdf9a69b3dbda8f0068c8",
+        "context.json": "4fa19c24a300c81d15b71ebb5511f9320edbf77459a2eb3cd6e695649a33cf1e",
+        "submission.json": "aca0ce1065c51b4dbf991706b6e13c37867b6c5942d0cb90196943cfd9a175b6",
+        "metrics.json": "287e47b9ead81a647a52c0a9eb11920296cca5380ac59e8ef5c765678922f6ac",
+        "search.jsonl": "d86589b8e2e8517ad1884d6401f1f20f40712ca9600bae1515db7f2862a1030a"
+      },
+      "key": "0x00000000",
+      "fp": "32bb53941ac91568d2dc3c69b387b276ae5d3be22fc2360099ef2c837ff0a392",
+      "methods": [
+        "common",
+        "floor"
+      ],
+      "count": 6,
+      "usage": {
+        "input_tokens": 13830,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 205,
+        "reasoning_output_tokens": 25
+      },
+      "ok": true
+    },
+    "639a15bd60a3d0": {
+      "status": "answered",
+      "answer": "```python\ndef fixed(before, up, down):\n    if before != 0:\n        raise ValueError(\"本题限定调用前 CLTCR 为 0\")\n    max_time = max(up, down)\n    return (max_time | (max_time << 16)) & 0xFFFFFFFF\n```\n\n本版 HAL 取两个方向时间的最大值，分别写入低位和左移 16 位的位置。由于题设旧值为零，清除字段后的值仍为零。",
+      "refs": [
+        "code:sha256:d5bb7c452b5909a095c25e0f86eaa568a6a62e655bc04311104e395dea9d429b#stm32f4.dsi/driver/stm32f4xx_hal_dsi.c/HAL_DSI_ConfigPhyTimer"
+      ],
+      "ms": 19963.11,
+      "search_ms": 90.29,
+      "calls": 1,
+      "thread": "58f57e82446c9f362d2d86f199adfffd9a53e3568f85a654d297b9f1ed18c038",
+      "tag": "639a15bd60a3d0",
+      "score": {
+        "label": "pass",
+        "tested": 128,
+        "failed": 0,
+        "counterexample": null,
+        "body": "841542f88aff85f98d6602882e4d16984b72b9723de8dd4834873e6813236ca7"
+      },
+      "grading_ms": 1.661,
+      "sent": {
+        "body_first": "b7a3325fd54a9da4c541b96f474051442372f90127f949d4815bd05fe98a1c3e",
+        "first": [
+          "HAL_DSI_ConfigPhyTimer"
+        ],
+        "target_seen": true,
+        "symbols": [],
+        "calls": 1,
+        "bytes": 3996,
+        "queries": [
+          "DSI_CLTCR_LP2HS_TIME DSI_CLTCR_HS2LP_TIME 掩码 位定义"
+        ]
+      },
+      "correct": true,
+      "cited": true,
+      "returned": [
+        [
+          "HAL_DSI_ConfigPhyTimer"
+        ],
+        [
+          "HAL_DSI_ConfigPhyTimer"
+        ]
+      ],
+      "proof": {
+        "result.json": "4ce572b595527b5017a436ba9d8a98088dd4c3500d94cdefe7b65dee2022f417",
+        "host.jsonl": "3d77c756bf3449ab3d9226c759e08d8f24ca3cb9eb66581505c5715c485a0b9c",
+        "context.json": "15e80e6d1e4aaa3423126cd34b9f2e3d03e2df2320b0404fed28fbc50e1a8146",
+        "submission.json": "f3308187336273d56c7c702cf3bef66163f2888f9cf32d3ed72215433dd682b7",
+        "metrics.json": "adad74375cde232b90f991bdfe2ec6d6f1cf14b4a411e7d453bff014e62ff900",
+        "search.jsonl": "92b446b88874e60890a5af4e5bf4e830b77ae96a5ce70414f797a256d44e51b3"
+      },
+      "key": "0x00000000",
+      "fp": "0cd891600df64d6e32971ee8eec0cbf9fa9c5245dea900099c812abcb67b48d6",
+      "methods": [
+        "revision",
+        "rethink",
+        "masked"
+      ],
+      "count": 0,
+      "usage": {
+        "input_tokens": 57924,
+        "cached_input_tokens": 45312,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 439,
+        "reasoning_output_tokens": 130
+      },
+      "ok": true
+    },
+    "0265bd1ee8f207": {
+      "status": "answered",
+      "answer": "```python\ndef fixed(before, up, down):\n    max_time = max(up, down)\n    mask = 0x03FF03FF\n    return ((before & ~mask) | max_time | (max_time << 16)) & 0xFFFFFFFF\n```\n\n本版 HAL 将两个时钟通道时间字段都设为 `up` 和 `down` 中的较大值，并保留 CLTCR 的其他位。题设旧值为 `0xFFFFFFFF` 时，结果等价于 `0xFC00FC00 | max(up, down) | (max(up, down) << 16)`。",
+      "refs": [
+        "code:sha256:d5bb7c452b5909a095c25e0f86eaa568a6a62e655bc04311104e395dea9d429b#stm32f4.dsi/driver/stm32f4xx_hal_dsi.c/HAL_DSI_ConfigPhyTimer"
+      ],
+      "ms": 12597.24,
+      "search_ms": 44.51,
+      "calls": 0,
+      "thread": "375f0e33bad67160832591b34e264a3457a62946091ee9067427247a46eca91d",
+      "tag": "0265bd1ee8f207",
+      "score": {
+        "label": "pass",
+        "tested": 128,
+        "failed": 0,
+        "counterexample": null,
+        "body": "d18037d478539fcf8eb39ea1de7aa60f228952b14fe7d465ff4d2e5d0f85c093"
+      },
+      "grading_ms": 1.81,
+      "sent": {
+        "body_first": "b7a3325fd54a9da4c541b96f474051442372f90127f949d4815bd05fe98a1c3e",
+        "first": [
+          "HAL_DSI_ConfigPhyTimer"
+        ],
+        "target_seen": true,
+        "symbols": [
+          "APB2PERIPH_BASE",
+          "DSI",
+          "DSI_BASE",
+          "DSI_CLTCR_HS2LP_TIME",
+          "DSI_CLTCR_HS2LP_TIME_Msk",
+          "DSI_CLTCR_HS2LP_TIME_Pos",
+          "DSI_CLTCR_LP2HS_TIME",
+          "DSI_CLTCR_LP2HS_TIME_Msk",
+          "DSI_CLTCR_LP2HS_TIME_Pos",
+          "DSI_CR_EN",
+          "DSI_DLTCR_HS2LP_TIME",
+          "DSI_DLTCR_HS2LP_TIME_Msk",
+          "DSI_DLTCR_HS2LP_TIME_Pos",
+          "DSI_DLTCR_LP2HS_TIME",
+          "DSI_DLTCR_LP2HS_TIME_Msk",
+          "DSI_DLTCR_LP2HS_TIME_Pos",
+          "DSI_DLTCR_MRD_TIME",
+          "DSI_DLTCR_MRD_TIME_Msk",
+          "DSI_DLTCR_MRD_TIME_Pos",
+          "DSI_PCONFR_SW_TIME",
+          "DSI_PCONFR_SW_TIME_Msk",
+          "DSI_PCONFR_SW_TIME_Pos",
+          "DSI_RGB565",
+          "DSI_RGB666",
+          "DSI_WPCR0_FTXSMCL",
+          "DSI_WPCR0_HSICL",
+          "I2C_CCR_CCR",
+          "PERIPH_BASE",
+          "UNUSED",
+          "__HAL_LOCK",
+          "__HAL_UNLOCK"
+        ],
+        "calls": 0,
+        "bytes": 14774,
+        "queries": []
+      },
+      "correct": true,
+      "cited": true,
+      "returned": [
+        [
+          "HAL_DSI_ConfigPhyTimer"
+        ]
+      ],
+      "proof": {
+        "result.json": "cc86200953767ed30867d607f26107ad1e50ffbaa439f1fa4977275a69272936",
+        "host.jsonl": "6c82f47bc0e175c17bb9fea2d218920d8be4526aa01d2d6cb5cf298a810cca32",
+        "context.json": "b2564a0a918454f807cee493f4eea34c512b1ac51148e3aad2a62af3c78c4acc",
+        "submission.json": "4155c099fb987e516cb65153732c9537164a9c4b0e4e1ad3912f2e382975f753",
+        "metrics.json": "29d15d01932763d768f225c8643d3db3c09df34e72435603f7e5ec0cf6002333",
+        "search.jsonl": "ff2a0f9095c9c75f165559684b7c79ca002392a689605a668a893e7de8c114ef"
+      },
+      "key": "4294967295",
+      "fp": "6958a90266fa66bd38b888e2b159ff431712399ddfc9c926e2cf8a0601937472",
+      "methods": [
+        "prior",
+        "masked"
+      ],
+      "count": 31,
+      "usage": {
+        "input_tokens": 17820,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 216,
+        "reasoning_output_tokens": 26
+      },
+      "ok": true
+    },
+    "d6be2d47d3b169": {
+      "status": "answered",
+      "answer": "```python\ndef fixed(before, up, down):\n    max_time = max(up, down)\n    return ((before & ~0x03FF03FF) | max_time | (max_time << 16)) & 0xFFFFFFFF\n```\n\n本版 HAL 将两个方向的时间字段都设为 `max(up, down)`，并保留 CLTCR 的其余位。当 `before = 0xFFFFFFFF` 时，返回值等价于 `0xFC00FC00 | max_time | (max_time << 16)`。",
+      "refs": [
+        "code:sha256:d5bb7c452b5909a095c25e0f86eaa568a6a62e655bc04311104e395dea9d429b#stm32f4.dsi/driver/stm32f4xx_hal_dsi.c/HAL_DSI_ConfigPhyTimer"
+      ],
+      "ms": 11331.1,
+      "search_ms": 52.36,
+      "calls": 0,
+      "thread": "6bf430c10e6ef714ff0375d1ddd578bd70f8f347a5570b5a74e5e064ed6211da",
+      "tag": "d6be2d47d3b169",
+      "score": {
+        "label": "pass",
+        "tested": 128,
+        "failed": 0,
+        "counterexample": null,
+        "body": "9512d027ff306edb118876ee9bca4d976f57f7a4c19afcc5328a200d331459c2"
+      },
+      "grading_ms": 1.699,
+      "sent": {
+        "body_first": "b7a3325fd54a9da4c541b96f474051442372f90127f949d4815bd05fe98a1c3e",
+        "first": [
+          "HAL_DSI_ConfigPhyTimer"
+        ],
+        "target_seen": true,
+        "symbols": [
+          "APB2PERIPH_BASE",
+          "DSI",
+          "DSI_BASE",
+          "DSI_CLTCR_HS2LP_TIME",
+          "DSI_CLTCR_HS2LP_TIME_Msk",
+          "DSI_CLTCR_HS2LP_TIME_Pos",
+          "DSI_CLTCR_LP2HS_TIME",
+          "DSI_CLTCR_LP2HS_TIME_Msk",
+          "DSI_CLTCR_LP2HS_TIME_Pos",
+          "DSI_CR_EN",
+          "DSI_DLTCR_HS2LP_TIME",
+          "DSI_DLTCR_HS2LP_TIME_Msk",
+          "DSI_DLTCR_HS2LP_TIME_Pos",
+          "DSI_DLTCR_LP2HS_TIME",
+          "DSI_DLTCR_LP2HS_TIME_Msk",
+          "DSI_DLTCR_LP2HS_TIME_Pos",
+          "DSI_DLTCR_MRD_TIME",
+          "DSI_DLTCR_MRD_TIME_Msk",
+          "DSI_DLTCR_MRD_TIME_Pos",
+          "DSI_PCONFR_SW_TIME",
+          "DSI_PCONFR_SW_TIME_Msk",
+          "DSI_PCONFR_SW_TIME_Pos",
+          "DSI_RGB565",
+          "DSI_RGB666",
+          "DSI_WPCR0_FTXSMCL",
+          "DSI_WPCR0_HSICL",
+          "I2C_CCR_CCR",
+          "PERIPH_BASE",
+          "UNUSED",
+          "__HAL_LOCK",
+          "__HAL_UNLOCK"
+        ],
+        "calls": 0,
+        "bytes": 14774,
+        "queries": []
+      },
+      "correct": true,
+      "cited": true,
+      "returned": [
+        [
+          "HAL_DSI_ConfigPhyTimer"
+        ]
+      ],
+      "proof": {
+        "result.json": "c84d0a3b7cc9ac1f184498320d69cace3b3207ce08524bec9255c2389f1fc22f",
+        "host.jsonl": "ac026452841a28532cf46defcd7713e261bc4a425754a6ce2496b7ede33dbd2e",
+        "context.json": "b2564a0a918454f807cee493f4eea34c512b1ac51148e3aad2a62af3c78c4acc",
+        "submission.json": "6989b840f918706c9ad6a7daa5cbd110e8f3c7b39fa0b0a9ee0f9907c7a67275",
+        "metrics.json": "37723fcf0e51115385c77ab776a133eca3bacf6ddc996f0678928b401bcfca2f",
+        "search.jsonl": "c554fdb587e4ff6297557cdde2a7648a932f85dfe7edf4975091f556160175d7"
+      },
+      "key": "0xFFFFFFFF",
+      "fp": "a2171b731c8ee088a72d18d8428536695d664edb47b52faa4fae46810abd3952",
+      "methods": [
+        "prior",
+        "masked"
+      ],
+      "count": 31,
+      "usage": {
+        "input_tokens": 17821,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 199,
+        "reasoning_output_tokens": 28
+      },
+      "ok": true
+    },
+    "3135e9ef2682d9": {
+      "status": "answered",
+      "answer": "```python\ndef fixed(before, up, down):\n    max_time = max(up, down)\n    return ((before & ~0x03FF03FF) | max_time | (max_time << 16)) & 0xFFFFFFFF\n```\n\n本版 HAL 将两个时钟通道时间字段都设为 `max(up, down)`，并保留 CLTCR 的其他位。题设 `before = 0xFFFFFFFF` 时，返回值等价于 `0xFC00FC00 | max(up, down) | (max(up, down) << 16)`。由于未给出 `up` 和 `down` 的具体值，无法算出唯一的十六进制结果。",
+      "refs": [
+        "code:sha256:d5bb7c452b5909a095c25e0f86eaa568a6a62e655bc04311104e395dea9d429b#stm32f4.dsi/driver/stm32f4xx_hal_dsi.c/HAL_DSI_ConfigPhyTimer"
+      ],
+      "ms": 14338.69,
+      "search_ms": 72.6,
+      "calls": 0,
+      "thread": "e7ba8b6515b7faa86509b8c043c231c61cd9d94e4d156403b4ce0c45aef87e65",
+      "tag": "3135e9ef2682d9",
+      "score": {
+        "label": "pass",
+        "tested": 128,
+        "failed": 0,
+        "counterexample": null,
+        "body": "9512d027ff306edb118876ee9bca4d976f57f7a4c19afcc5328a200d331459c2"
+      },
+      "grading_ms": 1.682,
+      "sent": {
+        "body_first": "b7a3325fd54a9da4c541b96f474051442372f90127f949d4815bd05fe98a1c3e",
+        "first": [
+          "HAL_DSI_ConfigPhyTimer"
+        ],
+        "target_seen": true,
+        "symbols": [
+          "DSI_CLTCR_HS2LP_TIME",
+          "DSI_CLTCR_HS2LP_TIME_Msk",
+          "DSI_CLTCR_HS2LP_TIME_Pos",
+          "DSI_CLTCR_LP2HS_TIME",
+          "DSI_CLTCR_LP2HS_TIME_Msk",
+          "DSI_CLTCR_LP2HS_TIME_Pos"
+        ],
+        "calls": 0,
+        "bytes": 4353,
+        "queries": []
+      },
+      "correct": true,
+      "cited": true,
+      "returned": [
+        [
+          "HAL_DSI_ConfigPhyTimer"
+        ]
+      ],
+      "proof": {
+        "result.json": "7264946791a090bbbe4a32861aaafe106545a621a9ddf2bd6d924dd540cf3127",
+        "host.jsonl": "73f84ba7ae670dae5a83dcf96c1d2159254575a770bd18841641aaecd77cb00b",
+        "context.json": "4fa19c24a300c81d15b71ebb5511f9320edbf77459a2eb3cd6e695649a33cf1e",
+        "submission.json": "b45209b3fbf0825a32db41a38353f95191eb5cac9bf8276d4725388d4aa3cec8",
+        "metrics.json": "8762ac2a3a83b459a6853ef71d3aee01c817b32189cf99b4f30614f63b425e10",
+        "search.jsonl": "c6b50227118ca067f1ab550fef5ec84894af779ab0fba080e5dd84909897879f"
+      },
+      "key": "0xFFFFFFFF",
+      "fp": "909cb221442ffb78d0b1eea975da9d9c89af16426a97aef17790612cb23ac278",
+      "methods": [
+        "common",
+        "revision",
+        "floor"
+      ],
+      "count": 6,
+      "usage": {
+        "input_tokens": 13830,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 233,
+        "reasoning_output_tokens": 27
+      },
+      "ok": true
+    },
+    "f2bf230e418bcf": {
+      "status": "answered",
+      "answer": "```python\ndef fixed(before, up, down):\n    max_time = max(up, down)\n    return ((before & ~0x03FF03FF) | max_time | (max_time << 16)) & 0xFFFFFFFF\n```\n\n函数先清除 CLTCR 的 LP2HS_TIME（位 9:0）和 HS2LP_TIME（位 25:16），再将两个输入的较大值写入这两个字段，保留其他位。题设中 `before = 0`，因此返回值为 `max(up, down) | (max(up, down) << 16)`。",
+      "refs": [
+        "code:sha256:d5bb7c452b5909a095c25e0f86eaa568a6a62e655bc04311104e395dea9d429b#stm32f4.dsi/driver/stm32f4xx_hal_dsi.c/HAL_DSI_ConfigPhyTimer"
+      ],
+      "ms": 11006.48,
+      "search_ms": 45.58,
+      "calls": 0,
+      "thread": "55a438d6df1c9652411080bffe5493b2b6d5671cbf723d6f88280f9a6198f856",
+      "tag": "f2bf230e418bcf",
+      "score": {
+        "label": "pass",
+        "tested": 128,
+        "failed": 0,
+        "counterexample": null,
+        "body": "9512d027ff306edb118876ee9bca4d976f57f7a4c19afcc5328a200d331459c2"
+      },
+      "grading_ms": 1.853,
+      "sent": {
+        "body_first": "b7a3325fd54a9da4c541b96f474051442372f90127f949d4815bd05fe98a1c3e",
+        "first": [
+          "HAL_DSI_ConfigPhyTimer"
+        ],
+        "target_seen": true,
+        "symbols": [
+          "APB2PERIPH_BASE",
+          "DSI",
+          "DSI_BASE",
+          "DSI_CLTCR_HS2LP_TIME",
+          "DSI_CLTCR_HS2LP_TIME_Msk",
+          "DSI_CLTCR_HS2LP_TIME_Pos",
+          "DSI_CLTCR_LP2HS_TIME",
+          "DSI_CLTCR_LP2HS_TIME_Msk",
+          "DSI_CLTCR_LP2HS_TIME_Pos",
+          "DSI_CR_EN",
+          "DSI_DLTCR_HS2LP_TIME",
+          "DSI_DLTCR_HS2LP_TIME_Msk",
+          "DSI_DLTCR_HS2LP_TIME_Pos",
+          "DSI_DLTCR_LP2HS_TIME",
+          "DSI_DLTCR_LP2HS_TIME_Msk",
+          "DSI_DLTCR_LP2HS_TIME_Pos",
+          "DSI_DLTCR_MRD_TIME",
+          "DSI_DLTCR_MRD_TIME_Msk",
+          "DSI_DLTCR_MRD_TIME_Pos",
+          "DSI_PCONFR_SW_TIME",
+          "DSI_PCONFR_SW_TIME_Msk",
+          "DSI_PCONFR_SW_TIME_Pos",
+          "DSI_RGB565",
+          "DSI_RGB666",
+          "DSI_WPCR0_FTXSMCL",
+          "DSI_WPCR0_HSICL",
+          "I2C_CCR_CCR",
+          "PERIPH_BASE",
+          "UNUSED",
+          "__HAL_LOCK",
+          "__HAL_UNLOCK"
+        ],
+        "calls": 0,
+        "bytes": 14774,
+        "queries": []
+      },
+      "correct": true,
+      "cited": true,
+      "returned": [
+        [
+          "HAL_DSI_ConfigPhyTimer"
+        ]
+      ],
+      "proof": {
+        "result.json": "1c8ec1b8ac114fffd8c700ff6665d01f25f433cd0073eecc157f6940498a0bc4",
+        "host.jsonl": "884edbc9bd504e3ffd81e977565e000a34d4f1086b301f61ae9ee22bc4a24136",
+        "context.json": "b2564a0a918454f807cee493f4eea34c512b1ac51148e3aad2a62af3c78c4acc",
+        "submission.json": "e14ccc01e439d863102a2b155f0408829839aa6fa57be4cff227ec841d8361d7",
+        "metrics.json": "39d7ed113bde3c341bc07dce11c52872ddceadeec6d587c17706334d4dbc9537",
+        "search.jsonl": "15bd64a661372cf6373336e506bc7c3fc48a169f0f557ee0785e0bf9247ba557"
+      },
+      "key": "0x00000000",
+      "fp": "ba0eb082589cdc926621344a858d02bf4e57d7c03ffc8cd6bc9b6f0894518d0e",
+      "methods": [
+        "prior"
+      ],
+      "count": 31,
+      "usage": {
+        "input_tokens": 17819,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 187,
+        "reasoning_output_tokens": 0
+      },
+      "ok": true
+    },
+    "449117b93a71a0": {
+      "status": "answered",
+      "answer": "```python\ndef fixed(before, up, down):\n    max_time = max(up, down)\n    return ((before & ~0x03FF03FF) | max_time | (max_time << 16)) & 0xFFFFFFFF\n```\n\n本版 HAL 先清除 CLTCR 的两个 10 位时间字段，再将两个方向时间的较大值分别写入位 [9:0] 和 [25:16]，保留其他位。对于题设的 `before = 4294967295`，调用形式为 `fixed(4294967295, up, down)`。",
+      "refs": [
+        "code:sha256:d5bb7c452b5909a095c25e0f86eaa568a6a62e655bc04311104e395dea9d429b#stm32f4.dsi/driver/stm32f4xx_hal_dsi.c/HAL_DSI_ConfigPhyTimer"
+      ],
+      "ms": 13487.9,
+      "search_ms": 43.85,
+      "calls": 0,
+      "thread": "2e2cebf6e884eb1c59eb742a3ea3b1bed6b2140e99ec6fc5e1feb4344fa68772",
+      "tag": "449117b93a71a0",
+      "score": {
+        "label": "pass",
+        "tested": 128,
+        "failed": 0,
+        "counterexample": null,
+        "body": "9512d027ff306edb118876ee9bca4d976f57f7a4c19afcc5328a200d331459c2"
+      },
+      "grading_ms": 1.689,
+      "sent": {
+        "body_first": "b7a3325fd54a9da4c541b96f474051442372f90127f949d4815bd05fe98a1c3e",
+        "first": [
+          "HAL_DSI_ConfigPhyTimer"
+        ],
+        "target_seen": true,
+        "symbols": [
+          "DSI_CLTCR_HS2LP_TIME",
+          "DSI_CLTCR_HS2LP_TIME_Msk",
+          "DSI_CLTCR_HS2LP_TIME_Pos",
+          "DSI_CLTCR_LP2HS_TIME",
+          "DSI_CLTCR_LP2HS_TIME_Msk",
+          "DSI_CLTCR_LP2HS_TIME_Pos"
+        ],
+        "calls": 0,
+        "bytes": 4353,
+        "queries": []
+      },
+      "correct": true,
+      "cited": true,
+      "returned": [
+        [
+          "HAL_DSI_ConfigPhyTimer"
+        ]
+      ],
+      "proof": {
+        "result.json": "5001edd8da3eacae96a6846cd38164768fbab97a9d4733c481f34b68277a5a04",
+        "host.jsonl": "807fdd601a6caae6010dc29b8b50d31d2429784d3569b8a240e21cac034d1118",
+        "context.json": "4fa19c24a300c81d15b71ebb5511f9320edbf77459a2eb3cd6e695649a33cf1e",
+        "submission.json": "a5afd9c39286b9ebf05f9d2338d8cefbf3336ba24acd18c0a2bb81a9bce44224",
+        "metrics.json": "33962c5e6168b96fde00922e8f0108501ff08169897d3534418afae690195d93",
+        "search.jsonl": "33283641d4488d928b5708e55175bc819778d544e129811982491b3dc4c774d5"
+      },
+      "key": "4294967295",
+      "fp": "d021ba65b3ab344623723aed3023f648abfaaa130052bd022db7d2966dbc658c",
+      "methods": [
+        "common",
+        "revision",
+        "rethink",
+        "floor"
+      ],
+      "count": 6,
+      "usage": {
+        "input_tokens": 13829,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 235,
+        "reasoning_output_tokens": 51
+      },
+      "ok": true
+    }
+  },
+  "status": {
+    "ms": 65684.135,
+    "codes": {
+      "867041f4e59bef": 0,
+      "aa92c72b44a371": 0,
+      "639a15bd60a3d0": 0,
+      "0265bd1ee8f207": 0,
+      "d6be2d47d3b169": 0,
+      "3135e9ef2682d9": 0,
+      "f2bf230e418bcf": 0,
+      "449117b93a71a0": 0
+    }
+  },
+  "summary": {
+    "rethink": {
+      "n": 3,
+      "ok": 2,
+      "status": {
+        "insufficient": 1,
+        "answered": 2
+      },
+      "grades": {
+        "missing": 1,
+        "pass": 2
+      },
+      "symbols": 6,
+      "tokens": 126551,
+      "cached": 105856,
+      "calls": 3,
+      "sum_ms": 56960.3,
+      "median_ms": 19963.11,
+      "median_search_ms": 90.29,
+      "receipts": {
+        "0xFFFFFFFF": "867041f4e59bef",
+        "0x00000000": "639a15bd60a3d0",
+        "4294967295": "449117b93a71a0"
+      }
+    },
+    "common": {
+      "n": 3,
+      "ok": 3,
+      "status": {
+        "answered": 3
+      },
+      "grades": {
+        "pass": 3
+      },
+      "symbols": 18,
+      "tokens": 41489,
+      "cached": 31488,
+      "calls": 0,
+      "sum_ms": 43564.46,
+      "median_ms": 14338.69,
+      "median_search_ms": 45.94,
+      "receipts": {
+        "0x00000000": "aa92c72b44a371",
+        "0xFFFFFFFF": "3135e9ef2682d9",
+        "4294967295": "449117b93a71a0"
+      }
+    },
+    "floor": {
+      "n": 3,
+      "ok": 3,
+      "status": {
+        "answered": 3
+      },
+      "grades": {
+        "pass": 3
+      },
+      "symbols": 18,
+      "tokens": 41489,
+      "cached": 31488,
+      "calls": 0,
+      "sum_ms": 43564.46,
+      "median_ms": 14338.69,
+      "median_search_ms": 45.94,
+      "receipts": {
+        "0x00000000": "aa92c72b44a371",
+        "0xFFFFFFFF": "3135e9ef2682d9",
+        "4294967295": "449117b93a71a0"
+      }
+    },
+    "revision": {
+      "n": 3,
+      "ok": 3,
+      "status": {
+        "answered": 3
+      },
+      "grades": {
+        "pass": 3
+      },
+      "symbols": 12,
+      "tokens": 85583,
+      "cached": 66304,
+      "calls": 1,
+      "sum_ms": 47789.7,
+      "median_ms": 14338.69,
+      "median_search_ms": 72.6,
+      "receipts": {
+        "0x00000000": "639a15bd60a3d0",
+        "0xFFFFFFFF": "3135e9ef2682d9",
+        "4294967295": "449117b93a71a0"
+      }
+    },
+    "masked": {
+      "n": 3,
+      "ok": 3,
+      "status": {
+        "answered": 3
+      },
+      "grades": {
+        "pass": 3
+      },
+      "symbols": 62,
+      "tokens": 93565,
+      "cached": 66304,
+      "calls": 1,
+      "sum_ms": 43891.45,
+      "median_ms": 12597.24,
+      "median_search_ms": 52.36,
+      "receipts": {
+        "0x00000000": "639a15bd60a3d0",
+        "4294967295": "0265bd1ee8f207",
+        "0xFFFFFFFF": "d6be2d47d3b169"
+      }
+    },
+    "prior": {
+      "n": 3,
+      "ok": 3,
+      "status": {
+        "answered": 3
+      },
+      "grades": {
+        "pass": 3
+      },
+      "symbols": 93,
+      "tokens": 53460,
+      "cached": 31488,
+      "calls": 0,
+      "sum_ms": 34934.82,
+      "median_ms": 11331.1,
+      "median_search_ms": 45.58,
+      "receipts": {
+        "4294967295": "0265bd1ee8f207",
+        "0xFFFFFFFF": "d6be2d47d3b169",
+        "0x00000000": "f2bf230e418bcf"
+      }
+    }
+  }
+}

@@ -1,0 +1,449 @@
+{
+  "summary": {
+    "raw": {
+      "stock": {
+        "supported": 0,
+        "labels": [
+          "missing",
+          "missing"
+        ],
+        "cited": 2,
+        "seen": 2,
+        "ms": 22857.04,
+        "search_ms": 106.98,
+        "calls": 9,
+        "delivered_bytes": 36276,
+        "definitions": 0,
+        "chars": 0,
+        "timing": null
+      },
+      "previous_write": {
+        "supported": 0,
+        "labels": [
+          "missing",
+          "missing"
+        ],
+        "cited": 2,
+        "seen": 2,
+        "ms": 22857.04,
+        "search_ms": 106.98,
+        "calls": 9,
+        "delivered_bytes": 36276,
+        "definitions": 0,
+        "chars": 0,
+        "timing": null
+      },
+      "all_direct": {
+        "supported": 2,
+        "labels": [
+          "pass",
+          "pass"
+        ],
+        "cited": 2,
+        "seen": 2,
+        "ms": 18901.65,
+        "search_ms": 47.58,
+        "calls": 0,
+        "delivered_bytes": 43132,
+        "definitions": 39,
+        "chars": 3950,
+        "timing": null
+      },
+      "trace": {
+        "supported": 2,
+        "labels": [
+          "pass",
+          "pass"
+        ],
+        "cited": 2,
+        "seen": 2,
+        "ms": 16916.06,
+        "search_ms": 52.12,
+        "calls": 0,
+        "delivered_bytes": 44618,
+        "definitions": 42,
+        "chars": 3972,
+        "timing": 545.474
+      },
+      "masked": {
+        "supported": 2,
+        "labels": [
+          "pass",
+          "pass"
+        ],
+        "cited": 2,
+        "seen": 2,
+        "ms": 18612.07,
+        "search_ms": 49.61,
+        "calls": 0,
+        "delivered_bytes": 41858,
+        "definitions": 37,
+        "chars": 3953,
+        "timing": 134.333
+      },
+      "zero": {
+        "supported": 2,
+        "labels": [
+          "pass",
+          "pass"
+        ],
+        "cited": 2,
+        "seen": 2,
+        "ms": 18582.08,
+        "search_ms": 47.33,
+        "calls": 0,
+        "delivered_bytes": 42756,
+        "definitions": 37,
+        "chars": 3992,
+        "timing": 410.121
+      },
+      "trace_without_history": {
+        "supported": 2,
+        "labels": [
+          "pass",
+          "pass"
+        ],
+        "cited": 2,
+        "seen": 2,
+        "ms": 16916.06,
+        "search_ms": 52.12,
+        "calls": 0,
+        "delivered_bytes": 44618,
+        "definitions": 42,
+        "chars": 3972,
+        "timing": 461.845
+      }
+    },
+    "known": {
+      "stock": {
+        "supported": 2,
+        "labels": [
+          "pass",
+          "pass"
+        ],
+        "cited": 2,
+        "seen": 2,
+        "ms": 11533.94,
+        "search_ms": 49.88,
+        "calls": 0,
+        "delivered_bytes": 12740,
+        "definitions": 0,
+        "chars": 0,
+        "timing": null
+      },
+      "previous_write": {
+        "supported": 2,
+        "labels": [
+          "pass",
+          "pass"
+        ],
+        "cited": 2,
+        "seen": 2,
+        "ms": 11533.94,
+        "search_ms": 49.88,
+        "calls": 0,
+        "delivered_bytes": 12740,
+        "definitions": 0,
+        "chars": 0,
+        "timing": null
+      },
+      "all_direct": {
+        "supported": 2,
+        "labels": [
+          "pass",
+          "pass"
+        ],
+        "cited": 2,
+        "seen": 2,
+        "ms": 11253.74,
+        "search_ms": 45.84,
+        "calls": 0,
+        "delivered_bytes": 43132,
+        "definitions": 39,
+        "chars": 3950,
+        "timing": null
+      },
+      "trace": {
+        "supported": 2,
+        "labels": [
+          "pass",
+          "pass"
+        ],
+        "cited": 2,
+        "seen": 2,
+        "ms": 10576.42,
+        "search_ms": 46.41,
+        "calls": 0,
+        "delivered_bytes": 44618,
+        "definitions": 42,
+        "chars": 3972,
+        "timing": 460.891
+      },
+      "masked": {
+        "supported": 2,
+        "labels": [
+          "pass",
+          "pass"
+        ],
+        "cited": 2,
+        "seen": 2,
+        "ms": 11563.47,
+        "search_ms": 50.26,
+        "calls": 0,
+        "delivered_bytes": 41858,
+        "definitions": 37,
+        "chars": 3953,
+        "timing": 125.882
+      },
+      "zero": {
+        "supported": 2,
+        "labels": [
+          "pass",
+          "pass"
+        ],
+        "cited": 2,
+        "seen": 2,
+        "ms": 11326.35,
+        "search_ms": 48.74,
+        "calls": 0,
+        "delivered_bytes": 31538,
+        "definitions": 18,
+        "chars": 3988,
+        "timing": 328.908
+      },
+      "trace_without_history": {
+        "supported": 2,
+        "labels": [
+          "pass",
+          "pass"
+        ],
+        "cited": 2,
+        "seen": 2,
+        "ms": 10576.42,
+        "search_ms": 46.41,
+        "calls": 0,
+        "delivered_bytes": 44618,
+        "definitions": 42,
+        "chars": 3972,
+        "timing": 452.465
+      }
+    }
+  },
+  "checks": 7,
+  "scores": {
+    "e81239c48cdb43": {
+      "original": "pass",
+      "check": {
+        "label": "pass",
+        "tested": 456,
+        "failed": 0,
+        "counterexample": null,
+        "body": "3ed91a18f6cdc6db0a16790bb1aeb50a659bafb823270b536c2d08d23b0681b3"
+      },
+      "ms": 13.247
+    },
+    "e2ccd2a429636a": {
+      "original": "missing",
+      "check": {
+        "label": "missing"
+      },
+      "ms": 0.048
+    },
+    "adce6834b61828": {
+      "original": "pass",
+      "check": {
+        "label": "pass",
+        "tested": 456,
+        "failed": 0,
+        "counterexample": null,
+        "body": "5c9dd3c459f16e32e8198cbf4680d24bfde97881204171d5155283fb2d970e71"
+      },
+      "ms": 13.194
+    },
+    "c6f0afa170f308": {
+      "original": "unscored",
+      "check": {
+        "label": "pass",
+        "tested": 456,
+        "failed": 0,
+        "counterexample": null,
+        "body": "ca4e3a06ad9f6cbeedbddcc74b55369735ed1e8c32f87916d68c1f193a57a16f"
+      },
+      "ms": 23.01
+    },
+    "41cbc89e195e6f": {
+      "original": "pass",
+      "check": {
+        "label": "pass",
+        "tested": 456,
+        "failed": 0,
+        "counterexample": null,
+        "body": "4a8e7715d873af05a874c500793df20bded86e370b5d5c1cd3696fd5b533089b"
+      },
+      "ms": 11.935
+    },
+    "a96e5a3e479c10": {
+      "original": "pass",
+      "check": {
+        "label": "pass",
+        "tested": 456,
+        "failed": 0,
+        "counterexample": null,
+        "body": "89d0c96a7e0d3f71949cc8e25093ad27b734bb92d448335c9fe709f5a4b815ee"
+      },
+      "ms": 14.78
+    },
+    "bd62ce02ef9de3": {
+      "original": "pass",
+      "check": {
+        "label": "pass",
+        "tested": 456,
+        "failed": 0,
+        "counterexample": null,
+        "body": "b678e5853685b6fb26d0a661b96614a47c04fcd8675c5ac3e2b73111c8f7947d"
+      },
+      "ms": 14.894
+    },
+    "8f1a7f26a29d4e": {
+      "original": "unscored",
+      "check": {
+        "label": "pass",
+        "tested": 456,
+        "failed": 0,
+        "counterexample": null,
+        "body": "fb37accd7020cabeab6a3d3c9a63ba94d048589aa9310b329c0a98f3e9c04301"
+      },
+      "ms": 25.782
+    },
+    "9d4b037af3ec2d": {
+      "original": "missing",
+      "check": {
+        "label": "missing"
+      },
+      "ms": 0.039
+    },
+    "f268bd17f20cd1": {
+      "original": "unscored",
+      "check": {
+        "label": "pass",
+        "tested": 456,
+        "failed": 0,
+        "counterexample": null,
+        "body": "fa2f48cb4af7238868cc956437e0882d2d871db42abf4ba775720d5426d492a7"
+      },
+      "ms": 24.541
+    },
+    "8426210eb57c8f": {
+      "original": "pass",
+      "check": {
+        "label": "pass",
+        "tested": 228,
+        "failed": 0,
+        "counterexample": null,
+        "body": "1bcdcd37d55f772d12d9e6f7223f306f3585a80774c24f5144cbcb45b2808010"
+      },
+      "ms": 2.993
+    },
+    "bb0c713e55d041": {
+      "original": "pass",
+      "check": {
+        "label": "pass",
+        "tested": 228,
+        "failed": 0,
+        "counterexample": null,
+        "body": "1bcdcd37d55f772d12d9e6f7223f306f3585a80774c24f5144cbcb45b2808010"
+      },
+      "ms": 2.778
+    },
+    "570cb68b1fea7f": {
+      "original": "pass",
+      "check": {
+        "label": "pass",
+        "tested": 228,
+        "failed": 0,
+        "counterexample": null,
+        "body": "1bcdcd37d55f772d12d9e6f7223f306f3585a80774c24f5144cbcb45b2808010"
+      },
+      "ms": 2.899
+    },
+    "f3b88e295bead2": {
+      "original": "pass",
+      "check": {
+        "label": "pass",
+        "tested": 228,
+        "failed": 0,
+        "counterexample": null,
+        "body": "1bcdcd37d55f772d12d9e6f7223f306f3585a80774c24f5144cbcb45b2808010"
+      },
+      "ms": 3.088
+    },
+    "5339738c17fb9e": {
+      "original": "pass",
+      "check": {
+        "label": "pass",
+        "tested": 228,
+        "failed": 0,
+        "counterexample": null,
+        "body": "1bcdcd37d55f772d12d9e6f7223f306f3585a80774c24f5144cbcb45b2808010"
+      },
+      "ms": 4.107
+    },
+    "08ef453ab5fb6e": {
+      "original": "pass",
+      "check": {
+        "label": "pass",
+        "tested": 228,
+        "failed": 0,
+        "counterexample": null,
+        "body": "1bcdcd37d55f772d12d9e6f7223f306f3585a80774c24f5144cbcb45b2808010"
+      },
+      "ms": 2.923
+    },
+    "6efd47c622cca2": {
+      "original": "pass",
+      "check": {
+        "label": "pass",
+        "tested": 228,
+        "failed": 0,
+        "counterexample": null,
+        "body": "1bcdcd37d55f772d12d9e6f7223f306f3585a80774c24f5144cbcb45b2808010"
+      },
+      "ms": 2.793
+    },
+    "59accb7669bc69": {
+      "original": "pass",
+      "check": {
+        "label": "pass",
+        "tested": 228,
+        "failed": 0,
+        "counterexample": null,
+        "body": "1bcdcd37d55f772d12d9e6f7223f306f3585a80774c24f5144cbcb45b2808010"
+      },
+      "ms": 2.764
+    },
+    "48e159ea18bc47": {
+      "original": "pass",
+      "check": {
+        "label": "pass",
+        "tested": 228,
+        "failed": 0,
+        "counterexample": null,
+        "body": "1bcdcd37d55f772d12d9e6f7223f306f3585a80774c24f5144cbcb45b2808010"
+      },
+      "ms": 2.774
+    },
+    "1bca96efa4ea5e": {
+      "original": "pass",
+      "check": {
+        "label": "pass",
+        "tested": 228,
+        "failed": 0,
+        "counterexample": null,
+        "body": "1bcdcd37d55f772d12d9e6f7223f306f3585a80774c24f5144cbcb45b2808010"
+      },
+      "ms": 3.681
+    }
+  },
+  "inputs": "754714b60b61c011c6e194d7483b4dc1e83335c2ca3548132dd563f499e2fd36",
+  "oracle": "790ee44727038bb2f5f4bb0244bc276239894061eed8fdd7e9466ab41d6b530e"
+}

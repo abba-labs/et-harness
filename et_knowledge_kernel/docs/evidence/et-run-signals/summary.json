@@ -1,0 +1,94 @@
+{
+  "ms": 615.912,
+  "result": {
+    "counts": {
+      "PASS": 377,
+      "FAIL": 3,
+      "SKIP": 7
+    },
+    "ips": 12,
+    "checked_files": 954,
+    "dirty": 12,
+    "trace_values": 0,
+    "fail_clean": 3,
+    "pass_with_error": 39,
+    "empty_fails": [],
+    "known_comparisons": [
+      {
+        "ip": "STIMER",
+        "run": "STIMER/7eee00f8-cdfb-479d-9728-26313f268011",
+        "case": "stimer_debug_halt_behavior",
+        "parameter": null,
+        "case_run": "STIMER_DEBUG_HALT_BEHAVIOR--noparam",
+        "status": "FAIL",
+        "trace_count": 23,
+        "command_errors": 0,
+        "shape": "cca9035dafa36864a6fa5b49bf682e0324b1024bd6acfdb479da691fac51a7de",
+        "raw_values": false,
+        "line": "assert ((15093163 - 9943986) % 4294967296) == 0",
+        "values": [
+          5149177,
+          0
+        ],
+        "seal": "6669929c4018f2dd025e5add0174d754722d8e52bdc779590d1b917f1ee28873"
+      },
+      {
+        "ip": "WDG",
+        "run": "WDG/7eee00f8-cdfb-479d-9728-26313f268011",
+        "case": "wdg_nmi_source_mask_matrix",
+        "parameter": "both-1",
+        "case_run": "WDG_NMI_SOURCE_MASK_MATRIX--both-1",
+        "status": "FAIL",
+        "trace_count": 50,
+        "command_errors": 0,
+        "shape": "33cdb622de038556b17711f2320ce5b9c1b9f8c44ab46fa8c7311da3863b8126",
+        "raw_values": false,
+        "line": "assert 0 == (0 + 1)",
+        "values": [
+          0,
+          1
+        ],
+        "seal": "08ab5ef87f0190cccfca77b0e5ed8eb42ba6467ff7d24b337cc50ef4496e9c05"
+      },
+      {
+        "ip": "WDG",
+        "run": "WDG/7eee00f8-cdfb-479d-9728-26313f268011",
+        "case": "wdg_nmi_source_mask_matrix",
+        "parameter": "selected-1",
+        "case_run": "WDG_NMI_SOURCE_MASK_MATRIX--selected-1",
+        "status": "FAIL",
+        "trace_count": 50,
+        "command_errors": 0,
+        "shape": "33cdb622de038556b17711f2320ce5b9c1b9f8c44ab46fa8c7311da3863b8126",
+        "raw_values": false,
+        "line": "assert 0 == (0 + 1)",
+        "values": [
+          0,
+          1
+        ],
+        "seal": "a823789801895d58cf6afb41d111ab25e0d39afc887bd31416b5307af8255095"
+      }
+    ],
+    "ambiguous": [
+      [
+        "WDG_NMI_SOURCE_MASK_MATRIX--blocked-1",
+        "WDG_NMI_SOURCE_MASK_MATRIX--both-1",
+        "WDG_NMI_SOURCE_MASK_MATRIX--other-1",
+        "WDG_NMI_SOURCE_MASK_MATRIX--selected-1",
+        "WDG_NMI_SOURCE_MASK_MATRIX--unused-1"
+      ]
+    ],
+    "checks": {
+      "original_verified": 380,
+      "swapped_status": 380,
+      "other_run": 387,
+      "other_case_run": 387,
+      "other_seal": 387,
+      "unsupported_cause": 387,
+      "swapped_values": 3,
+      "original_unknown": 7,
+      "rejected_expression": 8
+    },
+    "proof": "3f3bf8cfd2db93677769b8968af5a5664eba878b8d374dff40eaa8afc6e2db17"
+  }
+}

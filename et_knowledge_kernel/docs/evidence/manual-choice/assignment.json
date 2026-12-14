@@ -1,0 +1,373 @@
+{
+  "protocol": "e208103c80df55b935f0f4dbd22a9a25a2c1e5d71bc2df7fdec35f7d486f8064",
+  "script": "a6cd2bf675ab91772edf5efa93c68b5a7da0f1ff1bbde51e21ffe256ae60eaa1",
+  "header_ms": 4790.406,
+  "host": "61a0c971ae6f221ce91a5c34c9dfb50b4ed3b8cd38b14b4c8408f3ede8bef4db",
+  "tasks": {
+    "pwr": {
+      "order": {
+        "fb268edaec6570b4": {
+          "with_manual": true,
+          "digest": "8c91f7377d5789f493c37224d640138a9c25a5020cbff4936f320c0608fb0b5c"
+        },
+        "6e11281ba318f4b2": {
+          "with_manual": false,
+          "digest": "0dc00e0417e82f40919584959d8cdf9a39985b3735aa7db42bb61f3f888d8121"
+        },
+        "2313fb72f30f650f": {
+          "with_manual": false,
+          "digest": "0dc00e0417e82f40919584959d8cdf9a39985b3735aa7db42bb61f3f888d8121"
+        },
+        "9c17f6c28b66274a": {
+          "with_manual": true,
+          "digest": "8c91f7377d5789f493c37224d640138a9c25a5020cbff4936f320c0608fb0b5c"
+        }
+      },
+      "predicted": {
+        "none": false,
+        "always": true,
+        "register": true,
+        "history": true,
+        "question": true
+      },
+      "base": {
+        "peripherals": {
+          "stm32f4.pwr": "PWR"
+        },
+        "project": "stm32f4.pwr",
+        "source": "",
+        "code_pins": {
+          "stm32f4.pwr/driver/stm32f4xx_hal_pwr.c": "c0a1e24c147e87f678d693a94040ef5f9c4da4d38773ee26836911d87bf3c5a9",
+          "stm32f4.pwr/driver/stm32f407xx.h": "caa27bcf154eb9472464bb7d998a5242ae5b933cbd1b20deaff9e3d1b058b808",
+          "stm32f4.pwr/driver/stm32f4xx.h": "b6ec6184ed8efe67d5edd9402011ebfcc30b2d981c7f4eb69086113369bbe264",
+          "stm32f4.pwr/driver/stm32f4xx_hal_pwr.h": "5b4b4a1f271ce31583cb6cbe2a4c79a9360880e65de624d2687bd216b4c0d1cb"
+        },
+        "manual_pins": {
+          "stm32f4.pwr/manual/RM0090-Rev18.pdf": "27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e"
+        }
+      },
+      "first_ms": 0.102,
+      "median_us": 35.2,
+      "observed": [
+        "APB2PERIPH_BASE",
+        "EXTI",
+        "EXTI_BASE",
+        "EXTI_IMR_MR16",
+        "EXTI_IMR_MR16_Msk",
+        "EXTI_IMR_MR16_Pos",
+        "PERIPH_BASE",
+        "PWR_EXTI_LINE_PVD",
+        "__HAL_PWR_PVD_EXTI_CLEAR_FLAG",
+        "__HAL_PWR_PVD_EXTI_GET_FLAG"
+      ]
+    },
+    "pcd": {
+      "order": {
+        "9f6870a606d2766c": {
+          "with_manual": true,
+          "digest": "d8208e2347e35092dfd78ff95067da4eb780e2918caa26807f901f8d8726b350"
+        },
+        "3529f05f3ba3f66e": {
+          "with_manual": false,
+          "digest": "e69ccc14a3695c4a8746d5511e3617a1e042340df3b07e1a3793bb6d9124a6d7"
+        },
+        "7f561f0af36651a0": {
+          "with_manual": false,
+          "digest": "e69ccc14a3695c4a8746d5511e3617a1e042340df3b07e1a3793bb6d9124a6d7"
+        },
+        "2cdf09644f443772": {
+          "with_manual": true,
+          "digest": "d8208e2347e35092dfd78ff95067da4eb780e2918caa26807f901f8d8726b350"
+        }
+      },
+      "predicted": {
+        "none": false,
+        "always": true,
+        "register": true,
+        "history": true,
+        "question": true
+      },
+      "base": {
+        "peripherals": {
+          "stm32f4.pcd": "PCD"
+        },
+        "project": "stm32f4.pcd",
+        "source": "",
+        "code_pins": {
+          "stm32f4.pcd/driver/stm32f4xx_hal_pcd.c": "d509b5bb57b109e68ad3780a8adbf7f204ef72781f51c118ee2f3dade20b6fe9",
+          "stm32f4.pcd/driver/stm32f407xx.h": "caa27bcf154eb9472464bb7d998a5242ae5b933cbd1b20deaff9e3d1b058b808",
+          "stm32f4.pcd/driver/stm32f4xx_hal_pcd.h": "54be7d953dd4ad4810150a6b213feab663ccdb63c7e82100eb20c72e02e09625",
+          "stm32f4.pcd/driver/stm32f4xx_ll_usb.h": "5c000bd4f498fb957c6a16ca0d9d5a2a13fca2ae31d6ecb7fe18babc40402d4f"
+        },
+        "manual_pins": {
+          "stm32f4.pcd/manual/RM0090-Rev18.pdf": "27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e"
+        }
+      },
+      "first_ms": 0.06,
+      "median_us": 30.4,
+      "observed": [
+        "APB2PERIPH_BASE",
+        "EXTI",
+        "EXTI_BASE",
+        "PERIPH_BASE",
+        "USB_OTG_FS_WAKEUP_EXTI_LINE",
+        "USB_OTG_HS_WAKEUP_EXTI_LINE",
+        "__HAL_USB_OTG_FS_WAKEUP_EXTI_CLEAR_FLAG",
+        "__HAL_USB_OTG_HS_WAKEUP_EXTI_CLEAR_FLAG"
+      ]
+    },
+    "rcc": {
+      "order": {
+        "8b740f08cecc3148": {
+          "with_manual": true,
+          "digest": "6ac9da6d33e53876cefa6035d4f91e6ab1122c235e2b0c1be8cd64e90b025a3f"
+        },
+        "6b29eae0c4e26128": {
+          "with_manual": false,
+          "digest": "c8e1bd975401831fc0802d54fef98e8bebf428d01e748ef97c3c3c21d12cc096"
+        },
+        "5070d1fd55c4b17f": {
+          "with_manual": false,
+          "digest": "c8e1bd975401831fc0802d54fef98e8bebf428d01e748ef97c3c3c21d12cc096"
+        },
+        "75d792a95c0a03cc": {
+          "with_manual": true,
+          "digest": "6ac9da6d33e53876cefa6035d4f91e6ab1122c235e2b0c1be8cd64e90b025a3f"
+        }
+      },
+      "predicted": {
+        "none": false,
+        "always": true,
+        "register": true,
+        "history": true,
+        "question": true
+      },
+      "base": {
+        "peripherals": {
+          "stm32f4.rcc": "RCC"
+        },
+        "project": "stm32f4.rcc",
+        "source": "",
+        "code_pins": {
+          "stm32f4.rcc/driver/stm32f4xx_hal_rcc.c": "afd19b590332cba54d72fe33ff37b6bf316d43ea03f95cf949d01b65cd559ce4",
+          "stm32f4.rcc/driver/stm32f407xx.h": "caa27bcf154eb9472464bb7d998a5242ae5b933cbd1b20deaff9e3d1b058b808",
+          "stm32f4.rcc/driver/stm32f4xx_hal_rcc.h": "a1ef3c6da1d51495fb762d94dfc9dd68fbe5e56e91e2cba2bc3acfb46df9feff",
+          "stm32f4.rcc/driver/core_cm4.h": "738dff259c25e68ed2529baf425315d8dae1af5dac6c11b66bfdef82e78e86c9"
+        },
+        "manual_pins": {
+          "stm32f4.rcc/manual/RM0090-Rev18.pdf": "27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e"
+        }
+      },
+      "first_ms": 0.184,
+      "median_us": 31.3,
+      "observed": [
+        "AHB1PERIPH_BASE",
+        "PERIPH_BASE",
+        "RCC",
+        "RCC_BASE",
+        "RCC_CIR_BYTE2_ADDRESS",
+        "RCC_IT_CSS",
+        "__HAL_RCC_CLEAR_IT",
+        "__HAL_RCC_GET_IT",
+        "__IO"
+      ]
+    },
+    "mmc": {
+      "order": {
+        "6d6535446df2b526": {
+          "with_manual": false,
+          "digest": "7d7ee390e9826a2c6696249df4f810c30907fb63facd98bba573c9c6651c7359"
+        },
+        "0e7f836f93ecc846": {
+          "with_manual": true,
+          "digest": "4d27593b7b9f8488b8c5466cf413052087552390952db9a72fcdfcbeca8adb8c"
+        },
+        "063808e096fbd3d3": {
+          "with_manual": true,
+          "digest": "4d27593b7b9f8488b8c5466cf413052087552390952db9a72fcdfcbeca8adb8c"
+        },
+        "46b39fea51da5418": {
+          "with_manual": false,
+          "digest": "7d7ee390e9826a2c6696249df4f810c30907fb63facd98bba573c9c6651c7359"
+        }
+      },
+      "predicted": {
+        "none": false,
+        "always": true,
+        "register": false,
+        "history": false,
+        "question": false
+      },
+      "base": {
+        "peripherals": {
+          "stm32f4.mmc": "MMC"
+        },
+        "project": "stm32f4.mmc",
+        "source": "",
+        "code_pins": {
+          "stm32f4.mmc/driver/stm32f4xx_hal_mmc.c": "4b575d83dbfca1fad8b85b974fa8983d321f13beac99d7b435f3a5c3466d44dc",
+          "stm32f4.mmc/driver/stm32f4xx_hal_mmc.h": "4c763ad7d6be4510db0e4c117804b08bf0901cb2d94617caa40527d52967be1c",
+          "stm32f4.mmc/driver/stm32f4xx_ll_sdmmc.h": "f27e4d9578eeb84affa6553a18c5b788a6eb3cc1f034a43b1963665e8d459a1e"
+        },
+        "manual_pins": {
+          "stm32f4.mmc/manual/RM0090-Rev18.pdf": "27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e"
+        }
+      },
+      "first_ms": 0.058,
+      "median_us": 23.8,
+      "observed": [
+        "HAL_MMC_ERROR_NONE",
+        "SDMMC_ERROR_NONE"
+      ]
+    },
+    "pcd_sw": {
+      "order": {
+        "6288ce5b036e2494": {
+          "with_manual": true,
+          "digest": "71fb81e80a6ecbf607f527344734bb3fe4f2f75ea3ac32dada415c3f457b26d4"
+        },
+        "6a3884464d3eb6e0": {
+          "with_manual": false,
+          "digest": "2dce64cda32669c26594694ae46fa3ab0d177d0d77f73438a544f915821c86e5"
+        },
+        "5251f7c62570edfa": {
+          "with_manual": false,
+          "digest": "2dce64cda32669c26594694ae46fa3ab0d177d0d77f73438a544f915821c86e5"
+        },
+        "6e6cf9c45386e9a8": {
+          "with_manual": true,
+          "digest": "71fb81e80a6ecbf607f527344734bb3fe4f2f75ea3ac32dada415c3f457b26d4"
+        }
+      },
+      "predicted": {
+        "none": false,
+        "always": true,
+        "register": true,
+        "history": false,
+        "question": false
+      },
+      "base": {
+        "peripherals": {
+          "stm32f4.pcd": "PCD"
+        },
+        "project": "stm32f4.pcd",
+        "source": "",
+        "code_pins": {
+          "stm32f4.pcd/driver/stm32f4xx_hal_pcd.c": "d509b5bb57b109e68ad3780a8adbf7f204ef72781f51c118ee2f3dade20b6fe9",
+          "stm32f4.pcd/driver/stm32f407xx.h": "caa27bcf154eb9472464bb7d998a5242ae5b933cbd1b20deaff9e3d1b058b808",
+          "stm32f4.pcd/driver/stm32f4xx_hal_pcd.h": "54be7d953dd4ad4810150a6b213feab663ccdb63c7e82100eb20c72e02e09625",
+          "stm32f4.pcd/driver/stm32f4xx_ll_usb.h": "5c000bd4f498fb957c6a16ca0d9d5a2a13fca2ae31d6ecb7fe18babc40402d4f"
+        },
+        "manual_pins": {
+          "stm32f4.pcd/manual/RM0090-Rev18.pdf": "27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e"
+        }
+      },
+      "first_ms": 0.056,
+      "median_us": 27.8,
+      "observed": [
+        "APB2PERIPH_BASE",
+        "EXTI",
+        "EXTI_BASE",
+        "PERIPH_BASE",
+        "USB_OTG_FS_WAKEUP_EXTI_LINE",
+        "USB_OTG_HS_WAKEUP_EXTI_LINE",
+        "__HAL_USB_OTG_FS_WAKEUP_EXTI_CLEAR_FLAG",
+        "__HAL_USB_OTG_HS_WAKEUP_EXTI_CLEAR_FLAG"
+      ]
+    },
+    "rcc_sw": {
+      "order": {
+        "1efb88bd29875256": {
+          "with_manual": false,
+          "digest": "54b74f18a70f3e774d86e46700a0ada450eea9e3eb323069393b97635ded5c05"
+        },
+        "afd6b3977fed74b0": {
+          "with_manual": true,
+          "digest": "03ee3ca3f1beeacf6cdf4defa4bab516864637ba70671addb4c911658d7830f5"
+        },
+        "5fe2b87fadf81983": {
+          "with_manual": true,
+          "digest": "03ee3ca3f1beeacf6cdf4defa4bab516864637ba70671addb4c911658d7830f5"
+        },
+        "e006831cb045b05e": {
+          "with_manual": false,
+          "digest": "54b74f18a70f3e774d86e46700a0ada450eea9e3eb323069393b97635ded5c05"
+        }
+      },
+      "predicted": {
+        "none": false,
+        "always": true,
+        "register": true,
+        "history": false,
+        "question": false
+      },
+      "base": {
+        "peripherals": {
+          "stm32f4.rcc": "RCC"
+        },
+        "project": "stm32f4.rcc",
+        "source": "",
+        "code_pins": {
+          "stm32f4.rcc/driver/stm32f4xx_hal_rcc.c": "afd19b590332cba54d72fe33ff37b6bf316d43ea03f95cf949d01b65cd559ce4",
+          "stm32f4.rcc/driver/stm32f407xx.h": "caa27bcf154eb9472464bb7d998a5242ae5b933cbd1b20deaff9e3d1b058b808",
+          "stm32f4.rcc/driver/stm32f4xx_hal_rcc.h": "a1ef3c6da1d51495fb762d94dfc9dd68fbe5e56e91e2cba2bc3acfb46df9feff",
+          "stm32f4.rcc/driver/core_cm4.h": "738dff259c25e68ed2529baf425315d8dae1af5dac6c11b66bfdef82e78e86c9"
+        },
+        "manual_pins": {
+          "stm32f4.rcc/manual/RM0090-Rev18.pdf": "27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e"
+        }
+      },
+      "first_ms": 0.077,
+      "median_us": 30.7,
+      "observed": [
+        "AHB1PERIPH_BASE",
+        "PERIPH_BASE",
+        "RCC",
+        "RCC_BASE",
+        "RCC_CIR_BYTE2_ADDRESS",
+        "RCC_IT_CSS",
+        "__HAL_RCC_CLEAR_IT",
+        "__HAL_RCC_GET_IT",
+        "__IO"
+      ]
+    }
+  },
+  "subjects": {
+    "pcd": {
+      "intake": true,
+      "shelf": "e69ccc14a3695c4a8746d5511e3617a1e042340df3b07e1a3793bb6d9124a6d7",
+      "manual_ms": 73.943,
+      "manual_ref": "manual:sha256:27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e#stm32f4.pcd/manual/RM0090-Rev18.pdf/p386-L205-L209",
+      "excerpt_sha": "30853ff7b56ed94bd0fe62488b25aa37c2f72f82839d5c0fe0fd21734089bd55",
+      "func": "code:sha256:d509b5bb57b109e68ad3780a8adbf7f204ef72781f51c118ee2f3dade20b6fe9#stm32f4.pcd/driver/stm32f4xx_hal_pcd.c/HAL_PCD_WKUP_IRQHandler",
+      "author": "ec4a8301b0dcdef3e805fb0b11a8a8a7ad8b4df38b9f7b253b592d1be4a69ca0"
+    },
+    "rcc": {
+      "intake": true,
+      "shelf": "c8e1bd975401831fc0802d54fef98e8bebf428d01e748ef97c3c3c21d12cc096",
+      "manual_ms": 73.648,
+      "manual_ref": "manual:sha256:27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e#stm32f4.rcc/manual/RM0090-Rev18.pdf/p230-L6-L9+p231-L8-L11+p232-L20-L24",
+      "excerpt_sha": "f8d184c70c20a3581cb82dbc96c4d889e8444dd4c74b8b18a2f3cf5c185b6494",
+      "func": "code:sha256:afd19b590332cba54d72fe33ff37b6bf316d43ea03f95cf949d01b65cd559ce4#stm32f4.rcc/driver/stm32f4xx_hal_rcc.c/HAL_RCC_NMI_IRQHandler",
+      "author": "75a2ea609d8acf8e424fae4a670ce34f854858253f8ee34c2950b8e1d421e589"
+    },
+    "mmc": {
+      "intake": true,
+      "shelf": "7d7ee390e9826a2c6696249df4f810c30907fb63facd98bba573c9c6651c7359",
+      "manual_ms": 77.206,
+      "manual_ref": "manual:sha256:27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e#stm32f4.mmc/manual/RM0090-Rev18.pdf/p1064-L5-L10",
+      "excerpt_sha": "a0e778d2f5093f18b486e8f193bd3e0b532bd20836b8ef37e8d50d2ceb71b8c4",
+      "func": "code:sha256:4b575d83dbfca1fad8b85b974fa8983d321f13beac99d7b435f3a5c3466d44dc#stm32f4.mmc/driver/stm32f4xx_hal_mmc.c/HAL_MMC_GetCardState",
+      "author": "a8b08ea69018b59cf0a7fab28429e4940d432cffd0cbcff5279a95b650d21094"
+    },
+    "pwr": {
+      "intake": true,
+      "shelf": "0dc00e0417e82f40919584959d8cdf9a39985b3735aa7db42bb61f3f888d8121",
+      "manual_ms": 70.307,
+      "manual_ref": "manual:sha256:27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e#stm32f4.pwr/manual/RM0090-Rev18.pdf/p386-L205-L209",
+      "excerpt_sha": "30853ff7b56ed94bd0fe62488b25aa37c2f72f82839d5c0fe0fd21734089bd55",
+      "func": "code:sha256:c0a1e24c147e87f678d693a94040ef5f9c4da4d38773ee26836911d87bf3c5a9#stm32f4.pwr/driver/stm32f4xx_hal_pwr.c/HAL_PWR_PVD_IRQHandler",
+      "author": "905fb04aa4aec7497dbe38275fa1a544b6fb68a90ccaf9456ec1986f01a05a6e"
+    }
+  }
+}

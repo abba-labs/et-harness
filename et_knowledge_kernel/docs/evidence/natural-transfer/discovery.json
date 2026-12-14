@@ -1,0 +1,190 @@
+{
+  "learned_readers": 10,
+  "discovery_ms": 78.362,
+  "replay_ms": 29.43,
+  "study_sha": "a7a18e9ae38f8803bf45eaa9a6f59b1290782fbae64d6f854e62d7e5d1dd3052",
+  "observations": {
+    "dcmi": {
+      "first_page_content_hashes": [
+        "8a6b28cd87923d3f96e2895722a66155edbefd2ce18b0a8d435deaee3d74e6ac"
+      ],
+      "evidence": 8,
+      "verified_ranges": [
+        [
+          142,
+          142
+        ],
+        [
+          347,
+          421
+        ],
+        [
+          430,
+          474
+        ],
+        [
+          483,
+          546
+        ],
+        [
+          555,
+          593
+        ],
+        [
+          623,
+          641
+        ],
+        [
+          1067,
+          1115
+        ],
+        [
+          1124,
+          1140
+        ]
+      ],
+      "unknown": 0
+    },
+    "dma2d": {
+      "first_page_content_hashes": [
+        "591cef901c49df99d6cd95c27fa85de3fb1258ae03401b174df47cf87677b1c7"
+      ],
+      "evidence": 2,
+      "verified_ranges": [
+        [
+          75,
+          78
+        ],
+        [
+          1916,
+          1980
+        ]
+      ],
+      "unknown": 0
+    },
+    "ltdc": {
+      "first_page_content_hashes": [
+        "16fe75237ce1da61f1532cebc4e139405b3e5e26aa5994ef3ca616058b6c1570"
+      ],
+      "evidence": 6,
+      "verified_ranges": [
+        [
+          68,
+          78
+        ],
+        [
+          1356,
+          1387
+        ],
+        [
+          1793,
+          1821
+        ],
+        [
+          2126,
+          2196
+        ],
+        [
+          1513,
+          1536
+        ],
+        [
+          715,
+          733
+        ]
+      ],
+      "unknown": 0
+    },
+    "sai": {
+      "first_page_content_hashes": [
+        "aebea5f223f02c9a7ab7ba1495a5c956378a5cd8d50679f46d4896d6f0659395"
+      ],
+      "evidence": 4,
+      "verified_ranges": [
+        [
+          38,
+          41
+        ],
+        [
+          153,
+          168
+        ],
+        [
+          1551,
+          1593
+        ],
+        [
+          1601,
+          1645
+        ]
+      ],
+      "unknown": 0
+    },
+    "spdifrx": {
+      "first_page_content_hashes": [
+        "824c372467b389b99192218e185949af06bee86ae687b5704b89ed0fa6f9e543"
+      ],
+      "evidence": 3,
+      "verified_ranges": [
+        [
+          602,
+          643
+        ],
+        [
+          247,
+          257
+        ],
+        [
+          289,
+          324
+        ]
+      ],
+      "unknown": 0
+    }
+  },
+  "leads": [
+    {
+      "id": "0961d27ad0c6fde12cfe9ca565ac9e08517e528d62e5f22a5591d59adb85a3c8",
+      "node": "stm32f4.dcmi",
+      "ref": "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Suspend",
+      "kind": "function",
+      "match": "cited_span"
+    }
+  ],
+  "replay": {
+    "details": [
+      {
+        "id": "0961d27ad0c6fde12cfe9ca565ac9e08517e528d62e5f22a5591d59adb85a3c8",
+        "current": "miss",
+        "author_snapshots": 1,
+        "recovered": 0
+      }
+    ],
+    "counts": {
+      "miss": 1
+    },
+    "inputs": [
+      {
+        "author": "960840f06fa39f5fbf40308517e23d4c4f54d90c3cc2af4b091dc42b3c9cf817",
+        "node": "stm32f4.dcmi",
+        "occurrences": 1,
+        "candidates": [
+          "0961d27ad0c6fde12cfe9ca565ac9e08517e528d62e5f22a5591d59adb85a3c8"
+        ],
+        "current": [
+          "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/DCMI_DMAError",
+          "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/DCMI_DMAXferCplt",
+          "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_IRQHandler",
+          "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Start_DMA",
+          "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Stop"
+        ],
+        "dependencies": [],
+        "added": [],
+        "added_dependencies": []
+      }
+    ],
+    "proposals": []
+  },
+  "implementation_sha": "9a32b25f1b522f23dfca0e2c10f356eacae9a6321a00dd86ac319759dc99de7d",
+  "published": false
+}

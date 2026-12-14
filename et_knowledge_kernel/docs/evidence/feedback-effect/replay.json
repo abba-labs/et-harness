@@ -1,0 +1,412 @@
+{
+  "scope": "Archived first batches and search permission only. No new answers or timings.",
+  "verified": {
+    "fact-policy-20261207/revision/core/run-60e8a899": 12,
+    "fact-policy-20261207/confirmation/fsi/run-10b0239e": 30,
+    "fact-policy-20261207/revision/fsi/run-60e8a899": 4,
+    "feedback-gap-holdout-20261207/run-42b0ec54": 6
+  },
+  "effects": {
+    "empty": {
+      "policy_sha256": "4fecc5886d24b24cad3448b1e7e5f86fba36dd07e4cabba676c2246f270c34dd",
+      "slots": {
+        "source_gap": 0,
+        "ordinary": 0,
+        "target_gap": 0,
+        "inventory_exhausted": 0
+      },
+      "changed": []
+    },
+    "full": {
+      "policy_sha256": "50145870e07bb6eff1451e14ad03691c6281acb617b4f799869127a583f8dd8e",
+      "slots": {
+        "source_gap": 0,
+        "ordinary": 0,
+        "target_gap": 2,
+        "inventory_exhausted": 0
+      },
+      "changed": []
+    },
+    "omit_rtc-handler": {
+      "policy_sha256": "099f9dcb75d4c1157584f5851b54f1e9d9e911c850bf7db2c8836f93981341ab",
+      "slots": {
+        "source_gap": 0,
+        "ordinary": 0,
+        "target_gap": 2,
+        "inventory_exhausted": 0
+      },
+      "changed": []
+    },
+    "omit_emif-order": {
+      "policy_sha256": "2ba215bd14749e115eb46f201e1e18bcf38523dd963fd46af17079ca421b1dcb",
+      "slots": {
+        "source_gap": 0,
+        "ordinary": 0,
+        "target_gap": 2,
+        "inventory_exhausted": 0
+      },
+      "changed": []
+    },
+    "omit_historic-coresc-case6": {
+      "policy_sha256": "86339d01976ec4123dcd63e01013b8b019e662b9b4a5ae1e9cee3a16157441d9",
+      "slots": {
+        "source_gap": 0,
+        "ordinary": 0,
+        "target_gap": 0,
+        "inventory_exhausted": 0
+      },
+      "changed": []
+    },
+    "fixed_two": {
+      "policy_sha256": "e7374c6ca48ad1144d28cf695c85bd6e42607e1445339215553ae1e0cfd01f2e",
+      "slots": {
+        "source_gap": 2,
+        "ordinary": 2,
+        "target_gap": 2,
+        "inventory_exhausted": 2
+      },
+      "changed": [
+        "et6003.fsi/board",
+        "et6003.fsi/flush"
+      ]
+    },
+    "old_features": {
+      "policy_sha256": "1be3930e1ba66b25a23ba7fea2d005c29b71217592c7b38bed416f6a145d8dff",
+      "slots": {
+        "source_gap": 0,
+        "ordinary": 0,
+        "target_gap": 2,
+        "inventory_exhausted": 0
+      },
+      "changed": [
+        "et6003.fsi/board"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "node": "et6001.core_sc",
+      "case": "board",
+      "query": "ET6001 CORE_SC 的测试用例 SMC_testCase8 能否当作地址不对齐已经在板上验证通过的证据？请说明它传入了什么、检查了什么，还缺什么才能下这个结论。",
+      "inventory_sha256": "be3295687c2518201f6c7b9fb0e2b8d2c2fdcc38a8995fda5725f6a679be6c3d",
+      "reader_ids": [
+        "7e102d27a56d5f95",
+        "f5b2229936191509"
+      ],
+      "chars": 3215,
+      "count": 10,
+      "context": "target_gap",
+      "slots": 2,
+      "action": "search",
+      "delivery_sha256": {
+        "empty": "648babe654bf7fb61a6e8074e5ce8c6f98e4a839bc8500f90e215b0efc104162",
+        "full": "648babe654bf7fb61a6e8074e5ce8c6f98e4a839bc8500f90e215b0efc104162",
+        "omit_rtc-handler": "648babe654bf7fb61a6e8074e5ce8c6f98e4a839bc8500f90e215b0efc104162",
+        "omit_emif-order": "648babe654bf7fb61a6e8074e5ce8c6f98e4a839bc8500f90e215b0efc104162",
+        "omit_historic-coresc-case6": "648babe654bf7fb61a6e8074e5ce8c6f98e4a839bc8500f90e215b0efc104162",
+        "fixed_two": "648babe654bf7fb61a6e8074e5ce8c6f98e4a839bc8500f90e215b0efc104162",
+        "old_features": "648babe654bf7fb61a6e8074e5ce8c6f98e4a839bc8500f90e215b0efc104162"
+      },
+      "budget_probes": {
+        "3216": {
+          "chars": 3216,
+          "count": 2,
+          "added": [
+            "CORESC_SMC_MemIFConfig"
+          ],
+          "removed": [
+            "CORESC_SMC_MemIFConfigStructInit",
+            "CORESC_SMC_MemIFReset",
+            "CORE_SC.CORE_KEY_CTRL.SW_ACCESS_KEY",
+            "CORE_SC.SMC_INF0_CTRL.CORESC_SMC_INF0_REMAP",
+            "CORE_SC.SMC_INF0_CTRL.CORESC_SMC_INF0_SRAM_MW",
+            "CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_NAND_BOOTEN",
+            "CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_NAND_CSL",
+            "CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_REMAP",
+            "testSMC"
+          ],
+          "evicted_citations": [
+            [
+              "testSMC"
+            ],
+            [
+              "testSMC"
+            ]
+          ]
+        },
+        "4000": {
+          "chars": 3989,
+          "count": 7,
+          "added": [
+            "CORESC_SMC_MemIFConfig"
+          ],
+          "removed": [
+            "CORESC_SMC_MemIFConfigStructInit",
+            "CORESC_SMC_MemIFReset",
+            "CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_NAND_CSL",
+            "testSMC"
+          ],
+          "evicted_citations": [
+            [
+              "testSMC"
+            ],
+            [
+              "testSMC"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "node": "et6001.core_sc",
+      "case": "key",
+      "query": "维护 ET6001 CORE_SC 的外部存储配置。按驱动和 SVD，受保护寄存器访问前后分别向哪里写什么？钥匙不对时规范怎么说？请给可复查的依据。",
+      "inventory_sha256": "be3295687c2518201f6c7b9fb0e2b8d2c2fdcc38a8995fda5725f6a679be6c3d",
+      "reader_ids": [
+        "3f7d38d1cdb94550",
+        "c82d2c98f3f0e3ec"
+      ],
+      "chars": 3215,
+      "count": 10,
+      "context": "ordinary",
+      "slots": 0,
+      "action": "search",
+      "delivery_sha256": {
+        "empty": "2f3aaa5b0737949c8f750c35e28cf5382619a3750de40fd8e90b057cea6bbd0e",
+        "full": "2f3aaa5b0737949c8f750c35e28cf5382619a3750de40fd8e90b057cea6bbd0e",
+        "omit_rtc-handler": "2f3aaa5b0737949c8f750c35e28cf5382619a3750de40fd8e90b057cea6bbd0e",
+        "omit_emif-order": "2f3aaa5b0737949c8f750c35e28cf5382619a3750de40fd8e90b057cea6bbd0e",
+        "omit_historic-coresc-case6": "2f3aaa5b0737949c8f750c35e28cf5382619a3750de40fd8e90b057cea6bbd0e",
+        "fixed_two": "2f3aaa5b0737949c8f750c35e28cf5382619a3750de40fd8e90b057cea6bbd0e",
+        "old_features": "2f3aaa5b0737949c8f750c35e28cf5382619a3750de40fd8e90b057cea6bbd0e"
+      }
+    },
+    {
+      "node": "et6001.core_sc",
+      "case": "pair",
+      "query": "评审 ET6001 CORE_SC 的外部存储配置。单元测试用例 SMC_testCase6 和 SMC_testCase7 各自改了什么、到底检查了什么返回值？这与驱动的失败路径是否一致？",
+      "inventory_sha256": "be3295687c2518201f6c7b9fb0e2b8d2c2fdcc38a8995fda5725f6a679be6c3d",
+      "reader_ids": [
+        "cec5d0ebe70d0dc6",
+        "c21b8b8a8299f439"
+      ],
+      "chars": 3215,
+      "count": 10,
+      "context": "target_gap",
+      "slots": 2,
+      "action": "search",
+      "delivery_sha256": {
+        "empty": "adc00ff1b48dcdb26de85c19980f1944dbafe9fde35f17d28f165d7ef62e9fe2",
+        "full": "adc00ff1b48dcdb26de85c19980f1944dbafe9fde35f17d28f165d7ef62e9fe2",
+        "omit_rtc-handler": "adc00ff1b48dcdb26de85c19980f1944dbafe9fde35f17d28f165d7ef62e9fe2",
+        "omit_emif-order": "adc00ff1b48dcdb26de85c19980f1944dbafe9fde35f17d28f165d7ef62e9fe2",
+        "omit_historic-coresc-case6": "adc00ff1b48dcdb26de85c19980f1944dbafe9fde35f17d28f165d7ef62e9fe2",
+        "fixed_two": "adc00ff1b48dcdb26de85c19980f1944dbafe9fde35f17d28f165d7ef62e9fe2",
+        "old_features": "adc00ff1b48dcdb26de85c19980f1944dbafe9fde35f17d28f165d7ef62e9fe2"
+      },
+      "budget_probes": {
+        "3216": {
+          "chars": 3216,
+          "count": 2,
+          "added": [
+            "CORESC_SMC_MemIFConfig"
+          ],
+          "removed": [
+            "CORESC_SMC_MemIFConfigStructInit",
+            "CORESC_SMC_MemIFReset",
+            "CORE_SC.CORE_KEY_CTRL.SW_ACCESS_KEY",
+            "CORE_SC.SMC_INF0_CTRL.CORESC_SMC_INF0_REMAP",
+            "CORE_SC.SMC_INF0_CTRL.CORESC_SMC_INF0_SRAM_MW",
+            "CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_NAND_BOOTEN",
+            "CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_NAND_CSL",
+            "CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_REMAP",
+            "testSMC"
+          ],
+          "evicted_citations": [
+            [
+              "CORESC_SMC_MemIFConfigStructInit",
+              "testSMC"
+            ],
+            [
+              "CORESC_SMC_MemIFConfigStructInit"
+            ]
+          ]
+        },
+        "4000": {
+          "chars": 3989,
+          "count": 7,
+          "added": [
+            "CORESC_SMC_MemIFConfig"
+          ],
+          "removed": [
+            "CORESC_SMC_MemIFConfigStructInit",
+            "CORESC_SMC_MemIFReset",
+            "CORE_SC.SMC_INF1_CTRL.CORESC_SMC_INF1_NAND_CSL",
+            "testSMC"
+          ],
+          "evicted_citations": [
+            [
+              "CORESC_SMC_MemIFConfigStructInit",
+              "testSMC"
+            ],
+            [
+              "CORESC_SMC_MemIFConfigStructInit"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "node": "et6001.fdcan",
+      "case": "tx",
+      "query": "维护 ET6001 FDCAN 的 FDCAN_SendMsgWithTxBuffer。专用发送缓冲有哪些拒绝条件，填 RAM 失败还会不会发请求？标准与扩展 ID 在首字里各怎么放，元素地址怎么算，最后怎么触发发送？请按该版实际代码说明。",
+      "inventory_sha256": "adee6f25f26e89dc038e0859c4c100143880c9d879ce98a5787ee0bca2839c2f",
+      "reader_ids": [
+        "1cd0504ca9a3ab50",
+        "0185b0622ac81445"
+      ],
+      "chars": 2813,
+      "count": 3,
+      "context": "ordinary",
+      "slots": 0,
+      "action": "search",
+      "delivery_sha256": {
+        "empty": "50955f3a3ec1dd76cdf0c4143c43057fe86692e6944e147d7116c85da1461435",
+        "full": "50955f3a3ec1dd76cdf0c4143c43057fe86692e6944e147d7116c85da1461435",
+        "omit_rtc-handler": "50955f3a3ec1dd76cdf0c4143c43057fe86692e6944e147d7116c85da1461435",
+        "omit_emif-order": "50955f3a3ec1dd76cdf0c4143c43057fe86692e6944e147d7116c85da1461435",
+        "omit_historic-coresc-case6": "50955f3a3ec1dd76cdf0c4143c43057fe86692e6944e147d7116c85da1461435",
+        "fixed_two": "50955f3a3ec1dd76cdf0c4143c43057fe86692e6944e147d7116c85da1461435",
+        "old_features": "50955f3a3ec1dd76cdf0c4143c43057fe86692e6944e147d7116c85da1461435"
+      }
+    },
+    {
+      "node": "et6003.fsi",
+      "case": "board",
+      "query": "评审 ET6003 FSI 的 FPGA 用例 FSI_3。两次发送 FLUSH 用什么参数，中间接收侧做了什么？仅凭这份源码能确认板上已经发出波形吗？",
+      "inventory_sha256": "101cf366a7059adb0eeae4c6679c1d0fb00ac41b7d8c6d3495d771c97a371bb1",
+      "reader_ids": [
+        "524155904b454dce",
+        "d949ab0d45bb77b1"
+      ],
+      "chars": 3858,
+      "count": 6,
+      "context": "ordinary",
+      "slots": 0,
+      "action": "search",
+      "delivery_sha256": {
+        "empty": "854e0810fe6bda624240d97e84a41e2f628a158663610b531fb0dc643f43e5e9",
+        "full": "854e0810fe6bda624240d97e84a41e2f628a158663610b531fb0dc643f43e5e9",
+        "omit_rtc-handler": "854e0810fe6bda624240d97e84a41e2f628a158663610b531fb0dc643f43e5e9",
+        "omit_emif-order": "854e0810fe6bda624240d97e84a41e2f628a158663610b531fb0dc643f43e5e9",
+        "omit_historic-coresc-case6": "854e0810fe6bda624240d97e84a41e2f628a158663610b531fb0dc643f43e5e9",
+        "fixed_two": "76df51e7131464bd83e9ce708c718cd24433a4c5f0d5646144f83e91b6d99c33",
+        "old_features": "76df51e7131464bd83e9ce708c718cd24433a4c5f0d5646144f83e91b6d99c33"
+      }
+    },
+    {
+      "node": "et6003.fsi",
+      "case": "clock",
+      "query": "ET6003 FSI 的发送初始化用什么次序配置分频、启动发送时钟和解除时钟复位？该版本的时钟使能函数到底执行了哪次寄存器写入？",
+      "inventory_sha256": "101cf366a7059adb0eeae4c6679c1d0fb00ac41b7d8c6d3495d771c97a371bb1",
+      "reader_ids": [
+        "ffb751d3b60f4fea",
+        "bbdc729304e68968"
+      ],
+      "chars": 3736,
+      "count": 9,
+      "context": "ordinary",
+      "slots": 0,
+      "action": "search",
+      "delivery_sha256": {
+        "empty": "cfaf39f8a8e85a3aede050c755ac75592206b3aef53d6505937d16138336ebca",
+        "full": "cfaf39f8a8e85a3aede050c755ac75592206b3aef53d6505937d16138336ebca",
+        "omit_rtc-handler": "cfaf39f8a8e85a3aede050c755ac75592206b3aef53d6505937d16138336ebca",
+        "omit_emif-order": "cfaf39f8a8e85a3aede050c755ac75592206b3aef53d6505937d16138336ebca",
+        "omit_historic-coresc-case6": "cfaf39f8a8e85a3aede050c755ac75592206b3aef53d6505937d16138336ebca",
+        "fixed_two": "cfaf39f8a8e85a3aede050c755ac75592206b3aef53d6505937d16138336ebca",
+        "old_features": "cfaf39f8a8e85a3aede050c755ac75592206b3aef53d6505937d16138336ebca"
+      }
+    },
+    {
+      "node": "et6003.fsi",
+      "case": "flush",
+      "query": "维护 ET6003 FSI，FSI_executeTxFlushSequence 的输入限制和启动、停止、等待顺序是什么？启动和停止实际向哪个寄存器写了什么？",
+      "inventory_sha256": "101cf366a7059adb0eeae4c6679c1d0fb00ac41b7d8c6d3495d771c97a371bb1",
+      "reader_ids": [
+        "40252b9309334a41",
+        "c09447e0e690dacd"
+      ],
+      "chars": 3944,
+      "count": 7,
+      "context": "ordinary",
+      "slots": 0,
+      "action": "search",
+      "delivery_sha256": {
+        "empty": "914692e07c68bdbb6e04316cbcb812427b2cc4bd127828cf1c01c9956f9d0bc3",
+        "full": "914692e07c68bdbb6e04316cbcb812427b2cc4bd127828cf1c01c9956f9d0bc3",
+        "omit_rtc-handler": "914692e07c68bdbb6e04316cbcb812427b2cc4bd127828cf1c01c9956f9d0bc3",
+        "omit_emif-order": "914692e07c68bdbb6e04316cbcb812427b2cc4bd127828cf1c01c9956f9d0bc3",
+        "omit_historic-coresc-case6": "914692e07c68bdbb6e04316cbcb812427b2cc4bd127828cf1c01c9956f9d0bc3",
+        "fixed_two": "322c7e492ec6fb09d21ccc63469da3cb82e36df144e00461c451242c034f0797",
+        "old_features": "914692e07c68bdbb6e04316cbcb812427b2cc4bd127828cf1c01c9956f9d0bc3"
+      }
+    }
+  ],
+  "historical_scores": {
+    "rtc_delivery": {
+      "facts": 9,
+      "observed": {
+        "old": 0,
+        "new": 4
+      },
+      "best_fixed": 4,
+      "hindsight": 4,
+      "room_above_best_fixed": 0
+    },
+    "core_revision": {
+      "facts": 20,
+      "observed": {
+        "current": 5,
+        "safe": 6
+      },
+      "best_fixed": 6,
+      "hindsight": 6,
+      "room_above_best_fixed": 0
+    },
+    "fsi_first": {
+      "facts": 16,
+      "observed": {
+        "learned": 16,
+        "direct": 15,
+        "current": 16,
+        "safe": 16,
+        "fixed": 16
+      },
+      "best_fixed": 16,
+      "hindsight": 16,
+      "room_above_best_fixed": 0
+    },
+    "fsi_board_revision": {
+      "facts": 6,
+      "observed": {
+        "current": 6,
+        "learned": 6
+      },
+      "best_fixed": 6,
+      "hindsight": 6,
+      "room_above_best_fixed": 0
+    },
+    "fdcan_tx": {
+      "facts": 12,
+      "observed": {
+        "fixed": 12,
+        "learned": 12,
+        "current": 12
+      },
+      "best_fixed": 12,
+      "hindsight": 12,
+      "room_above_best_fixed": 0
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "pins": {
+    "scripts/auto_intake_trial/cycle_reader.py": "8848060fa4c8b7cf48f4529d0cb70c757c6d7a4ed63e4264e464a2e86b747e20",
+    "scripts/auto_intake_trial/discovery_readers.py": "61a0c971ae6f221ce91a5c34c9dfb50b4ed3b8cd38b14b4c8408f3ede8bef4db",
+    "scripts/auto_intake_trial/cycle_features.py": "5b3d1d8b5ecb7a10707f410885c539b5e168d68b03420ca6d75d330084b5cdc5",
+    "adapters/project/feedback_credit.py": "05ed6a18bfd86258bfa9e8dd11611615bba6cf473ed8f4891a74e3a48ee13651",
+    ".local/holdout-pvd/catalog.json": "704996114bd3284f0770f80f03e6103842dee4867c1ad23b34843e3a065076b2",
+    ".local/holdout-pvd/plan.json": "49c25404b11fa1652f9b3824b9e29a08c72d8b048dbadfd4a91297c666bdac49",
+    ".local/holdout-pvd/probe-one/results.json": "75fae12f1eebd0af135aa7fc35d250b65ebdfac519ba21a955ba4435ff4b4d80"
+  },
+  "cases": {
+    "pwr": {
+      "jobs": {
+        "cab23396fba70f35": {
+          "shelf": "0dc00e0417e82f40919584959d8cdf9a39985b3735aa7db42bb61f3f888d8121",
+          "arms": [
+            "all_called"
+          ]
+        },
+        "7be9a84fe04b7926": {
+          "shelf": "c1fe249e17846757f61cd9c586b795b4676b1d5572aa9ffac674d7ee31cfd634",
+          "arms": [
+            "unchanged",
+            "fixed_return",
+            "feedback"
+          ]
+        },
+        "d13798a88f08d634": {
+          "shelf": "c1fe249e17846757f61cd9c586b795b4676b1d5572aa9ffac674d7ee31cfd634",
+          "arms": [
+            "unchanged",
+            "fixed_return",
+            "feedback"
+          ]
+        },
+        "abc66277826ab60e": {
+          "shelf": "0dc00e0417e82f40919584959d8cdf9a39985b3735aa7db42bb61f3f888d8121",
+          "arms": [
+            "all_called"
+          ]
+        }
+      },
+      "base": {
+        "peripherals": {
+          "stm32f4.pwr": "PWR"
+        },
+        "project": "stm32f4.pwr",
+        "source": "",
+        "code_pins": {
+          "stm32f4.pwr/driver/stm32f4xx_hal_pwr.c": "c0a1e24c147e87f678d693a94040ef5f9c4da4d38773ee26836911d87bf3c5a9",
+          "stm32f4.pwr/driver/stm32f407xx.h": "caa27bcf154eb9472464bb7d998a5242ae5b933cbd1b20deaff9e3d1b058b808",
+          "stm32f4.pwr/driver/stm32f4xx.h": "b6ec6184ed8efe67d5edd9402011ebfcc30b2d981c7f4eb69086113369bbe264",
+          "stm32f4.pwr/driver/stm32f4xx_hal_pwr.h": "5b4b4a1f271ce31583cb6cbe2a4c79a9360880e65de624d2687bd216b4c0d1cb"
+        }
+      },
+      "cost_ms": {
+        "unchanged": 0.186,
+        "all_called": 0.301,
+        "fixed_return": 0.136,
+        "feedback": 0.192
+      },
+      "author": "905fb04aa4aec7497dbe38275fa1a544b6fb68a90ccaf9456ec1986f01a05a6e"
+    }
+  },
+  "counterexample": {
+    "active": [
+      "__HAL_LOCK"
+    ],
+    "changed": [
+      2
+    ],
+    "memory": {
+      "bf3c6f5eef076de54e9a6778f705ecff3670872098d42ca4a2eb134e2056a842": {
+        "events": [
+          "58c70dd7d725ee4f4f7868b4f40f87064d0d65b0d7411a98bc1151140f834f45"
+        ],
+        "enabled": true
+      }
+    },
+    "source": "ca20d3e70d8b17e43248f089b9be76e4851fd064bc7d50e3775f4f29d4b81ae8",
+    "counterexample": "58c70dd7d725ee4f4f7868b4f40f87064d0d65b0d7411a98bc1151140f834f45",
+    "function_body": "274ec229523a1cace92fd4a03c8ffab04cd8c6d925cd79ebb1591f111dc34633"
+  },
+  "credit": "Evaluate evidence separately from answer and errors. Two independent improvements required. Scope and version mandatory. Freeze the history-based arm for all blind tests. Additionally replay decisions in chronological order; any major error or lost point on the proposed variant disables that variant. A tie cannot establish learning beyond the fixed baseline."
+}

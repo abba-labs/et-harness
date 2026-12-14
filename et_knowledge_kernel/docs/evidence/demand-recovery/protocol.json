@@ -1,0 +1,276 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "history_count": 4595,
+  "history_sha": "cc88448916e4f11e3540bd68ed8c7e1123fda4066c03e4ba0836101f39be16ba",
+  "cases": {
+    "dcmi": {
+      "node": "stm32f4.dcmi",
+      "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_dcmi.c",
+      "sha": "d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028",
+      "task": "排查 STM32F4 的 DCMI 采集暂停后偶尔无法恢复。请核对下面这版驱动，解释暂停和继续的状态转换、等待超时后会留下什么，以及调用方怎样判断真的恢复了。\nE:/SVN/Software/ET5601/FPGA验证/STM32_Project/5601_FPGAVerify/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dcmi.c",
+      "question": "STM32F4 DCMI 暂停超时后，我们立刻请求恢复，看到成功返回。采集就一定重新开始了吗？请说明驱动的暂停条件、超时处理和恢复动作。",
+      "points": [
+        {
+          "ref": "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Suspend",
+          "span": [
+            483,
+            521
+          ],
+          "body_hash": "defc7b2d85f8af82349a989ce28efac16aaf346bab94ac9d82900ac3b76c4e8d",
+          "goal": "正常取得锁后仅 BUSY 才进入暂停分支，置 SUSPENDED 并清 CR.CAPTURE。"
+        },
+        {
+          "ref": "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Suspend",
+          "span": [
+            483,
+            521
+          ],
+          "body_hash": "defc7b2d85f8af82349a989ce28efac16aaf346bab94ac9d82900ac3b76c4e8d",
+          "goal": "等待 CAPTURE 清零超时则记超时错误、置 READY、返回 HAL_TIMEOUT。"
+        },
+        {
+          "ref": "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Resume",
+          "span": [
+            529,
+            547
+          ],
+          "body_hash": "274ec229523a1cace92fd4a03c8ffab04cd8c6d925cd79ebb1591f111dc34633",
+          "goal": "只有 SUSPENDED 才改回 BUSY 并置 CAPTURE。"
+        },
+        {
+          "ref": "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Resume",
+          "span": [
+            529,
+            547
+          ],
+          "body_hash": "274ec229523a1cace92fd4a03c8ffab04cd8c6d925cd79ebb1591f111dc34633",
+          "goal": "READY 下该分支跳过，正常走到结尾仍返回 HAL_OK，不能证明已恢复。"
+        }
+      ],
+      "order": [
+        "baseline",
+        "repair",
+        "repair",
+        "baseline"
+      ],
+      "history_hits": [],
+      "source": "historical",
+      "feedback_tag": "f0488e3d89aea781"
+    },
+    "irda": {
+      "task": "STM32F4 的 IRDA 用 DMA 接收时要临时停一下再继续。请核对这个版本的驱动，解释暂停和恢复分别检查什么、怎样处理接收错误和校验，以及是否会重新开启接收请求。\nE:/SVN/Software/ET5601/FPGA验证/STM32_Project/5601_FPGAVerify/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_irda.c",
+      "question": "接收还处于忙状态、没开奇偶校验，STM32F4 IRDA 的 DMA 暂停后再恢复，错误中断和接收请求各是什么变化？原本没开 DMA 请求时两步还能按同样的逻辑理解吗？",
+      "points": [
+        {
+          "ref": "code:sha256:5ea067ae88c772d8ac2e0ea20d6b5d8a4049ba488ef0682fcdfd88511dded4f5#stm32f4.irda/driver/stm32f4xx_hal_irda.c/HAL_IRDA_DMAPause",
+          "goal": "暂停接收要求 RxState 为 BUSY_RX 且 CR3.DMAR 已置位，任一不满足跳过。",
+          "span": [
+            1185,
+            1214
+          ],
+          "body_hash": "b182b584612835f8e0e243b252e61c55cd74ef6b718a1d553108300c6e60bec2"
+        },
+        {
+          "ref": "code:sha256:5ea067ae88c772d8ac2e0ea20d6b5d8a4049ba488ef0682fcdfd88511dded4f5#stm32f4.irda/driver/stm32f4xx_hal_irda.c/HAL_IRDA_DMAPause",
+          "goal": "暂停清掉 CR1.PEIE、CR3.EIE 以及 CR3.DMAR。",
+          "span": [
+            1185,
+            1214
+          ],
+          "body_hash": "b182b584612835f8e0e243b252e61c55cd74ef6b718a1d553108300c6e60bec2"
+        },
+        {
+          "ref": "code:sha256:5ea067ae88c772d8ac2e0ea20d6b5d8a4049ba488ef0682fcdfd88511dded4f5#stm32f4.irda/driver/stm32f4xx_hal_irda.c/HAL_IRDA_DMAResume",
+          "goal": "恢复接收只检查 RxState 为 BUSY_RX，先清 ORE，不以原先 DMAR 已置位为前提。",
+          "span": [
+            1222,
+            1253
+          ],
+          "body_hash": "3316df8c8319ca9653a94480356ad204bbd78ddcc56b742431533456097abecb"
+        },
+        {
+          "ref": "code:sha256:5ea067ae88c772d8ac2e0ea20d6b5d8a4049ba488ef0682fcdfd88511dded4f5#stm32f4.irda/driver/stm32f4xx_hal_irda.c/HAL_IRDA_DMAResume",
+          "goal": "有校验才开启 PEIE，无校验时不置 PEIE，均重新置 EIE 和 DMAR。",
+          "span": [
+            1222,
+            1253
+          ],
+          "body_hash": "3316df8c8319ca9653a94480356ad204bbd78ddcc56b742431533456097abecb"
+        }
+      ],
+      "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_irda.c",
+      "node": "stm32f4.irda",
+      "sha": "5ea067ae88c772d8ac2e0ea20d6b5d8a4049ba488ef0682fcdfd88511dded4f5",
+      "source": "new",
+      "order": [
+        "repair",
+        "baseline",
+        "baseline",
+        "repair"
+      ]
+    },
+    "pccard": {
+      "task": "在 STM32F4 PCCARD 上做状态查询，发现有时轮询很久，有时马上返回。帮我核对这版驱动里两种读卡状态的实现，梳理句柄忙、卡忙、超时和就绪的处理差别。\nE:/SVN/Software/ET5601/FPGA验证/STM32_Project/5601_FPGAVerify/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pccard.c",
+      "question": "STM32F4 PCCARD 两种读状态做法，哪一种只读一次，哪一种等卡不忙？如果句柄本身在忙会怎样？如果超时和就绪标志同时出现，单次读取会报什么？",
+      "points": [
+        {
+          "ref": "code:sha256:3a8b31786dca373ba11998345d8f70db38a1e9d0216d1b1559030e124b8137db#stm32f4.pccard/driver/stm32f4xx_hal_pccard.c/HAL_PCCARD_GetStatus",
+          "goal": "GetStatus 在句柄 BUSY 下直接返回 ONGOING。",
+          "span": [
+            867,
+            892
+          ],
+          "body_hash": "ad388a861bb3742d42475874147ff5938f642547786b127d3a59f172a6d7e4e6"
+        },
+        {
+          "ref": "code:sha256:3a8b31786dca373ba11998345d8f70db38a1e9d0216d1b1559030e124b8137db#stm32f4.pccard/driver/stm32f4xx_hal_pccard.c/HAL_PCCARD_GetStatus",
+          "goal": "否则读备用状态，值等于 PCCARD_BUSY 且计数未耗尽就重读递减，计数到零返回超时错误。",
+          "span": [
+            867,
+            892
+          ],
+          "body_hash": "ad388a861bb3742d42475874147ff5938f642547786b127d3a59f172a6d7e4e6"
+        },
+        {
+          "ref": "code:sha256:3a8b31786dca373ba11998345d8f70db38a1e9d0216d1b1559030e124b8137db#stm32f4.pccard/driver/stm32f4xx_hal_pccard.c/HAL_PCCARD_ReadStatus",
+          "goal": "ReadStatus 在句柄 BUSY 下同样返回 ONGOING，其余情况只读取一次备用状态。",
+          "span": [
+            903,
+            926
+          ],
+          "body_hash": "176beb1890438b0901bc95e6d22bdc4ef2a6abfba9d4392c6a9cb6c5c33a495e"
+        },
+        {
+          "ref": "code:sha256:3a8b31786dca373ba11998345d8f70db38a1e9d0216d1b1559030e124b8137db#stm32f4.pccard/driver/stm32f4xx_hal_pccard.c/HAL_PCCARD_ReadStatus",
+          "goal": "单读先按掩码判断超时，再判断就绪，都不满足则仍是忙，因此两者同时命中时优先超时。",
+          "span": [
+            903,
+            926
+          ],
+          "body_hash": "176beb1890438b0901bc95e6d22bdc4ef2a6abfba9d4392c6a9cb6c5c33a495e"
+        }
+      ],
+      "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_pccard.c",
+      "node": "stm32f4.pccard",
+      "sha": "3a8b31786dca373ba11998345d8f70db38a1e9d0216d1b1559030e124b8137db",
+      "source": "new",
+      "order": [
+        "repair",
+        "baseline",
+        "baseline",
+        "repair"
+      ]
+    },
+    "exti": {
+      "task": "STM32F4 的 EXTI 偶尔有挂起却没有调用回调。请阅读这一版驱动，核对中断处理顺序、手工读挂起和手工清挂起各自做什么，尤其注意边沿参数有没有改变访问的位。\nE:/SVN/Software/ET5601/FPGA验证/STM32_Project/5601_FPGAVerify/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_exti.c",
+      "question": "STM32F4 EXTI 没注册回调时，中断处理函数还会清挂起吗？结合这版驱动说明 PR 的读、清以及回调顺序。手工查询和清除时换一个合法的 Edge 会改变读写的位吗？",
+      "points": [
+        {
+          "ref": "code:sha256:dd0b7d5615197176ea61d7d19ce95090d5b53f26a9879cf568c4ae244d38925d#stm32f4.exti/driver/stm32f4xx_hal_exti.c/HAL_EXTI_IRQHandler",
+          "goal": "中断处理按 Line 取掩码并检查 PR，对应位非零才进入处理。",
+          "span": [
+            434,
+            455
+          ],
+          "body_hash": "56fb2b249be0a2998ab237f00612f19cca440209feeafb6e1fa21acd371b1490"
+        },
+        {
+          "ref": "code:sha256:dd0b7d5615197176ea61d7d19ce95090d5b53f26a9879cf568c4ae244d38925d#stm32f4.exti/driver/stm32f4xx_hal_exti.c/HAL_EXTI_IRQHandler",
+          "goal": "先向 PR 写掩码，再看 PendingCallback 是否非空并调用。没注册也会清。",
+          "span": [
+            434,
+            455
+          ],
+          "body_hash": "56fb2b249be0a2998ab237f00612f19cca440209feeafb6e1fa21acd371b1490"
+        },
+        {
+          "ref": "code:sha256:dd0b7d5615197176ea61d7d19ce95090d5b53f26a9879cf568c4ae244d38925d#stm32f4.exti/driver/stm32f4xx_hal_exti.c/HAL_EXTI_GetPending",
+          "goal": "GetPending 取 PR 对应位并右移到最低位，Edge 只用于参数检查，位由 Line 决定。",
+          "span": [
+            466,
+            484
+          ],
+          "body_hash": "f4116eaa825439f72fe4a814974ed1c6452229f0bd40ee95ff5bc56a73e39fd7"
+        },
+        {
+          "ref": "code:sha256:dd0b7d5615197176ea61d7d19ce95090d5b53f26a9879cf568c4ae244d38925d#stm32f4.exti/driver/stm32f4xx_hal_exti.c/HAL_EXTI_ClearPending",
+          "goal": "ClearPending 直接对 PR 写入由 Line 得到的单比特掩码，Edge 只用于参数检查。",
+          "span": [
+            495,
+            509
+          ],
+          "body_hash": "7b816d082ec7f64c3ac8d218c02d0f89c39d23da3587a274a5a0106c77226b5d"
+        }
+      ],
+      "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_exti.c",
+      "node": "stm32f4.exti",
+      "sha": "dd0b7d5615197176ea61d7d19ce95090d5b53f26a9879cf568c4ae244d38925d",
+      "source": "new",
+      "order": [
+        "repair",
+        "baseline",
+        "baseline",
+        "repair"
+      ]
+    }
+  },
+  "signals_sha": "d31bfd3627791a35e3fe96d6ccdcbb05330d774ef8d279f7c67d512925083d8f",
+  "software": {
+    "scripts/auto_intake_trial/natural_transfer_plan.py": "2a10eb03d77dddf74caac2120ccd9d802e691847d17fb947f8582f0116e7e0d2",
+    "scripts/auto_intake_trial/natural_transfer_run.py": "f3a283c2266e901b93962ab91f27a811f33edc28d9c87c1a16cbe9887e86e81f",
+    "scripts/auto_intake_trial/citation_induction.py": "f283b38104c060994f32ae0e3430a2e12c55269d2db441b09f77b934784c95d3",
+    "scripts/auto_intake_trial/citation_induction_db.py": "eaa467bfc23014b5538eceb01660670990fce6a2cc92110710e9aa49b246daf7",
+    "scripts/auto_intake_trial/citation_induction_trial.py": "5d95de785b1c0fce653d207c9f375ce69e5407c793ee6842775cfc573780c4d4",
+    "scripts/auto_intake_trial/manual_prose_replay.py": "a1886d5f1220ab9151ec636131cb70798a2dc2146db18d8a0598c31cc1096b28",
+    "scripts/auto_intake_trial/isolated_reader.py": "c5a52fe6c20df1f25e72bbea87f4fbd59028da0e76bb3d37dec915cb0b469f3d",
+    "scripts/auto_intake_trial/feedback_transfer_coresc.py": "3253c8bfd317e48f98c3a8ddc96c7fb569afe9369bca9829c99519f390af0bea",
+    "adapters/project/code_dependencies.py": "93e1ec8431917f11e335a53d23712e5e3f3b0be34e959a062845c6a65d092f71",
+    "adapters/project/code_flow_answer.py": "d99debc646e3bda05e35bb73db38038e224a275fc6db7bb3e35186b0b886021a",
+    "adapters/project/code_sources.py": "34ef749e02f01f02ca94066cbd66995d229fedd7adc7e8d6997edac453ac220b",
+    "adapters/project/coverage_answer.py": "0fa01c709d1e0e36a788ac8f58907e4358f86d05cda9fed97b26da41b85c6c81",
+    "adapters/project/fact_answer.py": "01d5353341d6ba998e4868cf61ca655e9abab24ce531ed894aaa6e2d2c70ea9a",
+    "adapters/project/feature_draft.py": "444b0416078b8aa1c68046c106811760c4ad9a4fc24f764bd1bb3f5ca1200b7b",
+    "adapters/project/feedback_attribution.py": "c6e2e21626e26cd941f4555cfc07f148c102f7bad964b1f1ae6a3f153bd6b020",
+    "adapters/project/feedback_discovery.py": "8dbaa3a8db832c52270f8449ff414f6224414b95f4be45b6b9c570aab4c44804",
+    "adapters/project/feedback_effect.py": "958a8899a969b4b70bd5e629f026f43a764ed385e351706c1053c637558fd551",
+    "adapters/project/field_evidence.py": "575c68fef4c7ef8d7f4d68fa5c4bb00f903ba2237d92c3cdaff220bb5ef00fee",
+    "adapters/project/field_findings.py": "ed596f51f50a12aecf515466f32e1187292faf4bf3b89b2dd4fc601ae85b804a",
+    "adapters/project/intake_scope.py": "2c63a926360551b0461281e0ca1fed7ef62d885660b2815b2223c10e8b1e5152",
+    "adapters/project/manual_examples.py": "a8a6f4ad449a013a58d1c61baa085c1864b6d504612e33adec78500e1bdba29d",
+    "adapters/project/manual_handoff.py": "b645a4dafd99f49832266ad5a0b285306f132b110340c79895a289ec772da21a",
+    "adapters/project/manual_sections.py": "cb30688fc9a42d115a0e6c53be8d616af7d2e9b6e5a10750875e69ec8f95eee7",
+    "adapters/project/manual_sources.py": "5f61e9dda0e0bde3c8a8aa300891936ad705621a18de3c9c3f9ac8d7ebcab069",
+    "adapters/project/manual_tables.py": "d58f3966388055cfc0231ddac55181c9add95281b10bbee8f9dd988c8711c196",
+    "adapters/project/project_files.py": "c8c09a6abff3ab7ed655e39c036f0ca373dc928bcf9418e86ca62efefaa213a2",
+    "adapters/project/project_plugin.py": "66333c2cf8b70ccc5e63f2c86ce7c58a23ad2c1b795ac179cac79b94e974dd67",
+    "adapters/project/query_delivery.py": "d0dcd03582700a1180f8aa866f892f711448b41a6807f7bddab32f994a65805f",
+    "adapters/project/query_feedback.py": "637aeab613fa74888039c788fb316d21f8c3be1aaf43211f06b3ef0743b15ad6",
+    "adapters/project/query_search_tool.py": "c8492e46c1ee39f4e9cb9ecc2cf9f8d1ec9ac612602aeecf4057487022a17975",
+    "adapters/project/query_session.py": "404401b8637662ff4bf5328b7212be36ccdc4bd9c4d6c8bbb6f4ce517a06264a",
+    "adapters/project/query_timing.py": "0914b04ba4098e4788b7a298713b17e86d0f2e90ebbd2e761b019bcf646df80c",
+    "adapters/project/registered_search.py": "401c90cbc81fbe8c9b4ff6e0c04cc544d28fbd98493d05d365f9a831731a4a23",
+    "adapters/project/retrieval_policy.py": "fbde4fa502ccee03f792e0090cff6fa2565dfbe48a0da22d282ecf740d1c0b93",
+    "adapters/project/run_codex.py": "4f5058d5bbbdae8966160812b0f9b6a59ad3e0c99c5eb2ac76ef5dcebf477038",
+    "adapters/project/svd_read_objects.py": "ea967ae59fca23219e4807506b025fd4d6f8b1e00c01047cd218b3f673e59d25",
+    ".local/tests/feedback-induction/runtime/isolated.sh": "f5a179d39ac414320bb5811b0fcf0e560f046cab2d821e6fc6d5f0c65b005002",
+    ".local/tests/feedback-induction/runtime/target/debug/kernel-cli": "47f26e92bf32e99a87344dd2a6fc0d3f911fde34020dcc3bdb4660f29a5d9452",
+    ".local/tests/feedback-induction/runtime/dist/usr/lib/postgresql/14/bin/postgres": "f47940772cf5cad7dcc6f2d941d43fe0d1f245b49a35ea863da5c1870561ca72",
+    "scripts/auto_intake_trial/demand_plan.py": "157deca38c06be19a2f0d97399ddd67a882bc4c33ad62a21628db2e4182214cc",
+    "scripts/auto_intake_trial/demand_recovery.py": "d8457fae1462edd33a22b1e041bc42236172e3cc4bb276e7e45161a18016a79c",
+    "scripts/auto_intake_trial/demand_ref.py": "50357bd268f1d529ab22e98e43740acac0d4974905eeb40bac0a7b0ec32c87d0",
+    "scripts/auto_intake_trial/demand_run.py": "c0f19397881892ce5b4eb49c625b201fe7316f16fdb0d69f6ccdbe2934ef0c19",
+    "scripts/auto_intake_trial/demand_score.py": "194dc2f60931cfc69a5df3cbb1a5f02bf4a5559077f6a36f819a0ed59592ea5d",
+    "scripts/auto_intake_trial/demand_select.py": "03c4382bb364844d6a7d67aef3af665f757efc4483ea454562a69c96da32cf09",
+    "scripts/auto_intake_trial/demand_trial.py": "f192ea546110d566f64605fc3cf1ab48fd04cde2d34060bcdc2404225572b61e"
+  },
+  "jobs": {
+    "dcmi": "72659719",
+    "irda": "f8d263ea",
+    "pccard": "27042d8b",
+    "exti": "f5374ed8"
+  },
+  "compare": "Use first historical DCMI failure, or one fresh unprompted B0. No retries. No extra readers if identical evidence. If different, two new readers on each of two isolated versions. No B0 in the effect score.",
+  "credit": "New cited source matching precommitted bytes and new point answered by both readers, absent in both controls, no point loss, hard errors, unsupported extra claims or unrelated added source. Same inventory gets no reward.",
+  "scope": "Offline prototype only. Each IP gets an empty PG volume. Only recovered driver source may be tested. No formal promotion."
+}

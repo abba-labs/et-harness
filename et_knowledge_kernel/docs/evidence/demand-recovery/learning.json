@@ -1,0 +1,248 @@
+{
+  "programs": [
+    {
+      "side": "right",
+      "count": 1,
+      "support": 1
+    }
+  ],
+  "training_ms": 2.526700001908466,
+  "training_sha": "cbc58aeb389128fea00b8de427442a13ac9586a7bb82a0ae057e4671d8be0f6c",
+  "cases": {
+    "stm32f4.dcmi": {
+      "origin": ".local/transfer-natural/blind/dcmi",
+      "submission": "98ea7a58e65769ed9301cd96eab980c9accb146a1a746aa3264bffd2c37a7cd6",
+      "added": [
+        "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Resume",
+        "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Suspend"
+      ],
+      "bounds_ms": [
+        1.1668,
+        1.0081,
+        0.9496,
+        0.9416,
+        0.9509,
+        1.5394,
+        1.6269,
+        1.3646,
+        0.9641,
+        0.9639,
+        0.9368,
+        0.956,
+        0.9711,
+        0.965,
+        0.8879
+      ],
+      "median_ms": 0.9641,
+      "original": [
+        "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/DCMI_DMAError",
+        "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/DCMI_DMAXferCplt",
+        "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_IRQHandler",
+        "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Start_DMA",
+        "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Stop"
+      ],
+      "historical": false
+    },
+    "stm32f4.dma2d": {
+      "origin": ".local/transfer-natural/blind/dma2d",
+      "submission": "8a31a579cb4e546bdbbf958f48d2305eae2e666641e0640751eac652a0c492ca",
+      "added": [],
+      "bounds_ms": [
+        0.5287,
+        0.4932,
+        0.4612,
+        0.6386,
+        0.663,
+        0.5717,
+        0.6562,
+        0.6231,
+        0.5632,
+        0.4572,
+        0.4547,
+        0.4891,
+        0.4879,
+        0.6157,
+        0.7684
+      ],
+      "median_ms": 0.5632,
+      "original": [
+        "code:sha256:a4580e39759d670074f48d4cce7991368c0d1a64528ae5008cda21835d74a5f8#stm32f4.dma2d/driver/stm32f4xx_hal_dma2d.c/HAL_DMA2D_ConfigDeadTime",
+        "code:sha256:a4580e39759d670074f48d4cce7991368c0d1a64528ae5008cda21835d74a5f8#stm32f4.dma2d/driver/stm32f4xx_hal_dma2d.c/HAL_DMA2D_DisableDeadTime",
+        "code:sha256:a4580e39759d670074f48d4cce7991368c0d1a64528ae5008cda21835d74a5f8#stm32f4.dma2d/driver/stm32f4xx_hal_dma2d.c/HAL_DMA2D_EnableDeadTime"
+      ],
+      "historical": false
+    },
+    "stm32f4.ltdc": {
+      "origin": ".local/transfer-natural/blind/ltdc",
+      "submission": "f92d645af9e4200a9858bd2d0e0d79a2ed608187783a909ee4fe5b80bc3082a3",
+      "added": [],
+      "bounds_ms": [
+        0.6481,
+        0.9271,
+        0.5269,
+        0.5056,
+        0.4686,
+        0.4829,
+        0.4849,
+        0.4902,
+        0.4574,
+        0.4805,
+        0.4815,
+        0.476,
+        0.6521,
+        0.7776,
+        0.5955
+      ],
+      "median_ms": 0.4902,
+      "original": [
+        "code:sha256:48e3cc78fdf7b16792a7f23cae73b8447cf1d626dbdc5854c5a72b978a1b7513#stm32f4.ltdc/driver/stm32f4xx_hal_ltdc.c/HAL_LTDC_IRQHandler",
+        "code:sha256:48e3cc78fdf7b16792a7f23cae73b8447cf1d626dbdc5854c5a72b978a1b7513#stm32f4.ltdc/driver/stm32f4xx_hal_ltdc.c/HAL_LTDC_Reload",
+        "code:sha256:48e3cc78fdf7b16792a7f23cae73b8447cf1d626dbdc5854c5a72b978a1b7513#stm32f4.ltdc/driver/stm32f4xx_hal_ltdc.c/HAL_LTDC_SetAddress",
+        "code:sha256:48e3cc78fdf7b16792a7f23cae73b8447cf1d626dbdc5854c5a72b978a1b7513#stm32f4.ltdc/driver/stm32f4xx_hal_ltdc.c/HAL_LTDC_SetAddress_NoReload",
+        "code:sha256:48e3cc78fdf7b16792a7f23cae73b8447cf1d626dbdc5854c5a72b978a1b7513#stm32f4.ltdc/driver/stm32f4xx_hal_ltdc.c/LTDC_SetConfig"
+      ],
+      "historical": false
+    },
+    "stm32f4.sai": {
+      "origin": ".local/transfer-natural/blind/sai",
+      "submission": "06050896d1a923fd44aec6c7d1b702036b231ce028afe637457ab0ea1f5b4e49",
+      "added": [],
+      "bounds_ms": [
+        0.6381,
+        0.5494,
+        0.5259,
+        0.5075,
+        0.5299,
+        0.5053,
+        0.5338,
+        0.4957,
+        0.4893,
+        0.507,
+        0.495,
+        0.4853,
+        0.4928,
+        0.503,
+        0.4854
+      ],
+      "median_ms": 0.5053,
+      "original": [
+        "code:sha256:a9ee81fc336e77b78d3caf9614bd744277642ca8c4bef506080e3268f5fb095d#stm32f4.sai/driver/stm32f4xx_hal_sai.c/HAL_SAI_DisableRxMuteMode",
+        "code:sha256:a9ee81fc336e77b78d3caf9614bd744277642ca8c4bef506080e3268f5fb095d#stm32f4.sai/driver/stm32f4xx_hal_sai.c/HAL_SAI_EnableRxMuteMode",
+        "code:sha256:a9ee81fc336e77b78d3caf9614bd744277642ca8c4bef506080e3268f5fb095d#stm32f4.sai/driver/stm32f4xx_hal_sai.c/HAL_SAI_IRQHandler"
+      ],
+      "historical": false
+    },
+    "stm32f4.spdifrx": {
+      "origin": ".local/transfer-natural/blind/spdifrx",
+      "submission": "e5747a82d7abe6f96774ab90dcd8bc43a2b23b0192f2306fb88eb5491a319def",
+      "added": [],
+      "bounds_ms": [
+        0.5326,
+        0.4597,
+        0.4402,
+        0.4276,
+        0.4288,
+        0.4145,
+        0.3969,
+        0.523,
+        0.5654,
+        0.4532,
+        0.7881,
+        0.7339,
+        0.8532,
+        0.638,
+        0.577
+      ],
+      "median_ms": 0.523,
+      "original": [
+        "code:sha256:9a92456de76cd9749adb4688aa09e7a2afecc57d8dcdf57e4fe910aadbd04e7c#stm32f4.spdifrx/driver/stm32f4xx_hal_spdifrx.c/HAL_SPDIFRX_Init",
+        "code:sha256:9a92456de76cd9749adb4688aa09e7a2afecc57d8dcdf57e4fe910aadbd04e7c#stm32f4.spdifrx/driver/stm32f4xx_hal_spdifrx.c/HAL_SPDIFRX_SetDataFormat"
+      ],
+      "historical": false
+    },
+    "et6801.iomux": {
+      "origin": ".local/tests/stage2-joint-20261130/ip1/name/run",
+      "submission": "891e3071f1c240694efb70b00cba411d0ead8b35ec061c605fcd86bfdaaabee7",
+      "added": [],
+      "bounds_ms": [
+        0.5794,
+        0.5135,
+        0.4963,
+        0.5016,
+        0.5067,
+        0.4343,
+        0.4629,
+        0.4471,
+        0.4398,
+        0.4727,
+        0.4567,
+        0.4754,
+        0.4294,
+        0.4553,
+        0.4773
+      ],
+      "median_ms": 0.4727,
+      "original": [
+        "code:sha256:b10d61383a48cf845a97464710b4b6ab578fae898aceaf4150729cb7ff58e872#et6801.iomux/driver/et6x_gpio.c/GPIO_setFilterSampDiv",
+        "code:sha256:d6ff0378ae131ac3e839f8b348264a6a25151caf049b91f3360a4bf2c3d2bc07#et6801.iomux/test/gpio_fpga_test.c/GPIO_8"
+      ],
+      "historical": true
+    },
+    "et6801.sramctl0": {
+      "origin": ".local/tests/stage2-closeout-current/runs/sram_name/regression-path",
+      "submission": "8d7ead0c5b76f3625945f45c2afcb3f2020eed4170c3f69287575ebde7dca53c",
+      "added": [],
+      "bounds_ms": [
+        1.1643,
+        0.6386,
+        0.5167,
+        0.5018,
+        0.4955,
+        0.4616,
+        0.4682,
+        0.4501,
+        0.4302,
+        0.6951,
+        0.5576,
+        0.506,
+        0.4931,
+        0.4473,
+        0.4494
+      ],
+      "median_ms": 0.4955,
+      "original": [
+        "code:sha256:54f3a129b9641d738f5699b58664e541050107a8b31ce2583f4b7ad710475416#et6801.sramctl0/driver/et6x_misc.c/MISC_SRAM_ECC_Enable",
+        "code:sha256:56e0b972d8dff566ec68cb4350388a1fe383293edca101e159aedc90673674bd#et6801.sramctl0/test/sram_fpga_test.c/SRAM_10"
+      ],
+      "historical": true
+    }
+  },
+  "structural_controls": {
+    "unrelated_neighbors": [
+      "XX_Port_Hold"
+    ],
+    "only_missing_final_brace": [
+      "XX_Port_Hold"
+    ],
+    "missing_body": [],
+    "missing_signature": [],
+    "incomplete_read": [],
+    "wrong_version": [],
+    "conflicting_copy": [],
+    "duplicate_name": [],
+    "no_identifier": [],
+    "different_operation": [],
+    "different_paragraph": [],
+    "wrong_node": [],
+    "declaration_only": [],
+    "context_only": [],
+    "marked": []
+  },
+  "semantic_counterexample": {
+    "answer": "本次不分析 Hold 是否读 PORT_LATCH。",
+    "added": [
+      "XX_Port_Hold"
+    ],
+    "expected": []
+  }
+}

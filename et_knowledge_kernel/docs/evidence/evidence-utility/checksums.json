@@ -1,0 +1,17 @@
+{
+  "docs/evidence/evidence-utility/ablation.json": "dfd5f03d20e363d534a1e821ed25ff7146039745581e65d7705bd313b5866613",
+  "docs/evidence/evidence-utility/citation-check.json": "42212c55a5906a4dc7ec86440cb3f2283fcd883ea17070dcef336858b3ffdd3b",
+  "docs/evidence/evidence-utility/definitions.json": "b613fb71c55059e44020c0d2b00a7be20aa0108891a94c39485004322f4d5609",
+  "docs/evidence/evidence-utility/forward.json": "e606f7d7b1aec83e66f5b5b735302c0e6cd10aa936ec63e57b25d02f3eb03c37",
+  "docs/evidence/evidence-utility/reuse.json": "ddf64eacaea4b3357d62a41c4437f4e1e4f58ef10d69903886098e7febb5111c",
+  "docs/evidence/evidence-utility/sd-vectors.json": "f7d4958d7978893e614f504a6d4fe6d53390efa996a73e5a8f5f4e104251ad54",
+  "docs/删减证据与反馈复用实测.md": "e2a465d71bfaec5b6ed34638069912c4755ba31a8765dec1513aa94f7cd8a067",
+  "scripts/auto_intake_trial/utility_audit.py": "a8c38102dcefc05a8d8a834a966243c6e9798814f180ca2ce2c940209d5fc0a6",
+  "scripts/auto_intake_trial/utility_comments.py": "49e85ac6e5d84006dbcf9690cc0727461d6335c7283188b8609669c996759f9a",
+  "scripts/auto_intake_trial/utility_dsi.py": "7c9307d0e046937519fce126800cd5dccaecb9f4a3984111ee995deff5c29208",
+  "scripts/auto_intake_trial/utility_forward.py": "9cd22e323b7dbb3b0391050e9b462615ad4dd31496f3c9d00da0a36efba4463c",
+  "scripts/auto_intake_trial/utility_induce.py": "b2633064b9dfddde3c3203d9d5810e8e7c523b7657ffdf1b533bef459b146b7e",
+  "scripts/auto_intake_trial/utility_outcomes.py": "4c334a238c1a6cbb39dc6506cbcf3131f16ec176fc2adea676fb577db48d3e83",
+  "scripts/auto_intake_trial/utility_select.py": "da9588edb305733adba41ae5530cbc04c544b8be4c4b306c2df7f4be01a42ebe",
+  "scripts/auto_intake_trial/utility_trial.py": "d893a3706a31566055c8f73b4a088eb8273a26b28f82d0b82884396b3fdaeebf"
+}

@@ -1,0 +1,267 @@
+{
+  "changed": {
+    "lptim": {
+      "ip": "lptim",
+      "switched": [
+        "LPTIM_PRESCALER_DIV8",
+        "LPTIM_PRESCALER_DIV32"
+      ],
+      "previous": "a7600a966c5d5af8563b64ce74b76d1c94bca5feb0cdbb5b9cde493bcfc95754",
+      "current": "1124a78971a82e636a8da5bb3a3559b8133d06873d47570e19ab880e07f682ca",
+      "different": 379,
+      "n": 512,
+      "hashes": [
+        "0d3645cf82988076a7a5fa49072d34a05ba7acbb8bafe06bd287257e86de3e22",
+        "0d3645cf82988076a7a5fa49072d34a05ba7acbb8bafe06bd287257e86de3e22"
+      ],
+      "scope_hit": false,
+      "source": "1a8d79b51c11ea7f35d1e29eabef8753798097d2f4a6e9cb68b94dd6e0310a95",
+      "old_answer_replay": {
+        "ab803a181aeb": {
+          "label": "wrong",
+          "tested": 512,
+          "failed": 379,
+          "counterexample": {
+            "params": [
+              19228834
+            ],
+            "expected": 4194816,
+            "actual": 4195840
+          },
+          "body": "5101a4a49a214ccf3fea141e1fa39f95816b71bb37356c7bb01927727eeda944"
+        },
+        "635ac21cd695": {
+          "label": "wrong",
+          "tested": 512,
+          "failed": 379,
+          "counterexample": {
+            "params": [
+              19228834
+            ],
+            "expected": 4194816,
+            "actual": 4195840
+          },
+          "body": "5101a4a49a214ccf3fea141e1fa39f95816b71bb37356c7bb01927727eeda944"
+        }
+      },
+      "ms": 5685.162,
+      "script": "c634c98d6ecc425d9aefb657a748c6a21fca93d9a386fc47e008fa67c464eaf6"
+    },
+    "cryp": {
+      "ip": "cryp",
+      "switched": [
+        "CRYP_KEYSIZE_256B",
+        "CRYP_KEYSIZE_192B"
+      ],
+      "previous": "2036e997a2aaeb747aa7b42c0d2506b037b2f86ebc6f761f17b26e2a1ddb563b",
+      "current": "c69f3d7794a3fec069c44cdf472749a58e239c4acf7eab4f02173fb3c5bc2ed9",
+      "different": 512,
+      "n": 512,
+      "hashes": [
+        "b363849f28b781003e39fbbe4228caf0fe1680a05009d4cdc93cd1d32fa6def5",
+        "b363849f28b781003e39fbbe4228caf0fe1680a05009d4cdc93cd1d32fa6def5"
+      ],
+      "scope_hit": false,
+      "source": "fb3ece3d6d907eeb518777820e4a2a5cd4214caa7c1eb9a54c6e9fcb820b0c97",
+      "old_answer_replay": {
+        "08f85ab8ad60": {
+          "label": "wrong",
+          "tested": 512,
+          "failed": 512,
+          "counterexample": {
+            "params": [
+              17288444
+            ],
+            "expected": 336,
+            "actual": 592
+          },
+          "body": "c248732c132d4d12dac53b0c477820b5762cf15c7d959fbbd793253f35fdda01"
+        },
+        "dc654fec89be": {
+          "label": "wrong",
+          "tested": 512,
+          "failed": 512,
+          "counterexample": {
+            "params": [
+              17288444
+            ],
+            "expected": 336,
+            "actual": 592
+          },
+          "body": "f438485df085a3986827c9939685c0e9c19678439aba5a641145f8e881cab836"
+        }
+      },
+      "ms": 1305.695,
+      "script": "c634c98d6ecc425d9aefb657a748c6a21fca93d9a386fc47e008fa67c464eaf6"
+    },
+    "spdifrx": {
+      "ip": "spdifrx",
+      "switched": [
+        "SPDIFRX_DATAFORMAT_MSB",
+        "SPDIFRX_DATAFORMAT_LSB"
+      ],
+      "previous": "f427289441acbccb8f8ba847255706f1f8f0c3515846d059317cd7f7ab756527",
+      "current": "8239f150619227f289007f17665d4049ab203c6f72e8705969a049bde914da3d",
+      "different": 28,
+      "n": 512,
+      "hashes": [
+        "dbccce2e99b41d8bdea1cca152c843f8ed15ee30bc0c712367b74dad62ab2604",
+        "dbccce2e99b41d8bdea1cca152c843f8ed15ee30bc0c712367b74dad62ab2604"
+      ],
+      "scope_hit": false,
+      "source": "fdfb4b78827e5f7762ccce6c4e385f056ad347f03dadb97ff05746c10d725b4c",
+      "old_answer_replay": {
+        "8a41bff7ac4d": {
+          "label": "wrong",
+          "tested": 512,
+          "failed": 28,
+          "counterexample": {
+            "params": [
+              331687503
+            ],
+            "expected": 0,
+            "actual": 1
+          },
+          "body": "1eb098a884c4e5f2f43889fdb60d3e695c4338fc156afb44cc75bef0b1322ab8"
+        },
+        "9263d5bdcd57": {
+          "label": "wrong",
+          "tested": 512,
+          "failed": 28,
+          "counterexample": {
+            "params": [
+              331687503
+            ],
+            "expected": 0,
+            "actual": 1
+          },
+          "body": "1eb098a884c4e5f2f43889fdb60d3e695c4338fc156afb44cc75bef0b1322ab8"
+        }
+      },
+      "ms": 1413.268,
+      "script": "c634c98d6ecc425d9aefb657a748c6a21fca93d9a386fc47e008fa67c464eaf6"
+    }
+  },
+  "replay": {
+    "lptim": {
+      "shared": [
+        "LPTIM_CFGR_CKSEL",
+        "LPTIM_CFGR_CKSEL_Msk",
+        "LPTIM_CFGR_CKSEL_Pos",
+        "LPTIM_CFGR_COUNTMODE",
+        "LPTIM_CFGR_COUNTMODE_Msk",
+        "LPTIM_CFGR_COUNTMODE_Pos",
+        "LPTIM_CFGR_PRELOAD",
+        "LPTIM_CFGR_PRELOAD_Msk",
+        "LPTIM_CFGR_PRELOAD_Pos",
+        "LPTIM_CFGR_PRESC",
+        "LPTIM_CFGR_PRESC_0",
+        "LPTIM_CFGR_PRESC_1",
+        "LPTIM_CFGR_PRESC_Msk",
+        "LPTIM_CFGR_PRESC_Pos",
+        "LPTIM_CFGR_TRIGEN",
+        "LPTIM_CFGR_TRIGEN_Msk",
+        "LPTIM_CFGR_TRIGEN_Pos",
+        "LPTIM_CFGR_WAVPOL",
+        "LPTIM_CFGR_WAVPOL_Msk",
+        "LPTIM_CFGR_WAVPOL_Pos",
+        "LPTIM_CLOCKSOURCE_APBCLOCK_LPOSC",
+        "LPTIM_CLOCKSOURCE_ULPTIM",
+        "LPTIM_COUNTERSOURCE_EXTERNAL",
+        "LPTIM_COUNTERSOURCE_INTERNAL",
+        "LPTIM_OUTPUTPOLARITY_LOW",
+        "LPTIM_PRESCALER_DIV8",
+        "LPTIM_TRIGSOURCE_SOFTWARE",
+        "LPTIM_UPDATE_ENDOFPERIOD"
+      ],
+      "only_in_trace": [],
+      "equivalent": [
+        "remember"
+      ],
+      "tickets": [
+        "ab803a181aeb",
+        "635ac21cd695"
+      ],
+      "n": 2,
+      "passed": 2
+    },
+    "spdifrx": {
+      "shared": [
+        "SPDIFRX_CHANNELSTATUS_OFF",
+        "SPDIFRX_CR_CUMSK",
+        "SPDIFRX_CR_CUMSK_Msk",
+        "SPDIFRX_CR_CUMSK_Pos",
+        "SPDIFRX_CR_DRFMT",
+        "SPDIFRX_CR_DRFMT_Msk",
+        "SPDIFRX_CR_DRFMT_Pos",
+        "SPDIFRX_CR_PMSK",
+        "SPDIFRX_CR_PMSK_Msk",
+        "SPDIFRX_CR_PMSK_Pos",
+        "SPDIFRX_CR_PTMSK",
+        "SPDIFRX_CR_PTMSK_Msk",
+        "SPDIFRX_CR_PTMSK_Pos",
+        "SPDIFRX_CR_RXSTEO",
+        "SPDIFRX_CR_RXSTEO_Msk",
+        "SPDIFRX_CR_RXSTEO_Pos",
+        "SPDIFRX_CR_SPDIFEN",
+        "SPDIFRX_CR_SPDIFEN_Msk",
+        "SPDIFRX_CR_SPDIFEN_Pos",
+        "SPDIFRX_CR_VMSK",
+        "SPDIFRX_CR_VMSK_Msk",
+        "SPDIFRX_CR_VMSK_Pos",
+        "SPDIFRX_DATAFORMAT_MSB",
+        "SPDIFRX_PARITYERRORMASK_ON",
+        "SPDIFRX_PREAMBLETYPEMASK_ON",
+        "SPDIFRX_STATE_RCV",
+        "SPDIFRX_STEREOMODE_ENABLE",
+        "SPDIFRX_VALIDITYMASK_OFF"
+      ],
+      "only_in_trace": [],
+      "equivalent": [
+        "remember"
+      ],
+      "tickets": [
+        "8a41bff7ac4d",
+        "9263d5bdcd57"
+      ],
+      "n": 2,
+      "passed": 2
+    },
+    "cryp": {
+      "shared": [
+        "CRYP_AES_CBC",
+        "CRYP_CR_ALGOMODE",
+        "CRYP_CR_ALGOMODE_AES_CBC",
+        "CRYP_CR_ALGOMODE_AES_CBC_Msk",
+        "CRYP_CR_ALGOMODE_AES_CBC_Pos",
+        "CRYP_CR_ALGOMODE_Msk",
+        "CRYP_CR_ALGOMODE_Pos",
+        "CRYP_CR_DATATYPE",
+        "CRYP_CR_DATATYPE_1",
+        "CRYP_CR_DATATYPE_Msk",
+        "CRYP_CR_DATATYPE_Pos",
+        "CRYP_CR_KEYSIZE",
+        "CRYP_CR_KEYSIZE_1",
+        "CRYP_CR_KEYSIZE_Msk",
+        "CRYP_CR_KEYSIZE_Pos",
+        "CRYP_DATATYPE_8B",
+        "CRYP_KEYSIZE_256B",
+        "MODIFY_REG",
+        "READ_REG",
+        "WRITE_REG"
+      ],
+      "only_in_trace": [
+        "HAL_CRYP_ERROR_NONE"
+      ],
+      "equivalent": [
+        "fresh"
+      ],
+      "tickets": [
+        "6feebbbdce14",
+        "3158d2022d1d"
+      ],
+      "n": 2,
+      "passed": 2
+    }
+  }
+}

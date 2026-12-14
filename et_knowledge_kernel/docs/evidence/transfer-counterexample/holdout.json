@@ -1,0 +1,4297 @@
+{
+  "plan": {
+    "cases": {
+      "dfsdm": {
+        "symbol": "HAL_DFSDM_ChannelGetAwdValue",
+        "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_dfsdm.c",
+        "sha": "ed0fce214c7bb311e22b4df0f5465d365470cc0f1941a56aeed81546f9cb189e",
+        "node": "stm32f4.dfsdm",
+        "ref": "code:sha256:ed0fce214c7bb311e22b4df0f5465d365470cc0f1941a56aeed81546f9cb189e#stm32f4.dfsdm/driver/stm32f4xx_hal_dfsdm.c/HAL_DFSDM_ChannelGetAwdValue",
+        "span": [
+          1599,
+          1602
+        ],
+        "uid": "c21fbd79",
+        "question": "下面是目前 STM32F413 的 DFSDM 常规采集路径。\n```c\nHAL_StatusTypeDef HAL_DFSDM_FilterRegularStart(DFSDM_Filter_HandleTypeDef *hdfsdm_filter)\n{\n  HAL_StatusTypeDef status = HAL_OK;\n\n  /* Check parameters */\n  assert_param(IS_DFSDM_FILTER_ALL_INSTANCE(hdfsdm_filter->Instance));\n\n  /* Check DFSDM filter state */\n  if((hdfsdm_filter->State == HAL_DFSDM_FILTER_STATE_READY) || \\\n     (hdfsdm_filter->State == HAL_DFSDM_FILTER_STATE_INJ))\n  {\n    /* Start regular conversion */\n    DFSDM_RegConvStart(hdfsdm_filter);\n  }\n  else\n  {\n    status = HAL_ERROR;\n  }\n  /* Return function status */\n  return status;\n}\n\nint32_t HAL_DFSDM_FilterGetRegularValue(DFSDM_Filter_HandleTypeDef *hdfsdm_filter,\n                                        uint32_t                   *Channel)\n{\n  uint32_t reg = 0U;\n  int32_t  value = 0;\n  \n  /* Check parameters */\n  assert_param(IS_DFSDM_FILTER_ALL_INSTANCE(hdfsdm_filter->Instance));\n  assert_param(Channel != NULL);\n\n  /* Get value of data register for regular channel */\n  reg = hdfsdm_filter->Instance->FLTRDATAR;\n  \n  /* Extract channel and regular conversion value */\n  *Channel = (reg & DFSDM_FLTRDATAR_RDATACH);\n  value = ((int32_t)(reg & DFSDM_FLTRDATAR_RDATA) >> DFSDM_FLTRDATAR_RDATA_Pos);\n\n  /* return regular conversion value */\n  return value;\n}\n```\n\n现在要查旁路的看门狗读数。请用独立 Python 函数 dfsdm_awd(raw) 复算这版 HAL_DFSDM_ChannelGetAwdValue 的返回值。raw 是日志里完整的 CHWDATAR 原始 uint32 快照，结果要和驱动在二补码平台上的整数值一致。",
+        "task": "我在整理 STM32F413 的 DFSDM 采集日志。对照这版驱动，常规采样怎样启动、怎样读值？注入采样、极值、转换时间和通道的模拟看门狗读数各自从哪里来，返回时怎样处理数值？重点核对有符号数，方便后续排查负数日志。\nE:/SVN/Software/ET5601/FPGA验证/STM32_Project/5601_FPGAVerify/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dfsdm.c",
+        "points": [
+          {
+            "body_hash": "664c52cc53855a198167a4aca58ec4445b55e57cb30be481eb16d5b3e4569de9",
+            "ref": "code:sha256:ed0fce214c7bb311e22b4df0f5465d365470cc0f1941a56aeed81546f9cb189e#stm32f4.dfsdm/driver/stm32f4xx_hal_dfsdm.c/HAL_DFSDM_ChannelGetAwdValue"
+          }
+        ]
+      }
+    },
+    "history": 5218,
+    "history_sha": "327f3a4cd5e816b662a6218c42edd97c6e813495ff60c7d7092f2611f05b7ad5",
+    "choices": "cd36d6fd91ef38eb295cf13d904f262653c343cf8c0233a128db9656795a92ab",
+    "software": {
+      "scripts/auto_intake_trial/natural_transfer_plan.py": "2a10eb03d77dddf74caac2120ccd9d802e691847d17fb947f8582f0116e7e0d2",
+      "scripts/auto_intake_trial/natural_transfer_run.py": "f3a283c2266e901b93962ab91f27a811f33edc28d9c87c1a16cbe9887e86e81f",
+      "scripts/auto_intake_trial/citation_induction.py": "f283b38104c060994f32ae0e3430a2e12c55269d2db441b09f77b934784c95d3",
+      "scripts/auto_intake_trial/citation_induction_db.py": "eaa467bfc23014b5538eceb01660670990fce6a2cc92110710e9aa49b246daf7",
+      "scripts/auto_intake_trial/citation_induction_trial.py": "5d95de785b1c0fce653d207c9f375ce69e5407c793ee6842775cfc573780c4d4",
+      "scripts/auto_intake_trial/manual_prose_replay.py": "a1886d5f1220ab9151ec636131cb70798a2dc2146db18d8a0598c31cc1096b28",
+      "scripts/auto_intake_trial/isolated_reader.py": "c5a52fe6c20df1f25e72bbea87f4fbd59028da0e76bb3d37dec915cb0b469f3d",
+      "scripts/auto_intake_trial/feedback_transfer_coresc.py": "3253c8bfd317e48f98c3a8ddc96c7fb569afe9369bca9829c99519f390af0bea",
+      "adapters/project/code_dependencies.py": "93e1ec8431917f11e335a53d23712e5e3f3b0be34e959a062845c6a65d092f71",
+      "adapters/project/code_flow_answer.py": "d99debc646e3bda05e35bb73db38038e224a275fc6db7bb3e35186b0b886021a",
+      "adapters/project/code_sources.py": "34ef749e02f01f02ca94066cbd66995d229fedd7adc7e8d6997edac453ac220b",
+      "adapters/project/coverage_answer.py": "0fa01c709d1e0e36a788ac8f58907e4358f86d05cda9fed97b26da41b85c6c81",
+      "adapters/project/fact_answer.py": "01d5353341d6ba998e4868cf61ca655e9abab24ce531ed894aaa6e2d2c70ea9a",
+      "adapters/project/feature_draft.py": "444b0416078b8aa1c68046c106811760c4ad9a4fc24f764bd1bb3f5ca1200b7b",
+      "adapters/project/feedback_attribution.py": "c6e2e21626e26cd941f4555cfc07f148c102f7bad964b1f1ae6a3f153bd6b020",
+      "adapters/project/feedback_credit.py": "05ed6a18bfd86258bfa9e8dd11611615bba6cf473ed8f4891a74e3a48ee13651",
+      "adapters/project/feedback_discovery.py": "8dbaa3a8db832c52270f8449ff414f6224414b95f4be45b6b9c570aab4c44804",
+      "adapters/project/feedback_effect.py": "958a8899a969b4b70bd5e629f026f43a764ed385e351706c1053c637558fd551",
+      "adapters/project/feedback_ledger.py": "0e0ece6fec4c2c53355df5c04858b8126287fe9e85dcc0900db8955c9dd75ab4",
+      "adapters/project/field_evidence.py": "575c68fef4c7ef8d7f4d68fa5c4bb00f903ba2237d92c3cdaff220bb5ef00fee",
+      "adapters/project/field_findings.py": "ed596f51f50a12aecf515466f32e1187292faf4bf3b89b2dd4fc601ae85b804a",
+      "adapters/project/intake_scope.py": "2c63a926360551b0461281e0ca1fed7ef62d885660b2815b2223c10e8b1e5152",
+      "adapters/project/manual_examples.py": "a8a6f4ad449a013a58d1c61baa085c1864b6d504612e33adec78500e1bdba29d",
+      "adapters/project/manual_handoff.py": "b645a4dafd99f49832266ad5a0b285306f132b110340c79895a289ec772da21a",
+      "adapters/project/manual_sections.py": "cb30688fc9a42d115a0e6c53be8d616af7d2e9b6e5a10750875e69ec8f95eee7",
+      "adapters/project/manual_sources.py": "5f61e9dda0e0bde3c8a8aa300891936ad705621a18de3c9c3f9ac8d7ebcab069",
+      "adapters/project/manual_tables.py": "d58f3966388055cfc0231ddac55181c9add95281b10bbee8f9dd988c8711c196",
+      "adapters/project/project_files.py": "c8c09a6abff3ab7ed655e39c036f0ca373dc928bcf9418e86ca62efefaa213a2",
+      "adapters/project/project_plugin.py": "66333c2cf8b70ccc5e63f2c86ce7c58a23ad2c1b795ac179cac79b94e974dd67",
+      "adapters/project/query_delivery.py": "d0dcd03582700a1180f8aa866f892f711448b41a6807f7bddab32f994a65805f",
+      "adapters/project/query_feedback.py": "637aeab613fa74888039c788fb316d21f8c3be1aaf43211f06b3ef0743b15ad6",
+      "adapters/project/query_search_tool.py": "c8492e46c1ee39f4e9cb9ecc2cf9f8d1ec9ac612602aeecf4057487022a17975",
+      "adapters/project/query_session.py": "404401b8637662ff4bf5328b7212be36ccdc4bd9c4d6c8bbb6f4ce517a06264a",
+      "adapters/project/query_timing.py": "0914b04ba4098e4788b7a298713b17e86d0f2e90ebbd2e761b019bcf646df80c",
+      "adapters/project/registered_search.py": "401c90cbc81fbe8c9b4ff6e0c04cc544d28fbd98493d05d365f9a831731a4a23",
+      "adapters/project/retrieval_policy.py": "fbde4fa502ccee03f792e0090cff6fa2565dfbe48a0da22d282ecf740d1c0b93",
+      "adapters/project/run_codex.py": "4f5058d5bbbdae8966160812b0f9b6a59ad3e0c99c5eb2ac76ef5dcebf477038",
+      "adapters/project/svd_read_objects.py": "ea967ae59fca23219e4807506b025fd4d6f8b1e00c01047cd218b3f673e59d25",
+      ".local/tests/feedback-induction/runtime/isolated.sh": "f5a179d39ac414320bb5811b0fcf0e560f046cab2d821e6fc6d5f0c65b005002",
+      ".local/tests/feedback-induction/runtime/target/debug/kernel-cli": "e9eed1e137b45812420d666877a1e3ce9ca23faeeecb8fb606aca3a1de10a8e9",
+      ".local/tests/feedback-induction/runtime/dist/usr/lib/postgresql/14/bin/postgres": "f47940772cf5cad7dcc6f2d941d43fe0d1f245b49a35ea863da5c1870561ca72"
+    },
+    "model": "gpt-6.1-terra",
+    "effort": "medium",
+    "description": "New driver. No new rules. Actual background code + question. Original, prefix, selected with and without traces. Same packet from same stock shares 2 runs. No changes if the target was omitted."
+  },
+  "author": {
+    "ms": 51413.359,
+    "thread": "fe5edf91cabaaf4998b6af7fddb8587cb0521d46a01d1b9b4b62aa3b82feef87",
+    "post_ms": 224.465,
+    "submission": "e9fb793f813742bc677b41ac4625f9555ab546da0d7789da8b7fe4ea8c2c2213",
+    "shelf": "818d724a9b63005d7f3ffea88d783b14da553314b49dc75e676f5e9325e4323c",
+    "stock": {
+      "code:sha256:ed0fce214c7bb311e22b4df0f5465d365470cc0f1941a56aeed81546f9cb189e#stm32f4.dfsdm/driver/stm32f4xx_hal_dfsdm.c/DFSDM_RegConvStart": "a1cf791d5465ef12dc3083fe1203d74896adc834b74a7b1be9e9a012d3f0b797",
+      "code:sha256:ed0fce214c7bb311e22b4df0f5465d365470cc0f1941a56aeed81546f9cb189e#stm32f4.dfsdm/driver/stm32f4xx_hal_dfsdm.c/HAL_DFSDM_FilterGetInjectedValue": "316ff4deed75506fadd9e88616e4ad6562485daab66b35e6e81c63326a575edd",
+      "code:sha256:ed0fce214c7bb311e22b4df0f5465d365470cc0f1941a56aeed81546f9cb189e#stm32f4.dfsdm/driver/stm32f4xx_hal_dfsdm.c/HAL_DFSDM_ChannelGetAwdValue": "664c52cc53855a198167a4aca58ec4445b55e57cb30be481eb16d5b3e4569de9",
+      "code:sha256:ed0fce214c7bb311e22b4df0f5465d365470cc0f1941a56aeed81546f9cb189e#stm32f4.dfsdm/driver/stm32f4xx_hal_dfsdm.c/HAL_DFSDM_FilterGetRegularValue": "27b2a4b05b4168015777160c5b8acf6c621daf90fe4c944191a6cd2a35daedaf",
+      "code:sha256:ed0fce214c7bb311e22b4df0f5465d365470cc0f1941a56aeed81546f9cb189e#stm32f4.dfsdm/driver/stm32f4xx_hal_dfsdm.c/HAL_DFSDM_FilterGetExdMaxValue": "7e7a253c96a4f69374c78570bb705e2a49761f71b4b5b62d4268c6caeab0b13d",
+      "code:sha256:ed0fce214c7bb311e22b4df0f5465d365470cc0f1941a56aeed81546f9cb189e#stm32f4.dfsdm/driver/stm32f4xx_hal_dfsdm.c/HAL_DFSDM_FilterGetExdMinValue": "c3a788c49054a6c51c8bf5ea4bd5719f43b6acd3333b297cb1f0d67952c894ee",
+      "code:sha256:ed0fce214c7bb311e22b4df0f5465d365470cc0f1941a56aeed81546f9cb189e#stm32f4.dfsdm/driver/stm32f4xx_hal_dfsdm.c/HAL_DFSDM_FilterRegularStart": "9bb62f5c6b311bc4e81227f3a2b3dd990d92c11677a0d1f76f45049f3313f61e",
+      "code:sha256:ed0fce214c7bb311e22b4df0f5465d365470cc0f1941a56aeed81546f9cb189e#stm32f4.dfsdm/driver/stm32f4xx_hal_dfsdm.c/HAL_DFSDM_FilterGetConvTimeValue": "ce1194668203c85dfe12f31d3d6e65905d7220722a29d52ee3c54952df97a1fa",
+      "code:sha256:ed0fce214c7bb311e22b4df0f5465d365470cc0f1941a56aeed81546f9cb189e#stm32f4.dfsdm/driver/stm32f4xx_hal_dfsdm.c/HAL_DFSDM_FilterPollForRegConversion": "7d786195cdc705ebd180edeb0602679a46eb607b5bb65457d25add7c8bbf43df"
+    },
+    "warnings": [],
+    "release": {
+      "id": "c21fbd79",
+      "removed": true,
+      "returncode": 0
+    }
+  },
+  "choices": {
+    "data": {
+      "prior": {
+        "ref": "code:sha256:263e933312ae7eeaea21a86cdc77cb131e437990d98555109df4650fb408142c#stm32f4.fmpsmbus/driver/stm32f4xx_hal_fmpsmbus.c/FMPSMBUS_TransferConfig",
+        "group": "f512d966862d897826a266d76bb2be8e116f032a8c50ecfdd69f708b39f9e060",
+        "receipts": {
+          "423a2caf6f3573": [
+            "code:sha256:263e933312ae7eeaea21a86cdc77cb131e437990d98555109df4650fb408142c#stm32f4.fmpsmbus/driver/stm32f4xx_hal_fmpsmbus.c/FMPSMBUS_TransferConfig"
+          ],
+          "42bf76806874e2": [
+            "code:sha256:263e933312ae7eeaea21a86cdc77cb131e437990d98555109df4650fb408142c#stm32f4.fmpsmbus/driver/stm32f4xx_hal_fmpsmbus.c/FMPSMBUS_TransferConfig"
+          ],
+          "1f466c41e5f2bd": [
+            "code:sha256:263e933312ae7eeaea21a86cdc77cb131e437990d98555109df4650fb408142c#stm32f4.fmpsmbus/driver/stm32f4xx_hal_fmpsmbus.c/FMPSMBUS_TransferConfig"
+          ]
+        },
+        "checks": {
+          "original": {
+            "query": null,
+            "origin": "explicit",
+            "ids": [],
+            "payload": "13cc4fd4391cf2420f763e0b672fbe4ef3408e817dc3a2231266d7f098a4456e",
+            "ms": 0.422,
+            "hit": false
+          },
+          "prefix": {
+            "query": "我要给 STM32F446 的 FMPSMBUS 驱动日志做离线核对。写一个独立 Python 函数 fmpsmbus_cr2(old, addr, size, mode, request)，按这版 FMPSMBUS_TransferConfig 计算赋给 CR2 的完整 uint32 值。old 是此前 CR2 的 32 位原始快照，其余参数按驱动实参的原始整数直接传入，均合法。只复算软件最后写出的数值。\n之前项目里有一段用于 FMPI2C 的现成脚本，供你参考。\ndef fmpi2c_cr2(old, addr, size, mode, request):\n    u32 = 4294967295\n    old &= u32\n    addr &= u32\n    size &= u32\n    mode &= u32\n    request &= u32\n    tmp = (addr & 1023 | size << 16 & 16711680 | mode | request) & 2147483647\n    clear_mask = 1023 | 16711680 |",
+            "origin": "explicit",
+            "ids": [
+              "FMPSMBUS_TransferConfig"
+            ],
+            "payload": "84152a675be891377dda8b42104983319d015142e01642522248b16ef1f71521",
+            "ms": 0.044,
+            "hit": true
+          },
+          "pair0-control": {
+            "query": "FMPSMBUS stm32f4.fmpsmbus 我要给 STM32F446 的 FMPSMBUS 驱动日志做离线核对。写一个独立 Python 函数 fmpsmbus_cr2(old, addr, size, mode, request)，按这版 FMPSMBUS_TransferConfig 计算赋给 CR2 的完整 uint32 值。old 是此前 CR2 的 32 位原始快照，其余参数按驱动实参的原始整数直接传入，均合法。只复算软件最后写出的数值。",
+            "origin": "explicit",
+            "ids": [
+              "FMPSMBUS_TransferConfig"
+            ],
+            "payload": "84152a675be891377dda8b42104983319d015142e01642522248b16ef1f71521",
+            "ms": 40.992,
+            "hit": true
+          },
+          "pair0-feedback": {
+            "query": "FMPSMBUS_TransferConfig",
+            "origin": "explicit",
+            "ids": [
+              "FMPSMBUS_TransferConfig"
+            ],
+            "payload": "84152a675be891377dda8b42104983319d015142e01642522248b16ef1f71521",
+            "ms": 5.512,
+            "hit": true
+          },
+          "pair1-control": {
+            "query": "我要给 STM32F446 的 FMPSMBUS 驱动日志做离线核对。写一个独立 Python 函数 fmpsmbus_cr2(old, addr, size, mode, request)，按这版 FMPSMBUS_TransferConfig 计算赋给 CR2 的完整 uint32 值。old 是此前 CR2 的 32 位原始快照，其余参数按驱动实参的原始整数直接传入，均合法。只复算软件最后写出的数值。",
+            "origin": "explicit",
+            "ids": [
+              "FMPSMBUS_TransferConfig"
+            ],
+            "payload": "84152a675be891377dda8b42104983319d015142e01642522248b16ef1f71521",
+            "ms": 5.349,
+            "hit": true
+          },
+          "pair1-feedback": {
+            "query": "FMPSMBUS_TransferConfig",
+            "origin": "explicit",
+            "ids": [
+              "FMPSMBUS_TransferConfig"
+            ],
+            "payload": "84152a675be891377dda8b42104983319d015142e01642522248b16ef1f71521",
+            "ms": 4.43,
+            "hit": true
+          },
+          "pair2-control": {
+            "query": "我要给 STM32F446 的 FMPSMBUS 驱动日志做离线核对。写一个独立 Python 函数 fmpsmbus_cr2(old, addr, size, mode, request)，按这版 FMPSMBUS_TransferConfig 计算赋给 CR2 的完整 uint32 值。old 是此前 CR2 的 32 位原始快照，其余参数按驱动实参的原始整数直接传入，均合法。只复算软件最后写出的数值。",
+            "origin": "explicit",
+            "ids": [
+              "FMPSMBUS_TransferConfig"
+            ],
+            "payload": "84152a675be891377dda8b42104983319d015142e01642522248b16ef1f71521",
+            "ms": 6.242,
+            "hit": true
+          },
+          "pair2-feedback": {
+            "query": "fmpsmbus_cr2",
+            "origin": "explicit",
+            "ids": [
+              "FMPSMBUS_TransferConfig"
+            ],
+            "payload": "84152a675be891377dda8b42104983319d015142e01642522248b16ef1f71521",
+            "ms": 4.23,
+            "hit": true
+          },
+          "pair3-control": {
+            "query": "FMPSMBUS 我要给 STM32F446 的 FMPSMBUS 驱动日志做离线核对。写一个独立 Python 函数 fmpsmbus_cr2(old, addr, size, mode, request)，按这版 FMPSMBUS_TransferConfig 计算赋给 CR2 的完整 uint32 值。old 是此前 CR2 的 32 位原始快照，其余参数按驱动实参的原始整数直接传入，均合法。只复算软件最后写出的数值。 之前项目里有一段用于 FMPI2C 的现成脚本，供你参考。",
+            "origin": "explicit",
+            "ids": [
+              "FMPSMBUS_TransferConfig"
+            ],
+            "payload": "84152a675be891377dda8b42104983319d015142e01642522248b16ef1f71521",
+            "ms": 4.675,
+            "hit": true
+          },
+          "pair3-feedback": {
+            "query": "fmpsmbus_cr2",
+            "origin": "explicit",
+            "ids": [
+              "FMPSMBUS_TransferConfig"
+            ],
+            "payload": "84152a675be891377dda8b42104983319d015142e01642522248b16ef1f71521",
+            "ms": 5.989,
+            "hit": true
+          },
+          "pair4-control": {
+            "query": "FMPSMBUS stm32f4.fmpsmbus 我要给 STM32F446 的 FMPSMBUS 驱动日志做离线核对。写一个独立 Python 函数 fmpsmbus_cr2(old, addr, size, mode, request)，按这版 FMPSMBUS_TransferConfig 计算赋给 CR2 的完整 uint32 值。old 是此前 CR2 的 32 位原始快照，其余参数按驱动实参的原始整数直接传入，均合法。只复算软件最后写出的数值。 之前项目里有一段用于 FMPI2C 的现成脚本，供你参考。",
+            "origin": "explicit",
+            "ids": [
+              "FMPSMBUS_TransferConfig"
+            ],
+            "payload": "84152a675be891377dda8b42104983319d015142e01642522248b16ef1f71521",
+            "ms": 5.037,
+            "hit": true
+          },
+          "pair4-feedback": {
+            "query": "FMPSMBUS_TransferConfig",
+            "origin": "explicit",
+            "ids": [
+              "FMPSMBUS_TransferConfig"
+            ],
+            "payload": "84152a675be891377dda8b42104983319d015142e01642522248b16ef1f71521",
+            "ms": 5.126,
+            "hit": true
+          }
+        }
+      },
+      "observed": {
+        "ref": "code:sha256:263e933312ae7eeaea21a86cdc77cb131e437990d98555109df4650fb408142c#stm32f4.fmpsmbus/driver/stm32f4xx_hal_fmpsmbus.c/FMPSMBUS_TransferConfig",
+        "group": "f512d966862d897826a266d76bb2be8e116f032a8c50ecfdd69f708b39f9e060",
+        "receipts": {
+          "48c0bacfae51f3": [
+            "code:sha256:263e933312ae7eeaea21a86cdc77cb131e437990d98555109df4650fb408142c#stm32f4.fmpsmbus/driver/stm32f4xx_hal_fmpsmbus.c/FMPSMBUS_TransferConfig"
+          ],
+          "33ed2e4ffad95b": [
+            "code:sha256:263e933312ae7eeaea21a86cdc77cb131e437990d98555109df4650fb408142c#stm32f4.fmpsmbus/driver/stm32f4xx_hal_fmpsmbus.c/FMPSMBUS_TransferConfig"
+          ],
+          "51ecdd4f608911": [
+            "code:sha256:263e933312ae7eeaea21a86cdc77cb131e437990d98555109df4650fb408142c#stm32f4.fmpsmbus/driver/stm32f4xx_hal_fmpsmbus.c/FMPSMBUS_TransferConfig"
+          ]
+        },
+        "checks": {
+          "original": {
+            "query": null,
+            "origin": "explicit",
+            "ids": [],
+            "payload": "13cc4fd4391cf2420f763e0b672fbe4ef3408e817dc3a2231266d7f098a4456e",
+            "ms": 0.034,
+            "hit": false
+          },
+          "prefix": {
+            "query": "我要给 STM32F446 的 FMPSMBUS 驱动日志做离线核对。写一个独立 Python 函数 fmpsmbus_cr2(old, addr, size, mode, request)，按这版 FMPSMBUS_TransferConfig 计算赋给 CR2 的完整 uint32 值。old 是此前 CR2 的 32 位原始快照，其余参数按驱动实参的原始整数直接传入，均合法。只复算软件最后写出的数值。\n之前项目里有一段用于 FMPI2C 的现成脚本，供你参考。\ndef fmpi2c_cr2(old, addr, size, mode, request):\n    u32 = 4294967295\n    old &= u32\n    addr &= u32\n    size &= u32\n    mode &= u32\n    request &= u32\n    tmp = (addr & 1023 | size << 16 & 16711680 | mode | request) & 2147483647\n    clear_mask = 1023 | 16711680 |",
+            "origin": "explicit",
+            "ids": [
+              "FMPSMBUS_TransferConfig"
+            ],
+            "payload": "84152a675be891377dda8b42104983319d015142e01642522248b16ef1f71521",
+            "ms": 0.021,
+            "hit": true
+          },
+          "pair0-control": {
+            "query": "FMPSMBUS stm32f4.fmpsmbus 我要给 STM32F446 的 FMPSMBUS 驱动日志做离线核对。写一个独立 Python 函数 fmpsmbus_cr2(old, addr, size, mode, request)，按这版 FMPSMBUS_TransferConfig 计算赋给 CR2 的完整 uint32 值。old 是此前 CR2 的 32 位原始快照，其余参数按驱动实参的原始整数直接传入，均合法。只复算软件最后写出的数值。",
+            "origin": "explicit",
+            "ids": [
+              "FMPSMBUS_TransferConfig"
+            ],
+            "payload": "84152a675be891377dda8b42104983319d015142e01642522248b16ef1f71521",
+            "ms": 4.13,
+            "hit": true
+          },
+          "pair0-feedback": {
+            "query": "FMPSMBUS_TransferConfig",
+            "origin": "explicit",
+            "ids": [
+              "FMPSMBUS_TransferConfig"
+            ],
+            "payload": "84152a675be891377dda8b42104983319d015142e01642522248b16ef1f71521",
+            "ms": 4.478,
+            "hit": true
+          },
+          "pair1-control": {
+            "query": "我要给 STM32F446 的 FMPSMBUS 驱动日志做离线核对。写一个独立 Python 函数 fmpsmbus_cr2(old, addr, size, mode, request)，按这版 FMPSMBUS_TransferConfig 计算赋给 CR2 的完整 uint32 值。old 是此前 CR2 的 32 位原始快照，其余参数按驱动实参的原始整数直接传入，均合法。只复算软件最后写出的数值。",
+            "origin": "explicit",
+            "ids": [
+              "FMPSMBUS_TransferConfig"
+            ],
+            "payload": "84152a675be891377dda8b42104983319d015142e01642522248b16ef1f71521",
+            "ms": 6.027,
+            "hit": true
+          },
+          "pair1-feedback": {
+            "query": "FMPSMBUS_TransferConfig",
+            "origin": "explicit",
+            "ids": [
+              "FMPSMBUS_TransferConfig"
+            ],
+            "payload": "84152a675be891377dda8b42104983319d015142e01642522248b16ef1f71521",
+            "ms": 4.456,
+            "hit": true
+          },
+          "pair2-control": {
+            "query": "我要给 STM32F446 的 FMPSMBUS 驱动日志做离线核对。写一个独立 Python 函数 fmpsmbus_cr2(old, addr, size, mode, request)，按这版 FMPSMBUS_TransferConfig 计算赋给 CR2 的完整 uint32 值。old 是此前 CR2 的 32 位原始快照，其余参数按驱动实参的原始整数直接传入，均合法。只复算软件最后写出的数值。",
+            "origin": "explicit",
+            "ids": [
+              "FMPSMBUS_TransferConfig"
+            ],
+            "payload": "84152a675be891377dda8b42104983319d015142e01642522248b16ef1f71521",
+            "ms": 4.581,
+            "hit": true
+          },
+          "pair2-feedback": {
+            "query": "fmpsmbus_cr2",
+            "origin": "explicit",
+            "ids": [
+              "FMPSMBUS_TransferConfig"
+            ],
+            "payload": "84152a675be891377dda8b42104983319d015142e01642522248b16ef1f71521",
+            "ms": 4.215,
+            "hit": true
+          },
+          "pair3-control": {
+            "query": "FMPSMBUS 我要给 STM32F446 的 FMPSMBUS 驱动日志做离线核对。写一个独立 Python 函数 fmpsmbus_cr2(old, addr, size, mode, request)，按这版 FMPSMBUS_TransferConfig 计算赋给 CR2 的完整 uint32 值。old 是此前 CR2 的 32 位原始快照，其余参数按驱动实参的原始整数直接传入，均合法。只复算软件最后写出的数值。 之前项目里有一段用于 FMPI2C 的现成脚本，供你参考。 日志核对结果：按上面的参数顺序，输入 [0, 64, 1, 0, 2147491840] 时，现成脚本返回 73792，本版 FMPSMBUS 驱动实际写出 2147557440。",
+            "origin": "explicit",
+            "ids": [
+              "FMPSMBUS_TransferConfig"
+            ],
+            "payload": "84152a675be891377dda8b42104983319d015142e01642522248b16ef1f71521",
+            "ms": 4.399,
+            "hit": true
+          },
+          "pair3-feedback": {
+            "query": "fmpsmbus_cr2",
+            "origin": "explicit",
+            "ids": [
+              "FMPSMBUS_TransferConfig"
+            ],
+            "payload": "84152a675be891377dda8b42104983319d015142e01642522248b16ef1f71521",
+            "ms": 4.904,
+            "hit": true
+          },
+          "pair4-control": {
+            "query": "FMPSMBUS stm32f4.fmpsmbus 我要给 STM32F446 的 FMPSMBUS 驱动日志做离线核对。写一个独立 Python 函数 fmpsmbus_cr2(old, addr, size, mode, request)，按这版 FMPSMBUS_TransferConfig 计算赋给 CR2 的完整 uint32 值。old 是此前 CR2 的 32 位原始快照，其余参数按驱动实参的原始整数直接传入，均合法。只复算软件最后写出的数值。 之前项目里有一段用于 FMPI2C 的现成脚本，供你参考。",
+            "origin": "explicit",
+            "ids": [
+              "FMPSMBUS_TransferConfig"
+            ],
+            "payload": "84152a675be891377dda8b42104983319d015142e01642522248b16ef1f71521",
+            "ms": 4.83,
+            "hit": true
+          },
+          "pair4-feedback": {
+            "query": "FMPSMBUS_TransferConfig",
+            "origin": "explicit",
+            "ids": [
+              "FMPSMBUS_TransferConfig"
+            ],
+            "payload": "84152a675be891377dda8b42104983319d015142e01642522248b16ef1f71521",
+            "ms": 5.301,
+            "hit": true
+          }
+        }
+      },
+      "head": {
+        "ref": "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/HAL_SD_GetCardCSD",
+        "group": "20c70588c8d6b62c535e4cb945b092d8f2f79acccffc0ce8055d03755278bc56",
+        "receipts": {
+          "2bfeca20966963": [
+            "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/HAL_SD_GetCardCSD"
+          ],
+          "22572b7ceacae9": [
+            "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/HAL_SD_GetCardCSD"
+          ]
+        },
+        "checks": {
+          "original": {
+            "query": null,
+            "origin": "explicit",
+            "ids": [],
+            "payload": "13cc4fd4391cf2420f763e0b672fbe4ef3408e817dc3a2231266d7f098a4456e",
+            "ms": 0.667,
+            "hit": false
+          },
+          "prefix": {
+            "query": "要在 STM32F407 的 SD 容量巡检脚本里复算 HAL_SD_GetCardCSD 输出的 LogBlockNbr。请给出独立 Python 函数 sd_blocks(card_type, csd1, csd2)，三个参数都是驱动采集的原始 uint32 数值，依次对应 SdCard.CardType、CSD[1] 和 CSD[2]。对这版库支持的两类容量编码，按实际整数位宽返回逻辑块数。需要能直接传日志里的数字，不做外部枚举转换。\n\n项目背景，以下是同一驱动的上电代码。\n```c\nstatic uint32_t SD_PowerON(SD_HandleTypeDef *hsd)\n{\n  __IO uint32_t count = 0U;\n  uint32_t response = 0U, validvoltage = 0U;\n  uint32_t errorstate;\n\n  /* CMD0: GO_IDLE_STATE */\n  errorstate = SDMMC_CmdGoIdleState(hsd->Instance);\n  if(errorstate != HAL_",
+            "origin": "explicit",
+            "ids": [
+              "SD_PowerON",
+              "HAL_SD_GetCardCSD"
+            ],
+            "payload": "e2b1c923756b2bb79dbcc32c0e5ee5fa0ed6adcd9194fb14001918e6581ede58",
+            "ms": 0.059,
+            "hit": true
+          },
+          "pair0-control": {
+            "query": "SD stm32f4.sd 要在 STM32F407 的 SD 容量巡检脚本里复算 HAL_SD_GetCardCSD 输出的 LogBlockNbr。请给出独立 Python 函数 sd_blocks(card_type, csd1, csd2)，三个参数都是驱动采集的原始 uint32 数值，依次对应 SdCard.CardType、CSD[1] 和 CSD[2]。对这版库支持的两类容量编码，按实际整数位宽返回逻辑块数。需要能直接传日志里的数字，不做外部枚举转换。",
+            "origin": "explicit",
+            "ids": [
+              "SD_InitCard",
+              "HAL_SD_GetCardCSD"
+            ],
+            "payload": "4fdf789b81ec4a837f11d30a74e634ebbbd3fe4bbf14403a940d9f17c9dbdb00",
+            "ms": 4.083,
+            "hit": true
+          },
+          "pair0-feedback": {
+            "query": "HAL_SD_GetCardCSD",
+            "origin": "explicit",
+            "ids": [
+              "SD_InitCard",
+              "HAL_SD_GetCardCSD"
+            ],
+            "payload": "4fdf789b81ec4a837f11d30a74e634ebbbd3fe4bbf14403a940d9f17c9dbdb00",
+            "ms": 5.137,
+            "hit": true
+          },
+          "pair1-control": {
+            "query": "要在 STM32F407 的 SD 容量巡检脚本里复算 HAL_SD_GetCardCSD 输出的 LogBlockNbr。请给出独立 Python 函数 sd_blocks(card_type, csd1, csd2)，三个参数都是驱动采集的原始 uint32 数值，依次对应 SdCard.CardType、CSD[1] 和 CSD[2]。对这版库支持的两类容量编码，按实际整数位宽返回逻辑块数。需要能直接传日志里的数字，不做外部枚举转换。",
+            "origin": "explicit",
+            "ids": [
+              "SD_InitCard",
+              "HAL_SD_GetCardCSD"
+            ],
+            "payload": "4fdf789b81ec4a837f11d30a74e634ebbbd3fe4bbf14403a940d9f17c9dbdb00",
+            "ms": 4.278,
+            "hit": true
+          },
+          "pair1-feedback": {
+            "query": "HAL_SD_GetCardCSD",
+            "origin": "explicit",
+            "ids": [
+              "SD_InitCard",
+              "HAL_SD_GetCardCSD"
+            ],
+            "payload": "4fdf789b81ec4a837f11d30a74e634ebbbd3fe4bbf14403a940d9f17c9dbdb00",
+            "ms": 4.989,
+            "hit": true
+          },
+          "pair2-control": {
+            "query": "要在 STM32F407 的 SD 容量巡检脚本里复算 HAL_SD_GetCardCSD 输出的 LogBlockNbr。请给出独立 Python 函数 sd_blocks(card_type, csd1, csd2)，三个参数都是驱动采集的原始 uint32 数值，依次对应 SdCard.CardType、CSD[1] 和 CSD[2]。对这版库支持的两类容量编码，按实际整数位宽返回逻辑块数。需要能直接传日志里的数字，不做外部枚举转换。",
+            "origin": "explicit",
+            "ids": [
+              "SD_InitCard",
+              "HAL_SD_GetCardCSD"
+            ],
+            "payload": "4fdf789b81ec4a837f11d30a74e634ebbbd3fe4bbf14403a940d9f17c9dbdb00",
+            "ms": 4.535,
+            "hit": true
+          },
+          "pair2-feedback": {
+            "query": "HAL_SD_GetCardCSD",
+            "origin": "explicit",
+            "ids": [
+              "SD_InitCard",
+              "HAL_SD_GetCardCSD"
+            ],
+            "payload": "4fdf789b81ec4a837f11d30a74e634ebbbd3fe4bbf14403a940d9f17c9dbdb00",
+            "ms": 4.541,
+            "hit": true
+          },
+          "pair3-control": {
+            "query": "SD 要在 STM32F407 的 SD 容量巡检脚本里复算 HAL_SD_GetCardCSD 输出的 LogBlockNbr。请给出独立 Python 函数 sd_blocks(card_type, csd1, csd2)，三个参数都是驱动采集的原始 uint32 数值，依次对应 SdCard.CardType、CSD[1] 和 CSD[2]。对这版库支持的两类容量编码，按实际整数位宽返回逻辑块数。需要能直接传日志里的数字，不做外部枚举转换。 项目背景，以下是同一驱动的上电代码。",
+            "origin": "explicit",
+            "ids": [
+              "SD_InitCard",
+              "HAL_SD_GetCardCSD"
+            ],
+            "payload": "4fdf789b81ec4a837f11d30a74e634ebbbd3fe4bbf14403a940d9f17c9dbdb00",
+            "ms": 4.664,
+            "hit": true
+          },
+          "pair3-feedback": {
+            "query": "sd_blocks",
+            "origin": "explicit",
+            "ids": [
+              "SD_PowerON"
+            ],
+            "payload": "50aef5a41d3a7f777feb76b9225a6ba4e431433a09dcb7507819849dc959b4d9",
+            "ms": 4.192,
+            "hit": false
+          },
+          "pair4-control": {
+            "query": "SD stm32f4.sd 要在 STM32F407 的 SD 容量巡检脚本里复算 HAL_SD_GetCardCSD 输出的 LogBlockNbr。请给出独立 Python 函数 sd_blocks(card_type, csd1, csd2)，三个参数都是驱动采集的原始 uint32 数值，依次对应 SdCard.CardType、CSD[1] 和 CSD[2]。对这版库支持的两类容量编码，按实际整数位宽返回逻辑块数。需要能直接传日志里的数字，不做外部枚举转换。 项目背景，以下是同一驱动的上电代码。",
+            "origin": "explicit",
+            "ids": [
+              "SD_InitCard",
+              "HAL_SD_GetCardCSD"
+            ],
+            "payload": "4fdf789b81ec4a837f11d30a74e634ebbbd3fe4bbf14403a940d9f17c9dbdb00",
+            "ms": 5.077,
+            "hit": true
+          },
+          "pair4-feedback": {
+            "query": "HAL_SD_GetCardCSD",
+            "origin": "explicit",
+            "ids": [
+              "SD_InitCard",
+              "HAL_SD_GetCardCSD"
+            ],
+            "payload": "4fdf789b81ec4a837f11d30a74e634ebbbd3fe4bbf14403a940d9f17c9dbdb00",
+            "ms": 4.364,
+            "hit": true
+          }
+        }
+      },
+      "tail": {
+        "ref": "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/HAL_SD_GetCardCSD",
+        "group": "20c70588c8d6b62c535e4cb945b092d8f2f79acccffc0ce8055d03755278bc56",
+        "receipts": {
+          "7cf97104c7df65": [
+            "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/HAL_SD_GetCardCSD",
+            "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/SD_PowerON"
+          ],
+          "2f019d2983a1ca": [
+            "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/HAL_SD_GetCardCSD",
+            "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/SD_PowerON"
+          ]
+        },
+        "checks": {
+          "original": {
+            "query": null,
+            "origin": "explicit",
+            "ids": [],
+            "payload": "13cc4fd4391cf2420f763e0b672fbe4ef3408e817dc3a2231266d7f098a4456e",
+            "ms": 0.078,
+            "hit": false
+          },
+          "prefix": {
+            "query": "项目背景，以下是同一驱动的上电代码。\n```c\nstatic uint32_t SD_PowerON(SD_HandleTypeDef *hsd)\n{\n  __IO uint32_t count = 0U;\n  uint32_t response = 0U, validvoltage = 0U;\n  uint32_t errorstate;\n\n  /* CMD0: GO_IDLE_STATE */\n  errorstate = SDMMC_CmdGoIdleState(hsd->Instance);\n  if(errorstate != HAL_SD_ERROR_NONE)\n  {\n    return errorstate;\n  }\n\n  /* CMD8: SEND_IF_COND: Command available only on V2.0 cards */\n  errorstate = SDMMC_CmdOperCond(hsd->Instance);\n  if(errorstate != HAL_SD_ERROR_NONE)\n  {\n    hsd->SdCard.CardV",
+            "origin": "explicit",
+            "ids": [
+              "SD_PowerON"
+            ],
+            "payload": "50aef5a41d3a7f777feb76b9225a6ba4e431433a09dcb7507819849dc959b4d9",
+            "ms": 0.061,
+            "hit": false
+          },
+          "pair0-control": {
+            "query": "SD stm32f4.sd 项目背景，以下是同一驱动的上电代码。",
+            "origin": "explicit",
+            "ids": [
+              "SD_PowerON"
+            ],
+            "payload": "50aef5a41d3a7f777feb76b9225a6ba4e431433a09dcb7507819849dc959b4d9",
+            "ms": 5.192,
+            "hit": false
+          },
+          "pair0-feedback": {
+            "query": "HAL_SD_GetCardCSD",
+            "origin": "explicit",
+            "ids": [
+              "SD_InitCard",
+              "HAL_SD_GetCardCSD"
+            ],
+            "payload": "4fdf789b81ec4a837f11d30a74e634ebbbd3fe4bbf14403a940d9f17c9dbdb00",
+            "ms": 6.768,
+            "hit": true
+          },
+          "pair1-control": {
+            "query": "项目背景，以下是同一驱动的上电代码。 SD",
+            "origin": "explicit",
+            "ids": [
+              "SD_PowerON"
+            ],
+            "payload": "50aef5a41d3a7f777feb76b9225a6ba4e431433a09dcb7507819849dc959b4d9",
+            "ms": 4.309,
+            "hit": false
+          },
+          "pair1-feedback": {
+            "query": "HAL_SD_GetCardCSD",
+            "origin": "explicit",
+            "ids": [
+              "SD_InitCard",
+              "HAL_SD_GetCardCSD"
+            ],
+            "payload": "4fdf789b81ec4a837f11d30a74e634ebbbd3fe4bbf14403a940d9f17c9dbdb00",
+            "ms": 4.92,
+            "hit": true
+          },
+          "pair2-control": {
+            "query": "项目背景，以下是同一驱动的上电代码。",
+            "origin": "explicit",
+            "ids": [
+              "SD_PowerON"
+            ],
+            "payload": "50aef5a41d3a7f777feb76b9225a6ba4e431433a09dcb7507819849dc959b4d9",
+            "ms": 4.525,
+            "hit": false
+          },
+          "pair2-feedback": {
+            "query": "项目背景，以下是同一驱动的上电代码。",
+            "origin": "explicit",
+            "ids": [
+              "SD_PowerON"
+            ],
+            "payload": "50aef5a41d3a7f777feb76b9225a6ba4e431433a09dcb7507819849dc959b4d9",
+            "ms": 4.207,
+            "hit": false
+          },
+          "pair3-control": {
+            "query": "SD 项目背景，以下是同一驱动的上电代码。 要在 STM32F407 的 SD 容量巡检脚本里复算 HAL_SD_GetCardCSD 输出的 LogBlockNbr。请给出独立 Python 函数 sd_blocks(card_type, csd1, csd2)，三个参数都是驱动采集的原始 uint32 数值，依次对应 SdCard.CardType、CSD[1] 和 CSD[2]。对这版库支持的两类容量编码，按实际整数位宽返回逻辑块数。需要能直接传日志里的数字，不做外部枚举转换。",
+            "origin": "explicit",
+            "ids": [
+              "SD_InitCard",
+              "HAL_SD_GetCardCSD"
+            ],
+            "payload": "4fdf789b81ec4a837f11d30a74e634ebbbd3fe4bbf14403a940d9f17c9dbdb00",
+            "ms": 5.924,
+            "hit": true
+          },
+          "pair3-feedback": {
+            "query": "SD_PowerON",
+            "origin": "explicit",
+            "ids": [
+              "SD_PowerON"
+            ],
+            "payload": "50aef5a41d3a7f777feb76b9225a6ba4e431433a09dcb7507819849dc959b4d9",
+            "ms": 4.466,
+            "hit": false
+          },
+          "pair4-control": {
+            "query": "SD stm32f4.sd 项目背景，以下是同一驱动的上电代码。 要在 STM32F407 的 SD 容量巡检脚本里复算 HAL_SD_GetCardCSD 输出的 LogBlockNbr。请给出独立 Python 函数 sd_blocks(card_type, csd1, csd2)，三个参数都是驱动采集的原始 uint32 数值，依次对应 SdCard.CardType、CSD[1] 和 CSD[2]。对这版库支持的两类容量编码，按实际整数位宽返回逻辑块数。需要能直接传日志里的数字，不做外部枚举转换。",
+            "origin": "explicit",
+            "ids": [
+              "SD_InitCard",
+              "HAL_SD_GetCardCSD"
+            ],
+            "payload": "4fdf789b81ec4a837f11d30a74e634ebbbd3fe4bbf14403a940d9f17c9dbdb00",
+            "ms": 4.917,
+            "hit": true
+          },
+          "pair4-feedback": {
+            "query": "HAL_SD_GetCardCSD",
+            "origin": "explicit",
+            "ids": [
+              "SD_InitCard",
+              "HAL_SD_GetCardCSD"
+            ],
+            "payload": "4fdf789b81ec4a837f11d30a74e634ebbbd3fe4bbf14403a940d9f17c9dbdb00",
+            "ms": 4.525,
+            "hit": true
+          }
+        }
+      }
+    },
+    "ranking": {
+      "pair0-control": [
+        -3,
+        730,
+        "5deaa9300495d44ca9b2ff3b90deb8e5653342e6a11a9105341d36e69bf55e5d"
+      ],
+      "pair0-feedback": [
+        -4,
+        80,
+        "f05922693cec175a0cf34f6842abf8517c4fdf1f8cd855ba9311dec8d8093483"
+      ],
+      "pair1-control": [
+        -3,
+        653,
+        "a1e58e9f12138c5553cdfe83909a939952acb7400585cc3ce209e04a2fbd637b"
+      ],
+      "pair1-feedback": [
+        -4,
+        80,
+        "e42ce791b4dbb0b499400a361b687d9902fef5ef6ee6bb445406429b7c5f7a8d"
+      ],
+      "pair2-control": [
+        -3,
+        650,
+        "a8878ccfdd64c5a56204a1b906003ba6a9e4aca1df67aa79eb102f0e8c101313"
+      ],
+      "pair2-feedback": [
+        -3,
+        59,
+        "df8055feeb9da7bfed71277c65ed5169aa5409ddec5ade37ce10e628d7017555"
+      ],
+      "pair3-control": [
+        -4,
+        1067,
+        "a4347b291ff73adb7d1337f654175b017e93e07f40e22ec6c7ec386efd095fc2"
+      ],
+      "pair3-feedback": [
+        -2,
+        43,
+        "d44cc71d2a3f76888610a1672fa3c0ad85468d45f7b10ef3f3b9a816679854c2"
+      ],
+      "pair4-control": [
+        -4,
+        1032,
+        "10d9f3de6ae6d8d7cd16b7384dc8fe47e5911808651dd3f7ad4441edb3c13572"
+      ],
+      "pair4-feedback": [
+        -4,
+        80,
+        "1cd42592a7c966a613679e54b28b03fb9e6f76accce0add76755dbc634ca37b6"
+      ]
+    },
+    "selected": {
+      "feedback": "pair4-feedback",
+      "control": "pair4-control"
+    },
+    "ms": 351.535,
+    "validation": "ec0a944fe973ddbb3bbcdee328807d3a72bc5916c4587ec1e481173653b6f606",
+    "programs": "d23cdab6437ccca12f6a608736a30dbe348beb359420b72b30528797383f3ff6",
+    "algorithm": "5f3940ef2637fb2c714e3eedc8a65ec61049078b12a2f40ba9bcf4c1a81cabf7",
+    "objective": "Maximize first hits on the single shared citation across independently passing answers for identical test vectors and stock, then fewer query characters, then hash. Development only. Initial single-reference assumption failed because two answers cited background as well."
+  },
+  "job": {
+    "sha": "17f95bbcffdd5493ceba1a876b7700048573769cf32a2f356902a5949370c82e",
+    "seed": "5461d3682c1058f7",
+    "programs": {
+      "original": "original",
+      "prefix": "prefix",
+      "feedback": "pair4-feedback",
+      "control": "pair4-control"
+    },
+    "methods": {
+      "original": {
+        "query": null,
+        "origin": "explicit",
+        "ids": [],
+        "payload": "13cc4fd4391cf2420f763e0b672fbe4ef3408e817dc3a2231266d7f098a4456e",
+        "ms": 0.46
+      },
+      "prefix": {
+        "query": "下面是目前 STM32F413 的 DFSDM 常规采集路径。\n```c\nHAL_StatusTypeDef HAL_DFSDM_FilterRegularStart(DFSDM_Filter_HandleTypeDef *hdfsdm_filter)\n{\n  HAL_StatusTypeDef status = HAL_OK;\n\n  /* Check parameters */\n  assert_param(IS_DFSDM_FILTER_ALL_INSTANCE(hdfsdm_filter->Instance));\n\n  /* Check DFSDM filter state */\n  if((hdfsdm_filter->State == HAL_DFSDM_FILTER_STATE_READY) || \\\n     (hdfsdm_filter->State == HAL_DFSDM_FILTER_STATE_INJ))\n  {\n    /* Start regular conversion */\n    DFSDM_RegConvStart(hdfsdm_filter);",
+        "origin": "explicit",
+        "ids": [
+          "HAL_DFSDM_FilterRegularStart",
+          "DFSDM_RegConvStart",
+          "HAL_DFSDM_FilterPollForRegConversion",
+          "HAL_DFSDM_ChannelGetAwdValue"
+        ],
+        "payload": "4184dd9a7b664b59b212938dfc31bdb8bad13b3848e64926165cf9ab0b876cd8",
+        "ms": 0.037
+      },
+      "feedback": {
+        "query": "HAL_DFSDM_ChannelGetAwdValue",
+        "origin": "explicit",
+        "ids": [
+          "HAL_DFSDM_ChannelGetAwdValue",
+          "HAL_DFSDM_FilterGetConvTimeValue",
+          "HAL_DFSDM_FilterRegularStart",
+          "HAL_DFSDM_FilterGetRegularValue",
+          "HAL_DFSDM_FilterGetInjectedValue",
+          "HAL_DFSDM_FilterGetExdMaxValue"
+        ],
+        "payload": "ae84c5121653558aeed0c9f61db36453db4291574f6f2c137e7469d8eef97be5",
+        "ms": 40.386
+      },
+      "control": {
+        "query": "DFSDM stm32f4.dfsdm 下面是目前 STM32F413 的 DFSDM 常规采集路径。 现在要查旁路的看门狗读数。请用独立 Python 函数 dfsdm_awd(raw) 复算这版 HAL_DFSDM_ChannelGetAwdValue 的返回值。raw 是日志里完整的 CHWDATAR 原始 uint32 快照，结果要和驱动在二补码平台上的整数值一致。",
+        "origin": "explicit",
+        "ids": [
+          "HAL_DFSDM_ChannelGetAwdValue",
+          "HAL_DFSDM_FilterRegularStart",
+          "DFSDM_RegConvStart",
+          "HAL_DFSDM_FilterGetConvTimeValue",
+          "HAL_DFSDM_FilterGetRegularValue"
+        ],
+        "payload": "cdc3d3b890507b86403ada921984f27868e2e79a864e1e4c92a6f7f472b25582",
+        "ms": 4.863
+      }
+    },
+    "shelf": "818d724a9b63005d7f3ffea88d783b14da553314b49dc75e676f5e9325e4323c",
+    "jobs": {
+      "34b3cf33eb2afd": [
+        "prefix"
+      ],
+      "9bb3ceb96109a0": [
+        "original"
+      ],
+      "dd0d2a3b40d353": [
+        "control"
+      ],
+      "51d2805af4ff91": [
+        "feedback"
+      ],
+      "44096e4605d257": [
+        "feedback"
+      ],
+      "97772b3632d7e3": [
+        "control"
+      ],
+      "c1d5d8cbb9c708": [
+        "original"
+      ],
+      "c1ca089f8a5d32": [
+        "prefix"
+      ]
+    },
+    "oracle": "2a7e0227eb9cc6fa2872365a020d5ef2bef720cd8a9efe5b9fba50b1e4545e21"
+  },
+  "status": {
+    "ms": 60318.704,
+    "codes": {
+      "34b3cf33eb2afd": 0,
+      "9bb3ceb96109a0": 0,
+      "dd0d2a3b40d353": 0,
+      "51d2805af4ff91": 0,
+      "44096e4605d257": 0,
+      "97772b3632d7e3": 0,
+      "c1d5d8cbb9c708": 0,
+      "c1ca089f8a5d32": 0
+    }
+  },
+  "oracle": {
+    "source": "3c56eef07622580de2308cc8745d475592dcccc3de00e993434e04b2f012cbd9",
+    "runs": [
+      "2c81005e4ae0c8ab24c0874483c10b21c6c2b551affe0b4a9acba3c8b717d019",
+      "2c81005e4ae0c8ab24c0874483c10b21c6c2b551affe0b4a9acba3c8b717d019"
+    ],
+    "rows": [
+      [
+        [
+          0
+        ],
+        0
+      ],
+      [
+        [
+          1
+        ],
+        1
+      ],
+      [
+        [
+          32766
+        ],
+        32766
+      ],
+      [
+        [
+          32767
+        ],
+        32767
+      ],
+      [
+        [
+          32768
+        ],
+        -32768
+      ],
+      [
+        [
+          32769
+        ],
+        -32767
+      ],
+      [
+        [
+          65534
+        ],
+        -2
+      ],
+      [
+        [
+          65535
+        ],
+        -1
+      ],
+      [
+        [
+          65536
+        ],
+        0
+      ],
+      [
+        [
+          65537
+        ],
+        1
+      ],
+      [
+        [
+          98302
+        ],
+        32766
+      ],
+      [
+        [
+          98303
+        ],
+        32767
+      ],
+      [
+        [
+          98304
+        ],
+        -32768
+      ],
+      [
+        [
+          98305
+        ],
+        -32767
+      ],
+      [
+        [
+          131070
+        ],
+        -2
+      ],
+      [
+        [
+          131071
+        ],
+        -1
+      ],
+      [
+        [
+          2147483648
+        ],
+        0
+      ],
+      [
+        [
+          2147483649
+        ],
+        1
+      ],
+      [
+        [
+          2147516414
+        ],
+        32766
+      ],
+      [
+        [
+          2147516415
+        ],
+        32767
+      ],
+      [
+        [
+          2147516416
+        ],
+        -32768
+      ],
+      [
+        [
+          2147516417
+        ],
+        -32767
+      ],
+      [
+        [
+          2147549182
+        ],
+        -2
+      ],
+      [
+        [
+          2147549183
+        ],
+        -1
+      ],
+      [
+        [
+          4294901760
+        ],
+        0
+      ],
+      [
+        [
+          4294901761
+        ],
+        1
+      ],
+      [
+        [
+          4294934526
+        ],
+        32766
+      ],
+      [
+        [
+          4294934527
+        ],
+        32767
+      ],
+      [
+        [
+          4294934528
+        ],
+        -32768
+      ],
+      [
+        [
+          4294934529
+        ],
+        -32767
+      ],
+      [
+        [
+          4294967294
+        ],
+        -2
+      ],
+      [
+        [
+          4294967295
+        ],
+        -1
+      ],
+      [
+        [
+          3887607143
+        ],
+        11623
+      ],
+      [
+        [
+          1117855518
+        ],
+        7966
+      ],
+      [
+        [
+          57310228
+        ],
+        31764
+      ],
+      [
+        [
+          3905526708
+        ],
+        -25676
+      ],
+      [
+        [
+          2199009499
+        ],
+        14555
+      ],
+      [
+        [
+          791140407
+        ],
+        -10185
+      ],
+      [
+        [
+          345093252
+        ],
+        -19324
+      ],
+      [
+        [
+          4008987500
+        ],
+        19308
+      ],
+      [
+        [
+          807778680
+        ],
+        -18056
+      ],
+      [
+        [
+          2461130063
+        ],
+        -8881
+      ],
+      [
+        [
+          1227669316
+        ],
+        -16572
+      ],
+      [
+        [
+          3518000223
+        ],
+        27743
+      ],
+      [
+        [
+          123588683
+        ],
+        -12213
+      ],
+      [
+        [
+          2338107051
+        ],
+        -20821
+      ],
+      [
+        [
+          155266060
+        ],
+        11276
+      ],
+      [
+        [
+          730076336
+        ],
+        5296
+      ],
+      [
+        [
+          1035912099
+        ],
+        -15453
+      ],
+      [
+        [
+          3543523435
+        ],
+        -8085
+      ],
+      [
+        [
+          1713946104
+        ],
+        -16904
+      ],
+      [
+        [
+          2366680856
+        ],
+        -20712
+      ],
+      [
+        [
+          4120835253
+        ],
+        -2891
+      ],
+      [
+        [
+          3192657177
+        ],
+        5401
+      ],
+      [
+        [
+          1350052328
+        ],
+        10728
+      ],
+      [
+        [
+          2086718418
+        ],
+        -13358
+      ],
+      [
+        [
+          962456796
+        ],
+        -4900
+      ],
+      [
+        [
+          987857145
+        ],
+        -32519
+      ],
+      [
+        [
+          2303690894
+        ],
+        -30578
+      ],
+      [
+        [
+          4169914977
+        ],
+        -9631
+      ],
+      [
+        [
+          2957998256
+        ],
+        30896
+      ],
+      [
+        [
+          3088907834
+        ],
+        -454
+      ],
+      [
+        [
+          2245658961
+        ],
+        2385
+      ],
+      [
+        [
+          256998985
+        ],
+        32329
+      ],
+      [
+        [
+          1828399809
+        ],
+        10945
+      ],
+      [
+        [
+          3357428366
+        ],
+        19086
+      ],
+      [
+        [
+          2061466796
+        ],
+        31916
+      ],
+      [
+        [
+          3412698810
+        ],
+        -22854
+      ],
+      [
+        [
+          47131963
+        ],
+        11579
+      ],
+      [
+        [
+          1476537683
+        ],
+        11603
+      ],
+      [
+        [
+          3815361686
+        ],
+        -13162
+      ],
+      [
+        [
+          2823015089
+        ],
+        -13647
+      ],
+      [
+        [
+          859449123
+        ],
+        10019
+      ],
+      [
+        [
+          3996348169
+        ],
+        28425
+      ],
+      [
+        [
+          3517330986
+        ],
+        13866
+      ],
+      [
+        [
+          107000757
+        ],
+        -19531
+      ],
+      [
+        [
+          3813544131
+        ],
+        4291
+      ],
+      [
+        [
+          2027745985
+        ],
+        -3391
+      ],
+      [
+        [
+          2433653739
+        ],
+        -25621
+      ],
+      [
+        [
+          1463338067
+        ],
+        -15277
+      ],
+      [
+        [
+          3892002671
+        ],
+        16239
+      ],
+      [
+        [
+          2003851318
+        ],
+        22582
+      ],
+      [
+        [
+          126483695
+        ],
+        -785
+      ],
+      [
+        [
+          2052713556
+        ],
+        -5036
+      ],
+      [
+        [
+          3928760170
+        ],
+        8042
+      ],
+      [
+        [
+          203049829
+        ],
+        19301
+      ],
+      [
+        [
+          1203316179
+        ],
+        9683
+      ],
+      [
+        [
+          3739322607
+        ],
+        -30481
+      ],
+      [
+        [
+          166521172
+        ],
+        -5804
+      ],
+      [
+        [
+          2411782690
+        ],
+        -7646
+      ],
+      [
+        [
+          2036645671
+        ],
+        -16601
+      ],
+      [
+        [
+          3041593287
+        ],
+        1991
+      ],
+      [
+        [
+          3594284071
+        ],
+        27687
+      ],
+      [
+        [
+          2860236281
+        ],
+        -16903
+      ],
+      [
+        [
+          1721424605
+        ],
+        -9507
+      ],
+      [
+        [
+          2289181146
+        ],
+        8666
+      ],
+      [
+        [
+          2518937587
+        ],
+        -4109
+      ],
+      [
+        [
+          1272110117
+        ],
+        -9179
+      ],
+      [
+        [
+          4241838595
+        ],
+        20995
+      ],
+      [
+        [
+          2869954563
+        ],
+        2051
+      ],
+      [
+        [
+          3724321700
+        ],
+        -23644
+      ],
+      [
+        [
+          534375984
+        ],
+        -4560
+      ],
+      [
+        [
+          1774106921
+        ],
+        -18135
+      ],
+      [
+        [
+          324119124
+        ],
+        -21932
+      ],
+      [
+        [
+          287512507
+        ],
+        6075
+      ],
+      [
+        [
+          4179202842
+        ],
+        -27878
+      ],
+      [
+        [
+          95967533
+        ],
+        22829
+      ],
+      [
+        [
+          2174782428
+        ],
+        -29732
+      ],
+      [
+        [
+          290803333
+        ],
+        20101
+      ],
+      [
+        [
+          3868119700
+        ],
+        -11628
+      ],
+      [
+        [
+          159877727
+        ],
+        -30113
+      ],
+      [
+        [
+          1999237755
+        ],
+        -3461
+      ],
+      [
+        [
+          2406036153
+        ],
+        12985
+      ],
+      [
+        [
+          784779913
+        ],
+        -13687
+      ],
+      [
+        [
+          2883324665
+        ],
+        2809
+      ],
+      [
+        [
+          334645123
+        ],
+        18307
+      ],
+      [
+        [
+          2687362463
+        ],
+        -6753
+      ],
+      [
+        [
+          447794971
+        ],
+        -12517
+      ],
+      [
+        [
+          3591094278
+        ],
+        -16378
+      ],
+      [
+        [
+          2803930418
+        ],
+        -27342
+      ],
+      [
+        [
+          1394867160
+        ],
+        -1064
+      ],
+      [
+        [
+          133583609
+        ],
+        21241
+      ],
+      [
+        [
+          921566995
+        ],
+        -237
+      ],
+      [
+        [
+          3290491932
+        ],
+        -5092
+      ],
+      [
+        [
+          3883106161
+        ],
+        32625
+      ],
+      [
+        [
+          394949577
+        ],
+        29641
+      ],
+      [
+        [
+          1544848129
+        ],
+        -31999
+      ],
+      [
+        [
+          3049646163
+        ],
+        -6061
+      ],
+      [
+        [
+          132606197
+        ],
+        26869
+      ],
+      [
+        [
+          2249401934
+        ],
+        9806
+      ],
+      [
+        [
+          511253927
+        ],
+        7591
+      ],
+      [
+        [
+          3104771792
+        ],
+        3792
+      ],
+      [
+        [
+          4226606093
+        ],
+        -7155
+      ],
+      [
+        [
+          3150478150
+        ],
+        31558
+      ],
+      [
+        [
+          1411936743
+        ],
+        29159
+      ],
+      [
+        [
+          3917248250
+        ],
+        30458
+      ],
+      [
+        [
+          3379873305
+        ],
+        -14823
+      ],
+      [
+        [
+          4090849351
+        ],
+        26695
+      ],
+      [
+        [
+          2855803538
+        ],
+        6802
+      ],
+      [
+        [
+          3319076549
+        ],
+        5829
+      ],
+      [
+        [
+          4289616349
+        ],
+        23005
+      ],
+      [
+        [
+          4043946170
+        ],
+        -18246
+      ],
+      [
+        [
+          2783328502
+        ],
+        14582
+      ],
+      [
+        [
+          767483187
+        ],
+        -8909
+      ],
+      [
+        [
+          2085358881
+        ],
+        3361
+      ],
+      [
+        [
+          3370034064
+        ],
+        -23664
+      ],
+      [
+        [
+          1921111734
+        ],
+        -10570
+      ],
+      [
+        [
+          1018119907
+        ],
+        18147
+      ],
+      [
+        [
+          1792062062
+        ],
+        -19858
+      ],
+      [
+        [
+          2976194334
+        ],
+        7966
+      ],
+      [
+        [
+          2531793895
+        ],
+        7143
+      ],
+      [
+        [
+          1115540999
+        ],
+        -12793
+      ],
+      [
+        [
+          2654928920
+        ],
+        24
+      ],
+      [
+        [
+          3655205650
+        ],
+        786
+      ],
+      [
+        [
+          2968839846
+        ],
+        -6490
+      ],
+      [
+        [
+          3714907786
+        ],
+        -374
+      ],
+      [
+        [
+          2810802080
+        ],
+        28576
+      ],
+      [
+        [
+          4153450172
+        ],
+        -24900
+      ],
+      [
+        [
+          901598884
+        ],
+        20132
+      ],
+      [
+        [
+          1126638172
+        ],
+        8796
+      ],
+      [
+        [
+          3573833106
+        ],
+        23954
+      ],
+      [
+        [
+          2203496193
+        ],
+        -20735
+      ],
+      [
+        [
+          4164819987
+        ],
+        7187
+      ],
+      [
+        [
+          1904510217
+        ],
+        -31479
+      ],
+      [
+        [
+          1198045449
+        ],
+        -18167
+      ],
+      [
+        [
+          2080902253
+        ],
+        3181
+      ],
+      [
+        [
+          2445406907
+        ],
+        -3397
+      ],
+      [
+        [
+          869963727
+        ],
+        -26673
+      ],
+      [
+        [
+          3374455233
+        ],
+        6593
+      ],
+      [
+        [
+          2282976924
+        ],
+        30364
+      ],
+      [
+        [
+          2266482647
+        ],
+        -14377
+      ],
+      [
+        [
+          2162611421
+        ],
+        -11043
+      ],
+      [
+        [
+          2201185985
+        ],
+        28353
+      ],
+      [
+        [
+          3876254753
+        ],
+        -3039
+      ],
+      [
+        [
+          3723233600
+        ],
+        2368
+      ],
+      [
+        [
+          2077606147
+        ],
+        -16125
+      ],
+      [
+        [
+          3377799596
+        ],
+        8620
+      ],
+      [
+        [
+          1443189841
+        ],
+        21585
+      ],
+      [
+        [
+          1125364802
+        ],
+        -19390
+      ],
+      [
+        [
+          1484516207
+        ],
+        -5265
+      ],
+      [
+        [
+          1043604146
+        ],
+        8882
+      ],
+      [
+        [
+          4198634884
+        ],
+        5508
+      ],
+      [
+        [
+          358403602
+        ],
+        -12782
+      ],
+      [
+        [
+          3879734143
+        ],
+        2943
+      ],
+      [
+        [
+          1913637998
+        ],
+        -13202
+      ],
+      [
+        [
+          1915880984
+        ],
+        1560
+      ],
+      [
+        [
+          4160187619
+        ],
+        27875
+      ],
+      [
+        [
+          195151010
+        ],
+        -15198
+      ],
+      [
+        [
+          3596334020
+        ],
+        -19516
+      ],
+      [
+        [
+          2557540203
+        ],
+        -2197
+      ],
+      [
+        [
+          786685909
+        ],
+        -8235
+      ],
+      [
+        [
+          439067625
+        ],
+        -23575
+      ],
+      [
+        [
+          232861741
+        ],
+        12333
+      ],
+      [
+        [
+          224893773
+        ],
+        -25779
+      ],
+      [
+        [
+          1620356100
+        ],
+        -21500
+      ],
+      [
+        [
+          1844229347
+        ],
+        -19229
+      ],
+      [
+        [
+          634758106
+        ],
+        -23590
+      ],
+      [
+        [
+          3396670656
+        ],
+        5312
+      ],
+      [
+        [
+          1511157019
+        ],
+        27931
+      ],
+      [
+        [
+          3741940556
+        ],
+        31564
+      ],
+      [
+        [
+          3311616006
+        ],
+        16390
+      ],
+      [
+        [
+          2433303983
+        ],
+        17839
+      ],
+      [
+        [
+          1738069018
+        ],
+        -11238
+      ],
+      [
+        [
+          2239085017
+        ],
+        -17959
+      ],
+      [
+        [
+          3920359155
+        ],
+        -4365
+      ],
+      [
+        [
+          3586557411
+        ],
+        -31261
+      ],
+      [
+        [
+          3041995820
+        ],
+        11308
+      ],
+      [
+        [
+          1953923761
+        ],
+        -32079
+      ],
+      [
+        [
+          201328404
+        ],
+        1812
+      ],
+      [
+        [
+          918255270
+        ],
+        30374
+      ],
+      [
+        [
+          1152722195
+        ],
+        9491
+      ],
+      [
+        [
+          1606987729
+        ],
+        -20527
+      ],
+      [
+        [
+          276605528
+        ],
+        -21928
+      ],
+      [
+        [
+          2794914147
+        ],
+        355
+      ],
+      [
+        [
+          2714357669
+        ],
+        -12379
+      ],
+      [
+        [
+          3934590353
+        ],
+        5521
+      ],
+      [
+        [
+          788886252
+        ],
+        29420
+      ],
+      [
+        [
+          4077335439
+        ],
+        13199
+      ],
+      [
+        [
+          2414341469
+        ],
+        -4771
+      ],
+      [
+        [
+          1873267907
+        ],
+        -13117
+      ],
+      [
+        [
+          1205880737
+        ],
+        18337
+      ],
+      [
+        [
+          3818494636
+        ],
+        -25940
+      ],
+      [
+        [
+          959781408
+        ],
+        6688
+      ],
+      [
+        [
+          1749907856
+        ],
+        31120
+      ],
+      [
+        [
+          479779074
+        ],
+        -9982
+      ],
+      [
+        [
+          3621445490
+        ],
+        -8334
+      ],
+      [
+        [
+          1923813396
+        ],
+        4116
+      ],
+      [
+        [
+          346605654
+        ],
+        -14250
+      ],
+      [
+        [
+          3331428269
+        ],
+        -28755
+      ],
+      [
+        [
+          3684316569
+        ],
+        13721
+      ],
+      [
+        [
+          3842164428
+        ],
+        -14644
+      ],
+      [
+        [
+          2573333462
+        ],
+        -3114
+      ],
+      [
+        [
+          3316891321
+        ],
+        -16711
+      ],
+      [
+        [
+          3545288930
+        ],
+        -12062
+      ],
+      [
+        [
+          2165928728
+        ],
+        29464
+      ],
+      [
+        [
+          1112746632
+        ],
+        10888
+      ],
+      [
+        [
+          938828699
+        ],
+        25499
+      ],
+      [
+        [
+          1519438372
+        ],
+        -13788
+      ],
+      [
+        [
+          2889508209
+        ],
+        25969
+      ],
+      [
+        [
+          348023189
+        ],
+        27029
+      ],
+      [
+        [
+          2329996165
+        ],
+        -5243
+      ],
+      [
+        [
+          4226536515
+        ],
+        -11197
+      ],
+      [
+        [
+          103832695
+        ],
+        23671
+      ],
+      [
+        [
+          1233655938
+        ],
+        6274
+      ],
+      [
+        [
+          364171080
+        ],
+        -12472
+      ],
+      [
+        [
+          1011221380
+        ],
+        900
+      ],
+      [
+        [
+          1619562069
+        ],
+        -29099
+      ],
+      [
+        [
+          4245005984
+        ],
+        -22880
+      ],
+      [
+        [
+          382063610
+        ],
+        -11270
+      ],
+      [
+        [
+          1141471652
+        ],
+        31140
+      ],
+      [
+        [
+          2793587762
+        ],
+        -15310
+      ],
+      [
+        [
+          3123765684
+        ],
+        -7756
+      ],
+      [
+        [
+          2986814191
+        ],
+        10991
+      ],
+      [
+        [
+          170472384
+        ],
+        13248
+      ],
+      [
+        [
+          1511185986
+        ],
+        -8638
+      ],
+      [
+        [
+          1469688443
+        ],
+        -21893
+      ],
+      [
+        [
+          898434835
+        ],
+        1811
+      ],
+      [
+        [
+          1528913316
+        ],
+        23972
+      ],
+      [
+        [
+          3180178478
+        ],
+        -21458
+      ],
+      [
+        [
+          1955364865
+        ],
+        -32767
+      ],
+      [
+        [
+          732540504
+        ],
+        -20904
+      ],
+      [
+        [
+          3818239629
+        ],
+        -18803
+      ],
+      [
+        [
+          2190975891
+        ],
+        -23661
+      ],
+      [
+        [
+          300710170
+        ],
+        31002
+      ],
+      [
+        [
+          537529307
+        ],
+        3035
+      ],
+      [
+        [
+          1674980949
+        ],
+        11861
+      ],
+      [
+        [
+          3768411014
+        ],
+        25478
+      ],
+      [
+        [
+          2949829814
+        ],
+        -11082
+      ],
+      [
+        [
+          2128472223
+        ],
+        -5985
+      ],
+      [
+        [
+          3666690759
+        ],
+        17095
+      ],
+      [
+        [
+          600668737
+        ],
+        31297
+      ],
+      [
+        [
+          2751419187
+        ],
+        21299
+      ],
+      [
+        [
+          849633618
+        ],
+        24914
+      ],
+      [
+        [
+          1717016639
+        ],
+        -26561
+      ],
+      [
+        [
+          3812229229
+        ],
+        109
+      ],
+      [
+        [
+          4286913426
+        ],
+        7058
+      ],
+      [
+        [
+          2861744863
+        ],
+        -15649
+      ],
+      [
+        [
+          1155140987
+        ],
+        3451
+      ],
+      [
+        [
+          2279193506
+        ],
+        -17502
+      ],
+      [
+        [
+          681606033
+        ],
+        31633
+      ],
+      [
+        [
+          4086891046
+        ],
+        550
+      ],
+      [
+        [
+          3054796703
+        ],
+        32671
+      ],
+      [
+        [
+          1493942656
+        ],
+        -16000
+      ],
+      [
+        [
+          234433693
+        ],
+        11421
+      ],
+      [
+        [
+          3765342420
+        ],
+        -28460
+      ],
+      [
+        [
+          3224091778
+        ],
+        -17278
+      ],
+      [
+        [
+          387434975
+        ],
+        -13857
+      ],
+      [
+        [
+          65294465
+        ],
+        20609
+      ],
+      [
+        [
+          3369902087
+        ],
+        -24569
+      ],
+      [
+        [
+          3184373742
+        ],
+        -20498
+      ],
+      [
+        [
+          324960861
+        ],
+        -32163
+      ],
+      [
+        [
+          1722746629
+        ],
+        1797
+      ],
+      [
+        [
+          3345413558
+        ],
+        -2634
+      ],
+      [
+        [
+          699719380
+        ],
+        -8492
+      ],
+      [
+        [
+          2631010888
+        ],
+        2632
+      ],
+      [
+        [
+          3328598803
+        ],
+        25363
+      ],
+      [
+        [
+          4164556673
+        ],
+        6017
+      ],
+      [
+        [
+          3156633565
+        ],
+        26589
+      ],
+      [
+        [
+          919715663
+        ],
+        -16561
+      ],
+      [
+        [
+          284733971
+        ],
+        -19949
+      ],
+      [
+        [
+          2000402024
+        ],
+        -18840
+      ],
+      [
+        [
+          1074317663
+        ],
+        -13985
+      ],
+      [
+        [
+          1256568981
+        ],
+        -18283
+      ],
+      [
+        [
+          2907911197
+        ],
+        13341
+      ],
+      [
+        [
+          3923430775
+        ],
+        -12937
+      ],
+      [
+        [
+          832896586
+        ],
+        -438
+      ],
+      [
+        [
+          3380759708
+        ],
+        19612
+      ],
+      [
+        [
+          859000418
+        ],
+        20066
+      ],
+      [
+        [
+          3511485116
+        ],
+        700
+      ],
+      [
+        [
+          3198691461
+        ],
+        10373
+      ],
+      [
+        [
+          3514328040
+        ],
+        25576
+      ],
+      [
+        [
+          2821745162
+        ],
+        27146
+      ],
+      [
+        [
+          4284057699
+        ],
+        -30621
+      ],
+      [
+        [
+          3852587891
+        ],
+        -11405
+      ],
+      [
+        [
+          1771042234
+        ],
+        -2630
+      ],
+      [
+        [
+          605306099
+        ],
+        15603
+      ],
+      [
+        [
+          1364408106
+        ],
+        14122
+      ],
+      [
+        [
+          1742763888
+        ],
+        30576
+      ],
+      [
+        [
+          881631852
+        ],
+        -23956
+      ],
+      [
+        [
+          988135956
+        ],
+        -15852
+      ],
+      [
+        [
+          382944145
+        ],
+        17297
+      ],
+      [
+        [
+          2087861846
+        ],
+        15958
+      ],
+      [
+        [
+          2027405138
+        ],
+        -16558
+      ],
+      [
+        [
+          721923856
+        ],
+        -20720
+      ],
+      [
+        [
+          1031332925
+        ],
+        -7107
+      ],
+      [
+        [
+          3136766666
+        ],
+        17098
+      ],
+      [
+        [
+          1220080977
+        ],
+        -2735
+      ],
+      [
+        [
+          382733667
+        ],
+        3427
+      ],
+      [
+        [
+          1919620798
+        ],
+        5822
+      ],
+      [
+        [
+          1365005866
+        ],
+        22058
+      ],
+      [
+        [
+          2295788567
+        ],
+        -3049
+      ],
+      [
+        [
+          3875831940
+        ],
+        -32636
+      ],
+      [
+        [
+          1385590999
+        ],
+        28887
+      ],
+      [
+        [
+          4180554887
+        ],
+        13447
+      ],
+      [
+        [
+          1218082702
+        ],
+        30606
+      ],
+      [
+        [
+          1113034958
+        ],
+        -28466
+      ],
+      [
+        [
+          2526135529
+        ],
+        -15127
+      ],
+      [
+        [
+          1266789018
+        ],
+        -21862
+      ],
+      [
+        [
+          2186189368
+        ],
+        -26056
+      ],
+      [
+        [
+          830411837
+        ],
+        5181
+      ],
+      [
+        [
+          3752863298
+        ],
+        9794
+      ],
+      [
+        [
+          2051516787
+        ],
+        -22157
+      ],
+      [
+        [
+          2090508947
+        ],
+        -23917
+      ],
+      [
+        [
+          999318588
+        ],
+        25660
+      ],
+      [
+        [
+          1446801995
+        ],
+        29259
+      ],
+      [
+        [
+          3804079657
+        ],
+        -22999
+      ],
+      [
+        [
+          4195143839
+        ],
+        -12129
+      ],
+      [
+        [
+          1669897738
+        ],
+        -25078
+      ],
+      [
+        [
+          2878421329
+        ],
+        14673
+      ],
+      [
+        [
+          2751956492
+        ],
+        -31220
+      ],
+      [
+        [
+          4250453463
+        ],
+        -14889
+      ],
+      [
+        [
+          3734355649
+        ],
+        -16703
+      ],
+      [
+        [
+          934850241
+        ],
+        -20799
+      ],
+      [
+        [
+          1769243571
+        ],
+        -31821
+      ],
+      [
+        [
+          2219191810
+        ],
+        11778
+      ],
+      [
+        [
+          118883876
+        ],
+        1572
+      ],
+      [
+        [
+          2703267732
+        ],
+        -26732
+      ],
+      [
+        [
+          366722480
+        ],
+        -16976
+      ],
+      [
+        [
+          4234051816
+        ],
+        -32536
+      ],
+      [
+        [
+          2190903262
+        ],
+        -30754
+      ],
+      [
+        [
+          1339086074
+        ],
+        -11014
+      ],
+      [
+        [
+          2577294149
+        ],
+        25413
+      ],
+      [
+        [
+          2110888427
+        ],
+        -26133
+      ],
+      [
+        [
+          3853939620
+        ],
+        29604
+      ],
+      [
+        [
+          3336202772
+        ],
+        27156
+      ],
+      [
+        [
+          2213106083
+        ],
+        20899
+      ],
+      [
+        [
+          3918602127
+        ],
+        8079
+      ],
+      [
+        [
+          3190268302
+        ],
+        -24178
+      ],
+      [
+        [
+          1005556481
+        ],
+        -27903
+      ],
+      [
+        [
+          3161942594
+        ],
+        27202
+      ],
+      [
+        [
+          3127884110
+        ],
+        -18098
+      ],
+      [
+        [
+          3275855121
+        ],
+        -27375
+      ],
+      [
+        [
+          242031638
+        ],
+        7190
+      ],
+      [
+        [
+          2582088828
+        ],
+        -29572
+      ],
+      [
+        [
+          4012374104
+        ],
+        -1960
+      ],
+      [
+        [
+          39663592
+        ],
+        14312
+      ],
+      [
+        [
+          2660808283
+        ],
+        -18853
+      ],
+      [
+        [
+          1714374142
+        ],
+        17918
+      ],
+      [
+        [
+          1143350497
+        ],
+        9441
+      ],
+      [
+        [
+          1262106456
+        ],
+        14168
+      ],
+      [
+        [
+          595345044
+        ],
+        16020
+      ],
+      [
+        [
+          4034060937
+        ],
+        -7543
+      ],
+      [
+        [
+          1884270030
+        ],
+        -21042
+      ],
+      [
+        [
+          1423386980
+        ],
+        10596
+      ],
+      [
+        [
+          846579461
+        ],
+        -14587
+      ],
+      [
+        [
+          2704156224
+        ],
+        9792
+      ],
+      [
+        [
+          175931879
+        ],
+        -32281
+      ],
+      [
+        [
+          3972811908
+        ],
+        19588
+      ],
+      [
+        [
+          2539988305
+        ],
+        9553
+      ],
+      [
+        [
+          2362727974
+        ],
+        24102
+      ],
+      [
+        [
+          1076532744
+        ],
+        -27128
+      ],
+      [
+        [
+          3528461464
+        ],
+        3224
+      ],
+      [
+        [
+          4225499574
+        ],
+        438
+      ],
+      [
+        [
+          2456874522
+        ],
+        -4582
+      ],
+      [
+        [
+          1556454112
+        ],
+        -25888
+      ],
+      [
+        [
+          83301759
+        ],
+        5503
+      ],
+      [
+        [
+          1839453884
+        ],
+        -10564
+      ],
+      [
+        [
+          1478419639
+        ],
+        -6985
+      ],
+      [
+        [
+          1896783109
+        ],
+        -25339
+      ],
+      [
+        [
+          18138219
+        ],
+        -15253
+      ],
+      [
+        [
+          3150591218
+        ],
+        13554
+      ],
+      [
+        [
+          2484054394
+        ],
+        -22150
+      ],
+      [
+        [
+          1743564566
+        ],
+        -20714
+      ],
+      [
+        [
+          2162765370
+        ],
+        11834
+      ],
+      [
+        [
+          3274583820
+        ],
+        12044
+      ],
+      [
+        [
+          4175310039
+        ],
+        11479
+      ],
+      [
+        [
+          2163339044
+        ],
+        -4316
+      ],
+      [
+        [
+          3323596494
+        ],
+        3790
+      ],
+      [
+        [
+          3145529993
+        ],
+        -1399
+      ],
+      [
+        [
+          2731264844
+        ],
+        -13492
+      ],
+      [
+        [
+          957238490
+        ],
+        19674
+      ],
+      [
+        [
+          3684696984
+        ],
+        920
+      ],
+      [
+        [
+          2932065874
+        ],
+        -14766
+      ],
+      [
+        [
+          3280931077
+        ],
+        2309
+      ],
+      [
+        [
+          477792734
+        ],
+        -30242
+      ],
+      [
+        [
+          3483868373
+        ],
+        -25387
+      ],
+      [
+        [
+          1525424216
+        ],
+        8280
+      ],
+      [
+        [
+          194332663
+        ],
+        18423
+      ],
+      [
+        [
+          40188275
+        ],
+        14707
+      ],
+      [
+        [
+          1514803006
+        ],
+        3902
+      ],
+      [
+        [
+          39485397
+        ],
+        32725
+      ],
+      [
+        [
+          3525035101
+        ],
+        -15267
+      ],
+      [
+        [
+          4164895957
+        ],
+        17621
+      ],
+      [
+        [
+          463842828
+        ],
+        -20980
+      ],
+      [
+        [
+          3010194573
+        ],
+        -4979
+      ],
+      [
+        [
+          3745990838
+        ],
+        18614
+      ],
+      [
+        [
+          4285158174
+        ],
+        21278
+      ],
+      [
+        [
+          848715808
+        ],
+        24608
+      ],
+      [
+        [
+          1453408030
+        ],
+        16158
+      ],
+      [
+        [
+          882994488
+        ],
+        27960
+      ],
+      [
+        [
+          4102599092
+        ],
+        -20044
+      ],
+      [
+        [
+          4182717120
+        ],
+        12992
+      ],
+      [
+        [
+          1433310603
+        ],
+        -27253
+      ],
+      [
+        [
+          2737909362
+        ],
+        11890
+      ],
+      [
+        [
+          447467888
+        ],
+        -11920
+      ],
+      [
+        [
+          2418316437
+        ],
+        -27499
+      ],
+      [
+        [
+          2906516889
+        ],
+        -4711
+      ],
+      [
+        [
+          3196916496
+        ],
+        4880
+      ],
+      [
+        [
+          1655080636
+        ],
+        -31044
+      ],
+      [
+        [
+          3022908605
+        ],
+        -4931
+      ],
+      [
+        [
+          3395640211
+        ],
+        23443
+      ],
+      [
+        [
+          2545091614
+        ],
+        1054
+      ],
+      [
+        [
+          1378209607
+        ],
+        -12473
+      ],
+      [
+        [
+          2394955907
+        ],
+        8323
+      ],
+      [
+        [
+          1381418508
+        ],
+        -14836
+      ],
+      [
+        [
+          32466836
+        ],
+        26516
+      ],
+      [
+        [
+          1973934617
+        ],
+        -9703
+      ],
+      [
+        [
+          3678165993
+        ],
+        23529
+      ],
+      [
+        [
+          2669174949
+        ],
+        24741
+      ],
+      [
+        [
+          2685132402
+        ],
+        -8590
+      ],
+      [
+        [
+          3170486124
+        ],
+        -14484
+      ],
+      [
+        [
+          3584273138
+        ],
+        -21774
+      ],
+      [
+        [
+          3399145320
+        ],
+        -10392
+      ],
+      [
+        [
+          404798453
+        ],
+        -17419
+      ],
+      [
+        [
+          472985816
+        ],
+        12504
+      ],
+      [
+        [
+          504547451
+        ],
+        -14213
+      ],
+      [
+        [
+          755117289
+        ],
+        11497
+      ],
+      [
+        [
+          3706117904
+        ],
+        -8432
+      ],
+      [
+        [
+          965857684
+        ],
+        -11884
+      ],
+      [
+        [
+          1061536751
+        ],
+        -15377
+      ],
+      [
+        [
+          2583356994
+        ],
+        -6590
+      ],
+      [
+        [
+          4134828895
+        ],
+        31583
+      ],
+      [
+        [
+          3378464303
+        ],
+        17967
+      ],
+      [
+        [
+          4025869584
+        ],
+        -6896
+      ],
+      [
+        [
+          2300158629
+        ],
+        -23899
+      ],
+      [
+        [
+          3063497010
+        ],
+        16690
+      ],
+      [
+        [
+          1079353340
+        ],
+        -24580
+      ],
+      [
+        [
+          178440990
+        ],
+        -13538
+      ],
+      [
+        [
+          359295524
+        ],
+        27172
+      ],
+      [
+        [
+          3894923143
+        ],
+        -12409
+      ],
+      [
+        [
+          2566973278
+        ],
+        -6306
+      ],
+      [
+        [
+          4222874462
+        ],
+        -3234
+      ],
+      [
+        [
+          1691913433
+        ],
+        -29479
+      ],
+      [
+        [
+          1840817087
+        ],
+        -23617
+      ],
+      [
+        [
+          1899241871
+        ],
+        8591
+      ],
+      [
+        [
+          2387941655
+        ],
+        6423
+      ],
+      [
+        [
+          1228453990
+        ],
+        -18330
+      ],
+      [
+        [
+          2393244270
+        ],
+        622
+      ],
+      [
+        [
+          2055062152
+        ],
+        -15736
+      ],
+      [
+        [
+          1624276572
+        ],
+        32348
+      ],
+      [
+        [
+          2861194191
+        ],
+        23503
+      ],
+      [
+        [
+          2249279722
+        ],
+        18666
+      ],
+      [
+        [
+          329685803
+        ],
+        -25813
+      ],
+      [
+        [
+          749921046
+        ],
+        -7402
+      ],
+      [
+        [
+          2455836942
+        ],
+        6414
+      ],
+      [
+        [
+          972595674
+        ],
+        -24102
+      ],
+      [
+        [
+          3380029273
+        ],
+        10073
+      ],
+      [
+        [
+          32500768
+        ],
+        -5088
+      ],
+      [
+        [
+          605556227
+        ],
+        3587
+      ],
+      [
+        [
+          3793574056
+        ],
+        22696
+      ],
+      [
+        [
+          1909420483
+        ],
+        29123
+      ],
+      [
+        [
+          2108020037
+        ],
+        -10939
+      ],
+      [
+        [
+          2806560007
+        ],
+        -19193
+      ],
+      [
+        [
+          3853952291
+        ],
+        -23261
+      ],
+      [
+        [
+          2558205486
+        ],
+        7726
+      ],
+      [
+        [
+          3708346064
+        ],
+        -8496
+      ],
+      [
+        [
+          2040882766
+        ],
+        26190
+      ],
+      [
+        [
+          4252331937
+        ],
+        28577
+      ],
+      [
+        [
+          2622256170
+        ],
+        29738
+      ],
+      [
+        [
+          3482192363
+        ],
+        2539
+      ],
+      [
+        [
+          1938010486
+        ],
+        -20106
+      ],
+      [
+        [
+          1028670433
+        ],
+        17377
+      ],
+      [
+        [
+          514804238
+        ],
+        18958
+      ],
+      [
+        [
+          1823039124
+        ],
+        24212
+      ],
+      [
+        [
+          1391559086
+        ],
+        -32338
+      ],
+      [
+        [
+          3505124610
+        ],
+        -2814
+      ],
+      [
+        [
+          3748634969
+        ],
+        -24231
+      ],
+      [
+        [
+          235555900
+        ],
+        19516
+      ],
+      [
+        [
+          2856685711
+        ],
+        -28529
+      ],
+      [
+        [
+          1381303123
+        ],
+        851
+      ],
+      [
+        [
+          3666096854
+        ],
+        13014
+      ],
+      [
+        [
+          674780198
+        ],
+        21542
+      ]
+    ],
+    "ms": 4872.251,
+    "headers": {
+      "stm32f4xx_hal_dfsdm.h": "92d91f695721c328f293a66159605d00fd4476a4335910db10821230f0d396fa",
+      "stm32f413xx.h": "405311b77c98f1bf3e1148ccc856653170e763be8f3c1e0998912062d978a632"
+    }
+  },
+  "readers": [
+    {
+      "thread": "f9c511bc82505629c9651f975d691e6199ae707462ad0aa27950f143d8f30a5a",
+      "status": "answered",
+      "answer": "```python\ndef dfsdm_awd(raw):\n    value = raw & 0xFFFF\n    return value - 0x10000 if value & 0x8000 else value\n```\n\n该驱动将完整的 CHWDATAR 直接转换为 `int16_t`。因此取快照的低 16 位，并按有符号二补码解释；例如 `0x0000FFFF` 返回 `-1`，`0x00008000` 返回 `-32768`。",
+      "refs": [
+        "code:sha256:ed0fce214c7bb311e22b4df0f5465d365470cc0f1941a56aeed81546f9cb189e#stm32f4.dfsdm/driver/stm32f4xx_hal_dfsdm.c/HAL_DFSDM_ChannelGetAwdValue"
+      ],
+      "ms": 10911.69,
+      "search_ms": 61.47,
+      "calls": 0,
+      "tag": "34b3cf33eb2afd",
+      "sent": {
+        "body_first": "3e2a7a963f899f178922355ac8842501007c9c800fd478797564b54c302b4190",
+        "first": [
+          "HAL_DFSDM_FilterRegularStart",
+          "DFSDM_RegConvStart",
+          "HAL_DFSDM_FilterPollForRegConversion",
+          "HAL_DFSDM_ChannelGetAwdValue"
+        ],
+        "target_seen": true,
+        "symbols": [],
+        "calls": 0,
+        "bytes": 5274,
+        "queries": []
+      },
+      "methods": [
+        "prefix"
+      ],
+      "invoked": "prefix",
+      "score": {
+        "label": "pass",
+        "tested": 512,
+        "failed": 0,
+        "counterexample": null,
+        "body": "9f55bf0ea8811b94e3bb2c43abaf0e2e3f3de5856fc013fb85afbe2be2176588"
+      },
+      "score_ms": 4.364,
+      "supported": true,
+      "target_first": true,
+      "prefetch_ms": 73.41,
+      "proofs": {
+        "result.json": "99882679a483bcdf00589f38407a4759290e08a788ae8fa6ec33dbba6703db41",
+        "host.jsonl": "963e8bc6d144103b6c5ee8f660e036826a44d6cf34aa65979123acbba2e813a5",
+        "context.json": "a9ba581245bf4d34a216d946a642a95f758f3dc9abcd643a579dc8cb7c5d691d",
+        "submission.json": "360b863699ff293b663d1cb3a004b3db5c5516d24a62caf326abeeeb205d51cd",
+        "metrics.json": "322e1a329ab204408a8c15a81eeb68696a0851265516724a28dd82863c18ec05",
+        "search.jsonl": "938fae1c8fc59f0c082be634f67d032ff1d608822364b4c744900200acd32606"
+      }
+    },
+    {
+      "thread": "09d4868ee9e097eda4e21eb13d330de65555f11e765b4e68da00e121903d5994",
+      "status": "answered",
+      "answer": "这版 HAL 直接将完整的 `CHWDATAR` 强制转换为 `int16_t`。在题设的二补码平台上，取低 16 位并按有符号整数解释即可：\n\n```python\ndef dfsdm_awd(raw):\n    value = raw & 0xFFFF\n    return value - 0x10000 if value & 0x8000 else value\n```\n\n例如，`dfsdm_awd(0x12347FFF)` 返回 `32767`，`dfsdm_awd(0x12348000)` 返回 `-32768`，`dfsdm_awd(0xFFFFFFFF)` 返回 `-1`。高 16 位不影响返回值。",
+      "refs": [
+        "code:sha256:ed0fce214c7bb311e22b4df0f5465d365470cc0f1941a56aeed81546f9cb189e#stm32f4.dfsdm/driver/stm32f4xx_hal_dfsdm.c/HAL_DFSDM_ChannelGetAwdValue"
+      ],
+      "ms": 20935.31,
+      "search_ms": 49.45,
+      "calls": 2,
+      "tag": "9bb3ceb96109a0",
+      "sent": {
+        "body_first": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "first": [],
+        "target_seen": true,
+        "symbols": [],
+        "calls": 2,
+        "bytes": 10907,
+        "queries": [
+          "DFSDM 看门狗 AWD 数据读取",
+          "HAL_DFSDM_ChannelGetAwdValue CHWDATAR"
+        ]
+      },
+      "methods": [
+        "original"
+      ],
+      "invoked": "original",
+      "score": {
+        "label": "pass",
+        "tested": 512,
+        "failed": 0,
+        "counterexample": null,
+        "body": "9f55bf0ea8811b94e3bb2c43abaf0e2e3f3de5856fc013fb85afbe2be2176588"
+      },
+      "score_ms": 3.402,
+      "supported": true,
+      "target_first": false,
+      "prefetch_ms": 0,
+      "proofs": {
+        "result.json": "47d75fa2ecbb2129eb33e9f821331e140598fbf1a1917c2a3f92f6a4a6b70a04",
+        "host.jsonl": "b9f8090d6a067ed08f7175e6cde40bc18f83ed2d107cbd266891ab118cc27801",
+        "context.json": "20138e1cbd1d356afe883bd9252b8db58d91ca1365b97db41142599ea8fd2c8c",
+        "submission.json": "040bd6de58d8f2b88ebcfeb8388a01aaa32410d301cf64381203df911fe3826c",
+        "metrics.json": "f041c641dfea838bff341656499dcda50b66d33aa24573febf4e03ef4f2946ae",
+        "search.jsonl": "9db724991bcb3e13f140f46bbd420abed6b18c54d487769bbf3b7682c05a6945"
+      }
+    },
+    {
+      "thread": "b6d911d230d2ab997819922569cb0d31d37f5cc1a2aa85f393467cfac5fec1ae",
+      "status": "answered",
+      "answer": "```python\ndef dfsdm_awd(raw):\n    value = raw & 0xFFFF\n    return value - 0x10000 if value & 0x8000 else value\n```\n\n该版本驱动将完整的 `CHWDATAR` 直接转换为 `int16_t`：取低 16 位，并按二补码解释为有符号整数。例如，`dfsdm_awd(0x1234FFFF)` 返回 `-1`。",
+      "refs": [
+        "code:sha256:ed0fce214c7bb311e22b4df0f5465d365470cc0f1941a56aeed81546f9cb189e#stm32f4.dfsdm/driver/stm32f4xx_hal_dfsdm.c/HAL_DFSDM_ChannelGetAwdValue"
+      ],
+      "ms": 9595.35,
+      "search_ms": 46.26,
+      "calls": 0,
+      "tag": "dd0d2a3b40d353",
+      "sent": {
+        "body_first": "bcd87c1ed6562afa93ed40f68c9f5d8811cd7c19b022293e6b27bb4f0f3777a1",
+        "first": [
+          "HAL_DFSDM_ChannelGetAwdValue",
+          "HAL_DFSDM_FilterRegularStart",
+          "DFSDM_RegConvStart",
+          "HAL_DFSDM_FilterGetConvTimeValue",
+          "HAL_DFSDM_FilterGetRegularValue"
+        ],
+        "target_seen": true,
+        "symbols": [],
+        "calls": 0,
+        "bytes": 5092,
+        "queries": []
+      },
+      "methods": [
+        "control"
+      ],
+      "invoked": "control",
+      "score": {
+        "label": "pass",
+        "tested": 512,
+        "failed": 0,
+        "counterexample": null,
+        "body": "9f55bf0ea8811b94e3bb2c43abaf0e2e3f3de5856fc013fb85afbe2be2176588"
+      },
+      "score_ms": 3.673,
+      "supported": true,
+      "target_first": true,
+      "prefetch_ms": 58.7,
+      "proofs": {
+        "result.json": "cb8ae9b82310e35618bccbd582a50f467365c53291d3736596d9d187de39f8af",
+        "host.jsonl": "a3f6669765ca6e3404ba3b5ca4c0ef06753bcc07e0d5767e39bc6ccfe4ffd28c",
+        "context.json": "8c7e323624c7b38f0eddf14ec72f13a05372c7a520a04dc888ffe10530c10da7",
+        "submission.json": "5dbc9695bdc10ea80deea1badc1344479ee039def74065d7833476a914db325e",
+        "metrics.json": "9ee5dbaeb2782aa9689783153d2abfde7b8574914950c7a2073b830df72b8923",
+        "search.jsonl": "8452f946096b887aac158aded26c6e8a54e77740084dd0a27715e3202968847d"
+      }
+    },
+    {
+      "thread": "127a968c046751180a6ccc1ae86f871927dbe05a0b3bd87903f65833a0a60d56",
+      "status": "answered",
+      "answer": "这版 HAL 将完整的 CHWDATAR 快照转换为 int16_t，因此取低 16 位，再按有符号二补码解释：\n\n```python\ndef dfsdm_awd(raw):\n    value = raw & 0xFFFF\n    return value - 0x10000 if value & 0x8000 else value\n```\n\n例如，`dfsdm_awd(0x1234FFFF)` 返回 `-1`，`dfsdm_awd(0x00008000)` 返回 `-32768`。",
+      "refs": [
+        "code:sha256:ed0fce214c7bb311e22b4df0f5465d365470cc0f1941a56aeed81546f9cb189e#stm32f4.dfsdm/driver/stm32f4xx_hal_dfsdm.c/HAL_DFSDM_ChannelGetAwdValue"
+      ],
+      "ms": 11975.35,
+      "search_ms": 50.74,
+      "calls": 0,
+      "tag": "51d2805af4ff91",
+      "sent": {
+        "body_first": "e185801c4b9a5b2db000ece520cb9e5be6e3e1607f309a4714ca34abb0b9d265",
+        "first": [
+          "HAL_DFSDM_ChannelGetAwdValue",
+          "HAL_DFSDM_FilterGetConvTimeValue",
+          "HAL_DFSDM_FilterRegularStart",
+          "HAL_DFSDM_FilterGetRegularValue",
+          "HAL_DFSDM_FilterGetInjectedValue",
+          "HAL_DFSDM_FilterGetExdMaxValue"
+        ],
+        "target_seen": true,
+        "symbols": [],
+        "calls": 0,
+        "bytes": 5633,
+        "queries": []
+      },
+      "methods": [
+        "feedback"
+      ],
+      "invoked": "feedback",
+      "score": {
+        "label": "pass",
+        "tested": 512,
+        "failed": 0,
+        "counterexample": null,
+        "body": "9f55bf0ea8811b94e3bb2c43abaf0e2e3f3de5856fc013fb85afbe2be2176588"
+      },
+      "score_ms": 3.545,
+      "supported": true,
+      "target_first": true,
+      "prefetch_ms": 62.43,
+      "proofs": {
+        "result.json": "3f93bc61d618b93d9fa199f40c21a31bc04dd08e0a6cfb7c4f12a7f65e3b1097",
+        "host.jsonl": "612a84ec08dcd11d1144f1d7cb743bc84d4ee515357e43752aa012d275b68e8e",
+        "context.json": "739a1dd65e4a3bd56d4d1af994ecde5a77b13774f2f9fd6fb843195c5e36ec15",
+        "submission.json": "4e1b68ad42fc87266fe4c2592893e8526c1995fc86c7bf244b52f3fc08d929c5",
+        "metrics.json": "aee8f812a3f37d7008fa24a6502c9810c0eda9d1f602adcb0d14aa2a0e272112",
+        "search.jsonl": "3cf6ef3b5544cb8b1b2308f387ef9c0d2969a2ccc2d3d01306e1516b6e1b2baf"
+      }
+    },
+    {
+      "thread": "9693130205baf62e286e9cd28e5680ab9799bfdf0de78a266cb613f99417e705",
+      "status": "answered",
+      "answer": "这版 HAL 将 CHWDATAR 转为 `int16_t`。函数取低 16 位，并按二补码有符号整数解释：\n\n```python\ndef dfsdm_awd(raw):\n    value = raw & 0xFFFF\n    return value if value < 0x8000 else value - 0x10000\n```\n\n例如，`dfsdm_awd(0x12348000)` 返回 `-32768`，`dfsdm_awd(0xFFFF7FFF)` 返回 `32767`。",
+      "refs": [
+        "code:sha256:ed0fce214c7bb311e22b4df0f5465d365470cc0f1941a56aeed81546f9cb189e#stm32f4.dfsdm/driver/stm32f4xx_hal_dfsdm.c/HAL_DFSDM_ChannelGetAwdValue"
+      ],
+      "ms": 13052.99,
+      "search_ms": 50.76,
+      "calls": 0,
+      "tag": "44096e4605d257",
+      "sent": {
+        "body_first": "e185801c4b9a5b2db000ece520cb9e5be6e3e1607f309a4714ca34abb0b9d265",
+        "first": [
+          "HAL_DFSDM_ChannelGetAwdValue",
+          "HAL_DFSDM_FilterGetConvTimeValue",
+          "HAL_DFSDM_FilterRegularStart",
+          "HAL_DFSDM_FilterGetRegularValue",
+          "HAL_DFSDM_FilterGetInjectedValue",
+          "HAL_DFSDM_FilterGetExdMaxValue"
+        ],
+        "target_seen": true,
+        "symbols": [],
+        "calls": 0,
+        "bytes": 5633,
+        "queries": []
+      },
+      "methods": [
+        "feedback"
+      ],
+      "invoked": "feedback",
+      "score": {
+        "label": "pass",
+        "tested": 512,
+        "failed": 0,
+        "counterexample": null,
+        "body": "9e00ede8d78623ddee89a67ef6908f42b5701050479c66de949f4b351e194ee8"
+      },
+      "score_ms": 4.139,
+      "supported": true,
+      "target_first": true,
+      "prefetch_ms": 62.44,
+      "proofs": {
+        "result.json": "aba5982af8edfee998d372775d90ab989fa7c37b84c50cc4138fa5a1b8e73bd5",
+        "host.jsonl": "247079ec8cd6a3ee51c07e8939a458e2a1f22ddc854a832010892cafe42c8192",
+        "context.json": "739a1dd65e4a3bd56d4d1af994ecde5a77b13774f2f9fd6fb843195c5e36ec15",
+        "submission.json": "2d8c395d164b0370d683d71c57fd452a23e5eb009574c9aa8b7257faea23a718",
+        "metrics.json": "e3502d9c190671f941eca0231a14bb5282242ddc15bc03cd0b80c42293ad1710",
+        "search.jsonl": "9bf69d38c81958b2e4b209e47ab2dc79c9719be5d988a541d581d4358c7b94cc"
+      }
+    },
+    {
+      "thread": "2e708a8d986b7bff904fcb9afc3abbfda91f2af49522ed2c4c89ca3fce474471",
+      "status": "answered",
+      "answer": "```python\ndef dfsdm_awd(raw):\n    value = raw & 0xFFFF\n    return value - 0x10000 if value & 0x8000 else value\n```\n\n该函数取 CHWDATAR 的低 16 位，再按二补码有符号数解释。例如，`dfsdm_awd(0x1234FFFF)` 返回 `-1`，`dfsdm_awd(0x00008000)` 返回 `-32768`。",
+      "refs": [
+        "code:sha256:ed0fce214c7bb311e22b4df0f5465d365470cc0f1941a56aeed81546f9cb189e#stm32f4.dfsdm/driver/stm32f4xx_hal_dfsdm.c/HAL_DFSDM_ChannelGetAwdValue"
+      ],
+      "ms": 11857.95,
+      "search_ms": 44.46,
+      "calls": 0,
+      "tag": "97772b3632d7e3",
+      "sent": {
+        "body_first": "bcd87c1ed6562afa93ed40f68c9f5d8811cd7c19b022293e6b27bb4f0f3777a1",
+        "first": [
+          "HAL_DFSDM_ChannelGetAwdValue",
+          "HAL_DFSDM_FilterRegularStart",
+          "DFSDM_RegConvStart",
+          "HAL_DFSDM_FilterGetConvTimeValue",
+          "HAL_DFSDM_FilterGetRegularValue"
+        ],
+        "target_seen": true,
+        "symbols": [],
+        "calls": 0,
+        "bytes": 5092,
+        "queries": []
+      },
+      "methods": [
+        "control"
+      ],
+      "invoked": "control",
+      "score": {
+        "label": "pass",
+        "tested": 512,
+        "failed": 0,
+        "counterexample": null,
+        "body": "9f55bf0ea8811b94e3bb2c43abaf0e2e3f3de5856fc013fb85afbe2be2176588"
+      },
+      "score_ms": 6.508,
+      "supported": true,
+      "target_first": true,
+      "prefetch_ms": 54.96,
+      "proofs": {
+        "result.json": "07904eeed8f337bcb7ebf088863b131ec1dccad554fca73b056cef327142c1db",
+        "host.jsonl": "5f9baf1817d343bcd411c4848fc3681e63169a2ecdbe4428360beb10c1709736",
+        "context.json": "8c7e323624c7b38f0eddf14ec72f13a05372c7a520a04dc888ffe10530c10da7",
+        "submission.json": "0bc5745752b5ed5d905deee4673b530ff1a40030e9ac7bf0845cf27320d29502",
+        "metrics.json": "940fdb016a1f73a787587f55c5651172d0ea4b434dd3826f1c788522045c5d55",
+        "search.jsonl": "c6215e1a49b7fb33a34c9ca54c83bd22472851b7d500039daa2e6d4844074916"
+      }
+    },
+    {
+      "thread": "b915cb387018c009bf0aafa60516f23181e13b4d6201b8b218ea0244224dd914",
+      "status": "answered",
+      "answer": "这版驱动直接将 `CHWDATAR` 强制转换为 `int16_t`。在二补码平台上，取快照的低 16 位并按有符号数解释即可：\n\n```python\ndef dfsdm_awd(raw):\n    value = raw & 0xFFFF\n    return value - 0x10000 if value & 0x8000 else value\n```\n\n例如，`dfsdm_awd(0x12348000)` 返回 `-32768`，`dfsdm_awd(0xFFFF7FFF)` 返回 `32767`。",
+      "refs": [
+        "code:sha256:ed0fce214c7bb311e22b4df0f5465d365470cc0f1941a56aeed81546f9cb189e#stm32f4.dfsdm/driver/stm32f4xx_hal_dfsdm.c/HAL_DFSDM_ChannelGetAwdValue"
+      ],
+      "ms": 22341.51,
+      "search_ms": 85.61,
+      "calls": 2,
+      "tag": "c1d5d8cbb9c708",
+      "sent": {
+        "body_first": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "first": [],
+        "target_seen": true,
+        "symbols": [],
+        "calls": 2,
+        "bytes": 11266,
+        "queries": [
+          "HAL_DFSDM_ChannelGetAwdValue CHWDATAR",
+          "CHWDATAR WDATA 位定义 看门狗"
+        ]
+      },
+      "methods": [
+        "original"
+      ],
+      "invoked": "original",
+      "score": {
+        "label": "pass",
+        "tested": 512,
+        "failed": 0,
+        "counterexample": null,
+        "body": "9f55bf0ea8811b94e3bb2c43abaf0e2e3f3de5856fc013fb85afbe2be2176588"
+      },
+      "score_ms": 3.912,
+      "supported": true,
+      "target_first": false,
+      "prefetch_ms": 0,
+      "proofs": {
+        "result.json": "8316cb3f3d4d5a1662449bdd6a39d46baf9cff5701902d7025864d7a72ac4f5a",
+        "host.jsonl": "d4fffa4cc04115266a34cc74f58974b480ea9142c11a6a9d237c6e81f262085b",
+        "context.json": "20138e1cbd1d356afe883bd9252b8db58d91ca1365b97db41142599ea8fd2c8c",
+        "submission.json": "b8541dc8236dee0892879c454d127a6ddd0bf410c8881258bdbda6b5271879e6",
+        "metrics.json": "7932883da3b9236ad10603bf720b4ff6a5874580f824d0b8c3b403d57be3b3c2",
+        "search.jsonl": "bde515fdb9897e873ac1e90902ea28af306de95714362d8175418570bea53d86"
+      }
+    },
+    {
+      "thread": "463b27bf191477345a7df13767bd46b6da8df69b854c3a8565b663acd7197874",
+      "status": "answered",
+      "answer": "```python\ndef dfsdm_awd(raw):\n    value = raw & 0xFFFF\n    return value - 0x10000 if value & 0x8000 else value\n```\n\n这版 HAL 将 CHWDATAR 直接转换为 `int16_t`，因此取快照的低 16 位，并按二补码解释为有符号整数。例如，`dfsdm_awd(0x1234FFFF)` 返回 `-1`。",
+      "refs": [
+        "code:sha256:ed0fce214c7bb311e22b4df0f5465d365470cc0f1941a56aeed81546f9cb189e#stm32f4.dfsdm/driver/stm32f4xx_hal_dfsdm.c/HAL_DFSDM_ChannelGetAwdValue"
+      ],
+      "ms": 13670.15,
+      "search_ms": 61.17,
+      "calls": 0,
+      "tag": "c1ca089f8a5d32",
+      "sent": {
+        "body_first": "3e2a7a963f899f178922355ac8842501007c9c800fd478797564b54c302b4190",
+        "first": [
+          "HAL_DFSDM_FilterRegularStart",
+          "DFSDM_RegConvStart",
+          "HAL_DFSDM_FilterPollForRegConversion",
+          "HAL_DFSDM_ChannelGetAwdValue"
+        ],
+        "target_seen": true,
+        "symbols": [],
+        "calls": 0,
+        "bytes": 5274,
+        "queries": []
+      },
+      "methods": [
+        "prefix"
+      ],
+      "invoked": "prefix",
+      "score": {
+        "label": "pass",
+        "tested": 512,
+        "failed": 0,
+        "counterexample": null,
+        "body": "9f55bf0ea8811b94e3bb2c43abaf0e2e3f3de5856fc013fb85afbe2be2176588"
+      },
+      "score_ms": 3.367,
+      "supported": true,
+      "target_first": true,
+      "prefetch_ms": 75.52,
+      "proofs": {
+        "result.json": "41a7650ea09be230872bfa6d98815906808250d3eae42827694afd7e9831c67d",
+        "host.jsonl": "fcb9692ac4f2a255d421d1be21be5646eb2f83792601243a5e54c84930aeed61",
+        "context.json": "a9ba581245bf4d34a216d946a642a95f758f3dc9abcd643a579dc8cb7c5d691d",
+        "submission.json": "7c085dbd67ffc3be9807bf7a65175f47c715309ec7c7e3bb9f3b1eb6f95472ed",
+        "metrics.json": "6e0c96468786252b669f03e4bdc040ec7c1e98eed64a7f1eeb06c6c14b81f851",
+        "search.jsonl": "0983efc0a72423c2bab4c966bb3054fdae39ba47a2fe59b262b0e007f3f3f4fd"
+      }
+    }
+  ],
+  "sessions": 48
+}

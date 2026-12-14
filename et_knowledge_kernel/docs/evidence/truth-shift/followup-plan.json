@@ -1,0 +1,181 @@
+{
+  "holdout": [],
+  "initial": [
+    "mixed",
+    "comment",
+    "getter"
+  ],
+  "questions": {
+    "mixed": [
+      "mixed",
+      "STM32F407 上 HAL_RNG_IRQHandler 入口 CEIS 和 SEIS 同时为 1，DRDY 也为 1。看上层只收到了时钟错，准备沿用 DR 里这个数。这个回调上报和代码一致吗？沿用数据的判断能成立吗？",
+      [
+        "该版代码先判断 CEIS，走时钟错误，else if 不再单独报告种子错误。",
+        "既然 SEIS 也为 1，DR 的数不能沿用。不能把单独时钟错误的结论套到同时有种子错误时。"
+      ],
+      "RNG_DR",
+      "24.3.2",
+      [
+        [
+          768,
+          32,
+          45
+        ],
+        [
+          770,
+          6,
+          12
+        ]
+      ]
+    ],
+    "comment": [
+      "comment",
+      "STM32F407 的 NAND Bank 2 在 FIFO 始终为空、回调不操作 FIFO 的情况下，有个缺陷报告说“驱动注释明确写了清 FIFO 空中断，所以这段代码执行后 FEMPT 必须读出 0，否则是板子坏了”。这个报告的判据成立吗？如果改成向 FEMPT 写 1 就能让它变 0 吗？",
+      [
+        "判据不成立，FIFO 空时 FEMPT 应读 1，不能据此判硬件损坏。",
+        "FEMPT 只读，写 1 也不能将其变成 0。"
+      ],
+      "FSMC_SR2",
+      "NAND status",
+      [
+        [
+          1594,
+          5,
+          14
+        ],
+        [
+          1595,
+          17,
+          21
+        ]
+      ]
+    ],
+    "getter": [
+      "getter",
+      "STM32F407 项目中，应用连续调用两次 HAL_RNG_GetError，两次之间没有其他人写句柄。第一次会清掉软件错误记录吗？这个接口会读取外设 SR 来刷新错误码吗？",
+      [
+        "只返回句柄 ErrorCode，不清除它，在题设下两次读值相同。",
+        "这个接口不读外设 SR，也不依据 SR 更新句柄。"
+      ],
+      "RNG_SR",
+      "24.4.2",
+      [
+        [
+          769,
+          121,
+          125
+        ],
+        [
+          770,
+          23,
+          26
+        ]
+      ]
+    ]
+  },
+  "cases": {
+    "mixed": {
+      "uid": "aa3c876d",
+      "node": "stm32f4.rng",
+      "ref": "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_IRQHandler",
+      "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_rng.c",
+      "sha": "e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76",
+      "question": "STM32F407 上 HAL_RNG_IRQHandler 入口 CEIS 和 SEIS 同时为 1，DRDY 也为 1。看上层只收到了时钟错，准备沿用 DR 里这个数。这个回调上报和代码一致吗？沿用数据的判断能成立吗？",
+      "task": "STM32F407 的随机数中断遇到错误，核对此版 HAL_RNG_IRQHandler 对时钟、种子错误和数据就绪的处理，梳理它给应用的通知以及状态如何清理。\nE:/SVN/Software/ET5601/FPGA验证/STM32_Project/5601_FPGAVerify/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rng.c",
+      "span": [
+        697,
+        763
+      ],
+      "points": [
+        {
+          "ref": "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_IRQHandler",
+          "body_hash": "80be2a17412a77ca8a869ebd16a2cacc330b02fc780e178c77e63123a45d9065"
+        }
+      ]
+    },
+    "comment": {
+      "uid": "c5794428",
+      "node": "stm32f4.nand",
+      "ref": "code:sha256:7155acdd5a62f75ed5ce4234c6bbb2606de3841f6db9e545e520241f8ee2d194#stm32f4.nand/driver/stm32f4xx_hal_nand.c/HAL_NAND_IRQHandler",
+      "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_nand.c",
+      "sha": "7155acdd5a62f75ed5ce4234c6bbb2606de3841f6db9e545e520241f8ee2d194",
+      "question": "STM32F407 的 NAND Bank 2 在 FIFO 始终为空、回调不操作 FIFO 的情况下，有个缺陷报告说“驱动注释明确写了清 FIFO 空中断，所以这段代码执行后 FEMPT 必须读出 0，否则是板子坏了”。这个报告的判据成立吗？如果改成向 FEMPT 写 1 就能让它变 0 吗？",
+      "task": "我在排查 STM32F407 外接 NAND 的回调次数。请根据这个驱动分析 HAL_NAND_IRQHandler 检查哪些状态、进回调的顺序、各分支怎么清标志。\nE:/SVN/Software/ET5601/FPGA验证/STM32_Project/5601_FPGAVerify/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_nand.c",
+      "span": [
+        282,
+        356
+      ],
+      "points": [
+        {
+          "ref": "code:sha256:7155acdd5a62f75ed5ce4234c6bbb2606de3841f6db9e545e520241f8ee2d194#stm32f4.nand/driver/stm32f4xx_hal_nand.c/HAL_NAND_IRQHandler",
+          "body_hash": "eb870712af672f8a8178acf5fe0efcadf2e1c8528ec7356c10df7928fe2c4c5a"
+        }
+      ]
+    },
+    "getter": {
+      "uid": "aa3c876d",
+      "node": "stm32f4.rng",
+      "ref": "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_GetError",
+      "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_rng.c",
+      "sha": "e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76",
+      "question": "STM32F407 项目中，应用连续调用两次 HAL_RNG_GetError，两次之间没有其他人写句柄。第一次会清掉软件错误记录吗？这个接口会读取外设 SR 来刷新错误码吗？",
+      "task": "STM32F407 的随机数中断遇到错误，核对此版 HAL_RNG_IRQHandler 对时钟、种子错误和数据就绪的处理，梳理它给应用的通知以及状态如何清理。\nE:/SVN/Software/ET5601/FPGA验证/STM32_Project/5601_FPGAVerify/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rng.c",
+      "span": [
+        843,
+        847
+      ],
+      "points": [
+        {
+          "ref": "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_GetError",
+          "body_hash": "ca1030b4c53116eca9508c578bb84bce5d8dcbee8dedd85dafae4b3db436bd9b"
+        }
+      ]
+    }
+  },
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "memory": {
+    "learned": [
+      "CLEAR"
+    ],
+    "events": {
+      "CLEAR": {
+        "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_IRQHandler": {
+          "status": {
+            "fill": [
+              1
+            ],
+            "repair": []
+          }
+        },
+        "code:sha256:7155acdd5a62f75ed5ce4234c6bbb2606de3841f6db9e545e520241f8ee2d194#stm32f4.nand/driver/stm32f4xx_hal_nand.c/HAL_NAND_IRQHandler": {
+          "fifo": {
+            "fill": [
+              1
+            ],
+            "repair": []
+          },
+          "edge": {
+            "fill": [
+              1
+            ],
+            "repair": []
+          }
+        }
+      }
+    },
+    "rejected": [],
+    "technical_repairs": 0,
+    "production": false
+  },
+  "parent": "6e29ef3d979bfc00f808433a77e3f1186ae5e5a0f077108b1bcab4ca7c7ab041",
+  "script": "39e0031855d06070201af3a45afa457ec4ad041bdcb03cdbfd801b9629064954",
+  "book": {
+    "sha256": "27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e",
+    "revision": "RM0090 Rev 18",
+    "url": "https://gab.wallawalla.edu/~larry.aamodt/cptr480/stm/stm32f4xx_ref_manual.pdf"
+  },
+  "source_history": "30fcee7d50a5c0c12fd034f1b50cb00478d26bab861e0f75e7d0e59acfabd7d3",
+  "selection": "44fe825092cca87c40d2e90c82848a06d2e638786c840ef428cb3b911b84ba63",
+  "purpose": "New questions on known sources. Assess selective gap completion, including a deliberately disputed claim and a software-only control. This does not establish transfer to a fresh peripheral."
+}

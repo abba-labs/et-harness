@@ -8,6 +8,8 @@ import re
 import sys
 from tempfile import NamedTemporaryFile
 
+from project_files import verified_citation
+
 
 IDENT = r"[A-Za-z_][A-Za-z_0-9]*"
 SIGNATURE = re.compile(r"^[ \t]*(?:(?:"+IDENT+r")[ \t*]+)+("+IDENT+r")\s*\([^;{}]*\)\s*\{",re.M)
@@ -181,6 +183,42 @@ def function_spans(source):
 
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def function_evidence_refs(cfg, nodes, keys, reads, digests):
+    """Resolve a pinned function name to the exact file lines the author actually read."""
+    requests = {}
+    pins = cfg.get("code_pins",{})
+    for key in keys:
+        prefix, _, location = key.partition("#")
+        identity, _, symbol = location.rpartition("/")
+        if (identity in pins and prefix == "code:sha256:"+pins[identity]
+                and identity.split("/",1)[0] in nodes and re.fullmatch(IDENT,symbol)):
+            requests.setdefault(identity,{})[symbol] = key
+    if not requests or not cfg.get("code_catalog"):
+        return {}
+    catalog = Path(cfg["code_catalog"])
+    active = read_json(catalog/"active.json")
+    # A physical citation passed on to cited_code must identify just one in-scope source.
+    identities = Counter((sha,owner.rsplit("/",1)[-1]) for owner,sha in pins.items() if owner.split("/",1)[0] in nodes)
+    resolved = {}
+    for identity, symbols in requests.items():
+        sha = pins[identity]
+        name = identity.rsplit("/",1)[-1]
+        if active.get(identity)!=sha or identities[sha,name]!=1:
+            continue
+        paths = [p for p,receipts in reads.items() if Path(p).name==name and
+                 any(r.get("sha256")==sha and "page" not in r for r in receipts)]
+        if len(paths)!=1:
+            continue
+        spans = read_json(catalog/sha/(identity+".json"))["functions"]
+        for symbol,key in symbols.items():
+            if symbol in spans:
+                lo,hi = spans[symbol]
+                ref = verified_citation(f"{paths[0]}:L{lo}-L{hi}",reads,digests)
+                if ref and ref["sha256"]==sha:
+                    resolved[key] = [ref]
+    return resolved
 
 
 CALL_INDEX = "direct-calls-v1.json"

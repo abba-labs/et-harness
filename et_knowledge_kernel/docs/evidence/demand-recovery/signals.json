@@ -1,0 +1,166 @@
+{
+  "dcmi": [
+    {
+      "tag": "f0488e3d89aea781",
+      "ms": 10.6281,
+      "reason": "new_evidence",
+      "requested": [
+        "HAL_DCMI_Resume",
+        "HAL_DCMI_Suspend"
+      ],
+      "refs": [
+        "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Resume",
+        "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Suspend"
+      ]
+    },
+    {
+      "tag": "95e77734952ae534",
+      "ms": 4.3771,
+      "reason": "new_evidence",
+      "requested": [
+        "HAL_DCMI_Resume",
+        "HAL_DCMI_Suspend"
+      ],
+      "refs": [
+        "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Resume",
+        "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Suspend"
+      ]
+    },
+    {
+      "tag": "c4a4147d102c193b",
+      "ms": 6.4226,
+      "reason": "new_evidence",
+      "requested": [
+        "CAPTURE",
+        "HAL_DCMI_Resume",
+        "HAL_DCMI_Suspend"
+      ],
+      "refs": [
+        "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Resume",
+        "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Suspend"
+      ]
+    },
+    {
+      "tag": "ff92ff66ebc7ea88",
+      "ms": 6.6268,
+      "reason": "new_evidence",
+      "requested": [
+        "CAPTURE",
+        "DCMI",
+        "HAL_DCMI_Resume",
+        "HAL_DCMI_Suspend",
+        "resume",
+        "suspend",
+        "timeout"
+      ],
+      "refs": [
+        "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Resume",
+        "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Suspend"
+      ]
+    }
+  ],
+  "dma2d": [
+    {
+      "tag": "6301ded5262d6190",
+      "ms": 1.3189,
+      "reason": "no_failure",
+      "refs": []
+    },
+    {
+      "tag": "3671d4ad70c3bc10",
+      "ms": 1.1027,
+      "reason": "no_failure",
+      "refs": []
+    },
+    {
+      "tag": "0a285bf5d67d2269",
+      "ms": 1.0545,
+      "reason": "no_failure",
+      "refs": []
+    },
+    {
+      "tag": "9fc3e9a813d5ccaf",
+      "ms": 1.8148,
+      "reason": "no_failure",
+      "refs": []
+    }
+  ],
+  "ltdc": [
+    {
+      "tag": "003da6ca12c78c4d",
+      "ms": 2.6711,
+      "reason": "no_failure",
+      "refs": []
+    },
+    {
+      "tag": "12b9cae31f190bf4",
+      "ms": 2.216,
+      "reason": "no_failure",
+      "refs": []
+    },
+    {
+      "tag": "c9bba762f855ad4e",
+      "ms": 1.3603,
+      "reason": "no_failure",
+      "refs": []
+    },
+    {
+      "tag": "9d2a3a87021d44d9",
+      "ms": 1.2029,
+      "reason": "no_failure",
+      "refs": []
+    }
+  ],
+  "sai": [
+    {
+      "tag": "b77019072c9cf959",
+      "ms": 1.1192,
+      "reason": "no_failure",
+      "refs": []
+    },
+    {
+      "tag": "d502c2453014b6c6",
+      "ms": 1.3564,
+      "reason": "no_failure",
+      "refs": []
+    },
+    {
+      "tag": "4b42a26bc96b82e5",
+      "ms": 1.1579,
+      "reason": "no_failure",
+      "refs": []
+    },
+    {
+      "tag": "7b97533242a711c8",
+      "ms": 1.2103,
+      "reason": "no_failure",
+      "refs": []
+    }
+  ],
+  "spdifrx": [
+    {
+      "tag": "3061f60d8677ade3",
+      "ms": 1.427,
+      "reason": "no_failure",
+      "refs": []
+    },
+    {
+      "tag": "248fff358da67fb8",
+      "ms": 1.6779,
+      "reason": "no_failure",
+      "refs": []
+    },
+    {
+      "tag": "9f972686338c11d8",
+      "ms": 1.6079,
+      "reason": "no_failure",
+      "refs": []
+    },
+    {
+      "tag": "ca9795778cb6167e",
+      "ms": 1.1867,
+      "reason": "no_failure",
+      "refs": []
+    }
+  ]
+}

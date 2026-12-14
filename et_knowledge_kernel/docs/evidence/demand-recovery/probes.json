@@ -1,0 +1,101 @@
+{
+  "structural": [
+    {
+      "ip": "irda",
+      "name": "HAL_IRDA_DMAPause",
+      "ms": 1.947,
+      "exact": true,
+      "unrelated": []
+    },
+    {
+      "ip": "irda",
+      "name": "HAL_IRDA_DMAResume",
+      "ms": 1.0849,
+      "exact": true,
+      "unrelated": []
+    },
+    {
+      "ip": "pccard",
+      "name": "HAL_PCCARD_GetStatus",
+      "ms": 0.7739,
+      "exact": true,
+      "unrelated": []
+    },
+    {
+      "ip": "pccard",
+      "name": "HAL_PCCARD_ReadStatus",
+      "ms": 0.6816,
+      "exact": true,
+      "unrelated": []
+    },
+    {
+      "ip": "exti",
+      "name": "HAL_EXTI_ClearPending",
+      "ms": 0.6772,
+      "exact": true,
+      "unrelated": []
+    },
+    {
+      "ip": "exti",
+      "name": "HAL_EXTI_GetPending",
+      "ms": 0.569,
+      "exact": true,
+      "unrelated": []
+    },
+    {
+      "ip": "exti",
+      "name": "HAL_EXTI_IRQHandler",
+      "ms": 0.7538,
+      "exact": true,
+      "unrelated": []
+    }
+  ],
+  "execution": {
+    "driver": "d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028",
+    "resume": "274ec229523a1cace92fd4a03c8ffab04cd8c6d925cd79ebb1591f111dc34633",
+    "span": [
+      529,
+      547
+    ],
+    "test_program": "703aa26777d3abb0aa5e482663c30223eaf0fb2180961aa30d2063942a1678f5",
+    "dependencies": {
+      "stm32f4xx_hal_def.h": "61c2562068aaf5959025c75f686a5a0017c95d46902bc7f5f49be15ba3122061",
+      "stm32f4xx_hal_conf.h": "be11ed3b0c9c7e48495b6fcb351918b73e9e4d019ec0bd5726ad767f23388963",
+      "5601_FPGAVerify.uvprojx": "26f66797c876c53b89cecb905fb6bcc0ab6cf92e7cbfdd6d9d6c96a85e198da0",
+      "stm32f4xx_hal_dcmi.h": "dc14d2b7f0e1dfd1d9a74a06bbb8b4cf85a517ffc80dcdbce352edf1ad448e4c",
+      "stm32f407xx.h": "caa27bcf154eb9472464bb7d998a5242ae5b933cbd1b20deaff9e3d1b058b808"
+    },
+    "settings": "Host gcc, STM32F407xx types, USE_RTOS=0, in-memory registers. DCMI module disabled in example project's config.",
+    "columns": "initial 0=READY 1=SUSPENDED 2=BUSY, locked, return, final state, capture, final lock",
+    "runs": [
+      {
+        "optimization": "-O0",
+        "compile_with_launch_ms": 4300.613,
+        "execution_with_launch_ms": 88.221,
+        "rows": [
+          "0 0 0 1 0 0",
+          "0 1 2 1 0 1",
+          "1 0 0 2 1 0",
+          "1 1 2 5 0 1",
+          "2 0 0 2 0 0",
+          "2 1 2 2 0 1"
+        ],
+        "log_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "optimization": "-O2",
+        "compile_with_launch_ms": 621.171,
+        "execution_with_launch_ms": 86.102,
+        "rows": [
+          "0 0 0 1 0 0",
+          "0 1 2 1 0 1",
+          "1 0 0 2 1 0",
+          "1 1 2 5 0 1",
+          "2 0 0 2 0 0",
+          "2 1 2 2 0 1"
+        ],
+        "log_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  }
+}

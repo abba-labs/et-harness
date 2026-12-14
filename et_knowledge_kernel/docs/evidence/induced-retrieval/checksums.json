@@ -1,0 +1,20 @@
+{
+  "docs/evidence/induced-retrieval/assignment.json": "1f18039b7f43206170a84be6481a0aa15dc5e16ce4643fc2f6e3b34be4e01d10",
+  "docs/evidence/induced-retrieval/extra-control.json": "467bc619b3bdbce59a0e2444e63d72d39e4404b5e7613e1eb4b0b896cd30cd69",
+  "docs/evidence/induced-retrieval/generator.json": "87eebdfb41bd89cf029f2827472f1f7370de54538b5a5a13b827f8edc2407761",
+  "docs/evidence/induced-retrieval/history-replay.json": "a282e64d2243c12faa073c07526403d28c5cbbeb2126b968057ba4558ac973c9",
+  "docs/evidence/induced-retrieval/oracle.json": "790ee44727038bb2f5f4bb0244bc276239894061eed8fdd7e9466ab41d6b530e",
+  "docs/evidence/induced-retrieval/outcomes.json": "754714b60b61c011c6e194d7483b4dc1e83335c2ca3548132dd563f499e2fd36",
+  "docs/evidence/induced-retrieval/protocol.json": "5d76119c43f0a71a674cfe895de68ed5f2af12e0a73ab756a269c18f187994f5",
+  "docs/evidence/induced-retrieval/results.json": "d635ce957cdef443326aa0ddf8067bea260213c92b66290032519ac3a314efff",
+  "docs/evidence/induced-retrieval/secondary.json": "2469f390a79d10b530345b9431e548f99e2bdf50400ef487aa7de4d7323666ef",
+  "scripts/auto_intake_trial/induce_audit.py": "d6f99267913a1596d5567a65c3a90a8980794eb9666b9c32e59e16101a8ddc38",
+  "scripts/auto_intake_trial/induce_blind.py": "3c68692465bc286de7f1872ca5e925bc152567b40d3b1e1f30ef5b11b56597f0",
+  "scripts/auto_intake_trial/induce_program.py": "69faa1f3555bd9eccc95bac57f3743f0fc606799ad173d8dec90e1384d60f573",
+  "scripts/auto_intake_trial/induce_recheck.py": "50eb72a1781d753aa1eabe3b4ea752b351b1a3c01bb23a3101ca633a95a47fea",
+  "scripts/auto_intake_trial/induce_reference.py": "28d6aa14f9dd3f7148cc7db0221af6e99b7ac07271db1cb95bf5d909962b7380",
+  "scripts/auto_intake_trial/induce_replay.py": "92203b6d6591ba8ee010b82fc71fd08c46e1009bedb01766ccbcf73e1a20f989",
+  "scripts/auto_intake_trial/induce_zero.py": "a52c0ba570d012de41fd465bc4e4dc21b6de9424e523d667ea5f8759503e3d07",
+  "docs/evidence/induced-retrieval/generated.md": "b944613ae80557a7cb05557f4cedee9d0b19462641efc6a3a756befa7b33769b",
+  "docs/从失败记录自行生成检索程序与SD盲测.md": "6bbf53b48a99beb3bb55a4772633cda3b209875a03230cae50dd0d63dce53606"
+}

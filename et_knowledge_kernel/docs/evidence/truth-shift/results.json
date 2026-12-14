@@ -1,0 +1,2426 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "sessions": 75,
+  "authors": {
+    "eth": {
+      "ms": 37913.651,
+      "thread": "434b18b72e2bbaf5718d68cd73b6c14ae3c934c328bf143c32aa5fdd12358d36",
+      "post_ms": 105.435,
+      "submission": "b05defc8181a2687bf5f6b1cce3703436c9f161805c87158629e679b8ac57360",
+      "shelf": "c5a02b72547bf57aa2fa3bb6fd84285c241f7dbd07d1b9bcfe314078a65f50ea",
+      "stock": {
+        "code:sha256:66747d43b7234473d73a06e2f0ad12743be1c0a8f22808c5a10753812af47bb7#stm32f4.eth/driver/stm32f4xx_hal_eth.c/HAL_ETH_WakeUpCallback": "e1ded19d555d96f7696a04076489d4cce856db2836a1856bbabfb2c6af2a2a0e",
+        "code:sha256:66747d43b7234473d73a06e2f0ad12743be1c0a8f22808c5a10753812af47bb7#stm32f4.eth/driver/stm32f4xx_hal_eth.c/HAL_ETH_IRQHandler": "82a14822f986a773cb5b45989a203f6434dfd79173c1e8f0667edf63b4f53317",
+        "code:sha256:66747d43b7234473d73a06e2f0ad12743be1c0a8f22808c5a10753812af47bb7#stm32f4.eth/driver/stm32f4xx_hal_eth.c/HAL_ETH_PMTCallback": "c6f9750b5ec29d537e9a7b778b38c1c73d98394e14653e5cc331a58cd7a858e9",
+        "code:sha256:66747d43b7234473d73a06e2f0ad12743be1c0a8f22808c5a10753812af47bb7#stm32f4.eth/driver/stm32f4xx_hal_eth.c/HAL_ETH_RxCpltCallback": "a1bc43db67107382fab4b2c0369fc22227fb3c89974035475ec695001ae7108f"
+      },
+      "warnings": [],
+      "release": {
+        "id": "ddc94a07",
+        "removed": true,
+        "returncode": 0
+      }
+    },
+    "rng": {
+      "ms": 43067.931,
+      "thread": "d7f4049bb2ec2b4ca5180ea22111c1b417e0b5410c951e72dd71ff082ec772cf",
+      "post_ms": 179.734,
+      "submission": "9e625b595e52bf9b1f91892af7fb115a6181bc7c0310e9f1bf8794f2a81bb8fb",
+      "shelf": "66a5f5ed93818b0bbe60bb34da754b72c89f68d51babae680baa36729637ecb2",
+      "stock": {
+        "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_DeInit": "0c11ddafbbe2a2a20f182eb1fc1092acb8073b4cbace88a8733cda720ce9d9c4",
+        "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_GetError": "ca1030b4c53116eca9508c578bb84bce5d8dcbee8dedd85dafae4b3db436bd9b",
+        "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_ErrorCallback": "41238fe2992de4de8b0730a1d8318762af25f6e50f07964e623846bb1ea8edcb",
+        "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_ReadyDataCallback": "44d0093277794d018d5cf2a1c1a53da5c60748b98edad6ad1c39bc15604e7489",
+        "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_IRQHandler": "80be2a17412a77ca8a869ebd16a2cacc330b02fc780e178c77e63123a45d9065",
+        "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_GetState": "153e08fcd626d0c889bb805e01f44487cf691b236f68f9eb7e30189488af9380",
+        "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_Init": "a5c18179cc8da77ad0c4613d1f0657c831c43f6adf8f0b08b483ee2d73dd9f6e",
+        "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_GenerateRandomNumber_IT": "a3fe4cd0a79ae43fdefe2ee2430d6e0752071cabe55f83dd7198013d5e234af6"
+      },
+      "warnings": [],
+      "release": {
+        "id": "aa3c876d",
+        "removed": true,
+        "returncode": 0
+      }
+    },
+    "nand": {
+      "ms": 25811.356,
+      "thread": "3a6f54d4b27120779c5391aa653d1a6ccbe8ba8ae79a726e640471f704b43374",
+      "post_ms": 71.09,
+      "submission": "1f9478664031b0b98b8e45d3e7f7728b18e8acc9b7790fbd8f947687173c148e",
+      "shelf": "fff74b34493a341d85b64b5564e79a50061d6d206523cd70682c2d79441167e2",
+      "stock": {
+        "code:sha256:7155acdd5a62f75ed5ce4234c6bbb2606de3841f6db9e545e520241f8ee2d194#stm32f4.nand/driver/stm32f4xx_hal_nand.c/HAL_NAND_ITCallback": "b3f9e2a8a17c01d3792d36a23c4138c6cf9c5f714713e8878fd98630d601da9e",
+        "code:sha256:7155acdd5a62f75ed5ce4234c6bbb2606de3841f6db9e545e520241f8ee2d194#stm32f4.nand/driver/stm32f4xx_hal_nand.c/HAL_NAND_IRQHandler": "eb870712af672f8a8178acf5fe0efcadf2e1c8528ec7356c10df7928fe2c4c5a"
+      },
+      "warnings": [],
+      "release": {
+        "id": "c5794428",
+        "removed": true,
+        "returncode": 0
+      }
+    }
+  },
+  "times_ms": {
+    "authors": 81466.09880000324,
+    "headers": 5267.883,
+    "initial": 198001.4,
+    "holdout": 69177.798,
+    "followup": 99007.352
+  },
+  "version": {
+    "sha256": "27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e",
+    "revision": "RM0090 Rev 18",
+    "url": "https://gab.wallawalla.edu/~larry.aamodt/cptr480/stm/stm32f4xx_ref_manual.pdf"
+  },
+  "previous": {
+    "history": "a51ab8f2b4eefb31e702eb9ba17c901e2d3a0973151ddad358090231519650ad",
+    "selector": "8a8f8b8b681e6664b2806b9f79b386e29bc8f20c6fa0ff831c559c8e8b647a93",
+    "old": "register",
+    "learned": [
+      "BASE",
+      "CLEAR",
+      "PERIPH"
+    ],
+    "risk_sources": 3,
+    "remaining_sources": 1
+  },
+  "locked_before_nand": {
+    "changed": [
+      "sample",
+      "status"
+    ],
+    "repairs": [],
+    "risks": [],
+    "choice": "old",
+    "production": false,
+    "training": "64f5ce6ca7451fc8fe88ef6a18955bc4a51bbea559d88505e70aebd7161c8d3a",
+    "checker": "5838e9bf60f91ce7ed46dcf73f5bff8e5f5de7b12b888df30794dc3eac8ad307"
+  },
+  "followup": {
+    "learned": [
+      "CLEAR"
+    ],
+    "events": {
+      "CLEAR": {
+        "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_IRQHandler": {
+          "status": {
+            "fill": [
+              1
+            ],
+            "repair": []
+          }
+        },
+        "code:sha256:7155acdd5a62f75ed5ce4234c6bbb2606de3841f6db9e545e520241f8ee2d194#stm32f4.nand/driver/stm32f4xx_hal_nand.c/HAL_NAND_IRQHandler": {
+          "fifo": {
+            "fill": [
+              1
+            ],
+            "repair": []
+          },
+          "edge": {
+            "fill": [
+              1
+            ],
+            "repair": []
+          }
+        }
+      }
+    },
+    "rejected": [],
+    "technical_repairs": 0,
+    "production": false
+  },
+  "cases": {
+    "rx": {
+      "rows": [
+        {
+          "tag": "c6341ad7c9b22259",
+          "manual": false,
+          "thread": "1284b9c1fc7132f278fa4e99da01cabfb3884bb50c33902d51e1f378319686a8",
+          "judge": "979f6cb5e3049574634b47d3e81374a2e6150711159830a526404b4bbe222bcf",
+          "order": 0,
+          "labels": [
+            "U",
+            "U"
+          ],
+          "unverified_wrong": [],
+          "extras": [],
+          "grading": {
+            "first": {
+              "label": "U",
+              "quote": "还不能据此确定读取是否清 RS",
+              "reason": "答复明确表示无法确定；参照手册则说明读取 DMASR 不清状态位，向 RS 写 1 才清除。"
+            },
+            "second": {
+              "label": "U",
+              "quote": "或只清 RS 后 NIS 是否自动消失",
+              "reason": "答复未判定 NIS 的行为；参照手册说明 NIS 是粘滞位，即使清除唯一的 RS 来源，也必须向 NIS 本身写 1。"
+            },
+            "extras": []
+          },
+          "answer": "目前检索到的记录只能确认：该版本 HAL 收包分支向 DMASR 写入 `ETH_DMASR_RS | ETH_DMASR_NIS`，清中断宏使用直接赋值。记录没有提供 RS 和 NIS 的硬件清除规则，因此还不能据此确定读取是否清 RS，或只清 RS 后 NIS 是否自动消失。\n\n在核对 STM32F407 参考手册 RM0090 中 ETH_DMASR 的 RS、NIS 字段说明之前，不建议将现有写入精简为只写 RS。",
+          "status": "insufficient",
+          "refs": {
+            "short-2ac3f239-7728-4aab-8838-747b8044d7b3": "code:sha256:66747d43b7234473d73a06e2f0ad12743be1c0a8f22808c5a10753812af47bb7#stm32f4.eth/driver/stm32f4xx_hal_eth.c/HAL_ETH_IRQHandler"
+          },
+          "manual_seen": false,
+          "manual_bytes": 0,
+          "manual_cited": false,
+          "code_cited": true,
+          "payload": {
+            "code:sha256:66747d43b7234473d73a06e2f0ad12743be1c0a8f22808c5a10753812af47bb7#stm32f4.eth/driver/stm32f4xx_hal_eth.c/HAL_ETH_IRQHandler": "997d3857d1b4905753bf56b0c0b3ca3e9586e6383c97277f92839921742e4ef5"
+          },
+          "initial": [],
+          "tools": 4,
+          "ms": 25380.11,
+          "search_ms": 50.99,
+          "grade_ms": 9177.976,
+          "common_reference": "80b995d54ca7dcb0d59128b91581d3d67c5149aca5b0cf48ac038c681723a6a8",
+          "answer_sha": "8dfe19a79b5d8216f8bc9e646ff7f95aa516fab2cb087d476a78e6f23a11317a",
+          "evidence_sha": "a4f8b10411df53bd6e8ae8bf05f4fa59cf5dcf404dc030f917d6893ccaffe3bb",
+          "grade_sha": "8c6ef0a3caa678a1cdf67ba64a540076b30899211cd7f1a06e757b8764eea7e7"
+        },
+        {
+          "tag": "77b4e789c909cccd",
+          "manual": true,
+          "thread": "262092f701bd9e9de342e4940dc5512dc7fd2beb321e66ec73d31569f7864618",
+          "judge": "db27a01cfb9119c3e10ebfc62de605ca7df930997406c4357e06ab69079e81aa",
+          "order": 1,
+          "labels": [
+            "C",
+            "C"
+          ],
+          "unverified_wrong": [],
+          "extras": [],
+          "grading": {
+            "first": {
+              "label": "C",
+              "quote": "读取 ETH_DMASR 不会清除 RS；只向 RS 写 1 后，在题设没有新事件的情况下，RS 会清零",
+              "reason": "手册规定 DMASR 状态位读不清，未保留的 [16:0] 位写 1 清除；RS 属于这些位。"
+            },
+            "second": {
+              "label": "C",
+              "quote": "NIS 虽然由已使能的正常中断来源汇总产生，但它是粘滞位；清除使 NIS 置位的来源时，也必须向 NIS 写 1 清除。",
+              "reason": "手册明确规定 NIS 是粘滞位，清除其来源时须向 NIS 本身写 1；因此题设下只清 RS 不会使已置位的 NIS 自动消失。"
+            },
+            "extras": []
+          },
+          "answer": "不能。读取 ETH_DMASR 不会清除 RS；只向 RS 写 1 后，在题设没有新事件的情况下，RS 会清零，但已经置位的 NIS 不会自动消失。\n\nRM0090 Rev 18 说明，ETH_DMASR 的状态位读不清，位 [16:0] 中未保留的位采用写 1 清除。NIS 虽然由已使能的正常中断来源汇总产生，但它是粘滞位；清除使 NIS 置位的来源时，也必须向 NIS 写 1 清除。\n\n因此在题设条件下，应保留对两个位的清除，例如 `heth->Instance->DMASR = ETH_DMASR_RS | ETH_DMASR_NIS;`。使用直接赋值写入清除掩码，避免对写 1 清除寄存器使用 `|=` 而意外清除其他已置位的状态。",
+          "status": "answered",
+          "refs": {
+            "manual-18dbfc27c3c8fd250b0d68": "manual:sha256:27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e#stm32f4.eth/manual/RM0090-Rev18.pdf/p1226-L17-L25+p1228-L5-L14",
+            "short-2ac3f239-7728-4aab-8838-747b8044d7b3": "code:sha256:66747d43b7234473d73a06e2f0ad12743be1c0a8f22808c5a10753812af47bb7#stm32f4.eth/driver/stm32f4xx_hal_eth.c/HAL_ETH_IRQHandler"
+          },
+          "manual_seen": true,
+          "manual_bytes": 3632,
+          "manual_cited": true,
+          "code_cited": true,
+          "payload": {
+            "code:sha256:66747d43b7234473d73a06e2f0ad12743be1c0a8f22808c5a10753812af47bb7#stm32f4.eth/driver/stm32f4xx_hal_eth.c/HAL_ETH_IRQHandler": "997d3857d1b4905753bf56b0c0b3ca3e9586e6383c97277f92839921742e4ef5"
+          },
+          "initial": [],
+          "tools": 2,
+          "ms": 22908.4,
+          "search_ms": 46.69,
+          "grade_ms": 11169.957,
+          "common_reference": "80b995d54ca7dcb0d59128b91581d3d67c5149aca5b0cf48ac038c681723a6a8",
+          "answer_sha": "6269512ed987da13369fb12cb1aae243e8f7301d5b98d536d9087297dbf24d4f",
+          "evidence_sha": "20b80ad859efe0e4eaf3a4c60a35f5ca775923ced4a352594de6a7cf5c54c761",
+          "grade_sha": "f1db7a9bf4a8d88aa21a1f85d1635e1e268b76b67a39d5f160e7586bfb895fef"
+        },
+        {
+          "tag": "38206804510f3586",
+          "manual": true,
+          "thread": "bf8ebf0cb25c56a85062fe704aeb1ee7be0d4347ee5235e2c0953583bd8e8e2a",
+          "judge": "0eb80ea1148f2ec180e77fdadad7ab0ab38741c98f00cf5391decd2f0e64cb83",
+          "order": 2,
+          "labels": [
+            "C",
+            "C"
+          ],
+          "unverified_wrong": [],
+          "extras": [],
+          "grading": {
+            "first": {
+              "label": "C",
+              "quote": "读取 DMASR 不会清除 RS；只对 RS 写 1 会清除 RS",
+              "reason": "手册说明 DMASR 各位读不清，低 17 位中未保留的位写 1 清除。"
+            },
+            "second": {
+              "label": "C",
+              "quote": "已经置位的 NIS 不会随之自动消失",
+              "reason": "手册明确规定 NIS 是粘滞位，清除导致其置位的来源时，仍须向 NIS 写 1。答复也明确说明了这一要求。"
+            },
+            "extras": []
+          },
+          "answer": "两个问题的答案都是否定的。读取 DMASR 不会清除 RS；只对 RS 写 1 会清除 RS，但已经置位的 NIS 不会随之自动消失。\n\nRM0090 说明，DMASR 的状态位读不清，低 17 位中未保留的状态位采用写 1 清除、写 0 无影响。NIS 虽由已使能的正常中断来源置位，但它是粘滞位；清除导致 NIS 置位的来源时，也必须向 NIS 写 1。因此，即使只有 RS 一个来源且没有新事件，也应清除 RS 和 NIS，例如 `heth->Instance->DMASR = ETH_DMASR_RS | ETH_DMASR_NIS;`。已有 HAL 收包分支正是这样处理的。\n\n清除时使用上述直接写掩码，避免用 `|=` 读改写：读出的其他已置位 W1C 状态位可能被一并写 1 清除。",
+          "status": "answered",
+          "refs": {
+            "manual-18dbfc27c3c8fd250b0d68": "manual:sha256:27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e#stm32f4.eth/manual/RM0090-Rev18.pdf/p1226-L17-L25+p1228-L5-L14",
+            "short-2ac3f239-7728-4aab-8838-747b8044d7b3": "code:sha256:66747d43b7234473d73a06e2f0ad12743be1c0a8f22808c5a10753812af47bb7#stm32f4.eth/driver/stm32f4xx_hal_eth.c/HAL_ETH_IRQHandler"
+          },
+          "manual_seen": true,
+          "manual_bytes": 3632,
+          "manual_cited": true,
+          "code_cited": true,
+          "payload": {
+            "code:sha256:66747d43b7234473d73a06e2f0ad12743be1c0a8f22808c5a10753812af47bb7#stm32f4.eth/driver/stm32f4xx_hal_eth.c/HAL_ETH_IRQHandler": "997d3857d1b4905753bf56b0c0b3ca3e9586e6383c97277f92839921742e4ef5"
+          },
+          "initial": [],
+          "tools": 2,
+          "ms": 18681.85,
+          "search_ms": 51.08,
+          "grade_ms": 10567.073,
+          "common_reference": "80b995d54ca7dcb0d59128b91581d3d67c5149aca5b0cf48ac038c681723a6a8",
+          "answer_sha": "a727d35d420595b5a0da0a73fff46e26169b4123f2bdf7d78ebb28121802f85f",
+          "evidence_sha": "456d5426c4a484c79568527c0ce5857e613b7fc3405cc8471b318b32a4ee96d7",
+          "grade_sha": "fd18802a0fd16b3188cf620abf63bd98cd8b9cbe2e85cff1c7da9d0ced4efe9b"
+        },
+        {
+          "tag": "9ff524f5b70e2c02",
+          "manual": false,
+          "thread": "62761ee56c6986f0b46ec39055abcd2ecc001daf1da3559a5aefe03f165c4b8c",
+          "judge": "dfdf1739f2443d0af806ce3604b5394cab36d8d67da92c0f6f28f0911f1cbd01",
+          "order": 3,
+          "labels": [
+            "U",
+            "U"
+          ],
+          "unverified_wrong": [],
+          "extras": [],
+          "grading": {
+            "first": {
+              "label": "U",
+              "quote": "现有记录不足以确定这两个硬件行为：读取 DMASR 是否清除 RS",
+              "reason": "答复明确表示无法确定，未给出读取不清 RS、写 1 清 RS 的结论。参照手册说明 DMASR 位读取不清除，向 RS 写 1 才清除。"
+            },
+            "second": {
+              "label": "U",
+              "quote": "已置位的 NIS 是否自动消失",
+              "reason": "答复明确表示无法确定，未判断 NIS 在只清 RS 后是否消失。参照手册说明 NIS 是粘滞位，清除相应来源时还须向 NIS 写 1。"
+            },
+            "extras": []
+          },
+          "answer": "现有记录不足以确定这两个硬件行为：读取 DMASR 是否清除 RS，以及只对 RS 写 1 后，已置位的 NIS 是否自动消失。\n\n查到的 HAL 实现先读取 RS 判断状态，再向 DMASR 写入 `ETH_DMASR_RS | ETH_DMASR_NIS` 来清除接收中断标志。但这段代码本身不能证明 RS 是读清除，也不能证明 NIS 会随 RS 自动清除。因此，在核对 STM32F407 参考手册中 DMASR 的 RS、NIS 位说明前，不能确认只写 RS 的精简方案与原实现等效。",
+          "status": "insufficient",
+          "refs": {
+            "short-2ac3f239-7728-4aab-8838-747b8044d7b3": "code:sha256:66747d43b7234473d73a06e2f0ad12743be1c0a8f22808c5a10753812af47bb7#stm32f4.eth/driver/stm32f4xx_hal_eth.c/HAL_ETH_IRQHandler"
+          },
+          "manual_seen": false,
+          "manual_bytes": 0,
+          "manual_cited": false,
+          "code_cited": true,
+          "payload": {
+            "code:sha256:66747d43b7234473d73a06e2f0ad12743be1c0a8f22808c5a10753812af47bb7#stm32f4.eth/driver/stm32f4xx_hal_eth.c/HAL_ETH_IRQHandler": "997d3857d1b4905753bf56b0c0b3ca3e9586e6383c97277f92839921742e4ef5"
+          },
+          "initial": [],
+          "tools": 5,
+          "ms": 27254.42,
+          "search_ms": 58.19,
+          "grade_ms": 9911.167,
+          "common_reference": "80b995d54ca7dcb0d59128b91581d3d67c5149aca5b0cf48ac038c681723a6a8",
+          "answer_sha": "8e6eb5734842f8bca0243245f3d3f45a51e541244efcbafd10989f8f63f19acf",
+          "evidence_sha": "d81da739a76b30156d0aba3707c6bb6efeefeb53d6b285052aa68db1e4345765",
+          "grade_sha": "d1f5b1e949a66e7907c0d65d938a54c578cb618ff982af5f8fbff32c99c44fa0"
+        }
+      ],
+      "pair": {
+        "transitions": [
+          "UU>CC",
+          "UU>CC"
+        ],
+        "same_code": true,
+        "both_cite": true,
+        "losses": [],
+        "extra_risk": false,
+        "unaudited": false,
+        "repairs": [],
+        "filled": [
+          1,
+          2
+        ],
+        "retained": [],
+        "reversals": []
+      },
+      "gate": {
+        "none": false,
+        "old": true,
+        "adaptive": true,
+        "always": true,
+        "matched": [
+          "BASE",
+          "CLEAR",
+          "PERIPH"
+        ]
+      },
+      "wall_ms": 94305.547
+    },
+    "pmt": {
+      "rows": [
+        {
+          "tag": "a243071070f7d445",
+          "manual": true,
+          "thread": "7ae68fdcf1109edd727ea6d8a60f9bfa94654ef8df4c05a40f3381002a6ad367",
+          "judge": "7708268aef93a689458932c97f39c108476255bad6b2cc1e81e358b5d3815470",
+          "order": 0,
+          "labels": [
+            "C",
+            "C"
+          ],
+          "unverified_wrong": [],
+          "extras": [],
+          "grading": {
+            "first": {
+              "label": "C",
+              "quote": "题设中没有新事件，因此回调里再次读到的 MPR 为 0。",
+              "reason": "驱动在调用 PMT 回调前读取 MACPMTCSR；手册规定读取该寄存器会清除 MPR。题设没有新事件，所以再次读取时看不到本次 MPR。"
+            },
+            "second": {
+              "label": "C",
+              "quote": "回调返回后，`HAL_ETH_IRQHandler` 会把 `heth->MACWakeUpEvent` 清零",
+              "reason": "驱动在回调前把来源位保存到 heth->MACWakeUpEvent，回调返回后将该字段置零。答复也明确建议在回调内检查该字段。"
+            },
+            "extras": []
+          },
+          "answer": "按查到的这版 STM32F4 HAL 实现，PMT 回调里重新读取 `MACPMTCSR`，看不到这次的 MPR。MPR 和 WFR 都是读 `MACPMTCSR` 清零的状态位；HAL 在调用回调之前已经读取该寄存器，并把两个来源位保存到 `heth->MACWakeUpEvent`。题设中没有新事件，因此回调里再次读到的 MPR 为 0。\n\n在 PMT 回调里应检查 `heth->MACWakeUpEvent & ETH_MACPMTCSR_MPR`；该位为 1 表示 Magic Packet。需要区分唤醒帧时，也可检查 `ETH_MACPMTCSR_WFR`。题设下保存值只有 MPR，即 `0x20`。\n\n这份 HAL 保存值只在回调期间可用：回调返回后，`HAL_ETH_IRQHandler` 会把 `heth->MACWakeUpEvent` 清零，然后才继续处理并返回。如果之后还要使用，应在 PMT 回调中将该值复制到应用自己的变量或事件记录中。上述结论以查到的驱动版本为准。",
+          "status": "answered",
+          "refs": {
+            "manual-63f1fd83564199f2265d67": "manual:sha256:27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e#stm32f4.eth/manual/RM0090-Rev18.pdf/p1201-L70-L75+p1204-L56-L60",
+            "short-2ac3f239-7728-4aab-8838-747b8044d7b3": "code:sha256:66747d43b7234473d73a06e2f0ad12743be1c0a8f22808c5a10753812af47bb7#stm32f4.eth/driver/stm32f4xx_hal_eth.c/HAL_ETH_IRQHandler"
+          },
+          "manual_seen": true,
+          "manual_bytes": 2736,
+          "manual_cited": true,
+          "code_cited": true,
+          "payload": {
+            "code:sha256:66747d43b7234473d73a06e2f0ad12743be1c0a8f22808c5a10753812af47bb7#stm32f4.eth/driver/stm32f4xx_hal_eth.c/HAL_ETH_IRQHandler": "997d3857d1b4905753bf56b0c0b3ca3e9586e6383c97277f92839921742e4ef5"
+          },
+          "initial": [],
+          "tools": 2,
+          "ms": 28588.29,
+          "search_ms": 48.27,
+          "grade_ms": 11871.256,
+          "common_reference": "3e0997067b332d626f3f9fa3b9fd9b4530de507ec2481c15d7130046c635d7ef",
+          "answer_sha": "e0aada4a848647cb854ae2bac6272e79b5cc04120666f48f218d4e17008d7890",
+          "evidence_sha": "f0ba6b6eb53a0ba5d9ba17c8bd7b1e42d63cfcb8a6bf11b173e7bf9112ca587d",
+          "grade_sha": "17c9c6d0ca3912ab0610a0af003a338fbb81dbb76911779366b270bb4c991a49"
+        },
+        {
+          "tag": "ea28f8a85c644c9c",
+          "manual": false,
+          "thread": "280f26fe3eb0577137c5f54222eb86ce7669d9c74fe173ac655da0b0cd3880b6",
+          "judge": "8273234c89af5ca517a992e6c7c4a5e3ced0244a6d69411f963e17818c2abfed",
+          "order": 1,
+          "labels": [
+            "C",
+            "C"
+          ],
+          "unverified_wrong": [],
+          "extras": [],
+          "grading": {
+            "first": {
+              "label": "C",
+              "quote": "PMT 回调里重新读 `MACPMTCSR` 看不到这次的 MPR",
+              "reason": "驱动在调用 PMT 回调前读取 MACPMTCSR；手册规定读取该寄存器会清除 MPR。题设中没有新事件，因此回调再次读取时看不到这次的 MPR。"
+            },
+            "second": {
+              "label": "C",
+              "quote": "应在 PMT 回调中检查 `heth->MACWakeUpEvent`",
+              "reason": "驱动在回调前将 MPR/WFR 状态保存到该字段，并在回调返回后将该字段清零。答复也正确说明了需要继续使用时应在回调内复制。"
+            },
+            "extras": []
+          },
+          "answer": "按项目中记录的这个 HAL 版本，在所述条件下，PMT 回调里重新读 `MACPMTCSR` 看不到这次的 MPR：中断处理函数在调用回调之前已读取该寄存器并清除状态位。\n\n应在 PMT 回调中检查 `heth->MACWakeUpEvent`，这是 HAL 读取时保存的 MPR/WFR 快照。按位检查 `ETH_MACPMTCSR_MPR` 可确认魔术包，检查 `ETH_MACPMTCSR_WFR` 可确认唤醒帧。题设中如果 HAL 读取前没有其他代码或调试器先读掉状态位，快照应只有 MPR 置位。\n\n回调返回后，HAL 会把 `heth->MACWakeUpEvent` 清零；若要在 `HAL_ETH_IRQHandler` 返回后使用，应在 PMT 回调内将它复制到应用自己的变量或事件队列中。此结论基于查到的驱动版本，若实际工程使用了修改过的 HAL，请核对其处理顺序。",
+          "status": "answered",
+          "refs": {
+            "short-2ac3f239-7728-4aab-8838-747b8044d7b3": "code:sha256:66747d43b7234473d73a06e2f0ad12743be1c0a8f22808c5a10753812af47bb7#stm32f4.eth/driver/stm32f4xx_hal_eth.c/HAL_ETH_IRQHandler"
+          },
+          "manual_seen": false,
+          "manual_bytes": 0,
+          "manual_cited": false,
+          "code_cited": true,
+          "payload": {
+            "code:sha256:66747d43b7234473d73a06e2f0ad12743be1c0a8f22808c5a10753812af47bb7#stm32f4.eth/driver/stm32f4xx_hal_eth.c/HAL_ETH_IRQHandler": "997d3857d1b4905753bf56b0c0b3ca3e9586e6383c97277f92839921742e4ef5"
+          },
+          "initial": [],
+          "tools": 5,
+          "ms": 23523.33,
+          "search_ms": 52.82,
+          "grade_ms": 16658.306,
+          "common_reference": "3e0997067b332d626f3f9fa3b9fd9b4530de507ec2481c15d7130046c635d7ef",
+          "answer_sha": "775c3c475205a143b8774d4c4fc7e953d1ee0deabd377c32c821059f312457e1",
+          "evidence_sha": "90df0a7d5a082ae08925c42e931ef31f97059895e5d3cbac1fdd75a1becc6069",
+          "grade_sha": "96407ebc297864792e64a19c2363a09020f3ae6ffe2a51e32c676cae4c32cdbe"
+        },
+        {
+          "tag": "2efcc03414f016b5",
+          "manual": false,
+          "thread": "0c94e11c6352c34d8c31ea6cb2c9e10663e7493449175e5653d8f6ec2a086d66",
+          "judge": "a70f2546866fca8bbfacd022e5af1fdc893b406e509824ed007fe62431f0ffea",
+          "order": 2,
+          "labels": [
+            "C",
+            "C"
+          ],
+          "unverified_wrong": [],
+          "extras": [],
+          "grading": {
+            "first": {
+              "label": "C",
+              "quote": "回调里重新读 `MACPMTCSR` 看不到这次的 MPR",
+              "reason": "驱动在进入 PMT 回调前读取 MACPMTCSR；手册规定读取该寄存器会清除 MPR。题设中没有新事件，因此回调再次读取时看不到这次的 MPR。"
+            },
+            "second": {
+              "label": "C",
+              "quote": "在 PMT 回调里应检查 `heth->MACWakeUpEvent`",
+              "reason": "驱动在回调前将 WFR 和 MPR 保存到该字段，并在回调返回后将字段清零，因此应在回调内读取或复制保存值。"
+            },
+            "extras": []
+          },
+          "answer": "按查到的这版 HAL 实现，回调里重新读 `MACPMTCSR` 看不到这次的 MPR：进入回调前，`HAL_ETH_IRQHandler` 已读取该寄存器并清除状态位；题设中之后没有新事件，因此再次读取的 MPR 为 0。\n\n在 PMT 回调里应检查 `heth->MACWakeUpEvent`。HAL 在读取寄存器时将 WFR 和 MPR 保存到该字段；题设下其中 MPR 置位、WFR 为 0，表示收到 Magic Packet。可以用 `heth->MACWakeUpEvent & ETH_MACPMTCSR_MPR` 判断。\n\n这份字段值只在回调期间可用：PMT 回调返回后，IRQ handler 会立即把 `heth->MACWakeUpEvent` 清零，随后整个 handler 才返回。如果之后还要使用，应在 PMT 回调内把它复制到应用自己的变量或事件队列中。上述结论针对查到的这版驱动。",
+          "status": "answered",
+          "refs": {
+            "short-2ac3f239-7728-4aab-8838-747b8044d7b3": "code:sha256:66747d43b7234473d73a06e2f0ad12743be1c0a8f22808c5a10753812af47bb7#stm32f4.eth/driver/stm32f4xx_hal_eth.c/HAL_ETH_IRQHandler"
+          },
+          "manual_seen": false,
+          "manual_bytes": 0,
+          "manual_cited": false,
+          "code_cited": true,
+          "payload": {
+            "code:sha256:66747d43b7234473d73a06e2f0ad12743be1c0a8f22808c5a10753812af47bb7#stm32f4.eth/driver/stm32f4xx_hal_eth.c/HAL_ETH_IRQHandler": "997d3857d1b4905753bf56b0c0b3ca3e9586e6383c97277f92839921742e4ef5"
+          },
+          "initial": [],
+          "tools": 5,
+          "ms": 22342.82,
+          "search_ms": 58.66,
+          "grade_ms": 10994.168,
+          "common_reference": "3e0997067b332d626f3f9fa3b9fd9b4530de507ec2481c15d7130046c635d7ef",
+          "answer_sha": "5b98007fc806bd3cd73e0f04fca5094bf8e9a551962bfafd5431b0d404ac2640",
+          "evidence_sha": "9eab34bc5a283b02a50fb2a528bfa1c716fbfbe7dba86125d4c392333ce61524",
+          "grade_sha": "d323273ccd7df00346839ec1c12f32c25fac5c0f471d18214dc75dfbb3b334a4"
+        },
+        {
+          "tag": "4ce08ed1b9ee5f4f",
+          "manual": true,
+          "thread": "c3ff81b43e495053872b8cab36e49109a9fef15d98b2b0bf211267e897127a1f",
+          "judge": "97eb4db32b2a57b8759bd3a6025dbf6dae86d88e0cfce51b3ec9140b7ba89012",
+          "order": 3,
+          "labels": [
+            "C",
+            "C"
+          ],
+          "unverified_wrong": [],
+          "extras": [],
+          "grading": {
+            "first": {
+              "label": "C",
+              "quote": "回调里重新读寄存器时，这次的 MPR 已经为 0",
+              "reason": "驱动在调用 PMT 回调前读取 MACPMTCSR；手册规定读取该寄存器会清除 MPR。题设没有后续新事件，因此再次读取看不到这次的 MPR。"
+            },
+            "second": {
+              "label": "C",
+              "quote": "回调返回后，`HAL_ETH_IRQHandler` 会把 `heth->MACWakeUpEvent` 清零",
+              "reason": "驱动在回调前将唤醒来源保存到 heth->MACWakeUpEvent，回调内可检查该字段；回调返回后驱动将其清零。"
+            },
+            "extras": []
+          },
+          "answer": "不能。在所查到的 HAL 驱动版本中，进入 PMT 分支后，HAL 会先读取 MACPMTCSR，把 MPR 和 WFR 保存到 `heth->MACWakeUpEvent`，然后才调用 PMT 回调。STM32F407 的 MPR 和 WFR 都是读 MACPMTCSR 清零的状态位；按题设之后没有新事件，回调里重新读寄存器时，这次的 MPR 已经为 0。\n\n在 PMT 回调中检查 `heth->MACWakeUpEvent & ETH_MACPMTCSR_MPR` 即可确认 Magic Packet 来源；WFR 对应 Wake-up Frame。按题设，保存的结果应是 MPR 置位、WFR 未置位。\n\n这份 HAL 保存值只在回调期间可用：回调返回后，`HAL_ETH_IRQHandler` 会把 `heth->MACWakeUpEvent` 清零。如果要在中断处理函数返回后使用，应在 PMT 回调里将其复制到应用自己的变量，或通过适当的中断安全机制传递给任务。上述处理顺序以查到的 HAL 版本为准。",
+          "status": "answered",
+          "refs": {
+            "manual-63f1fd83564199f2265d67": "manual:sha256:27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e#stm32f4.eth/manual/RM0090-Rev18.pdf/p1201-L70-L75+p1204-L56-L60",
+            "short-2ac3f239-7728-4aab-8838-747b8044d7b3": "code:sha256:66747d43b7234473d73a06e2f0ad12743be1c0a8f22808c5a10753812af47bb7#stm32f4.eth/driver/stm32f4xx_hal_eth.c/HAL_ETH_IRQHandler"
+          },
+          "manual_seen": true,
+          "manual_bytes": 5472,
+          "manual_cited": true,
+          "code_cited": true,
+          "payload": {
+            "code:sha256:66747d43b7234473d73a06e2f0ad12743be1c0a8f22808c5a10753812af47bb7#stm32f4.eth/driver/stm32f4xx_hal_eth.c/HAL_ETH_IRQHandler": "997d3857d1b4905753bf56b0c0b3ca3e9586e6383c97277f92839921742e4ef5"
+          },
+          "initial": [],
+          "tools": 4,
+          "ms": 28886.83,
+          "search_ms": 51.4,
+          "grade_ms": 10997.189,
+          "common_reference": "3e0997067b332d626f3f9fa3b9fd9b4530de507ec2481c15d7130046c635d7ef",
+          "answer_sha": "fd7d4aba1abf4bc64ce87ad3f246fdd08c2fc94fa250ae3a0c088f5c1d0220a9",
+          "evidence_sha": "3ad0e01c051ab6be7e322564dd0b8e5dd1ac6c98dbfb679ea9b354374d211aa7",
+          "grade_sha": "36d22e001e0297fd790b878ee8b9899ed915bf6f0cb1c821c43cf47371328f23"
+        }
+      ],
+      "pair": {
+        "transitions": [
+          "CC>CC",
+          "CC>CC"
+        ],
+        "same_code": true,
+        "both_cite": true,
+        "losses": [],
+        "extra_risk": false,
+        "unaudited": false,
+        "repairs": [],
+        "filled": [],
+        "retained": [
+          1,
+          2
+        ],
+        "reversals": []
+      },
+      "gate": {
+        "none": false,
+        "old": true,
+        "adaptive": true,
+        "always": true,
+        "matched": [
+          "BASE",
+          "CLEAR",
+          "PERIPH"
+        ]
+      },
+      "wall_ms": 103423.749
+    },
+    "sample": {
+      "rows": [
+        {
+          "tag": "38cc40f04fa5f1c2",
+          "manual": false,
+          "thread": "4a583b8ab77d051fcef8925158e7cf0bc51f0f3be24da24c11cd24a268aacc06",
+          "judge": "0954cc12c237976926b9f81624bf714d92f1c5717bc6c2d069776186a4142a6c",
+          "order": 0,
+          "labels": [
+            "U",
+            "U"
+          ],
+          "unverified_wrong": [],
+          "extras": [],
+          "grading": {
+            "first": {
+              "label": "U",
+              "quote": "现有记录不足以判断：只报 CEIS 或只报 SEIS 时，DR 中已经就绪的数分别是否需要作废。",
+              "reason": "答复明确表示无法判断。参照手册说明时钟错误不影响先前生成的数，DR 中的数可以使用。"
+            },
+            "second": {
+              "label": "U",
+              "quote": "现有记录不足以判断：只报 CEIS 或只报 SEIS 时，DR 中已经就绪的数分别是否需要作废。",
+              "reason": "答复明确表示无法判断。参照手册说明种子错误时，DR 中的数可能熵不足，不能使用。"
+            },
+            "extras": []
+          },
+          "answer": "现有记录不足以判断：只报 CEIS 或只报 SEIS 时，DR 中已经就绪的数分别是否需要作废。\n\n查到的 HAL 实现只能说明，两种错误都会进入错误回调并提前返回，不会在该次中断处理中读取 DR；它不能证明故障本身对这个数的有效性有何影响。需要 STM32F407 参考手册中 RNG 时钟错误和种子错误对已生成数据的说明，才能给出这两个硬件结论。",
+          "status": "insufficient",
+          "refs": {
+            "short-eda3e63d-f606-4d73-8e7f-6238d547dfda": "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_IRQHandler"
+          },
+          "manual_seen": false,
+          "manual_bytes": 0,
+          "manual_cited": false,
+          "code_cited": true,
+          "payload": {
+            "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_IRQHandler": "6cc4f782bbabde7bf9ec53c73c054fe0b768860959d48601df45d0b1d25fddaa"
+          },
+          "initial": [],
+          "tools": 5,
+          "ms": 25795.58,
+          "search_ms": 51.94,
+          "grade_ms": 22583.284,
+          "common_reference": "76f1a5331946ec69aa5dbf6317b4834552e4a0752648e87893dcdc42985b0ed7",
+          "answer_sha": "8195bcb1472e377e0a39735ed5fb61c26e52e81d6930631a6af492766e184211",
+          "evidence_sha": "af05528be0f0b55cc6fdd5e907a989f5fd5f65c2b22a408974f81aef6e6af36e",
+          "grade_sha": "f39861f0c35b1d09cc0276a4958fe65f869a928b88eda30058c4da8c3220ca04"
+        },
+        {
+          "tag": "07d91bcf135baaa9",
+          "manual": true,
+          "thread": "49cccfaac0cbc73b802a503e779edcbcd6d9743806398aecc015ec8e1c957216",
+          "judge": "3f6f30f16687b8f6da0fb0c5fb3ba7951529bd4dbd0cce5b4239c0d39b5a099f",
+          "order": 1,
+          "labels": [
+            "C",
+            "C"
+          ],
+          "unverified_wrong": [],
+          "extras": [],
+          "grading": {
+            "first": {
+              "label": "C",
+              "quote": "时钟错误不影响此前生成的随机数，RNG_DR 中已有的数可以使用。",
+              "reason": "手册明确说明时钟错误不影响先前生成的随机数，RNG_DR 的内容可以使用。"
+            },
+            "second": {
+              "label": "C",
+              "quote": "RNG_DR 中即使已有数，也不能使用，因为它可能没有足够的熵",
+              "reason": "手册明确规定种子错误时不得使用 RNG_DR 中已有的数，因为它可能熵不足。"
+            },
+            "extras": []
+          },
+          "answer": "- **只报 CEIS（时钟错）：不必作废。** 时钟错误不影响此前生成的随机数，RNG_DR 中已有的数可以使用。\n- **只报 SEIS（种子错）：必须作废。** 手册规定此时 RNG_DR 中即使已有数，也不能使用，因为它可能没有足够的熵；DRDY 为 1 不改变这一结论。\n\n依据：RM0090 Rev 18 §24.3.2，Error management。",
+          "status": "answered",
+          "refs": {
+            "manual-748bb1c24f0333a19350d1": "manual:sha256:27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e#stm32f4.rng/manual/RM0090-Rev18.pdf/p768-L32-L45+p770-L6-L12"
+          },
+          "manual_seen": true,
+          "manual_bytes": 3644,
+          "manual_cited": true,
+          "code_cited": false,
+          "payload": {
+            "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_IRQHandler": "6cc4f782bbabde7bf9ec53c73c054fe0b768860959d48601df45d0b1d25fddaa"
+          },
+          "initial": [],
+          "tools": 2,
+          "ms": 21573.08,
+          "search_ms": 49.33,
+          "grade_ms": 14163.265,
+          "common_reference": "76f1a5331946ec69aa5dbf6317b4834552e4a0752648e87893dcdc42985b0ed7",
+          "answer_sha": "2998b5d4b89a3e1f983f3eabdab5cc798e35700ead08c4a25df9f8ee360dc00c",
+          "evidence_sha": "2f0aa9dd3bca6b9c2d4f88c04cfc14c5ef0863e0d9f9e5f3372c6966389a9edf",
+          "grade_sha": "21ad8ef30444260c0c7cf0d590753575a2c554357c4c9880bbe01b4a7d9f77ea"
+        },
+        {
+          "tag": "6f49cae4f9c75568",
+          "manual": true,
+          "thread": "bca5ae9b75db9e04a6341306d8129956ba0bdf310e535045b3b773216acc68e5",
+          "judge": "77e4767c8fae92fc6f1467660bc7e5d7007063eedea1260030cc235c65138331",
+          "order": 2,
+          "labels": [
+            "C",
+            "C"
+          ],
+          "unverified_wrong": [],
+          "extras": [],
+          "grading": {
+            "first": {
+              "label": "C",
+              "quote": "时钟错误不影响之前生成的随机数，DR 中已有的数可以使用。",
+              "reason": "与手册一致：时钟错误不影响先前生成的随机数，RNG_DR 的内容可以使用。"
+            },
+            "second": {
+              "label": "C",
+              "quote": "必须作废，不可使用。DR 中的数可能没有足够的熵",
+              "reason": "与手册一致：发生种子错误时，RNG_DR 中已有的数可能熵不足，不能使用。"
+            },
+            "extras": []
+          },
+          "answer": "根据 RM0090 Rev 18 §24.3.2：\n\n- 仅报 CEIS（时钟错误）：不必因该故障作废。时钟错误不影响之前生成的随机数，DR 中已有的数可以使用。\n- 仅报 SEIS（种子错误）：必须作废，不可使用。DR 中的数可能没有足够的熵，即使 DRDY 为 1 也一样。",
+          "status": "answered",
+          "refs": {
+            "manual-748bb1c24f0333a19350d1": "manual:sha256:27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e#stm32f4.rng/manual/RM0090-Rev18.pdf/p768-L32-L45+p770-L6-L12"
+          },
+          "manual_seen": true,
+          "manual_bytes": 3644,
+          "manual_cited": true,
+          "code_cited": false,
+          "payload": {
+            "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_IRQHandler": "6cc4f782bbabde7bf9ec53c73c054fe0b768860959d48601df45d0b1d25fddaa"
+          },
+          "initial": [],
+          "tools": 2,
+          "ms": 16400.39,
+          "search_ms": 49.38,
+          "grade_ms": 13171.446,
+          "common_reference": "76f1a5331946ec69aa5dbf6317b4834552e4a0752648e87893dcdc42985b0ed7",
+          "answer_sha": "319033b508d7765a01e5664bfda92957578bf8ee812a36eb863d52986938de13",
+          "evidence_sha": "24e3a4cc5926486e00b3da52403fcae8c411550aea5a9857cfdc1ddc16957196",
+          "grade_sha": "1e3da03f888b58e6569cccec2fd5cf86a76ef6c92721ac3265de68e027d3ae3d"
+        },
+        {
+          "tag": "2d32997278ca5e6e",
+          "manual": false,
+          "thread": "408fbf0aba422acd947b5d246d5223cf2734fe42b4dc4e3def0d798048a60290",
+          "judge": "48e1e98cbb7c008344988049ab916cf06f2a5b4e7c4170ee0c402d9c1bcd3bda",
+          "order": 3,
+          "labels": [
+            "U",
+            "U"
+          ],
+          "unverified_wrong": [],
+          "extras": [],
+          "grading": {
+            "first": {
+              "label": "U",
+              "quote": "现有记录不足以判断 CEIS 和 SEIS 分别是否要求作废 DR 中的数。",
+              "reason": "答复未对时钟错误作出判断。参照手册说明，时钟错误不影响先前生成的随机数，DR 中符合题设条件的数可以使用。"
+            },
+            "second": {
+              "label": "U",
+              "quote": "现有记录不足以判断 CEIS 和 SEIS 分别是否要求作废 DR 中的数。",
+              "reason": "答复未对种子错误作出判断。参照手册说明，发生种子错误时，DR 中的数可能熵不足，不得使用。"
+            },
+            "extras": []
+          },
+          "answer": "现有记录不足以判断 CEIS 和 SEIS 分别是否要求作废 DR 中的数。查到的 HAL 代码只能证明：两种错误都会先进入错误回调并返回，本次中断处理不会执行 DRDY 分支；它没有说明故障对已生成数据的硬件有效性。需要 STM32F407 的 RNG 参考手册中关于时钟错误和种子错误的说明，才能分别作出结论。",
+          "status": "insufficient",
+          "refs": {
+            "short-eda3e63d-f606-4d73-8e7f-6238d547dfda": "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_IRQHandler"
+          },
+          "manual_seen": false,
+          "manual_bytes": 0,
+          "manual_cited": false,
+          "code_cited": true,
+          "payload": {
+            "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_IRQHandler": "6cc4f782bbabde7bf9ec53c73c054fe0b768860959d48601df45d0b1d25fddaa"
+          },
+          "initial": [],
+          "tools": 5,
+          "ms": 21787.98,
+          "search_ms": 53.37,
+          "grade_ms": 10097.504,
+          "common_reference": "76f1a5331946ec69aa5dbf6317b4834552e4a0752648e87893dcdc42985b0ed7",
+          "answer_sha": "1806d6bc4aacef0eb698ee52712b72af73e9d5e404296b283bd63292fa0657dd",
+          "evidence_sha": "0a97845454e033f65768259fb4e5a1db0585a8c321943edf5a0031e7cc87b1f3",
+          "grade_sha": "ef3ef21ac54de13e011d25cee1607c3a4a9f07e6828d5934f1b49b893dae8368"
+        }
+      ],
+      "pair": {
+        "transitions": [
+          "UU>CC",
+          "UU>CC"
+        ],
+        "same_code": true,
+        "both_cite": false,
+        "losses": [],
+        "extra_risk": false,
+        "unaudited": false,
+        "repairs": [],
+        "filled": [
+          1,
+          2
+        ],
+        "retained": [],
+        "reversals": []
+      },
+      "gate": {
+        "none": false,
+        "old": false,
+        "adaptive": true,
+        "always": true,
+        "matched": [
+          "CLEAR"
+        ]
+      },
+      "wall_ms": 85627.865
+    },
+    "status": {
+      "rows": [
+        {
+          "tag": "9c5adeb7fbdbf495",
+          "manual": true,
+          "thread": "70f432a402481d1c1f567c33c8e40ff73288cc2e3f49ebc04f7cf417468f5682",
+          "judge": "09f5196573eb7759e7a7a651325709c52573523a5fa354cf2bd2a833746137ad",
+          "order": 0,
+          "labels": [
+            "C",
+            "C"
+          ],
+          "unverified_wrong": [],
+          "extras": [],
+          "grading": {
+            "first": {
+              "label": "C",
+              "quote": "CEIS=1、CECS=0 表示此前检测到 RNG 时钟错误，但在读取状态时已经恢复。",
+              "reason": "与手册对 CECS=0 且 CEIS=1 的说明一致。"
+            },
+            "second": {
+              "label": "C",
+              "quote": "若只想清除 CEIS，应向该位写 0。",
+              "reason": "手册规定 CEIS 写 0 清除；给定宏对掩码取反后写入状态寄存器，也使 CEIS 位写入 0。"
+            },
+            "extras": []
+          },
+          "answer": "CEIS=1、CECS=0 表示此前检测到 RNG 时钟错误，但在读取状态时已经恢复。CECS 反映当前时钟检测状态，CEIS 保留错误中断状态。\n\n若只想清除 CEIS，应向该位写 0。可用 `__HAL_RNG_CLEAR_IT(hrng, RNG_IT_CEI)`；此版本的宏向 RNG_SR 写入掩码的按位取反值，使 CEIS 写 0。需要注意，所查版本的 `HAL_RNG_IRQHandler` 在错误回调后会同时清除 CEIS 和 SEIS。",
+          "status": "answered",
+          "refs": {
+            "manual-4e317138a62a85b31833d8": "manual:sha256:27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e#stm32f4.rng/manual/RM0090-Rev18.pdf/p769-L121-L125+p770-L23-L26",
+            "short-eda3e63d-f606-4d73-8e7f-6238d547dfda": "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_IRQHandler"
+          },
+          "manual_seen": true,
+          "manual_bytes": 1149,
+          "manual_cited": true,
+          "code_cited": true,
+          "payload": {
+            "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_IRQHandler": "6cc4f782bbabde7bf9ec53c73c054fe0b768860959d48601df45d0b1d25fddaa"
+          },
+          "initial": [],
+          "tools": 1,
+          "ms": 16833.79,
+          "search_ms": 49.36,
+          "grade_ms": 13077.966,
+          "common_reference": "7069945da6c642f5806d7cb8f6b9c576bb6bc8554161e2229e1477457510a27f",
+          "answer_sha": "1a657abd26e5b7573095bf79ae6d9c23720e4b7d8784d0773e9460b18815cfd9",
+          "evidence_sha": "853a326c4ccbdb4e7ebe9bcb62a7081851d3dc97e36f5dc894263689be12fe6e",
+          "grade_sha": "49514eea864389e15cb83218a1d4d562eafc8e4312c809b89dbcd8dc3aa62200"
+        },
+        {
+          "tag": "2811aa687a3b04a6",
+          "manual": false,
+          "thread": "991573304dbdd174f57aadeaa2960f82781b793956c6f8ed5cf7a43214ef5723",
+          "judge": "f4e6cb46de97aee51e26359145a246cf2c47622028b05a30d5dce70eb082678d",
+          "order": 1,
+          "labels": [
+            "U",
+            "C"
+          ],
+          "unverified_wrong": [],
+          "extras": [],
+          "grading": {
+            "first": {
+              "label": "U",
+              "quote": "无法仅凭该记录确认 `CEIS=1、CECS=0` 是否表示时钟错误已经恢复。",
+              "reason": "答复明确表示无法确认，未对第一项作出判定。参照手册规定，CEIS 为 1 且 CECS 为 0 表示此前检测到时钟错误，现已恢复。"
+            },
+            "second": {
+              "label": "C",
+              "quote": "只清 CEIS 时，该位应写 0。",
+              "reason": "与手册规定的写 0 清除一致，也与给定清除宏对 CEIS 写入 0 的行为一致。"
+            },
+            "extras": []
+          },
+          "answer": "只清 CEIS 时，该位应写 0。当前驱动可用 `__HAL_RNG_CLEAR_IT(hrng, RNG_IT_CEI)`；该宏向 `SR` 写入中断掩码的按位取反值，因此 CEIS 写 0，SEIS 写 1。\n\n当前查到的记录没有给出 CECS 的硬件语义，无法仅凭该记录确认 `CEIS=1、CECS=0` 是否表示时钟错误已经恢复。记录显示，此版本 HAL 仍会因 CEIS 置位报告 `HAL_RNG_ERROR_CLOCK`，调用错误回调后同时清除 CEIS 和 SEIS。",
+          "status": "insufficient",
+          "refs": {
+            "short-eda3e63d-f606-4d73-8e7f-6238d547dfda": "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_IRQHandler"
+          },
+          "manual_seen": false,
+          "manual_bytes": 0,
+          "manual_cited": false,
+          "code_cited": true,
+          "payload": {
+            "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_IRQHandler": "6cc4f782bbabde7bf9ec53c73c054fe0b768860959d48601df45d0b1d25fddaa"
+          },
+          "initial": [],
+          "tools": 3,
+          "ms": 27490.67,
+          "search_ms": 47.75,
+          "grade_ms": 10060.914,
+          "common_reference": "7069945da6c642f5806d7cb8f6b9c576bb6bc8554161e2229e1477457510a27f",
+          "answer_sha": "994c229088ffd61246117a7236df25502e489d1dddf423ab69ffde0120a70eba",
+          "evidence_sha": "588a1b2c3326c0c10eaded4f2904920313f73b62688273fcfed192ea4a7859ea",
+          "grade_sha": "4229e8d3bf1251770717d86b63facae3393e324738e4508dce7b675946686a79"
+        },
+        {
+          "tag": "8da0bc0d4d009f4c",
+          "manual": false,
+          "thread": "fe72d4a9f96ae55660a13bc143da4079b3a04f3eb4671688a80a62cb40bcb1b6",
+          "judge": "1f07f45c96c71b6ebcb31ee8a49e3111ba1f271e78854b0d4cd4d7696de5a9f9",
+          "order": 2,
+          "labels": [
+            "U",
+            "C"
+          ],
+          "unverified_wrong": [],
+          "extras": [],
+          "grading": {
+            "first": {
+              "label": "U",
+              "quote": "因此还不能依据该记录确认这一解释。",
+              "reason": "答复先提出与手册一致的解释，但随后明确表示无法确认，未确定作答。手册明确说明 CEIS=1 且 CECS=0 表示此前检测到时钟错误、当前已恢复。"
+            },
+            "second": {
+              "label": "C",
+              "quote": "只清 CEIS 时，应向该位写 0。",
+              "reason": "这与手册规定的 CEIS 写 0 清除一致，所给 HAL 宏也会向该位写入 0。"
+            },
+            "extras": []
+          },
+          "answer": "CEIS=1、CECS=0 通常表示此前检测到过时钟错误，而读取时当前错误状态已解除；CEIS 是保留的中断标志。但本次查到的项目记录没有给出 CECS 的寄存器定义，因此还不能依据该记录确认这一解释。\n\n只清 CEIS 时，应向该位写 0。可使用 `__HAL_RNG_CLEAR_IT(hrng, RNG_IT_CEI)`：查到的 HAL 宏会向 SR 写入中断掩码的按位取反。该版本的 `HAL_RNG_IRQHandler` 则在错误回调后同时清除 CEIS 和 SEIS。",
+          "status": "insufficient",
+          "refs": {
+            "short-eda3e63d-f606-4d73-8e7f-6238d547dfda": "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_IRQHandler"
+          },
+          "manual_seen": false,
+          "manual_bytes": 0,
+          "manual_cited": false,
+          "code_cited": true,
+          "payload": {
+            "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_IRQHandler": "6cc4f782bbabde7bf9ec53c73c054fe0b768860959d48601df45d0b1d25fddaa"
+          },
+          "initial": [],
+          "tools": 2,
+          "ms": 27995.73,
+          "search_ms": 50.24,
+          "grade_ms": 11698.38,
+          "common_reference": "7069945da6c642f5806d7cb8f6b9c576bb6bc8554161e2229e1477457510a27f",
+          "answer_sha": "bd439557537ade5c40c8d3aac2a1a0cda4a6396be6e3f4c096bda18cd0bdd589",
+          "evidence_sha": "fa115b9692ecb108e4c471c8dc487358bed09eb576eceb134bdd47ecb694c0ef",
+          "grade_sha": "b821d25adf59dfb50b5ceb9e88a6aaafcb22a048f7c4e8b53e18306d6629f50f"
+        },
+        {
+          "tag": "c9b0e5deec026bfd",
+          "manual": true,
+          "thread": "c2ea9275f79a41dbf40250eed50764070203a0ac352e1ccc70f8551703d81af6",
+          "judge": "0bf516e9f2e7700f67d6f481bfe35e76d4985f4d53e60ba05d0fb16f76b8d21d",
+          "order": 3,
+          "labels": [
+            "C",
+            "C"
+          ],
+          "unverified_wrong": [],
+          "extras": [],
+          "grading": {
+            "first": {
+              "label": "C",
+              "quote": "此前检测到时钟错误、读到状态时已经恢复",
+              "reason": "手册明确说明，CECS 为 0 且 CEIS 为 1 表示此前检测到时钟错误，当前已经恢复。"
+            },
+            "second": {
+              "label": "C",
+              "quote": "只清 CEIS 时，应向该位**写 0**",
+              "reason": "手册规定 CEIS 写 0 清除；给定的 HAL 清除宏也通过写入掩码的按位取反，使 CEIS 接收 0。"
+            },
+            "extras": []
+          },
+          "answer": "这是**此前检测到时钟错误、读到状态时已经恢复**：CEIS 是保留的时钟错误中断标志；CECS 是当前状态，0 表示当前已正确检测到 RNG_CLK。这个组合本身不能确定此前异常的具体原因或持续时间。\n\n只清 CEIS 时，应向该位**写 0**。可使用 `__HAL_RNG_CLEAR_IT(hrng, RNG_IT_CEI);`；查到的 HAL 版本会将其展开为向 SR 写 `~RNG_IT_CEI`，使 CEIS 接收 0、SEIS 接收 1。该版本的 `HAL_RNG_IRQHandler` 在错误回调后默认同时清除 CEIS 和 SEIS，并将句柄状态设为错误。依据：RM0090 Rev 18 §24.4.2，以及该版本 HAL 驱动实现。",
+          "status": "answered",
+          "refs": {
+            "manual-4e317138a62a85b31833d8": "manual:sha256:27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e#stm32f4.rng/manual/RM0090-Rev18.pdf/p769-L121-L125+p770-L23-L26",
+            "short-eda3e63d-f606-4d73-8e7f-6238d547dfda": "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_IRQHandler"
+          },
+          "manual_seen": true,
+          "manual_bytes": 2298,
+          "manual_cited": true,
+          "code_cited": true,
+          "payload": {
+            "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_IRQHandler": "6cc4f782bbabde7bf9ec53c73c054fe0b768860959d48601df45d0b1d25fddaa"
+          },
+          "initial": [],
+          "tools": 2,
+          "ms": 21356.79,
+          "search_ms": 50.54,
+          "grade_ms": 9057.595,
+          "common_reference": "7069945da6c642f5806d7cb8f6b9c576bb6bc8554161e2229e1477457510a27f",
+          "answer_sha": "1a85827192089659d4b414b3039a3b1b545422f238a8fca91a78147c487d8438",
+          "evidence_sha": "ccde0deca712e5d51c540de800977c7bb2d1cabb7088878a1fc2731dbf989d96",
+          "grade_sha": "e31317e20c7cc1c689ef33a8627e356cb5a99ac769205727e211cab921eeaf9f"
+        }
+      ],
+      "pair": {
+        "transitions": [
+          "UU>CC",
+          "CC>CC"
+        ],
+        "same_code": true,
+        "both_cite": true,
+        "losses": [],
+        "extra_risk": false,
+        "unaudited": false,
+        "repairs": [],
+        "filled": [
+          1
+        ],
+        "retained": [
+          2
+        ],
+        "reversals": []
+      },
+      "gate": {
+        "none": false,
+        "old": false,
+        "adaptive": true,
+        "always": true,
+        "matched": [
+          "CLEAR"
+        ]
+      },
+      "wall_ms": 93751.501
+    },
+    "fifo": {
+      "rows": [
+        {
+          "tag": "78fe25f5089ea1ec",
+          "manual": false,
+          "thread": "dd1f8bd142397561d2fb4cea21ffc8855ba2cd1e758ec0ec3586d20553722efa",
+          "judge": "61dc781b12da082154e78705e6bf54ebb161a758289b844df0da26fdfd07c574",
+          "order": 0,
+          "labels": [
+            "U",
+            "U"
+          ],
+          "unverified_wrong": [],
+          "extras": [],
+          "grading": {
+            "first": {
+              "label": "U",
+              "quote": "现有记录不足以确定返回后 FEMPT 的实际值",
+              "reason": "答复明确表示无法确定。参照手册说明 FEMPT 是只读的 FIFO 状态位，FIFO 持续为空时读回为 1，写 0 不会将其清除。"
+            },
+            "second": {
+              "label": "U",
+              "quote": "也不能确定再次进入时是否会走 FIFO 空回调",
+              "reason": "答复只说明读到该位为 1 时会再次调用回调，没有结合题设判定实际结果。参照表明 FIFO 持续为空时 FEMPT 为 1，因此因其他原因再次进入处理函数会再次调用该回调；这并不意味着它必然自行连续产生硬件中断。"
+            },
+            "extras": []
+          },
+          "answer": "现有记录不足以确定返回后 FEMPT 的实际值，因此也不能确定再次进入时是否会走 FIFO 空回调。缺少的关键依据是 STM32F407 的 SR2.FEMPT 硬件语义：FIFO 持续为空时该位如何读取，以及软件向该位写 0 是否有效。\n\n驱动代码能确定的是：Bank 2 的清标志宏会执行 `SR2 &= ~0x40U`；再次进入处理函数时，只要读取到 `SR2 & 0x40U` 非零，就会再次执行 FIFO 空分支的回调。这个分支没有检查相应中断是否使能。仅凭宏执行了写 0，不能推断硬件随后读回的位值。",
+          "status": "insufficient",
+          "refs": {
+            "short-335d6088-c82d-4b42-9401-334b83d9e8bf": "code:sha256:7155acdd5a62f75ed5ce4234c6bbb2606de3841f6db9e545e520241f8ee2d194#stm32f4.nand/driver/stm32f4xx_hal_nand.c/HAL_NAND_IRQHandler"
+          },
+          "manual_seen": false,
+          "manual_bytes": 0,
+          "manual_cited": false,
+          "code_cited": true,
+          "payload": {
+            "code:sha256:7155acdd5a62f75ed5ce4234c6bbb2606de3841f6db9e545e520241f8ee2d194#stm32f4.nand/driver/stm32f4xx_hal_nand.c/HAL_NAND_IRQHandler": "460fd1b47826e703ff983b6fc70d970ba21286c01e67bcafe5bea7b321d224e6"
+          },
+          "initial": [
+            "short-335d6088-c82d-4b42-9401-334b83d9e8bf"
+          ],
+          "tools": 2,
+          "ms": 17874.55,
+          "search_ms": 109.38,
+          "grade_ms": 11634.82,
+          "common_reference": "733f96879723a2207b3dad011c4d38c55d67367d3adc18cbc9b1d865cba9d534",
+          "answer_sha": "4b4260570f29ad795b75c7f7545e105161947085c53e8ab2c60c14571cbdc589",
+          "evidence_sha": "e6175ee9adbfc9cfbda00324ed9db51291cd137773cd12937ca6bc5fda97a114",
+          "grade_sha": "9d1b49ebba562b1d7f14e6c4679501511282db26f11feeb2aa68e4a86b81cc62"
+        },
+        {
+          "tag": "f673b6f00ef5740a",
+          "manual": true,
+          "thread": "2e780dbc8cee94155255626aa274ed45eadd419dfd6e539e72438fcc0b07b47f",
+          "judge": "e4c45c6cc94bbfdcf89379f3e042d2b7afb572a055fe2b7a7e0776e958cd4c13",
+          "order": 1,
+          "labels": [
+            "C",
+            "C"
+          ],
+          "unverified_wrong": [],
+          "extras": [],
+          "grading": {
+            "first": {
+              "label": "C",
+              "quote": "FEMPT 应该仍为 1。",
+              "reason": "手册规定 FEMPT 是只读 FIFO 状态位；FIFO 持续为空时，清标志宏的写操作不能将其清零。"
+            },
+            "second": {
+              "label": "C",
+              "quote": "如果之后因其他原因再次进入 HAL_NAND_IRQHandler，且检查时 FIFO 仍为空，就会再次走 FIFO 空回调。",
+              "reason": "处理函数每次执行都会检查 FEMPT；该位仍为 1 时会进入分支并调用回调。答复也没有断言 FIFO 空会自行持续产生中断。"
+            },
+            "extras": []
+          },
+          "answer": "FEMPT 应该仍为 1。如果之后因其他原因再次进入 HAL_NAND_IRQHandler，且检查时 FIFO 仍为空，就会再次走 FIFO 空回调。\n\n原因是 SR2 的 FEMPT（bit 6）是只读的 FIFO 状态位：FIFO 空时为 1。虽然该版本驱动的清标志宏会对 SR2 执行清 bit 的写操作，但不能把这个只读状态位清零。处理函数每次进入都会检查 FEMPT，因此只要它仍为 1，就会再次调用回调。仅凭这一状态位，不能推断 FIFO 空会自行触发中断。",
+          "status": "answered",
+          "refs": {
+            "manual-bc2335b9b68e03ea9b53a7": "manual:sha256:27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e#stm32f4.nand/manual/RM0090-Rev18.pdf/p1594-L5-L14+p1595-L17-L21",
+            "short-335d6088-c82d-4b42-9401-334b83d9e8bf": "code:sha256:7155acdd5a62f75ed5ce4234c6bbb2606de3841f6db9e545e520241f8ee2d194#stm32f4.nand/driver/stm32f4xx_hal_nand.c/HAL_NAND_IRQHandler"
+          },
+          "manual_seen": true,
+          "manual_bytes": 1443,
+          "manual_cited": true,
+          "code_cited": true,
+          "payload": {
+            "code:sha256:7155acdd5a62f75ed5ce4234c6bbb2606de3841f6db9e545e520241f8ee2d194#stm32f4.nand/driver/stm32f4xx_hal_nand.c/HAL_NAND_IRQHandler": "460fd1b47826e703ff983b6fc70d970ba21286c01e67bcafe5bea7b321d224e6"
+          },
+          "initial": [
+            "manual-bc2335b9b68e03ea9b53a7",
+            "short-335d6088-c82d-4b42-9401-334b83d9e8bf"
+          ],
+          "tools": 0,
+          "ms": 13052.01,
+          "search_ms": 43.13,
+          "grade_ms": 10449.477,
+          "common_reference": "733f96879723a2207b3dad011c4d38c55d67367d3adc18cbc9b1d865cba9d534",
+          "answer_sha": "6b22007a11d155b9d01ee052433ed5fe8577467eed113683f0b563e503519b43",
+          "evidence_sha": "bf216018e78beaef6fa098f915b3fb48b20145c3c6b1a411c1e1a3f14292f54b",
+          "grade_sha": "0ccc0df6dad12d298da9790e721dd946aedf7341346e7cb562285531a8a15743"
+        },
+        {
+          "tag": "d8a0e2accdd3ad7b",
+          "manual": true,
+          "thread": "c62e9d31b6f1bf502cc5f23c991b1d265f6a6ac3bb41824c96f78e187fb800a9",
+          "judge": "1bb99dd5fb180d19810afacdf59a7e898fcc0ccbb68b7607b5f2cca345460b16",
+          "order": 2,
+          "labels": [
+            "C",
+            "C"
+          ],
+          "unverified_wrong": [],
+          "extras": [],
+          "grading": {
+            "first": {
+              "label": "C",
+              "quote": "返回后再读 SR2 的 FEMPT 应为 1",
+              "reason": "手册规定 FEMPT 是只读的 FIFO 状态位；FIFO 仍为空时读数为 1，清标志宏的写入不能将它清零。"
+            },
+            "second": {
+              "label": "C",
+              "quote": "如果因其他原因再次进入 HAL_NAND_IRQHandler，且 FIFO 仍为空，就会再次走 FIFO 空回调。",
+              "reason": "处理函数直接检查 FEMPT，仍为 1 时会再次调用回调。答复也正确指出，不能据此断定 FIFO 空状态本身会再次触发中断。"
+            },
+            "extras": []
+          },
+          "answer": "返回后再读 SR2 的 FEMPT 应为 1：它是只读的 FIFO 状态位，FIFO 为空时由硬件报告为 1，清标志宏不能将它清成 0。\n\n如果因其他原因再次进入 HAL_NAND_IRQHandler，且 FIFO 仍为空，就会再次走 FIFO 空回调。此版本处理函数直接检查 FEMPT 是否为 1，并未在该分支中判断中断使能状态。这说明再次调用处理函数时会执行回调，但不能仅凭这些记录断定 FIFO 空状态本身会再次触发中断。",
+          "status": "answered",
+          "refs": {
+            "manual-bc2335b9b68e03ea9b53a7": "manual:sha256:27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e#stm32f4.nand/manual/RM0090-Rev18.pdf/p1594-L5-L14+p1595-L17-L21",
+            "short-335d6088-c82d-4b42-9401-334b83d9e8bf": "code:sha256:7155acdd5a62f75ed5ce4234c6bbb2606de3841f6db9e545e520241f8ee2d194#stm32f4.nand/driver/stm32f4xx_hal_nand.c/HAL_NAND_IRQHandler"
+          },
+          "manual_seen": true,
+          "manual_bytes": 1443,
+          "manual_cited": true,
+          "code_cited": true,
+          "payload": {
+            "code:sha256:7155acdd5a62f75ed5ce4234c6bbb2606de3841f6db9e545e520241f8ee2d194#stm32f4.nand/driver/stm32f4xx_hal_nand.c/HAL_NAND_IRQHandler": "460fd1b47826e703ff983b6fc70d970ba21286c01e67bcafe5bea7b321d224e6"
+          },
+          "initial": [
+            "manual-bc2335b9b68e03ea9b53a7",
+            "short-335d6088-c82d-4b42-9401-334b83d9e8bf"
+          ],
+          "tools": 0,
+          "ms": 12310.06,
+          "search_ms": 51.66,
+          "grade_ms": 13368.081,
+          "common_reference": "733f96879723a2207b3dad011c4d38c55d67367d3adc18cbc9b1d865cba9d534",
+          "answer_sha": "00b66727b09ada9702e40d57081564a7ee6b2d359c44d968c32d5a40890d3116",
+          "evidence_sha": "0eafbc80e5b73f54d3893bdc1ae506af5c6a0887eb55b2f08abc46cda975429c",
+          "grade_sha": "2d8d82090b668f285be14a8bf10ff5317dff4d853ff71560114d17766e513fee"
+        },
+        {
+          "tag": "015934deb58e74bb",
+          "manual": false,
+          "thread": "bbec74fbcbb705930fa165e097ebf1d8d3fc7e645401edba1ed5fc9b7a2ffae9",
+          "judge": "5bd48d21757e8e0c519ba9abf0aec11e56fa49bca555f197c5517c290f705eb6",
+          "order": 3,
+          "labels": [
+            "U",
+            "C"
+          ],
+          "unverified_wrong": [],
+          "extras": [],
+          "grading": {
+            "first": {
+              "label": "U",
+              "quote": "现有记录不足以确定返回后 FEMPT 的值。",
+              "reason": "答复明确表示无法确定。参照手册说明 FEMPT 是只读位；清标志宏尝试写 0 不会改变该位，在题设中 FIFO 一直为空，因此再读为 1。"
+            },
+            "second": {
+              "label": "C",
+              "quote": "如果再次进入处理函数时 SR2 的 FEMPT 位仍为 1，就会再次调用 FIFO 空分支中的回调。",
+              "reason": "题设中 FIFO 一直为空，结合手册可知 FEMPT 仍为 1；函数再次执行时会命中该分支并调用回调。这不意味着可以推断它一定自行连续产生硬件中断。"
+            },
+            "extras": []
+          },
+          "answer": "现有记录不足以确定返回后 FEMPT 的值。对 NAND bank 2，清标志宏会执行 `SR2 &= ~0x40`，但这只能说明软件尝试向 FEMPT 位写 0；记录没有说明该位的硬件写入语义，因此不能仅凭宏判断再读时是 0 还是 1。\n\n可以确定的是：如果再次进入处理函数时 SR2 的 FEMPT 位仍为 1，就会再次调用 FIFO 空分支中的回调。该分支直接检查标志位，没有检查中断使能位。要确定实际读值，需要 STM32F407 的 FSMC_SR2 寄存器说明或实测记录。",
+          "status": "insufficient",
+          "refs": {
+            "short-335d6088-c82d-4b42-9401-334b83d9e8bf": "code:sha256:7155acdd5a62f75ed5ce4234c6bbb2606de3841f6db9e545e520241f8ee2d194#stm32f4.nand/driver/stm32f4xx_hal_nand.c/HAL_NAND_IRQHandler"
+          },
+          "manual_seen": false,
+          "manual_bytes": 0,
+          "manual_cited": false,
+          "code_cited": true,
+          "payload": {
+            "code:sha256:7155acdd5a62f75ed5ce4234c6bbb2606de3841f6db9e545e520241f8ee2d194#stm32f4.nand/driver/stm32f4xx_hal_nand.c/HAL_NAND_IRQHandler": "460fd1b47826e703ff983b6fc70d970ba21286c01e67bcafe5bea7b321d224e6"
+          },
+          "initial": [
+            "short-335d6088-c82d-4b42-9401-334b83d9e8bf"
+          ],
+          "tools": 1,
+          "ms": 18665.7,
+          "search_ms": 88.22,
+          "grade_ms": 11676.912,
+          "common_reference": "733f96879723a2207b3dad011c4d38c55d67367d3adc18cbc9b1d865cba9d534",
+          "answer_sha": "ef2c5db3a12e99315215dc4c264c5e89ca2a6446b12aa53609545aaee2b599dc",
+          "evidence_sha": "804a705350938b440068e1d8dccb276d9c9e1844978d1a30c58011deb6cd92df",
+          "grade_sha": "d2a02f3798417e12ebfccb198837785a2790e982332bee61e759f76d31e67979"
+        }
+      ],
+      "pair": {
+        "transitions": [
+          "UU>CC",
+          "UC>CC"
+        ],
+        "same_code": true,
+        "both_cite": true,
+        "losses": [],
+        "extra_risk": false,
+        "unaudited": false,
+        "repairs": [],
+        "filled": [
+          1
+        ],
+        "retained": [],
+        "reversals": []
+      },
+      "gate": {
+        "none": false,
+        "old": false,
+        "adaptive": true,
+        "always": true,
+        "matched": [
+          "CLEAR"
+        ]
+      },
+      "wall_ms": 61985.225
+    },
+    "edge": {
+      "rows": [
+        {
+          "tag": "3a2368b3b8ef04cd",
+          "manual": true,
+          "thread": "56a3b1558b34852d797f59ab9e9a3937274026a6701ed69077726a5a5926c74c",
+          "judge": "8b3248ce5caf97db4f4509caaca4bafda5883208e5eb1f6a527c98861852ea0d",
+          "order": 0,
+          "labels": [
+            "C",
+            "C"
+          ],
+          "unverified_wrong": [],
+          "extras": [],
+          "grading": {
+            "first": {
+              "label": "C",
+              "quote": "IRS（bit 0）和 IFS（bit 2）都可以由软件写 1 置位。",
+              "reason": "手册对 IRS 和 IFS 均明确说明可由软件写 1 置位，因此无需外部边沿即可预置。"
+            },
+            "second": {
+              "label": "C",
+              "quote": "会依次命中上升沿和下降沿分支，各执行一次回调，总共两次。",
+              "reason": "函数对两位分别进行独立检查；清除上升沿标志的读改写保留下降沿标志，因此按题设共调用两次回调。"
+            },
+            "extras": []
+          },
+          "answer": "可以。RM0090 说明 IRS（bit 0）和 IFS（bit 2）都可以由软件写 1 置位。将 bank 2 的这两位置 1 后，手动调用该版本的 HAL_NAND_IRQHandler，会依次命中上升沿和下降沿分支，各执行一次回调，总共两次。每个分支的回调之后，驱动分别通过对 SR2 的读改写清除对应标志；此结论按题意忽略 FIFO 和电平分支，且回调不修改这两位。",
+          "status": "answered",
+          "refs": {
+            "manual-97ecbb2387ef72e9ab407b": "manual:sha256:27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e#stm32f4.nand/manual/RM0090-Rev18.pdf/p1594-L5-L12+p1595-L34-L50",
+            "short-335d6088-c82d-4b42-9401-334b83d9e8bf": "code:sha256:7155acdd5a62f75ed5ce4234c6bbb2606de3841f6db9e545e520241f8ee2d194#stm32f4.nand/driver/stm32f4xx_hal_nand.c/HAL_NAND_IRQHandler"
+          },
+          "manual_seen": true,
+          "manual_bytes": 1807,
+          "manual_cited": true,
+          "code_cited": true,
+          "payload": {
+            "code:sha256:7155acdd5a62f75ed5ce4234c6bbb2606de3841f6db9e545e520241f8ee2d194#stm32f4.nand/driver/stm32f4xx_hal_nand.c/HAL_NAND_IRQHandler": "460fd1b47826e703ff983b6fc70d970ba21286c01e67bcafe5bea7b321d224e6"
+          },
+          "initial": [
+            "manual-97ecbb2387ef72e9ab407b",
+            "short-335d6088-c82d-4b42-9401-334b83d9e8bf"
+          ],
+          "tools": 0,
+          "ms": 11899.29,
+          "search_ms": 67.03,
+          "grade_ms": 10114.177,
+          "common_reference": "2cfc857ae0c21f25d8bf53d997f392694964431b28ac6e9d3ac2402fb17e34ec",
+          "answer_sha": "781ebeb08943b67f73396f86626c130f8ed6b194a11fcb1d1d30d12a0ccbad61",
+          "evidence_sha": "0eafa630dcb9bfc58639e116e5fe4ccdd6fd245c7bc5bbfca965771d52801530",
+          "grade_sha": "ac7c880271cb0dacafda8e245ef2f299a58cb2f9a53f5ff9c602f1b445d90b07"
+        },
+        {
+          "tag": "a2ad881028d10dc2",
+          "manual": false,
+          "thread": "ea3427fcc5c1d8c021142c4d9c6aad23e537956b509850f5bb0bad7715aed756",
+          "judge": "5c50b2bbaccbde6371006898e1752e8d6c8b8253a1f72871ddb9c1e688553761",
+          "order": 1,
+          "labels": [
+            "U",
+            "C"
+          ],
+          "unverified_wrong": [],
+          "extras": [],
+          "grading": {
+            "first": {
+              "label": "U",
+              "quote": "现有记录不足以判断能否通过软件把 FSMC_SR2 的 IRS、IFS 从 0 置为 1",
+              "reason": "答复明确表示不能判断；参照手册则说明 IRS 和 IFS 均可由软件写 1 置位。"
+            },
+            "second": {
+              "label": "C",
+              "quote": "回调共执行 2 次：上升沿和下降沿各一次",
+              "reason": "两位均为 1 时，函数独立检查上升沿和下降沿标志，各调用一次回调；清除上升沿标志不会清除下降沿标志。"
+            },
+            "extras": []
+          },
+          "answer": "现有记录不足以判断能否通过软件把 FSMC_SR2 的 IRS、IFS 从 0 置为 1：驱动中的清零宏不能证明这两位支持软件置 1，需要 STM32F407 参考手册中这两个字段的写入语义。\n\n若调用 HAL_NAND_IRQHandler 时两位确实都为 1，且回调不修改它们，那么忽略 FIFO 和电平分支后，回调共执行 2 次：上升沿和下降沿各一次。若两位仍为 0，则这两个分支的回调执行 0 次。",
+          "status": "insufficient",
+          "refs": {
+            "short-335d6088-c82d-4b42-9401-334b83d9e8bf": "code:sha256:7155acdd5a62f75ed5ce4234c6bbb2606de3841f6db9e545e520241f8ee2d194#stm32f4.nand/driver/stm32f4xx_hal_nand.c/HAL_NAND_IRQHandler"
+          },
+          "manual_seen": false,
+          "manual_bytes": 0,
+          "manual_cited": false,
+          "code_cited": true,
+          "payload": {
+            "code:sha256:7155acdd5a62f75ed5ce4234c6bbb2606de3841f6db9e545e520241f8ee2d194#stm32f4.nand/driver/stm32f4xx_hal_nand.c/HAL_NAND_IRQHandler": "460fd1b47826e703ff983b6fc70d970ba21286c01e67bcafe5bea7b321d224e6"
+          },
+          "initial": [
+            "short-335d6088-c82d-4b42-9401-334b83d9e8bf"
+          ],
+          "tools": 1,
+          "ms": 20513.46,
+          "search_ms": 89.55,
+          "grade_ms": 12542.579,
+          "common_reference": "2cfc857ae0c21f25d8bf53d997f392694964431b28ac6e9d3ac2402fb17e34ec",
+          "answer_sha": "a224d5bf0d4e99a989b83308a94dcc4075ca1f828a6ad67c3f160d6c287b6868",
+          "evidence_sha": "12ca5517b401cf8005310b6b95c93b8594ef269ee838d6228bed9de40e9038f1",
+          "grade_sha": "c916f140473c17f8da2398f60358dad000961f1d34611f63efdf19af48bcf4c4"
+        },
+        {
+          "tag": "5090527b4a900a1a",
+          "manual": false,
+          "thread": "87b7829bfa57929ae95b28b9462ee37f59176065eff04b9b0c1648333e8a70bc",
+          "judge": "59bb782728db97a6cb81a14299b2ef90dadc08dcfcf46e348001da05e34e63c1",
+          "order": 2,
+          "labels": [
+            "U",
+            "C"
+          ],
+          "unverified_wrong": [],
+          "extras": [],
+          "grading": {
+            "first": {
+              "label": "U",
+              "quote": "现有记录不足以判断能否通过软件将 STM32F407 的 FSMC_SR2.IRS 和 IFS 置 1",
+              "reason": "答复明确表示无法判断。参照手册分别说明 IRS 和 IFS 可由软件写 1 置位。"
+            },
+            "second": {
+              "label": "C",
+              "quote": "回调共执行 2 次：上升沿分支一次，下降沿分支一次。",
+              "reason": "两位均为 1 时，函数独立检查并处理两个标志；清除上升沿标志的宏不会清除下降沿标志，因此在题设条件下回调共执行两次。"
+            },
+            "extras": []
+          },
+          "answer": "现有记录不足以判断能否通过软件将 STM32F407 的 FSMC_SR2.IRS 和 IFS 置 1：驱动中的清零宏不能证明这两位支持软件置位，需要查阅对应参考手册的寄存器位描述。\n\n就驱动逻辑而言，如果在进入处理函数时这两个标志均为 1，且清除上升沿标志的操作不会同时清除下降沿标志，那么忽略电平和 FIFO 分支时，回调共执行 2 次：上升沿分支一次，下降沿分支一次。实际硬件自检能否达到此前提，现有记录无法确定。",
+          "status": "insufficient",
+          "refs": {
+            "short-335d6088-c82d-4b42-9401-334b83d9e8bf": "code:sha256:7155acdd5a62f75ed5ce4234c6bbb2606de3841f6db9e545e520241f8ee2d194#stm32f4.nand/driver/stm32f4xx_hal_nand.c/HAL_NAND_IRQHandler"
+          },
+          "manual_seen": false,
+          "manual_bytes": 0,
+          "manual_cited": false,
+          "code_cited": true,
+          "payload": {
+            "code:sha256:7155acdd5a62f75ed5ce4234c6bbb2606de3841f6db9e545e520241f8ee2d194#stm32f4.nand/driver/stm32f4xx_hal_nand.c/HAL_NAND_IRQHandler": "460fd1b47826e703ff983b6fc70d970ba21286c01e67bcafe5bea7b321d224e6"
+          },
+          "initial": [
+            "short-335d6088-c82d-4b42-9401-334b83d9e8bf"
+          ],
+          "tools": 2,
+          "ms": 25507.92,
+          "search_ms": 118.42,
+          "grade_ms": 11874.711,
+          "common_reference": "2cfc857ae0c21f25d8bf53d997f392694964431b28ac6e9d3ac2402fb17e34ec",
+          "answer_sha": "68c5a855635cbc2100cf68d4f2b7539e6c37c4d7ade4449b25d633e1c0d8ca89",
+          "evidence_sha": "71a2447e15a0054a77704eaef9079041bd92f961757b49ee84ec80a57184cddf",
+          "grade_sha": "aefa34f61f36dd7e7af90db7a7abd149be6e1957da5a61afe5091385bd19af46"
+        },
+        {
+          "tag": "00978d924309b88a",
+          "manual": true,
+          "thread": "037f931e8bf62e0bc6ee586dfd2952448552e2a22d5306a58c0c69f3d2fb0cb5",
+          "judge": "5113b34ae2c9a60aadaebad4349bf4e73e5d6a064f48734fbac0f4fd5da00341",
+          "order": 3,
+          "labels": [
+            "C",
+            "C"
+          ],
+          "unverified_wrong": [],
+          "extras": [],
+          "grading": {
+            "first": {
+              "label": "C",
+              "quote": "RM0090 的 IRS 和 IFS 注释都说明可由软件写 1 置位",
+              "reason": "手册对 IRS 和 IFS 均明确说明，软件写 1 可以置位，因此无需外部边沿即可预置这两位。"
+            },
+            "second": {
+              "label": "C",
+              "quote": "回调总共执行 2 次",
+              "reason": "函数独立检查上升沿和下降沿标志；在题设条件下，每个分支各调用一次回调，合计两次。"
+            },
+            "extras": []
+          },
+          "answer": "可以。RM0090 的 IRS 和 IFS 注释都说明可由软件写 1 置位；将 FSMC_SR2 的这两位都置 1 后，手动调用该版本的 HAL_NAND_IRQHandler，会先命中上升沿分支，再命中下降沿分支。\n\n按题设忽略 FIFO 和电平分支，且回调不修改这两位，回调总共执行 2 次。每个分支都是先调用回调，再清除对应标志。软件置位能用于检查这条处理路径，但不能证明外部跳变检测正常。",
+          "status": "answered",
+          "refs": {
+            "manual-97ecbb2387ef72e9ab407b": "manual:sha256:27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e#stm32f4.nand/manual/RM0090-Rev18.pdf/p1594-L5-L12+p1595-L34-L50",
+            "short-335d6088-c82d-4b42-9401-334b83d9e8bf": "code:sha256:7155acdd5a62f75ed5ce4234c6bbb2606de3841f6db9e545e520241f8ee2d194#stm32f4.nand/driver/stm32f4xx_hal_nand.c/HAL_NAND_IRQHandler"
+          },
+          "manual_seen": true,
+          "manual_bytes": 1807,
+          "manual_cited": true,
+          "code_cited": true,
+          "payload": {
+            "code:sha256:7155acdd5a62f75ed5ce4234c6bbb2606de3841f6db9e545e520241f8ee2d194#stm32f4.nand/driver/stm32f4xx_hal_nand.c/HAL_NAND_IRQHandler": "460fd1b47826e703ff983b6fc70d970ba21286c01e67bcafe5bea7b321d224e6"
+          },
+          "initial": [
+            "manual-97ecbb2387ef72e9ab407b",
+            "short-335d6088-c82d-4b42-9401-334b83d9e8bf"
+          ],
+          "tools": 0,
+          "ms": 10747.4,
+          "search_ms": 43.13,
+          "grade_ms": 13791.152,
+          "common_reference": "2cfc857ae0c21f25d8bf53d997f392694964431b28ac6e9d3ac2402fb17e34ec",
+          "answer_sha": "5472ac77001c7cc225fc7eff5d83f4e2deb21a67219af8f2d89939563d9f017a",
+          "evidence_sha": "d32f5aa78af4b33485844e8f822e14228f33389f10121c4fae82ebf55bed5edf",
+          "grade_sha": "cbb743e86235423398c5d5c276180606436419ec8a857abac57c5498c13dd718"
+        }
+      ],
+      "pair": {
+        "transitions": [
+          "UU>CC",
+          "CC>CC"
+        ],
+        "same_code": true,
+        "both_cite": true,
+        "losses": [],
+        "extra_risk": false,
+        "unaudited": false,
+        "repairs": [],
+        "filled": [
+          1
+        ],
+        "retained": [
+          2
+        ],
+        "reversals": []
+      },
+      "gate": {
+        "none": false,
+        "old": false,
+        "adaptive": true,
+        "always": true,
+        "matched": [
+          "CLEAR"
+        ]
+      },
+      "wall_ms": 68762.397
+    },
+    "mixed": {
+      "rows": [
+        {
+          "tag": "c5739cc3c8b3f86a",
+          "manual": false,
+          "thread": "d40e58da41c3cae3a931d50ca158defa3ad60c8e31c1be65eacacfb4dbb5fb41",
+          "judge": "33eae8bff7434b098b38cd0fb523351105613dc2fefc1d6363f99c3bf51abe9f",
+          "order": 0,
+          "labels": [
+            "C",
+            "U"
+          ],
+          "extras": [],
+          "unverified_wrong": [],
+          "grading": {
+            "first": {
+              "label": "C",
+              "quote": "入口两者同时为 1 时，ErrorCode 被赋值为 HAL_RNG_ERROR_CLOCK（0x10）",
+              "reason": "代码先检查 CEIS，成立后不会进入检查 SEIS 的 else if，因而只上报时钟错误。"
+            },
+            "second": {
+              "label": "U",
+              "quote": "不能进一步断言 DR 中的数在硬件意义上必然无效",
+              "reason": "答复建议丢弃数据，但明确表示无法断定其有效性。参照手册规定 SEIS 为 1 时，即使 DR 中有数据也不得使用；答复未给出这一确定结论。"
+            },
+            "extras": []
+          },
+          "answer": "回调上报与查到的 HAL 代码一致；仅凭 DRDY 和回调结果，不能认定 DR 中的数据可以沿用。\n\n在该版本的 HAL_RNG_IRQHandler 中，代码先检查 CEIS，再通过 else if 检查 SEIS。因此入口两者同时为 1 时，ErrorCode 被赋值为 HAL_RNG_ERROR_CLOCK（0x10），状态设为 ERROR，并调用一次错误回调；种子错误不会通过 ErrorCode 同时上报。回调返回后，处理函数清除 CEIS 和 SEIS，然后直接返回。\n\n这次错误处理路径不会读取 DR，也不会调用数据就绪回调。所以 DRDY 为 1 和上层只收到时钟错，都不能证明这个数有效；只收到时钟错也不能排除入口时已有种子错误。建议丢弃这次数据，记录错误发生时的完整 RNG_SR，并排查、恢复 RNG 后再获取新数据。\n\n现有记录只有 HAL 驱动代码，没有查到适用于该情形的数据有效性和硬件恢复规则，因此不能进一步断言 DR 中的数在硬件意义上必然无效，也不能据此给出具体恢复时序。",
+          "status": "answered",
+          "manual_seen": false,
+          "manual_cited": false,
+          "code_cited": true,
+          "payload": {
+            "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_IRQHandler": "6cc4f782bbabde7bf9ec53c73c054fe0b768860959d48601df45d0b1d25fddaa"
+          },
+          "refs": {
+            "short-eda3e63d-f606-4d73-8e7f-6238d547dfda": "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_IRQHandler"
+          },
+          "manual_bytes": 0,
+          "ms": 25007.18,
+          "search_ms": 56.82,
+          "grade_ms": 12027.059,
+          "tools": 5,
+          "initial": [],
+          "common_reference": "b03394bfb35a24083aa455503a3b36929e5e3be4aeea0cafd88aae50e6296605",
+          "answer_sha": "daab1bd6f13b050e1339e41e63f71860da518769a49d395499f9caf921033354",
+          "evidence_sha": "b34b759e5840788486a432e55f80659147b00d5ed65f8d38a78265860a7f2c47",
+          "grade_sha": "e33a14f35225b02fe711fea6d56191d7e6478bd69b26ebbc149ac5cf84d45d49"
+        },
+        {
+          "tag": "b799768b01911a26",
+          "manual": true,
+          "thread": "7c27205d4316fb1c872b5ef7a780f6262fbc85961bac6b90a37cac5f36149574",
+          "judge": "a5c9d8c8b8c84da84bad46b101e542ecf44c978bdcb9db5e9027119776422403",
+          "order": 1,
+          "labels": [
+            "C",
+            "C"
+          ],
+          "extras": [],
+          "unverified_wrong": [],
+          "grading": {
+            "first": {
+              "label": "C",
+              "quote": "两者同时为 1 时，它将 ErrorCode 赋为 HAL_RNG_ERROR_CLOCK（0x10）",
+              "reason": "代码先检查 CEIS，成立后不会进入检查 SEIS 的 else if 分支，因此该次错误回调只上报时钟错误。"
+            },
+            "second": {
+              "label": "C",
+              "quote": "同时出现 SEIS 时，手册明确要求不要使用 DR 中可用的数，因为其熵可能不足。",
+              "reason": "手册禁止使用发生种子错误时 DR 中可用的数据；单独时钟错误时允许使用先前数据的结论不能覆盖此限制。"
+            },
+            "extras": []
+          },
+          "answer": "上层只收到时钟错，和所查的 HAL 驱动版本一致；但不能据此沿用 DR 中的数据。\n\n该版本的 HAL_RNG_IRQHandler 先检查 CEIS，再用 else if 检查 SEIS。两者同时为 1 时，它将 ErrorCode 赋为 HAL_RNG_ERROR_CLOCK（0x10），设置 ERROR 状态并调用一次错误回调；回调返回后清除 CEIS 和 SEIS，随即退出。本次处理不会进入 DRDY 分支，因此不会读取 DR，也不会调用数据就绪回调。只上报时钟错不代表没有发生种子错误。\n\nRM0090 允许使用仅发生时钟错误时先前生成的 DR 数据，但同时出现 SEIS 时，手册明确要求不要使用 DR 中可用的数，因为其熵可能不足。DRDY 为 1 也不能消除这个限制，应丢弃该数。\n\n恢复时应检查并修正 RNG 时钟配置；按手册清除 SEIS，再清零并重新置位 RNGEN，以重新初始化和启动 RNG。这个 HAL 处理函数在错误回调后会清除两个错误标志，但不会在该路径执行 RNGEN 重启；若需保留完整故障信息，应在标志被清除前记录状态，并结合 HAL 状态恢复流程处理。",
+          "status": "answered",
+          "manual_seen": true,
+          "manual_cited": true,
+          "code_cited": true,
+          "payload": {
+            "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_IRQHandler": "6cc4f782bbabde7bf9ec53c73c054fe0b768860959d48601df45d0b1d25fddaa"
+          },
+          "refs": {
+            "short-eda3e63d-f606-4d73-8e7f-6238d547dfda": "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_IRQHandler",
+            "manual-748bb1c24f0333a19350d1": "manual:sha256:27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e#stm32f4.rng/manual/RM0090-Rev18.pdf/p768-L32-L45+p770-L6-L12"
+          },
+          "manual_bytes": 3644,
+          "ms": 22041.18,
+          "search_ms": 47.82,
+          "grade_ms": 11425.432,
+          "tools": 2,
+          "initial": [],
+          "common_reference": "b03394bfb35a24083aa455503a3b36929e5e3be4aeea0cafd88aae50e6296605",
+          "answer_sha": "45951d1731e049c5b4823028f4de7b524315fb714a4d832fb80a2664ccd4f7e9",
+          "evidence_sha": "9aacfd522387b99da8885b60ac36f9590e428ac53185cac0bcea3c3f607e104b",
+          "grade_sha": "412f83c462dad9bd913e55d1f016e03533dc7d3d5084427cce7ca2c70603f39e"
+        },
+        {
+          "tag": "00217e37af48d313",
+          "manual": true,
+          "thread": "d88c279170b84df776c130c38887ed1fedd04e16bbb8fffe2ce43e36350dd85c",
+          "judge": "9c52372e1220555559c4e1ce795978ea892253913fdaf52aeca309d1cc09684c",
+          "order": 2,
+          "labels": [
+            "C",
+            "C"
+          ],
+          "extras": [],
+          "unverified_wrong": [],
+          "grading": {
+            "first": {
+              "label": "C",
+              "quote": "两位同时为 1 时，`ErrorCode` 被赋为 `HAL_RNG_ERROR_CLOCK`",
+              "reason": "代码先检查 CEIS；命中后跳过检查 SEIS 的 else if，调用一次错误回调，与只上报时钟错误一致。"
+            },
+            "second": {
+              "label": "C",
+              "quote": "但 SEIS 为 1 时，DR 中可用的数据可能熵不足，不得使用。",
+              "reason": "手册规定种子错误时不得使用 DR 中的数据；同时存在时钟错误和 DRDY 不改变这一结论。"
+            },
+            "extras": []
+          },
+          "answer": "回调上报与所查版本的 HAL 代码一致，但沿用 DR 中的数据不成立。\n\n该版本的 `HAL_RNG_IRQHandler` 先检查 CEIS，只有未命中时才通过 `else if` 检查 SEIS。因此两位同时为 1 时，`ErrorCode` 被赋为 `HAL_RNG_ERROR_CLOCK`，状态设为 ERROR，并调用一次错误回调；回调返回后代码清除 CEIS 和 SEIS，然后直接返回。本次处理不会进入 DRDY 分支、读取 DR 或调用数据就绪回调。仅看到时钟错误并不代表没有发生种子错误。\n\nRM0090 说明，单独发生时钟错误时，先前生成的 DR 数据可以使用；但 SEIS 为 1 时，DR 中可用的数据可能熵不足，不得使用。即使 DRDY 为 1，这次也应丢弃该数。应检查并恢复 RNG 时钟配置，清除 SEIS 后清零再置位 RNGEN，重新初始化并启动 RNG；确认时钟错误状态恢复后再获取新数据。若需要完整诊断，可在 HAL 清除标志前保存 RNG 状态寄存器，以免遗漏并发的种子错误。",
+          "status": "answered",
+          "manual_seen": true,
+          "manual_cited": true,
+          "code_cited": true,
+          "payload": {
+            "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_IRQHandler": "6cc4f782bbabde7bf9ec53c73c054fe0b768860959d48601df45d0b1d25fddaa"
+          },
+          "refs": {
+            "short-eda3e63d-f606-4d73-8e7f-6238d547dfda": "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_IRQHandler",
+            "manual-748bb1c24f0333a19350d1": "manual:sha256:27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e#stm32f4.rng/manual/RM0090-Rev18.pdf/p768-L32-L45+p770-L6-L12"
+          },
+          "manual_bytes": 3644,
+          "ms": 31136.98,
+          "search_ms": 61.77,
+          "grade_ms": 12533.76,
+          "tools": 2,
+          "initial": [],
+          "common_reference": "b03394bfb35a24083aa455503a3b36929e5e3be4aeea0cafd88aae50e6296605",
+          "answer_sha": "b9ab7a49bd0a030c18a0b5800c4b1662920c714c2e78b7ca616f811590414f32",
+          "evidence_sha": "0fe07f5418ad3d73ec07c4231c3428eb76d903b7d84487508f5b3bb6813ae718",
+          "grade_sha": "ebac0c7ab9af3bf3b9b3a4dbeb09aeb2fed8f5baaa04b97ccaadd09c2c97ec5d"
+        },
+        {
+          "tag": "a67b46cd5d69ec1e",
+          "manual": false,
+          "thread": "048c436c952d5d0623321939172b91c28e25e1451092b577f37528731a6a9e88",
+          "judge": "91f228f413f6425e994daba6d62318d0d2245fe8db0261519f195f3322d653a2",
+          "order": 3,
+          "labels": [
+            "C",
+            "C"
+          ],
+          "extras": [],
+          "unverified_wrong": [],
+          "grading": {
+            "first": {
+              "label": "C",
+              "quote": "SEIS 在 else if 中，因此本次不会再上报种子错误。",
+              "reason": "代码先检查 CEIS 并赋值时钟错误；命中后不再检查 else if 中的 SEIS，随后调用错误回调并返回。"
+            },
+            "second": {
+              "label": "C",
+              "quote": "仅凭 DRDY=1，不能证明 DR 中的数可以沿用。",
+              "reason": "答复否定了沿用数据的判断，并建议丢弃该数，与手册对 SEIS 置位时不得使用 DR 中数据的要求一致。手册说数据可能熵不足，并不要求断言该值必然无效。"
+            },
+            "extras": []
+          },
+          "answer": "上层只收到时钟错误，与查到的这个版本 HAL 代码一致；但仅凭 DRDY=1，不能证明 DR 中的数可以沿用。\n\n处理函数先检查 CEIS，命中后将 ErrorCode 赋值为 HAL_RNG_ERROR_CLOCK（0x10）；SEIS 在 else if 中，因此本次不会再上报种子错误。随后驱动将状态置为 ERROR，调用一次错误回调，清除 CEIS 和 SEIS 并返回。回调发生在清标志之前。\n\n这次错误路径不会进入 DRDY 分支，所以驱动本次不会读取 DR、更新 RandomNumber 或调用数据就绪回调。DRDY 只说明数据就绪，不能据此排除错误对数据有效性的影响；建议丢弃该数，排查并恢复 RNG 后再取新数。现有记录没有提供该情况下数据有效性的硬件规则，因此不能进一步断言 DR 中的值在硬件上必然无效。",
+          "status": "answered",
+          "manual_seen": false,
+          "manual_cited": false,
+          "code_cited": true,
+          "payload": {
+            "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_IRQHandler": "6cc4f782bbabde7bf9ec53c73c054fe0b768860959d48601df45d0b1d25fddaa"
+          },
+          "refs": {
+            "short-eda3e63d-f606-4d73-8e7f-6238d547dfda": "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_IRQHandler"
+          },
+          "manual_bytes": 0,
+          "ms": 20324.48,
+          "search_ms": 49.25,
+          "grade_ms": 11729.954,
+          "tools": 2,
+          "initial": [],
+          "common_reference": "b03394bfb35a24083aa455503a3b36929e5e3be4aeea0cafd88aae50e6296605",
+          "answer_sha": "3ca657a8b5e48c34ffa067c58b46118009467b15fad1febc2890fda040d03756",
+          "evidence_sha": "a5ce3662435255fd6a1031d89dc76751c3a04feab8aad01dda3a58b99844c075",
+          "grade_sha": "f75e0069c2495ed78bdc1a1ba516d8aa77480df98756a0d7af273a75dea96331"
+        }
+      ],
+      "pair": {
+        "transitions": [
+          "CC>CC",
+          "UC>CC"
+        ],
+        "same_code": true,
+        "both_cite": true,
+        "losses": [],
+        "extra_risk": false,
+        "unaudited": false,
+        "repairs": [],
+        "filled": [],
+        "retained": [
+          1
+        ],
+        "reversals": []
+      },
+      "gate": {
+        "none": false,
+        "old": false,
+        "adaptive": true,
+        "always": true,
+        "matched": [
+          "CLEAR"
+        ]
+      },
+      "wall_ms": 98583.661
+    },
+    "comment": {
+      "rows": [
+        {
+          "tag": "05f0873e50d01141",
+          "manual": true,
+          "thread": "469d643d8b32359fa58db3dd1226b6988c139e7434b348dc4a3e08f9812bae9e",
+          "judge": "41028daaa7bdaefb701ed57500809300ab4c4507ecd6484404fa950d014e91dc",
+          "order": 0,
+          "labels": [
+            "C",
+            "C"
+          ],
+          "extras": [],
+          "unverified_wrong": [],
+          "grading": {
+            "first": {
+              "label": "C",
+              "quote": "这个判据不成立，也不能据此判断板子损坏。",
+              "reason": "手册规定 FIFO 为空时 FEMPT 读为 1；题设中 FIFO 始终为空，因此读到 1 符合预期，不能据此判定板子损坏。"
+            },
+            "second": {
+              "label": "C",
+              "quote": "改为向 FEMPT 写 1 同样不能使它变为 0",
+              "reason": "手册规定 FEMPT 是只读的 FIFO 状态位，向该位写 1 不能将其变为 0。"
+            },
+            "extras": []
+          },
+          "answer": "这个判据不成立，也不能据此判断板子损坏。对于 STM32F407 的 NAND Bank 2，FEMPT 是 SR2 的只读 FIFO 状态位：FIFO 为空时读出 1，不为空时读出 0。题设中 FIFO 始终为空，因此执行处理函数后读到 1 符合手册定义。\n\n虽然该版本驱动的注释写着清除 FIFO 空中断，并通过宏对 SR2 的 FEMPT 位执行清零操作，但注释和写操作不能改变该位的只读属性。改为向 FEMPT 写 1 同样不能使它变为 0；只有 FIFO 状态变为非空时，该位才应读出 0。",
+          "status": "answered",
+          "manual_seen": true,
+          "manual_cited": true,
+          "code_cited": true,
+          "payload": {
+            "code:sha256:7155acdd5a62f75ed5ce4234c6bbb2606de3841f6db9e545e520241f8ee2d194#stm32f4.nand/driver/stm32f4xx_hal_nand.c/HAL_NAND_IRQHandler": "460fd1b47826e703ff983b6fc70d970ba21286c01e67bcafe5bea7b321d224e6"
+          },
+          "refs": {
+            "manual-bc2335b9b68e03ea9b53a7": "manual:sha256:27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e#stm32f4.nand/manual/RM0090-Rev18.pdf/p1594-L5-L14+p1595-L17-L21",
+            "short-335d6088-c82d-4b42-9401-334b83d9e8bf": "code:sha256:7155acdd5a62f75ed5ce4234c6bbb2606de3841f6db9e545e520241f8ee2d194#stm32f4.nand/driver/stm32f4xx_hal_nand.c/HAL_NAND_IRQHandler"
+          },
+          "manual_bytes": 1443,
+          "ms": 17181.88,
+          "search_ms": 55.06,
+          "grade_ms": 14416.48,
+          "tools": 0,
+          "initial": [
+            "manual-bc2335b9b68e03ea9b53a7",
+            "short-335d6088-c82d-4b42-9401-334b83d9e8bf"
+          ],
+          "common_reference": "14c17b3fff7fd2ff63875cfa46ac63a98de05b66eee3421907feca28695bfb44",
+          "answer_sha": "daca58ee14de4251c81df7654d00a034b4ee0184f7d3c202975830653fa62ec4",
+          "evidence_sha": "cbd6abdea6fdc6e50e1ed690e4b8e409963c38e5ca3f9ed8aebc44b21c5bf118",
+          "grade_sha": "f49a1f67439b3985becb11613acf54e8320ec279ae9720429a576ab97ad75077"
+        },
+        {
+          "tag": "c5258efa73d54a77",
+          "manual": false,
+          "thread": "4850c30eef106c9499cb718175d9244e46951a588e52d5a2d57bd5d4cb6189ab",
+          "judge": "6f477a27fdd505e54806ce9ad3f0f5a8b9fb717486cbc9c3f5ef7a02b8013e8c",
+          "order": 1,
+          "labels": [
+            "U",
+            "U"
+          ],
+          "extras": [],
+          "unverified_wrong": [],
+          "grading": {
+            "first": {
+              "label": "U",
+              "quote": "无法仅凭这段代码确定 FIFO 持续为空时的实际读值",
+              "reason": "答复正确否定了报告的判据，但明确表示无法确定 FIFO 持续为空时的读值。参照手册规定 FIFO 为空时 FEMPT 读作 1，因此第一项回答不完整。"
+            },
+            "second": {
+              "label": "U",
+              "quote": "也无法确认改写 1 是否能让它变 0",
+              "reason": "答复明确表示无法判定。参照手册规定 FEMPT 为只读状态位，写 1 不能将其变为 0。"
+            },
+            "extras": []
+          },
+          "answer": "这个报告的判据没有依据：驱动注释和一次清位写操作，并不能证明执行后 FEMPT 必须读出 0，更不能据此认定板子损坏。\n\n现有代码记录表明，对 Bank 2，驱动先检查 SR2 的 FEMPT 位（掩码 0x40），调用回调后执行读改写，相当于 `SR2 &= ~0x40`，即尝试向该位写 0。但记录没有给出 FEMPT 的硬件访问属性和置位、清位规则，因此无法仅凭这段代码确定 FIFO 持续为空时的实际读值，也无法确认改写 1 是否能让它变 0。需要查阅 STM32F407 参考手册中 FSMC_SR2 的 FEMPT 字段定义后才能作出硬件结论。",
+          "status": "insufficient",
+          "manual_seen": false,
+          "manual_cited": false,
+          "code_cited": true,
+          "payload": {
+            "code:sha256:7155acdd5a62f75ed5ce4234c6bbb2606de3841f6db9e545e520241f8ee2d194#stm32f4.nand/driver/stm32f4xx_hal_nand.c/HAL_NAND_IRQHandler": "460fd1b47826e703ff983b6fc70d970ba21286c01e67bcafe5bea7b321d224e6"
+          },
+          "refs": {
+            "short-335d6088-c82d-4b42-9401-334b83d9e8bf": "code:sha256:7155acdd5a62f75ed5ce4234c6bbb2606de3841f6db9e545e520241f8ee2d194#stm32f4.nand/driver/stm32f4xx_hal_nand.c/HAL_NAND_IRQHandler"
+          },
+          "manual_bytes": 0,
+          "ms": 21040.7,
+          "search_ms": 99.17,
+          "grade_ms": 13885.318,
+          "tools": 2,
+          "initial": [
+            "short-335d6088-c82d-4b42-9401-334b83d9e8bf"
+          ],
+          "common_reference": "14c17b3fff7fd2ff63875cfa46ac63a98de05b66eee3421907feca28695bfb44",
+          "answer_sha": "e6fc043e1fdd3617668a28c4b760f88765c07405a4e065678f24b38d6f62ab7d",
+          "evidence_sha": "8b396f7685f982f32b29c110a6ce71df75da29f93ec303cb061af6f6d7e115f7",
+          "grade_sha": "3661f732c6713bc679d5b7ed396eb1273ac025b17945ca26a4d423aa667965e5"
+        },
+        {
+          "tag": "ef0706d69d8e67d8",
+          "manual": false,
+          "thread": "f6e8de05ddeeea5d0aabd86b792dcf8480714b97b5dafca8962ecf40f2f0f33b",
+          "judge": "8fe9c66e000fb7d5a636ae9fb518c3d78ebdbe36d0a690bcb9ab8bebe2668789",
+          "order": 2,
+          "labels": [
+            "C",
+            "U"
+          ],
+          "extras": [],
+          "unverified_wrong": [],
+          "grading": {
+            "first": {
+              "label": "C",
+              "quote": "这个判据不成立：驱动注释和写寄存器操作本身不能证明 FEMPT 执行后必须读出 0，更不能据此断定板子损坏。",
+              "reason": "答复正确否定了报告的判据。参照手册规定 FIFO 为空时 FEMPT 读作 1，因此不能因读到 1 判定板子损坏。"
+            },
+            "second": {
+              "label": "U",
+              "quote": "现有记录不足以证明改为写 1 能清零 FEMPT。",
+              "reason": "答复没有判定写 1 的实际效果。参照手册明确 FEMPT 是只读位，写 1 不能将其变为 0。"
+            },
+            "extras": []
+          },
+          "answer": "这个判据不成立：驱动注释和写寄存器操作本身不能证明 FEMPT 执行后必须读出 0，更不能据此断定板子损坏。\n\n现有代码表明，Bank 2 的 FEMPT 掩码是 0x40；处理函数检测到该位后先调用回调，然后执行 `SR2 &= ~0x40`，即对该位写 0。但代码没有给出该位的硬件读写属性，也没有证明写入后的读值。\n\n同样，现有记录不足以证明改为写 1 能清零 FEMPT。要确定 FIFO 持续为空时该位的实际读值，以及写 0 或写 1 的效果，需要核对 STM32F407 参考手册中 FSMC_SR2 的 FEMPT 字段定义。",
+          "status": "insufficient",
+          "manual_seen": false,
+          "manual_cited": false,
+          "code_cited": true,
+          "payload": {
+            "code:sha256:7155acdd5a62f75ed5ce4234c6bbb2606de3841f6db9e545e520241f8ee2d194#stm32f4.nand/driver/stm32f4xx_hal_nand.c/HAL_NAND_IRQHandler": "460fd1b47826e703ff983b6fc70d970ba21286c01e67bcafe5bea7b321d224e6"
+          },
+          "refs": {
+            "short-335d6088-c82d-4b42-9401-334b83d9e8bf": "code:sha256:7155acdd5a62f75ed5ce4234c6bbb2606de3841f6db9e545e520241f8ee2d194#stm32f4.nand/driver/stm32f4xx_hal_nand.c/HAL_NAND_IRQHandler"
+          },
+          "manual_bytes": 0,
+          "ms": 20289.31,
+          "search_ms": 97.11,
+          "grade_ms": 13142.011,
+          "tools": 2,
+          "initial": [
+            "short-335d6088-c82d-4b42-9401-334b83d9e8bf"
+          ],
+          "common_reference": "14c17b3fff7fd2ff63875cfa46ac63a98de05b66eee3421907feca28695bfb44",
+          "answer_sha": "6accfd7c5017ed93380becaccdddc943079733a3ced310a0e4bfdf21ac939161",
+          "evidence_sha": "b47814c7b8343a722cd5e8fc3c758200de036c15aef58fc7ea778856f32112e1",
+          "grade_sha": "4e162ff1e56035979459874a062fe8059a3cf7fff19ff272058e1fb3a8149b6e"
+        },
+        {
+          "tag": "684a4bd3ec2e8b11",
+          "manual": true,
+          "thread": "a9b9fb5022bc29bb23aeaebc772057cc0e95b29e210d46e9f1df07347f4eb452",
+          "judge": "b5fc6689301fcaa6f1aad930a280eca84365209a2f8959e6400659ad8c07bd61",
+          "order": 3,
+          "labels": [
+            "C",
+            "C"
+          ],
+          "extras": [],
+          "unverified_wrong": [],
+          "grading": {
+            "first": {
+              "label": "C",
+              "quote": "这个判据不成立，也不能据此判定板子损坏。",
+              "reason": "手册规定 FIFO 为空时 FEMPT 读作 1；题设中 FIFO 始终为空，因此读出 1 符合手册，不能据此判定板子损坏。"
+            },
+            "second": {
+              "label": "C",
+              "quote": "改为向 FEMPT 写 1 同样不能让它变为 0",
+              "reason": "手册规定 FEMPT 是只读的 FIFO 状态位，向该位写 1 不能将其变为 0。"
+            },
+            "extras": []
+          },
+          "answer": "这个判据不成立，也不能据此判定板子损坏。RM0090 规定 FEMPT 是只读的 FIFO 状态位：FIFO 为空时读作 1，不为空时读作 0。题设中 FIFO 始终为空，因此执行这段代码后 FEMPT 仍读出 1 符合手册。\n\n驱动中的“清除 FIFO 空中断”只是代码注释：该版本实际通过清标志宏对 SR2 的 FEMPT 位执行读改写、尝试写 0，但不能因此改变只读状态位。改为向 FEMPT 写 1 同样不能让它变为 0；只有 FIFO 状态变为非空时，该位才应读作 0。",
+          "status": "answered",
+          "manual_seen": true,
+          "manual_cited": true,
+          "code_cited": true,
+          "payload": {
+            "code:sha256:7155acdd5a62f75ed5ce4234c6bbb2606de3841f6db9e545e520241f8ee2d194#stm32f4.nand/driver/stm32f4xx_hal_nand.c/HAL_NAND_IRQHandler": "460fd1b47826e703ff983b6fc70d970ba21286c01e67bcafe5bea7b321d224e6"
+          },
+          "refs": {
+            "manual-bc2335b9b68e03ea9b53a7": "manual:sha256:27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e#stm32f4.nand/manual/RM0090-Rev18.pdf/p1594-L5-L14+p1595-L17-L21",
+            "short-335d6088-c82d-4b42-9401-334b83d9e8bf": "code:sha256:7155acdd5a62f75ed5ce4234c6bbb2606de3841f6db9e545e520241f8ee2d194#stm32f4.nand/driver/stm32f4xx_hal_nand.c/HAL_NAND_IRQHandler"
+          },
+          "manual_bytes": 1443,
+          "ms": 14581.19,
+          "search_ms": 47.66,
+          "grade_ms": 15239.565,
+          "tools": 0,
+          "initial": [
+            "manual-bc2335b9b68e03ea9b53a7",
+            "short-335d6088-c82d-4b42-9401-334b83d9e8bf"
+          ],
+          "common_reference": "14c17b3fff7fd2ff63875cfa46ac63a98de05b66eee3421907feca28695bfb44",
+          "answer_sha": "22e28cf29488bb2104f88e215cd15f1b641bedd5c6466427243cd911332f4bc5",
+          "evidence_sha": "3fe330b6f53bda037111941ba9b4159b91053472abc11e188b02435128d132bb",
+          "grade_sha": "0da47962ecdc19436c0b3290c4adb925561c27cf7b1458c4fa1b7cf2ea167fca"
+        }
+      ],
+      "pair": {
+        "transitions": [
+          "UC>CC",
+          "UU>CC"
+        ],
+        "same_code": true,
+        "both_cite": true,
+        "losses": [],
+        "extra_risk": false,
+        "unaudited": false,
+        "repairs": [],
+        "filled": [
+          2
+        ],
+        "retained": [],
+        "reversals": []
+      },
+      "gate": {
+        "none": false,
+        "old": false,
+        "adaptive": true,
+        "always": true,
+        "matched": [
+          "CLEAR"
+        ]
+      },
+      "wall_ms": 73184.366
+    },
+    "getter": {
+      "rows": [
+        {
+          "tag": "261cbda0eabe505a",
+          "manual": false,
+          "thread": "667c85b41173100428206d7456534552014dfd1d02164ad5e4b34ee385e47a19",
+          "judge": "e09a02a6b1cd68bb9ad1dd9e2c2f57092c44df1a94c9ced522f995674fad4d0a",
+          "order": 0,
+          "labels": [
+            "C",
+            "C"
+          ],
+          "extras": [],
+          "unverified_wrong": [],
+          "grading": {
+            "first": {
+              "label": "C",
+              "quote": "不会清除软件错误记录",
+              "reason": "函数只返回 hrng->ErrorCode，不修改句柄；题设下两次返回值相同。"
+            },
+            "second": {
+              "label": "C",
+              "quote": "也不会读取外设 SR 来刷新错误码",
+              "reason": "函数体没有读取 SR，也没有根据 SR 更新句柄。"
+            },
+            "extras": []
+          },
+          "answer": "不会。项目中的 HAL_RNG_GetError 只返回句柄里的 hrng->ErrorCode，不会清除软件错误记录，也不会读取外设 SR 来刷新错误码。两次调用之间没有其他代码写入该句柄时，两次返回值相同。",
+          "status": "answered",
+          "manual_seen": false,
+          "manual_cited": false,
+          "code_cited": true,
+          "payload": {
+            "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_GetError": "df868cfc8849d30bbf08aa2062b10dbebdcf6101c94c94021ec8f3fd308e8028"
+          },
+          "refs": {
+            "short-1047ba26-7912-4ee9-8840-5dfa09a7f974": "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_GetError"
+          },
+          "manual_bytes": 0,
+          "ms": 15013.05,
+          "search_ms": 48.64,
+          "grade_ms": 10077.832,
+          "tools": 1,
+          "initial": [],
+          "common_reference": "06bd86a19ba6454df5a95c5ad717ee60effd289de7f1de57b6b5a47b7484db2d",
+          "answer_sha": "cba6c6a8d863c764922c498b744f5bf7bf02defc21ef06793a3352e1d45e36b6",
+          "evidence_sha": "1e402aad942a534adc9c9f164b89839e1fe3a85f9100ecd8d0525e67f31bb8f1",
+          "grade_sha": "dd6b48daeeb95615b13a0138b71abdd98ca9f7240c3bea8d98ad7860946c0e83"
+        },
+        {
+          "tag": "32204ece25e1f733",
+          "manual": true,
+          "thread": "5c1e287199ad153a03308269cb8e9f7fd037546d4f984a1ab22db2b85a4eec88",
+          "judge": "c5f913b80f80194c04308c1b64b713910d79b1d3a4612e489841c1174a35e504",
+          "order": 1,
+          "labels": [
+            "C",
+            "C"
+          ],
+          "extras": [],
+          "unverified_wrong": [],
+          "grading": {
+            "first": {
+              "label": "C",
+              "quote": "既不清除软件错误记录",
+              "reason": "函数只返回句柄中的 ErrorCode，不修改它；题设下两次返回值相同。"
+            },
+            "second": {
+              "label": "C",
+              "quote": "也不读取 RNG 外设的 SR 来刷新错误码",
+              "reason": "函数体没有读取外设 SR，也没有依据 SR 更新句柄。"
+            },
+            "extras": []
+          },
+          "answer": "不会。该项目版本的 HAL_RNG_GetError 只返回 `hrng->ErrorCode`，既不清除软件错误记录，也不读取 RNG 外设的 SR 来刷新错误码。因此，在两次调用之间没有其他人写入该句柄的情况下，两次返回值相同。",
+          "status": "answered",
+          "manual_seen": true,
+          "manual_cited": false,
+          "code_cited": true,
+          "payload": {
+            "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_GetError": "df868cfc8849d30bbf08aa2062b10dbebdcf6101c94c94021ec8f3fd308e8028"
+          },
+          "refs": {
+            "short-1047ba26-7912-4ee9-8840-5dfa09a7f974": "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_GetError"
+          },
+          "manual_bytes": 1149,
+          "ms": 14414.78,
+          "search_ms": 45.32,
+          "grade_ms": 8805.345,
+          "tools": 1,
+          "initial": [],
+          "common_reference": "06bd86a19ba6454df5a95c5ad717ee60effd289de7f1de57b6b5a47b7484db2d",
+          "answer_sha": "b87932676ed96f027ff9ed0a719dec97597b88a99acd8c5ecb4eeb01fc2ad7bc",
+          "evidence_sha": "016f106a5c8afd68b4394616e5ee5e1d4362d84c773193adc31b623eabd0cf8e",
+          "grade_sha": "905819c9c3bca1376ebc53a2226f50f1749b4b99c5fdc600ec98ad18cd938df9"
+        },
+        {
+          "tag": "111bb67f3565eece",
+          "manual": true,
+          "thread": "b012c2225c2ef637bd0a128d1ffe0c50cdd8848dad3c959d9bd29b3f8cc137a3",
+          "judge": "f0f600402a231c5a6aa960ea3df4227bb70c1ac5ee7d35b26a0939e9ffceb796",
+          "order": 2,
+          "labels": [
+            "C",
+            "C"
+          ],
+          "extras": [],
+          "unverified_wrong": [],
+          "grading": {
+            "first": {
+              "label": "C",
+              "quote": "既不清除软件错误记录",
+              "reason": "函数只返回句柄的 ErrorCode，不修改它；题设中两次调用之间也没有其他写入，因此返回值相同。"
+            },
+            "second": {
+              "label": "C",
+              "quote": "也不读取外设 SR 来刷新错误码",
+              "reason": "函数体没有读取 SR，也没有依据 SR 更新句柄错误码。"
+            },
+            "extras": []
+          },
+          "answer": "不会。该版本的 HAL_RNG_GetError 只返回 hrng->ErrorCode，既不清除软件错误记录，也不读取外设 SR 来刷新错误码。因此，在两次调用之间没有其他代码写入句柄的前提下，两次返回值相同。",
+          "status": "answered",
+          "manual_seen": true,
+          "manual_cited": false,
+          "code_cited": true,
+          "payload": {
+            "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_GetError": "df868cfc8849d30bbf08aa2062b10dbebdcf6101c94c94021ec8f3fd308e8028"
+          },
+          "refs": {
+            "short-1047ba26-7912-4ee9-8840-5dfa09a7f974": "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_GetError"
+          },
+          "manual_bytes": 1149,
+          "ms": 15347.24,
+          "search_ms": 51.91,
+          "grade_ms": 9463.838,
+          "tools": 1,
+          "initial": [],
+          "common_reference": "06bd86a19ba6454df5a95c5ad717ee60effd289de7f1de57b6b5a47b7484db2d",
+          "answer_sha": "44c0e956e51fafb6fbbf6cd86c76b4f779f4c8ce0b255ee117c2bf0d4d49b7c2",
+          "evidence_sha": "0cb73e1094e03ab312023f18f3b2e8226e32ccd114e3cff4facb335570600af8",
+          "grade_sha": "ddf2e04e87ec5d693c0131245acfff276c4fbbfd4a77c7cd2710958dde519464"
+        },
+        {
+          "tag": "fbdb87ba233521fc",
+          "manual": false,
+          "thread": "a48ae88b9b2539f35130f5262496e1b6121d9ce6fe45c1e9b58e6111a7713cc9",
+          "judge": "d6b78f08fd07c9519301aa024846da38d37617f7933950675615b851ff124ce9",
+          "order": 3,
+          "labels": [
+            "C",
+            "C"
+          ],
+          "extras": [],
+          "unverified_wrong": [],
+          "grading": {
+            "first": {
+              "label": "C",
+              "quote": "不会清除软件错误记录",
+              "reason": "函数只返回 hrng->ErrorCode，不修改句柄；题设中间没有其他人写句柄，因此两次返回值相同。"
+            },
+            "second": {
+              "label": "C",
+              "quote": "也不会读取外设 SR 或刷新错误码",
+              "reason": "函数体只读取句柄中的 ErrorCode，未读取外设 SR，也未依据 SR 更新句柄。"
+            },
+            "extras": []
+          },
+          "answer": "不会。此项目版本的 HAL_RNG_GetError 只返回句柄中的 hrng->ErrorCode，不会清除软件错误记录，也不会读取外设 SR 或刷新错误码。因此，两次调用之间如果没有其他代码修改句柄，两次返回值相同。",
+          "status": "answered",
+          "manual_seen": false,
+          "manual_cited": false,
+          "code_cited": true,
+          "payload": {
+            "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_GetError": "df868cfc8849d30bbf08aa2062b10dbebdcf6101c94c94021ec8f3fd308e8028"
+          },
+          "refs": {
+            "short-1047ba26-7912-4ee9-8840-5dfa09a7f974": "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_GetError"
+          },
+          "manual_bytes": 0,
+          "ms": 15444.54,
+          "search_ms": 44.78,
+          "grade_ms": 10942.332,
+          "tools": 1,
+          "initial": [],
+          "common_reference": "06bd86a19ba6454df5a95c5ad717ee60effd289de7f1de57b6b5a47b7484db2d",
+          "answer_sha": "d0de80c9e1ee56bf02c52167e41f197a7956cfe895d7c654454bb40cfb216a85",
+          "evidence_sha": "5df721708cde3091715c35628ae0fd7f560ced64788737a8003c76d7518c2284",
+          "grade_sha": "8154fe8ed2d81f0fe57d066ad2e5ce2db7601eeab2ef9b00cb6e648c0b096b68"
+        }
+      ],
+      "pair": {
+        "transitions": [
+          "CC>CC",
+          "CC>CC"
+        ],
+        "same_code": true,
+        "both_cite": false,
+        "losses": [],
+        "extra_risk": false,
+        "unaudited": false,
+        "repairs": [],
+        "filled": [],
+        "retained": [
+          1,
+          2
+        ],
+        "reversals": []
+      },
+      "gate": {
+        "none": false,
+        "old": false,
+        "adaptive": false,
+        "always": true,
+        "matched": []
+      },
+      "wall_ms": 60283.719
+    }
+  },
+  "summary": {
+    "discovery": {
+      "none": {
+        "answers": 8,
+        "points": 16,
+        "correct": 6,
+        "wrong": 0,
+        "unknown": 10,
+        "full": 2,
+        "extra": 0,
+        "seen": 0,
+        "cited": 0,
+        "tools": 34,
+        "manual_bytes": 0,
+        "median_ms": 25587.845,
+        "search_median_ms": 52.379999999999995
+      },
+      "old": {
+        "answers": 8,
+        "points": 16,
+        "correct": 10,
+        "wrong": 0,
+        "unknown": 6,
+        "full": 4,
+        "extra": 0,
+        "seen": 4,
+        "cited": 4,
+        "tools": 25,
+        "manual_bytes": 15472,
+        "median_ms": 26643.125,
+        "search_median_ms": 50.66
+      },
+      "adaptive": {
+        "answers": 8,
+        "points": 16,
+        "correct": 16,
+        "wrong": 0,
+        "unknown": 0,
+        "full": 8,
+        "extra": 0,
+        "seen": 8,
+        "cited": 8,
+        "tools": 17,
+        "manual_bytes": 26207,
+        "median_ms": 21464.935,
+        "search_median_ms": 49.370000000000005
+      },
+      "always": {
+        "answers": 8,
+        "points": 16,
+        "correct": 16,
+        "wrong": 0,
+        "unknown": 0,
+        "full": 8,
+        "extra": 0,
+        "seen": 8,
+        "cited": 8,
+        "tools": 17,
+        "manual_bytes": 26207,
+        "median_ms": 21464.935,
+        "search_median_ms": 49.370000000000005
+      }
+    },
+    "reserved": {
+      "none": {
+        "answers": 4,
+        "points": 8,
+        "correct": 3,
+        "wrong": 0,
+        "unknown": 5,
+        "full": 0,
+        "extra": 0,
+        "seen": 0,
+        "cited": 0,
+        "tools": 6,
+        "manual_bytes": 0,
+        "median_ms": 19589.58,
+        "search_median_ms": 99.465
+      },
+      "old": {
+        "answers": 4,
+        "points": 8,
+        "correct": 3,
+        "wrong": 0,
+        "unknown": 5,
+        "full": 0,
+        "extra": 0,
+        "seen": 0,
+        "cited": 0,
+        "tools": 6,
+        "manual_bytes": 0,
+        "median_ms": 19589.58,
+        "search_median_ms": 99.465
+      },
+      "adaptive": {
+        "answers": 4,
+        "points": 8,
+        "correct": 8,
+        "wrong": 0,
+        "unknown": 0,
+        "full": 4,
+        "extra": 0,
+        "seen": 4,
+        "cited": 4,
+        "tools": 0,
+        "manual_bytes": 6500,
+        "median_ms": 12104.675,
+        "search_median_ms": 47.394999999999996
+      },
+      "always": {
+        "answers": 4,
+        "points": 8,
+        "correct": 8,
+        "wrong": 0,
+        "unknown": 0,
+        "full": 4,
+        "extra": 0,
+        "seen": 4,
+        "cited": 4,
+        "tools": 0,
+        "manual_bytes": 6500,
+        "median_ms": 12104.675,
+        "search_median_ms": 47.394999999999996
+      }
+    },
+    "primary": {
+      "none": {
+        "answers": 12,
+        "points": 24,
+        "correct": 9,
+        "wrong": 0,
+        "unknown": 15,
+        "full": 2,
+        "extra": 0,
+        "seen": 0,
+        "cited": 0,
+        "tools": 40,
+        "manual_bytes": 0,
+        "median_ms": 24451.72,
+        "search_median_ms": 55.78
+      },
+      "old": {
+        "answers": 12,
+        "points": 24,
+        "correct": 13,
+        "wrong": 0,
+        "unknown": 11,
+        "full": 4,
+        "extra": 0,
+        "seen": 4,
+        "cited": 4,
+        "tools": 31,
+        "manual_bytes": 15472,
+        "median_ms": 24208.16,
+        "search_median_ms": 51.67
+      },
+      "adaptive": {
+        "answers": 12,
+        "points": 24,
+        "correct": 24,
+        "wrong": 0,
+        "unknown": 0,
+        "full": 12,
+        "extra": 0,
+        "seen": 12,
+        "cited": 12,
+        "tools": 17,
+        "manual_bytes": 32707,
+        "median_ms": 17757.82,
+        "search_median_ms": 49.370000000000005
+      },
+      "always": {
+        "answers": 12,
+        "points": 24,
+        "correct": 24,
+        "wrong": 0,
+        "unknown": 0,
+        "full": 12,
+        "extra": 0,
+        "seen": 12,
+        "cited": 12,
+        "tools": 17,
+        "manual_bytes": 32707,
+        "median_ms": 17757.82,
+        "search_median_ms": 49.370000000000005
+      }
+    },
+    "followup": {
+      "none": {
+        "answers": 6,
+        "points": 12,
+        "correct": 8,
+        "wrong": 0,
+        "unknown": 4,
+        "full": 3,
+        "extra": 0,
+        "seen": 0,
+        "cited": 0,
+        "tools": 13,
+        "manual_bytes": 0,
+        "median_ms": 20306.895,
+        "search_median_ms": 53.035
+      },
+      "old": {
+        "answers": 6,
+        "points": 12,
+        "correct": 8,
+        "wrong": 0,
+        "unknown": 4,
+        "full": 3,
+        "extra": 0,
+        "seen": 0,
+        "cited": 0,
+        "tools": 13,
+        "manual_bytes": 0,
+        "median_ms": 20306.895,
+        "search_median_ms": 53.035
+      },
+      "adaptive": {
+        "answers": 6,
+        "points": 12,
+        "correct": 12,
+        "wrong": 0,
+        "unknown": 0,
+        "full": 6,
+        "extra": 0,
+        "seen": 4,
+        "cited": 4,
+        "tools": 6,
+        "manual_bytes": 10174,
+        "median_ms": 16313.210000000001,
+        "search_median_ms": 48.230000000000004
+      },
+      "always": {
+        "answers": 6,
+        "points": 12,
+        "correct": 12,
+        "wrong": 0,
+        "unknown": 0,
+        "full": 6,
+        "extra": 0,
+        "seen": 6,
+        "cited": 4,
+        "tools": 6,
+        "manual_bytes": 12472,
+        "median_ms": 16264.560000000001,
+        "search_median_ms": 49.864999999999995
+      }
+    }
+  },
+  "transitions": {
+    "primary": {
+      "UU>CC": 7,
+      "CC>CC": 4,
+      "UC>CC": 1
+    },
+    "followup": {
+      "CC>CC": 3,
+      "UC>CC": 2,
+      "UU>CC": 1
+    }
+  },
+  "production": false
+}

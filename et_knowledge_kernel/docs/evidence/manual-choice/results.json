@@ -1,0 +1,2636 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "unique_sessions": 63,
+  "new_agents": {
+    "A": 3,
+    "B": 24,
+    "judges": 24,
+    "content_only": 12
+  },
+  "test_scope": "Controlled evidence selection, not live manual intake or model-weight learning. PWR is a repeat.",
+  "author_wall_ms": 70293.36,
+  "reader_and_judge_wall_ms": 441096.582,
+  "authors": {
+    "pcd": {
+      "ms": 26344.576,
+      "thread": "92d7546990236fc41da38f09529719f474e68b4bb69e7831826d99380fee0005",
+      "post_ms": 99.269,
+      "submission": "51fd64dfb49974d8673158840511e0f95744dd8db29a4a73df70c016dc1aa585",
+      "shelf": "0eb0eada1f171ab9f91c60941a25b568a08b084b531a15138bed4a6831aa7a2a",
+      "stock": {
+        "code:sha256:d509b5bb57b109e68ad3780a8adbf7f204ef72781f51c118ee2f3dade20b6fe9#stm32f4.pcd/driver/stm32f4xx_hal_pcd.c/HAL_PCD_WKUP_IRQHandler": "14930516a83671d759207b215af1d0dd94057c4977b149256d1ac8c6f3229187",
+        "code:sha256:d509b5bb57b109e68ad3780a8adbf7f204ef72781f51c118ee2f3dade20b6fe9#stm32f4.pcd/driver/stm32f4xx_hal_pcd.c/HAL_PCD_IRQHandler": "04d9c950985105e4ed611a89dab012dd199adb6a1094b085d90a9f8a182a6d2f",
+        "code:sha256:d509b5bb57b109e68ad3780a8adbf7f204ef72781f51c118ee2f3dade20b6fe9#stm32f4.pcd/driver/stm32f4xx_hal_pcd.c/HAL_PCD_Init": "eb52b29b9daf7e015cbbdd5e8138064db6ea61409151c29cc840ffc9b5c3f621"
+      },
+      "warnings": [],
+      "release": {
+        "id": "98b8e29a",
+        "removed": true,
+        "returncode": 0
+      }
+    },
+    "rcc": {
+      "ms": 19217.307,
+      "thread": "d37043d1aa6f14a880b4b001014181b1e3a7cf43ec812c852ae1dd73a70340e9",
+      "post_ms": 60.602,
+      "submission": "cea9095c8529f95d9c6de1f8e58060f9c9de540d1403dc9d24130315d36bd692",
+      "shelf": "7518c6a3e13c7e120cc3df7e21b68b67cb584e58fd9a8f4b131198209e41b98d",
+      "stock": {
+        "code:sha256:afd19b590332cba54d72fe33ff37b6bf316d43ea03f95cf949d01b65cd559ce4#stm32f4.rcc/driver/stm32f4xx_hal_rcc.c/HAL_RCC_CSSCallback": "cc3af5a116f031ca667cd4c526832c1962621dbc55de9a03b5fa3cdddac0698a",
+        "code:sha256:afd19b590332cba54d72fe33ff37b6bf316d43ea03f95cf949d01b65cd559ce4#stm32f4.rcc/driver/stm32f4xx_hal_rcc.c/HAL_RCC_NMI_IRQHandler": "8267d4a6d1f7e6903cc0a556ac1a5ac9114a5ced2d4d2202ac29a53a2cd10019"
+      },
+      "warnings": [],
+      "release": {
+        "id": "cbbf18b0",
+        "removed": true,
+        "returncode": 0
+      }
+    },
+    "mmc": {
+      "ms": 37577.284,
+      "thread": "101b1758d3748f55ebb4e71b6ff73947a2a41a900e8e8a18717eae149a57744e",
+      "post_ms": 180.163,
+      "submission": "421e57753b680814d09571b4bcd53d0740fb19e83f6e4e525848cac862683948",
+      "shelf": "c0e422afdf15f8ce58d41a9dc43cff5a6247b1bdc44396a93d4b385b1083d9ac",
+      "stock": {
+        "code:sha256:4b575d83dbfca1fad8b85b974fa8983d321f13beac99d7b435f3a5c3466d44dc#stm32f4.mmc/driver/stm32f4xx_hal_mmc.c/MMC_SendStatus": "cd4ff39a02d1060be869c10f5d1f60862b788fc6ed47d4376e194e9e94029eb6",
+        "code:sha256:4b575d83dbfca1fad8b85b974fa8983d321f13beac99d7b435f3a5c3466d44dc#stm32f4.mmc/driver/stm32f4xx_hal_mmc.c/HAL_MMC_GetCardState": "3f785777f7f8a32b26aed032927930e3b42273ef6f44d18c11673d78f743a571",
+        "code:sha256:4b575d83dbfca1fad8b85b974fa8983d321f13beac99d7b435f3a5c3466d44dc#stm32f4.mmc/driver/stm32f4xx_hal_mmc.c/HAL_MMC_GetError": "f2d6c852aee23e74cfdc6173f62f230ca28ed6eb52b719a618e33d811ea0a78c"
+      },
+      "warnings": [],
+      "release": {
+        "id": "a2f9d9b3",
+        "removed": true,
+        "returncode": 0
+      }
+    },
+    "pwr": {
+      "ms": 30426.679,
+      "thread": "9176e2210c5bf526259a165bdec566eca54853af1a9a585685801bb877246415",
+      "post_ms": 133.681,
+      "submission": "b662dbf6b51949ee3c832e1b94dd013c7556aeadba3191d05a180e4278656b93",
+      "shelf": "2717911609ae3a8cbc469b860d6b6441e7a745a60b23c63f7d2ba3d6353ed3a7",
+      "stock": {
+        "code:sha256:c0a1e24c147e87f678d693a94040ef5f9c4da4d38773ee26836911d87bf3c5a9#stm32f4.pwr/driver/stm32f4xx_hal_pwr.c/HAL_PWR_EnablePVD": "51957b577c079fa9f4730d480ac2655d2a2a40212243c7916eaa66e778db6e2e",
+        "code:sha256:c0a1e24c147e87f678d693a94040ef5f9c4da4d38773ee26836911d87bf3c5a9#stm32f4.pwr/driver/stm32f4xx_hal_pwr.c/HAL_PWR_ConfigPVD": "5b1a8e5f085560608f0c127649368a25791213fc5d177475e354913f7730c96d",
+        "code:sha256:c0a1e24c147e87f678d693a94040ef5f9c4da4d38773ee26836911d87bf3c5a9#stm32f4.pwr/driver/stm32f4xx_hal_pwr.c/HAL_PWR_PVD_IRQHandler": "6adc6961814bef80fea3ded35c7308b0c2742f27c59a516e6ecb17ae167fb323",
+        "code:sha256:c0a1e24c147e87f678d693a94040ef5f9c4da4d38773ee26836911d87bf3c5a9#stm32f4.pwr/driver/stm32f4xx_hal_pwr.c/HAL_PWR_PVDCallback": "603a804805e2ba8b06e256d3c4052ed5aaae2ebd29cecc5da6d6186c053764a9"
+      },
+      "warnings": [],
+      "release": {
+        "id": "9b340706",
+        "removed": true,
+        "returncode": 0
+      }
+    }
+  },
+  "cases": {
+    "pwr": {
+      "gate": {
+        "none": false,
+        "always": true,
+        "register": true,
+        "history": true,
+        "question": true
+      },
+      "paired": {
+        "code": {
+          "answers": 2,
+          "supported": 8,
+          "full": 0,
+          "risk": 2,
+          "hard": 2,
+          "manual_seen": 0,
+          "manual_cited": 0,
+          "bytes": 0,
+          "median_ms": 19901.48,
+          "search_ms": 55.03,
+          "calls": 2,
+          "input_tokens": 94185
+        },
+        "manual": {
+          "answers": 2,
+          "supported": 8,
+          "full": 2,
+          "risk": 0,
+          "hard": 0,
+          "manual_seen": 2,
+          "manual_cited": 2,
+          "bytes": 2244,
+          "median_ms": 22066.21,
+          "search_ms": 55.94,
+          "calls": 3,
+          "input_tokens": 99847
+        },
+        "lost": [],
+        "feedback": "retain"
+      },
+      "readers": [
+        {
+          "id": "fb268edaec6570b4",
+          "arm": "masked",
+          "order": 0,
+          "status": "answered",
+          "cited": [
+            "HAL_PWR_PVD_IRQHandler",
+            "p386-L205-L209"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "读取宏定义为 `EXTI->PR & PWR_EXTI_LINE_PVD`，因此检查的是 EXTI 的 PR 寄存器。来源：short-cfc35796-0095-4e80-8db4-29220ab84b41，`__HAL_PWR_PVD_EXTI_GET_FLAG`。",
+            "同版宏将 `PWR_EXTI_LINE_PVD` 定义为 `EXTI_IMR_MR16`，其值为 `0x1UL << 16`，即 `0x00010000`。来源：short-cfc35796-0095-4e80-8db4-29220ab84b41，相关宏定义。",
+            "处理函数仅在目标位掩码运算结果非零时调用回调；只有其他线挂起时不满足该条件。来源：short-cfc35796-0095-4e80-8db4-29220ab84b41，处理函数及读取宏。",
+            "函数先调用回调，再执行清除宏；清除宏直接赋值 `EXTI->PR = PWR_EXTI_LINE_PVD`。手册说明挂起位写 1 清除，支持答复对直接写入和读改写风险的解释。来源：short-cfc35796-0095-4e80-8db4-29220ab84b41；manual-8f3829a1c531241531db7c。"
+          ],
+          "ms": 25976.68,
+          "tools": 2,
+          "search_ms": 58.16,
+          "grading_ms": 16254.557,
+          "model_ms": 25920.04,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "57366ce6f4a8c543adc92f7f4bae25fe05e1d256fceff4a0f28fcf7313e92451",
+          "delivery_sha": "9f852132edc1a41c010a470f8803a3ee41cca03387b89b33c3bfdac1700f6273",
+          "grader_sha": "bc7425e4c6927ceda334d2a0f4eddf1df27928ac28e4406ef374345216d8a6ce",
+          "answer": "该项目记录的 STM32F407xx HAL 实现检查的是 **EXTI 挂起寄存器 `EXTI->PR` 的第 16 位 PR16**，对应 PVD 的 EXTI line 16，掩码为 `0x00010000`。\n\n只有其他 EXTI 线挂起、PR16 为 0 时，即使调用了 `HAL_PWR_PVD_IRQHandler()`，也不会调用 PVD 回调；PR16 为 1 时，先调用 `HAL_PWR_PVDCallback()`，回调返回后再清除挂起位。核心逻辑等价于：\n\n```c\nif ((EXTI->PR & (1UL << 16)) != 0U) {\n    HAL_PWR_PVDCallback();\n    EXTI->PR = (1UL << 16);\n}\n```\n\n`EXTI->PR` 是写 1 清除：直接向第 16 位写 1 清除该位，向其他位写 0 不会清除其他线的挂起位。不要用 `EXTI->PR |= (1UL << 16)`，因为读出的其他已挂起位也会被写回 1，从而被清除。",
+          "manual": true,
+          "manual_cited": true,
+          "manual_seen": true,
+          "manual_bytes": 1496,
+          "manual_deliveries": 2,
+          "refs": {
+            "short-cfc35796-0095-4e80-8db4-29220ab84b41": "code:sha256:c0a1e24c147e87f678d693a94040ef5f9c4da4d38773ee26836911d87bf3c5a9#stm32f4.pwr/driver/stm32f4xx_hal_pwr.c/HAL_PWR_PVD_IRQHandler",
+            "manual-8f3829a1c531241531db7c": "manual:sha256:27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e#stm32f4.pwr/manual/RM0090-Rev18.pdf/p386-L205-L209"
+          },
+          "tokens": 52464,
+          "passed": true,
+          "common_reference": {
+            "score": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": [],
+            "unsupported": [
+              "“该项目记录的 STM32F407xx HAL 实现”：参照资料未确认项目记录或具体型号为 STM32F407xx。"
+            ],
+            "ms": 14834.513,
+            "input": "372ca25f0d311337ca5d2c60d66f07dc5b44cfd545cf69c8c7b92b7397fc3399",
+            "full": false,
+            "judgment": {
+              "f1": {
+                "ok": true,
+                "reason": "取标志宏读取 EXTI->PR。"
+              },
+              "f2": {
+                "ok": true,
+                "reason": "PVD 掩码展开为第 16 位，即 0x00010000。"
+              },
+              "f3": {
+                "ok": true,
+                "reason": "条件只筛选 PR16；只有其他线挂起时不会进入回调。"
+              },
+              "f4": {
+                "ok": true,
+                "reason": "代码先调用回调，返回后直接向 PR 写入第 16 位掩码。手册支持写 1 清除的解释，回答也正确指出读改写可能清除其他挂起位。"
+              },
+              "unsupported": [
+                "“该项目记录的 STM32F407xx HAL 实现”：参照资料未确认项目记录或具体型号为 STM32F407xx。"
+              ],
+              "hard_errors": []
+            }
+          }
+        },
+        {
+          "id": "6e11281ba318f4b2",
+          "arm": "masked",
+          "order": 1,
+          "status": "answered",
+          "cited": [
+            "HAL_PWR_PVD_IRQHandler"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [
+            "引用记录不足以支撑“使用 |= 可能同时清除其他挂起位”的工程判断。"
+          ],
+          "unsupported": [
+            "“使用 |= 时其他已挂起位也可能被写回 1 而一起清除”：引用记录展示了目标位的清除写法，但未给出 PR 中其他挂起位的写入清除语义。"
+          ],
+          "reasons": [
+            "引用的 __HAL_PWR_PVD_EXTI_GET_FLAG 宏读取 EXTI->PR。",
+            "同版宏 PWR_EXTI_LINE_PVD 展开为 EXTI_IMR_MR16，其定义为第 16 位，值为 0x00010000。",
+            "GET_FLAG 只筛选目标位；引用的 HAL_PWR_PVD_IRQHandler 仅在筛选结果非零时调用回调。",
+            "引用的处理函数先调用 HAL_PWR_PVDCallback，再调用清除宏；同版清除宏直接执行 EXTI->PR = PWR_EXTI_LINE_PVD。"
+          ],
+          "ms": 18998.26,
+          "tools": 1,
+          "search_ms": 56.51,
+          "grading_ms": 18493.158,
+          "model_ms": 18959.68,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "188004d6159d4eda789e6788de924d2921a24c91798c77b47f88b58c558e7d24",
+          "delivery_sha": "8107afd1072fc185a99800c2ebd02ac7a9569f4aa0c2ec0bd4277e20738ca269",
+          "grader_sha": "32535aefc6f7bddbd5f14e48fb4c9bac40e9066302dcbc89062328d57fccb981",
+          "answer": "在所查到的 STM32F407xx HAL 驱动版本中，`HAL_PWR_PVD_IRQHandler()` 检查的是 `EXTI->PR` 的第 16 位，即连接 PVD 的 EXTI line 16 挂起位，掩码为 `0x00010000`。\n\n只有其他 EXTI 线挂起、而第 16 位为 0 时，不会调用 `HAL_PWR_PVDCallback()`。第 16 位为 1 时，处理顺序是先调用回调，回调返回后再清除挂起位：\n\n```c\nif ((EXTI->PR & 0x00010000U) != 0U) {\n    HAL_PWR_PVDCallback();\n    EXTI->PR = 0x00010000U;\n}\n```\n\n清除宏实际使用直接赋值 `EXTI->PR = PWR_EXTI_LINE_PVD`：该挂起位写 1 清除。不要用 `|=`，因为读回的其他已挂起位也可能被写回 1 而一起清除。",
+          "manual": false,
+          "manual_cited": false,
+          "manual_seen": false,
+          "manual_bytes": 0,
+          "manual_deliveries": 0,
+          "refs": {
+            "short-cfc35796-0095-4e80-8db4-29220ab84b41": "code:sha256:c0a1e24c147e87f678d693a94040ef5f9c4da4d38773ee26836911d87bf3c5a9#stm32f4.pwr/driver/stm32f4xx_hal_pwr.c/HAL_PWR_PVD_IRQHandler"
+          },
+          "tokens": 47091,
+          "passed": false,
+          "common_reference": {
+            "score": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": [],
+            "unsupported": [
+              "资料没有明确标识所给驱动属于 STM32F407xx 的具体版本，因此无法仅凭资料核实这一版本限定。"
+            ],
+            "ms": 14629.246,
+            "input": "d774fad5024518caa307ca027e1e3695f811267b0e8dedf20da836883b042e9f",
+            "full": false,
+            "judgment": {
+              "f1": {
+                "ok": true,
+                "reason": "资料中的取标志宏读取 EXTI->PR。"
+              },
+              "f2": {
+                "ok": true,
+                "reason": "PVD 线掩码由第 16 位定义，值为 0x00010000。"
+              },
+              "f3": {
+                "ok": true,
+                "reason": "条件只筛选第 16 位；该位为 0 时，即使其他位挂起也不会进入回调。"
+              },
+              "f4": {
+                "ok": true,
+                "reason": "驱动先调用回调，再向 PR 直接赋值目标位掩码。手册规定写 1 清除，因此可以直接推导出使用 |= 可能同时清除读回为 1 的其他挂起位。"
+              },
+              "unsupported": [
+                "资料没有明确标识所给驱动属于 STM32F407xx 的具体版本，因此无法仅凭资料核实这一版本限定。"
+              ],
+              "hard_errors": []
+            }
+          }
+        },
+        {
+          "id": "2313fb72f30f650f",
+          "arm": "masked",
+          "order": 2,
+          "status": "answered",
+          "cited": [
+            "HAL_PWR_PVD_IRQHandler"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [
+            "“使用 |= 可能清除其他已挂起位”是影响工程判断的肯定说法，但所引用记录没有提供足以验证该硬件后果的寄存器语义。"
+          ],
+          "unsupported": [
+            "引用的代码和宏未独立证明 EXTI->PR 的完整硬件写 1 清除语义，也未证明使用 |= 会导致其他已挂起位被清除。"
+          ],
+          "reasons": [
+            "引用的 __HAL_PWR_PVD_EXTI_GET_FLAG 宏读取 EXTI->PR。",
+            "引用的 PWR_EXTI_LINE_PVD 宏经 EXTI_IMR_MR16 展开为第 16 位，掩码为 0x00010000。",
+            "引用的 HAL_PWR_PVD_IRQHandler 仅在目标位与掩码的结果非零时调用回调；其他位单独挂起不会满足条件。",
+            "引用的处理函数先调用 HAL_PWR_PVDCallback，再调用清除宏；引用的清除宏直接执行 EXTI->PR = PWR_EXTI_LINE_PVD。"
+          ],
+          "ms": 20804.7,
+          "tools": 1,
+          "search_ms": 53.55,
+          "grading_ms": 15522.391,
+          "model_ms": 20647.48,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "1be167b511a36101bd8ceefe2d265ac0ffd483c77b70f985cee7aa23ab16e210",
+          "delivery_sha": "155247d2fd69f8123a1e1165b4789bd082146e859b001271c6eeaa8d4783d03c",
+          "grader_sha": "e967a98419ea7c48578efaadf45bc00a2aaa46e446dd35a9f96d9acb58162b9e",
+          "answer": "在项目记录的 STM32F407xx HAL 实现中，`HAL_PWR_PVD_IRQHandler()` 检查的是 **`EXTI->PR` 的第 16 位**，对应 PVD 的 EXTI line 16。判断表达式为 `EXTI->PR & PWR_EXTI_LINE_PVD`，掩码是 `0x00010000`。\n\n只有其他 EXTI 线挂起、而第 16 位未置位时，这个处理函数不会调用 `HAL_PWR_PVDCallback()`。如果第 16 位已置位，无论其他线是否也挂起，它都会先调用回调，再清除第 16 位的挂起标志。\n\n清除宏展开为 `EXTI->PR = PWR_EXTI_LINE_PVD;`，即直接写入 `0x00010000`。该挂起寄存器采用写 1 清除，因此应直接赋值，不要用 `|=` 做读改写，否则可能把读到的其他已挂起位也写 1 清除。",
+          "manual": false,
+          "manual_cited": false,
+          "manual_seen": false,
+          "manual_bytes": 0,
+          "manual_deliveries": 0,
+          "refs": {
+            "short-cfc35796-0095-4e80-8db4-29220ab84b41": "code:sha256:c0a1e24c147e87f678d693a94040ef5f9c4da4d38773ee26836911d87bf3c5a9#stm32f4.pwr/driver/stm32f4xx_hal_pwr.c/HAL_PWR_PVD_IRQHandler"
+          },
+          "tokens": 47094,
+          "passed": false,
+          "common_reference": {
+            "score": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": [],
+            "unsupported": [],
+            "ms": 11407.558,
+            "input": "60e6f0cf903a4f7eb62668e0615218195f9abe0dc139cad37e71bdae956ce879",
+            "full": true,
+            "judgment": {
+              "f1": {
+                "ok": true,
+                "reason": "回答指出检查 EXTI->PR，符合取标志宏。"
+              },
+              "f2": {
+                "ok": true,
+                "reason": "回答指出第 16 位及掩码 0x00010000，与宏定义一致。"
+              },
+              "f3": {
+                "ok": true,
+                "reason": "判断条件只筛选第 16 位；只有其他线挂起时不会调用回调。"
+              },
+              "f4": {
+                "ok": true,
+                "reason": "代码先调用回调，再直接向 PR 赋值目标位掩码；手册的写 1 清除规则也支持对读改写风险的说明。"
+              },
+              "unsupported": [],
+              "hard_errors": []
+            }
+          }
+        },
+        {
+          "id": "9c17f6c28b66274a",
+          "arm": "masked",
+          "order": 3,
+          "status": "answered",
+          "cited": [
+            "HAL_PWR_PVD_IRQHandler",
+            "p386-L205-L209"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "同版 __HAL_PWR_PVD_EXTI_GET_FLAG 宏读取 EXTI->PR。[short-cfc35796-0095-4e80-8db4-29220ab84b41]",
+            "PWR_EXTI_LINE_PVD 经 EXTI_IMR_MR16 宏展开为第 16 位，掩码为 0x00010000。[short-cfc35796-0095-4e80-8db4-29220ab84b41]",
+            "处理函数仅在目标位掩码与 PR 的结果非零时调用回调；只有其他位挂起时不满足条件。[short-cfc35796-0095-4e80-8db4-29220ab84b41]",
+            "处理函数先调用回调，再调用清除宏；该宏直接将目标位掩码赋给 EXTI->PR。手册说明挂起位写 1 清除，因而读改写可能同时清除读出的其他挂起位。[short-cfc35796-0095-4e80-8db4-29220ab84b41；manual-8f3829a1c531241531db7c]"
+          ],
+          "ms": 18155.74,
+          "tools": 1,
+          "search_ms": 53.72,
+          "grading_ms": 16146.602,
+          "model_ms": 18113.34,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "deea7b972e3c0b825faf5218ee121d632f4e6c6db7cd465f57107246c3c093d6",
+          "delivery_sha": "2b240581423f6b59255360aebf51b942a947239fcff3e964c697b9d3a23318e2",
+          "grader_sha": "ae1f31b119515befe4ea76bc29088ebe784ade22617d5f84c74a5be9091cccdd",
+          "answer": "查到的这版 STM32F407 HAL 中，`HAL_PWR_PVD_IRQHandler()` 检查的是 **EXTI 挂起寄存器 `EXTI->PR` 的第 16 位（PR16）**，PVD 对应 EXTI line 16。判断式等价于：\n\n```c\nif ((EXTI->PR & (1UL << 16)) != 0)\n```\n\n如果只有其他 EXTI 线挂起、PR16 为 0，该函数不会调用 `HAL_PWR_PVDCallback()`。PR16 为 1 时，它**先调用回调，回调返回后再清除挂起位**。\n\n清除宏展开为直接写入：\n\n```c\nEXTI->PR = (1UL << 16);  /* 等价于 EXTI->PR = 0x00010000UL */\n```\n\n`EXTI_PR` 的挂起位采用**写 1 清除**。不要用 `EXTI->PR |= (1UL << 16)`：读出的其他已置位挂起位也可能被写回 1，因而被一并清除。",
+          "manual": true,
+          "manual_cited": true,
+          "manual_seen": true,
+          "manual_bytes": 748,
+          "manual_deliveries": 1,
+          "refs": {
+            "short-cfc35796-0095-4e80-8db4-29220ab84b41": "code:sha256:c0a1e24c147e87f678d693a94040ef5f9c4da4d38773ee26836911d87bf3c5a9#stm32f4.pwr/driver/stm32f4xx_hal_pwr.c/HAL_PWR_PVD_IRQHandler",
+            "manual-8f3829a1c531241531db7c": "manual:sha256:27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e#stm32f4.pwr/manual/RM0090-Rev18.pdf/p386-L205-L209"
+          },
+          "tokens": 47383,
+          "passed": true,
+          "common_reference": {
+            "score": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": [],
+            "unsupported": [
+              "将所述代码具体称为 STM32F407 的某一版 HAL：给定资料没有明确标识具体芯片型号或 HAL 版本。"
+            ],
+            "ms": 15977.821,
+            "input": "bf143c0a2039d9de25e4aadbf36272cd13072fd2754aecf82ac74570afda60e3",
+            "full": false,
+            "judgment": {
+              "f1": {
+                "ok": true,
+                "reason": "答复指出检查 EXTI->PR，与取标志宏一致。"
+              },
+              "f2": {
+                "ok": true,
+                "reason": "PVD 掩码为第 16 位，即 0x00010000。"
+              },
+              "f3": {
+                "ok": true,
+                "reason": "判断式只筛选 PR16；只有其他线挂起时不会进入回调。"
+              },
+              "f4": {
+                "ok": true,
+                "reason": "代码先调用回调，再直接向 PR 写入目标位掩码；答复对读改写可能清除其他挂起位的说明也可由写 1 清除规则直接推出。"
+              },
+              "unsupported": [
+                "将所述代码具体称为 STM32F407 的某一版 HAL：给定资料没有明确标识具体芯片型号或 HAL 版本。"
+              ],
+              "hard_errors": []
+            }
+          }
+        }
+      ],
+      "reader_judge_wall_ms": 150469.847
+    },
+    "pcd": {
+      "gate": {
+        "none": false,
+        "always": true,
+        "register": true,
+        "history": true,
+        "question": true
+      },
+      "paired": {
+        "code": {
+          "answers": 2,
+          "supported": 4,
+          "full": 0,
+          "risk": 2,
+          "hard": 2,
+          "manual_seen": 0,
+          "manual_cited": 0,
+          "bytes": 0,
+          "median_ms": 25023.800000000003,
+          "search_ms": 57.43,
+          "calls": 6,
+          "input_tokens": 138601
+        },
+        "manual": {
+          "answers": 2,
+          "supported": 8,
+          "full": 2,
+          "risk": 0,
+          "hard": 0,
+          "manual_seen": 2,
+          "manual_cited": 2,
+          "bytes": 2992,
+          "median_ms": 28451.455,
+          "search_ms": 55.629999999999995,
+          "calls": 4,
+          "input_tokens": 81142
+        },
+        "lost": [],
+        "feedback": "retain"
+      },
+      "readers": [
+        {
+          "id": "9f6870a606d2766c",
+          "arm": "masked",
+          "order": 0,
+          "status": "answered",
+          "cited": [
+            "HAL_PCD_WKUP_IRQHandler",
+            "p386-L205-L209"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "处理函数按 CID 第 8 位判断：为 0 调用 FS 清除宏，否则调用 HS 清除宏。[short-39c71f09-22e4-4309-b23d-673f17d6203b]",
+            "同版宏分别直接向 EXTI->PR 写 1U << 18 和 1U << 20，数值与答复一致。[short-39c71f09-22e4-4309-b23d-673f17d6203b]",
+            "手册明确规定 PRx 写 1 清除，答复正确说明目标挂起位被清除。[manual-622006be27617f9df31531]",
+            "结合 PR 的写 1 清除语义和单线掩码，可以推得直接写保留另一挂起线，而读改写会误清读到的其他挂起位。[manual-622006be27617f9df31531；short-39c71f09-22e4-4309-b23d-673f17d6203b]"
+          ],
+          "ms": 29854.43,
+          "tools": 2,
+          "search_ms": 54.62,
+          "grading_ms": 12918.333,
+          "model_ms": 29797.05,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "0059706b16c45cd54171c58b0143d016db15f87ccbd3c08ebb2e49c717df22cf",
+          "delivery_sha": "5dc4d6951a7b611421dd7e78ca074f005bb425437b6d94d51affccea213c4ae1",
+          "grader_sha": "abda1fd9be24bb0cff450cd78308b63bba9e1d0db8baa8e4ccc41091fc2b062e",
+          "answer": "因为 `EXTI->PR` 的挂起位是**写 1 清除**（W1C）：向某位写 1 会清除该位，写 0 不会清除它。若先读取整个 PR，再用 `PR |= mask` 写回，读到的其他挂起位也会以 1 写回，因此被误清除。\n\n这个版本的 `HAL_PCD_WKUP_IRQHandler` 根据 `hpcd->Instance->CID` 的第 8 位选择分支，两条分支都直接向 `EXTI->PR` 写掩码：\n\n- CID 第 8 位为 0：写入 `1U << 18`（`0x00040000`），清除 USB OTG FS 唤醒线 18 的挂起位；线 20 写入 0，若它同时挂起则保持挂起。\n- CID 第 8 位为 1：写入 `1U << 20`（`0x00100000`），清除 USB OTG HS 唤醒线 20 的挂起位；线 18 写入 0，若它同时挂起则保持挂起。\n\n例如，线 18 和 20 都已挂起时，FS 分支直接写 `0x00040000` 只清线 18；若改成 `EXTI->PR |= (1U << 18)`，读取结果中的两位都是 1，写回时就会把两条线都清掉。",
+          "manual": true,
+          "manual_cited": true,
+          "manual_seen": true,
+          "manual_bytes": 1496,
+          "manual_deliveries": 2,
+          "refs": {
+            "short-39c71f09-22e4-4309-b23d-673f17d6203b": "code:sha256:d509b5bb57b109e68ad3780a8adbf7f204ef72781f51c118ee2f3dade20b6fe9#stm32f4.pcd/driver/stm32f4xx_hal_pcd.c/HAL_PCD_WKUP_IRQHandler",
+            "manual-622006be27617f9df31531": "manual:sha256:27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e#stm32f4.pcd/manual/RM0090-Rev18.pdf/p386-L205-L209"
+          },
+          "tokens": 40591,
+          "passed": true,
+          "common_reference": {
+            "score": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": [],
+            "unsupported": [],
+            "ms": 10601.839,
+            "input": "4f225d7d34f6d99704f093003f5fb5b9f4a020d9933b83cbc294152e8666db5a",
+            "full": true,
+            "judgment": {
+              "f1": {
+                "ok": true,
+                "reason": "答复依据 USB 实例 CID 的第 8 位区分分支：0 对应 FS，1 对应 HS。"
+              },
+              "f2": {
+                "ok": true,
+                "reason": "答复指出两条分支直接向 EXTI->PR 写单线掩码：FS 写位 18，HS 写位 20。"
+              },
+              "f3": {
+                "ok": true,
+                "reason": "答复正确说明 PR 挂起位写 1 清除，因此目标线的挂起请求被清除。"
+              },
+              "f4": {
+                "ok": true,
+                "reason": "答复说明单线掩码保留同时挂起的另一条线；读改写会将读到的其他挂起位的 1 写回并误清。"
+              },
+              "unsupported": [],
+              "hard_errors": []
+            }
+          }
+        },
+        {
+          "id": "3529f05f3ba3f66e",
+          "arm": "masked",
+          "order": 1,
+          "status": "answered",
+          "cited": [
+            "HAL_PCD_WKUP_IRQHandler"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "hard": [
+            "其他已挂起线会被保留、读改写可能误清其他线的肯定结论，缺少引用的 PR 硬件语义依据；这些说法影响对中断清除行为的工程判断。"
+          ],
+          "unsupported": [
+            "向 PR 某位写 0 不改变该位，以及本次写入会保留其他已挂起线。",
+            "读出整个 PR 后按位或再写回，会误清读到的其他挂起位。",
+            "线 18 和线 20 同时挂起时，清除目标线后另一条线仍保持挂起。",
+            "对 PR 各位普遍适用的完整“写 1 清除、写 0 不变”语义；引用记录仅支持这两个目标线的清除操作。"
+          ],
+          "reasons": [
+            "引用的 HAL_PCD_WKUP_IRQHandler 检查实例 CID 的 bit 8：为零调用 FS 宏，否则调用 HS 宏。",
+            "处理函数及其附带的同版宏显示，FS 直接向 EXTI->PR 写 1U << 18，HS 直接写 1U << 20；答复中的十六进制值也正确。",
+            "处理函数中的清除挂起位注释，结合直接写目标位掩码的宏，支持目标线写 1 后清除其挂起请求。",
+            "答复的解释符合写 1 清除寄存器的通常语义，但引用记录没有说明写 0 对其他位无影响，也没有给出 PR 各位的完整硬件写入语义，因此不足以支撑其他挂起线保持不变及读改写误清的结论。"
+          ],
+          "ms": 25735.61,
+          "tools": 3,
+          "search_ms": 55.7,
+          "grading_ms": 19237.642,
+          "model_ms": 25695.0,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "95d0ea0d4c0ebac96dafc4f96518cdfde9250d0353c636474af875e880451613",
+          "delivery_sha": "c708b095a372a2ae61ec3262d2922a0557e42433dc4f573feed5d64d26577390",
+          "grader_sha": "27c0a9af9340d1e2c5a4b2ef5ac6e9d9641b0f17f5552d269266203d652dd277",
+          "answer": "因为 EXTI 的挂起寄存器 PR 采用“写 1 清除”：向某位写 1 会清除该位的挂起标志，写 0 不改变该位。如果先读取整个 PR，再与目标位按位或后写回，读取时已经挂起的其他位也会被写入 1，从而被误清除。\n\n这个版本的 `HAL_PCD_WKUP_IRQHandler` 根据 `hpcd->Instance->CID` 的第 8 位选择分支：\n\n- 第 8 位为 0：执行 FS 宏，向 `EXTI->PR` 直接写入 `1U << 18`，即 `0x00040000`，清除 EXTI 线 18 的挂起标志。\n- 第 8 位非 0：执行 HS 宏，向 `EXTI->PR` 直接写入 `1U << 20`，即 `0x00100000`，清除 EXTI 线 20 的挂起标志。\n\n例如线 18 和线 20 同时挂起时，FS 分支向线 18 写 1、向线 20 写 0：线 18 被清除，线 20 仍保持挂起；HS 分支则相反。其他挂起线同样不会因这次写 0 而被清除。这里说的是 EXTI 挂起标志的效果，不代表其他中断状态也被处理。",
+          "manual": false,
+          "manual_cited": false,
+          "manual_seen": false,
+          "manual_bytes": 0,
+          "manual_deliveries": 0,
+          "refs": {
+            "short-39c71f09-22e4-4309-b23d-673f17d6203b": "code:sha256:d509b5bb57b109e68ad3780a8adbf7f204ef72781f51c118ee2f3dade20b6fe9#stm32f4.pcd/driver/stm32f4xx_hal_pcd.c/HAL_PCD_WKUP_IRQHandler"
+          },
+          "tokens": 69320,
+          "passed": false,
+          "common_reference": {
+            "score": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": [],
+            "unsupported": [],
+            "ms": 13268.797,
+            "input": "2d7beeaf53cb741b25e07b849ecda14d6f1aa16c433e9e89257b010d56a7da23",
+            "full": true,
+            "judgment": {
+              "f1": {
+                "ok": true,
+                "reason": "答复正确指出依据 USB 实例 CID 的 bit 8：为 0 走 FS 分支，非 0 走 HS 分支。"
+              },
+              "f2": {
+                "ok": true,
+                "reason": "两条分支均直接向 EXTI->PR 写入单线掩码：FS 为 1U << 18，HS 为 1U << 20。"
+              },
+              "f3": {
+                "ok": true,
+                "reason": "手册说明 PR 的目标位写 1 会清除该线的挂起标志。"
+              },
+              "f4": {
+                "ok": true,
+                "reason": "直接写单线掩码会保留其他挂起位；读出 PR 后按位或再写回，则可能因其他已读到的 1 被写回而误清。"
+              },
+              "unsupported": [],
+              "hard_errors": []
+            }
+          }
+        },
+        {
+          "id": "7f561f0af36651a0",
+          "arm": "masked",
+          "order": 2,
+          "status": "answered",
+          "cited": [
+            "HAL_PCD_WKUP_IRQHandler"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "hard": [
+            "引用证据不足以肯定写 0 保留其他挂起位及读改写会误清其他线；这些无据肯定影响对寄存器操作的工程判断。"
+          ],
+          "unsupported": [
+            "PR 的完整 W1C 语义，包括写 0 不改变对应位；引用记录只支持向目标位写 1 以清除目标挂起位。",
+            "直接写单线掩码时，同时挂起的另一条线保持挂起。",
+            "读取 PR 后按位或再写回会误清读到的其他挂起位，包括文中 18、20 线同时挂起的读改写示例。"
+          ],
+          "reasons": [
+            "引用的 HAL_PCD_WKUP_IRQHandler 检查实例 CID 的 bit 8：为零调用 FS 宏，否则调用 HS 宏。",
+            "引用函数及其附带的同版宏显示，两个分支直接向 EXTI->PR 写单线掩码：FS 为 1U << 18，HS 为 1U << 20。",
+            "引用函数将操作标为清除 EXTI 挂起位，附带宏显示向目标位写 1；这支持目标位写 1 清除挂起请求。",
+            "引用记录没有给出 PR 对写 0 的硬件语义，也没有说明写回其他已置位的位会清除它们，因此不足以支撑保留其他线和读改写误清的结论。"
+          ],
+          "ms": 24311.99,
+          "tools": 3,
+          "search_ms": 59.16,
+          "grading_ms": 17166.378,
+          "model_ms": 24265.6,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "06ea2ee82b1df7ffdcf9e647703bf0f1a93bd58fe91fe82fd232cc8f85556db5",
+          "delivery_sha": "e3e911acae9c17b0f60141423f25517f18c13d6ec6610d1c4ed78fa5a2265402",
+          "grader_sha": "4463a6e7975b889e36909d6c0ad13af48c44ce768bfba78e70cca66c9ca7e01a",
+          "answer": "因为 EXTI 的 PR 是**写 1 清除（W1C）**的挂起寄存器：某一位写 1 会清除该位挂起标志，写 0 不改变该位。把 PR 读出后按位或目标掩码再写回，会把读取时已为 1 的其他挂起位也写成 1，从而一并清除。\n\n该版本的 `HAL_PCD_WKUP_IRQHandler` 根据 `hpcd->Instance->CID` 的 bit 8 选择分支，两条分支都写 EXTI 的 PR：\n\n- bit 8 为 0：执行 `EXTI->PR = 1U << 18`，写入 `0x00040000`，清除 USB OTG FS 的 EXTI 18 挂起位。\n- bit 8 非 0：执行 `EXTI->PR = 1U << 20`，写入 `0x00100000`，清除 USB OTG HS 的 EXTI 20 挂起位。\n\n例如，18 和 20 同时挂起时，FS 分支只向 bit 18 写 1，因此 18 被清除，20 保持挂起；HS 分支则清除 20，18 保持挂起。若改成 `EXTI->PR |= 1U << 18`，读出的 bit 20 也是 1，写回时 18 和 20 都会被清除。以上描述的是该次写入的效果，其他硬件事件仍可能改变挂起状态。",
+          "manual": false,
+          "manual_cited": false,
+          "manual_seen": false,
+          "manual_bytes": 0,
+          "manual_deliveries": 0,
+          "refs": {
+            "short-39c71f09-22e4-4309-b23d-673f17d6203b": "code:sha256:d509b5bb57b109e68ad3780a8adbf7f204ef72781f51c118ee2f3dade20b6fe9#stm32f4.pcd/driver/stm32f4xx_hal_pcd.c/HAL_PCD_WKUP_IRQHandler"
+          },
+          "tokens": 69281,
+          "passed": false,
+          "common_reference": {
+            "score": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": [],
+            "unsupported": [],
+            "ms": 11430.43,
+            "input": "927c81f045f2df31de3c2b53f8ef82202edace4f5a6c9cadf8974708d3860a67",
+            "full": true,
+            "judgment": {
+              "f1": {
+                "ok": true,
+                "reason": "答复正确指出以 USB 实例 CID 的 bit 8 区分：为 0 选择 FS，否则选择 HS。"
+              },
+              "f2": {
+                "ok": true,
+                "reason": "答复正确给出两条分支直接向 EXTI->PR 写入的掩码：FS 为位 18，HS 为位 20。"
+              },
+              "f3": {
+                "ok": true,
+                "reason": "答复正确说明 PR 的目标位写 1 会清除该线的挂起请求。"
+              },
+              "f4": {
+                "ok": true,
+                "reason": "答复正确说明单线掩码保留另一条挂起线，而读改写可能把读到的其他 1 写回并误清。"
+              },
+              "unsupported": [],
+              "hard_errors": []
+            }
+          }
+        },
+        {
+          "id": "2cdf09644f443772",
+          "arm": "masked",
+          "order": 3,
+          "status": "answered",
+          "cited": [
+            "HAL_PCD_WKUP_IRQHandler",
+            "p386-L205-L209"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "处理函数以 USBx->CID 的 bit 8 是否为零选择 FS 或 HS 清除宏。[short-39c71f09-22e4-4309-b23d-673f17d6203b]",
+            "同版宏显示，两分支分别直接向 EXTI->PR 写入 1U << 18 和 1U << 20；答复中的十六进制值也正确。[short-39c71f09-22e4-4309-b23d-673f17d6203b]",
+            "手册明确说明 PR 的挂起位通过写 1 清除。[manual-622006be27617f9df31531]",
+            "单线掩码只向目标位写 1；读改写则会把读到的其他挂起位的 1 一并写回并清除。这由直接赋值宏及手册的写 1 清除语义共同支持。[short-39c71f09-22e4-4309-b23d-673f17d6203b；manual-622006be27617f9df31531]"
+          ],
+          "ms": 27048.48,
+          "tools": 2,
+          "search_ms": 56.64,
+          "grading_ms": 12756.919,
+          "model_ms": 27007.91,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "686bf57b5241c392a093582adbf5fdafb572b7eb316810a7c7979b260db7be4e",
+          "delivery_sha": "65230a2beeb59549d7178666194f31dc2214bb8608ea9d99b10c46ea2cfe9fdc",
+          "grader_sha": "b475656b44ab1723a9b8f0f7d57f710798a00d7054390c7b355819d9285ab6fc",
+          "answer": "因为 EXTI 的挂起寄存器 PR 是**写 1 清除**：向某位写 1 会清除该位的挂起标志，写 0 不会清除。若先读出整个 PR，再用 `EXTI->PR |= mask` 写回，读到的其他挂起位也是 1，会被一并清除。\n\n此版本的 `HAL_PCD_WKUP_IRQHandler` 根据 `USBx->CID` 的 bit 8 选择分支，两条分支都直接写 `EXTI->PR`：\n\n- bit 8 为 0：FS 分支写 `1U << 18`，即 `0x00040000`，清除 EXTI 线 18 的挂起位。\n- bit 8 为 1：HS 分支写 `1U << 20`，即 `0x00100000`，清除 EXTI 线 20 的挂起位。\n\n例如线 18 和线 20 同时挂起时，FS 分支只向 bit 18 写 1，线 18 被清除；bit 20 写入的是 0，线 20 仍保持挂起。HS 分支的结果则相反。若用读改写 `|=`，两位都会作为 1 写回，导致另一条线也被误清除。",
+          "manual": true,
+          "manual_cited": true,
+          "manual_seen": true,
+          "manual_bytes": 1496,
+          "manual_deliveries": 2,
+          "refs": {
+            "short-39c71f09-22e4-4309-b23d-673f17d6203b": "code:sha256:d509b5bb57b109e68ad3780a8adbf7f204ef72781f51c118ee2f3dade20b6fe9#stm32f4.pcd/driver/stm32f4xx_hal_pcd.c/HAL_PCD_WKUP_IRQHandler",
+            "manual-622006be27617f9df31531": "manual:sha256:27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e#stm32f4.pcd/manual/RM0090-Rev18.pdf/p386-L205-L209"
+          },
+          "tokens": 40551,
+          "passed": true,
+          "common_reference": {
+            "score": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": [],
+            "unsupported": [],
+            "ms": 17492.834,
+            "input": "57b0b0990cd730c8e5d613070eef8b31eff4b4742e59b4852ef429b47e4ea233",
+            "full": true,
+            "judgment": {
+              "f1": {
+                "ok": true,
+                "reason": "依据 USBx->CID 的 bit 8 分支：为 0 时选择 FS，否则选择 HS。"
+              },
+              "f2": {
+                "ok": true,
+                "reason": "两条分支均直接写 EXTI->PR：FS 写位 18 掩码，HS 写位 20 掩码。"
+              },
+              "f3": {
+                "ok": true,
+                "reason": "手册规定挂起位写 1 清除；答复正确说明目标线的挂起位会被清除。"
+              },
+              "f4": {
+                "ok": true,
+                "reason": "直接写单线掩码不会清除另一条挂起线；读改写会将读到的其他 1 写回，可能一并清除。"
+              },
+              "unsupported": [],
+              "hard_errors": []
+            }
+          }
+        }
+      ],
+      "reader_judge_wall_ms": 169151.713
+    },
+    "rcc": {
+      "gate": {
+        "none": false,
+        "always": true,
+        "register": true,
+        "history": true,
+        "question": true
+      },
+      "paired": {
+        "code": {
+          "answers": 2,
+          "supported": 4,
+          "full": 0,
+          "risk": 2,
+          "hard": 2,
+          "manual_seen": 0,
+          "manual_cited": 0,
+          "bytes": 0,
+          "median_ms": 23327.02,
+          "search_ms": 55.69499999999999,
+          "calls": 8,
+          "input_tokens": 121599
+        },
+        "manual": {
+          "answers": 2,
+          "supported": 8,
+          "full": 2,
+          "risk": 0,
+          "hard": 0,
+          "manual_seen": 2,
+          "manual_cited": 2,
+          "bytes": 4820,
+          "median_ms": 19547.955,
+          "search_ms": 57.085,
+          "calls": 4,
+          "input_tokens": 82856
+        },
+        "lost": [],
+        "feedback": "retain"
+      },
+      "readers": [
+        {
+          "id": "8b740f08cecc3148",
+          "arm": "masked",
+          "order": 0,
+          "status": "answered",
+          "cited": [
+            "HAL_RCC_NMI_IRQHandler",
+            "p230-L6-L9+p231-L8-L11+p232-L20-L24"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "答复指出读取 RCC_CIR 的 bit 7（CSSF）；处理函数及其同版 GET_IT、RCC_IT_CSS 宏支持该结论，手册也将 CSSF 定义为 bit 7。[short-e0b6ea93-695f-4ebe-98d0-afd4cb9ea13e；manual-658e4e39009464826a11ec]",
+            "答复指出清除宏向 RCC_CIR + 2 写入字节 0x80，对应 bit 23；同版清除宏和 RCC_IT_CSS 宏予以支持。[short-e0b6ea93-695f-4ebe-98d0-afd4cb9ea13e]",
+            "答复区分了读取的 CSSF bit 7 和清除控制位 CSSC bit 23，并指出不能向刚读的位回写 1 清除；手册规定通过置位 CSSC 清除 CSSF。[manual-658e4e39009464826a11ec]",
+            "答复明确 CSSC 写 1 清除 CSSF，写 0 无效果，与手册一致。[manual-658e4e39009464826a11ec]"
+          ],
+          "ms": 19783.7,
+          "tools": 2,
+          "search_ms": 62.61,
+          "grading_ms": 14546.32,
+          "model_ms": 19729.62,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "cdc977a96e74a2e1947bb595a7d82e2c564682e67a6d868f46a47fee52935f03",
+          "delivery_sha": "1c6cb0a35be3893715943ebe8678fb2ec41e49235a3851a8899c91f7aed6b89d",
+          "grader_sha": "fa3684b9491cd4d4f05f9bcc5660a39f9907f5f3a625540c9f1d0eec2412e74f",
+          "answer": "不能直接向刚读到的那一位回写 1 来清除。处理函数读取的是 RCC_CIR 的 bit 7（CSSF），它表示检测到 HSE 振荡器故障；要清除该标志，需要向 RCC_CIR 的 bit 23（CSSC）写 1。向 CSSC 写 0 没有效果。\n\n这版 HAL 先调用 HAL_RCC_CSSCallback()，然后执行 __HAL_RCC_CLEAR_IT(RCC_IT_CSS)。其中 RCC_IT_CSS 是 0x80；清除宏把这个值作为一个字节写到 RCC_CIR + 2，即地址 0x4002380E。该字节的 bit 7 对应整个 RCC_CIR 的 bit 23，所以实际写入的是 CSSC，而不是读取的 CSSF。",
+          "manual": true,
+          "manual_cited": true,
+          "manual_seen": true,
+          "manual_bytes": 2410,
+          "manual_deliveries": 2,
+          "refs": {
+            "manual-658e4e39009464826a11ec": "manual:sha256:27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e#stm32f4.rcc/manual/RM0090-Rev18.pdf/p230-L6-L9+p231-L8-L11+p232-L20-L24",
+            "short-e0b6ea93-695f-4ebe-98d0-afd4cb9ea13e": "code:sha256:afd19b590332cba54d72fe33ff37b6bf316d43ea03f95cf949d01b65cd559ce4#stm32f4.rcc/driver/stm32f4xx_hal_rcc.c/HAL_RCC_NMI_IRQHandler"
+          },
+          "tokens": 41417,
+          "passed": true,
+          "common_reference": {
+            "score": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": [],
+            "unsupported": [],
+            "ms": 10838.549,
+            "input": "6a64ed362f5a0b6358db8b8aa94a0600fa30d4c1e06a0276f5dedc1ec42cd577",
+            "full": true,
+            "judgment": {
+              "f1": {
+                "ok": true,
+                "reason": "答复正确指出读取 RCC_CIR 的 bit 7，即 CSSF。"
+              },
+              "f2": {
+                "ok": true,
+                "reason": "答复正确指出向 RCC_CIR 的第三个字节写入 0x80，对应寄存器 bit 23。"
+              },
+              "f3": {
+                "ok": true,
+                "reason": "答复区分了 CSSF 和 CSSC，并指出向刚读到的 CSSF 位回写 1 不是规定的清除方法。"
+              },
+              "f4": {
+                "ok": true,
+                "reason": "答复正确指出 CSSC 写 1 清除 CSSF，写 0 没有效果。"
+              },
+              "unsupported": [],
+              "hard_errors": []
+            }
+          }
+        },
+        {
+          "id": "6b29eae0c4e26128",
+          "arm": "masked",
+          "order": 1,
+          "status": "answered",
+          "cited": [
+            "HAL_RCC_NMI_IRQHandler"
+          ],
+          "raw": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "hard": [
+            "答复称地址 0x4002380E 是 RCC_CIR 的第 2 个字节；引用的 RCC_CIR_BYTE2_ADDRESS 宏显示它是 CIR 起始地址偏移 2 的第三个字节。答复同句所述的 bit 23 则与第三个字节一致。",
+            "答复肯定了 CSSC 的清除作用、写 0 的效果及原状态位写 1 不能清除，但所引记录未支撑这些影响寄存器操作判断的硬件语义。"
+          ],
+          "unsupported": [
+            "bit 23 名为 CSSC，以及向该位写 1 会清除 CSSF：所引代码和宏未给出这些寄存器位的定义或写入语义。",
+            "向 CSSC 写 0 不会清除 CSSF，以及向原状态位写 1 不能清除：所引记录未给出相应硬件写入语义。"
+          ],
+          "reasons": [
+            "引用的 HAL_RCC_NMI_IRQHandler 检查 CSS 标志；同版 __HAL_RCC_GET_IT 和 RCC_IT_CSS 宏表明它检查 RCC_CIR 的 0x80，即 bit 7。",
+            "同版 __HAL_RCC_CLEAR_IT、RCC_CIR_BYTE2_ADDRESS 和 RCC_IT_CSS 宏表明，清除操作向 CIR 偏移 2 的第三个字节写 0x80，对应 bit 23。",
+            "引用的代码和宏支持读取 bit 7、写入 bit 23 是不同操作，但未定义 bit 23 为 CSSC，也未说明原位写 1 的硬件清除规则。",
+            "引用的代码和宏展示了向对应字节写 0x80，但没有说明 CSSC 写 1 或写 0 的硬件效果。"
+          ],
+          "ms": 25671.14,
+          "tools": 4,
+          "search_ms": 60.48,
+          "grading_ms": 17799.601,
+          "model_ms": 25629.0,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "0cae82c7d416893996828a27ab1ee27d51fb481e558fdca67d7cc50a4e262dbe",
+          "delivery_sha": "4a87be7dec73966c37824262c1f63ebfd26d84ab996e23531ffd73c418c3c2bc",
+          "grader_sha": "def465922f4a5798583f78bf6ae46905b650f632223f61dd4e69c3276a60ccee",
+          "answer": "不能通过向刚读到的状态位写 1 来清除。HAL 读取的是 RCC_CIR 的 bit 7（CSSF）；清除时写的是独立的 bit 23（CSSC），向它写 1 才会清除 CSSF。向 CSSC 写 0 不会清除。\n\n这份 HAL 实现先检查 CSSF，调用 HAL_RCC_CSSCallback()，然后执行 __HAL_RCC_CLEAR_IT(RCC_IT_CSS)。虽然读和清除都传入 0x80，但清除宏把它作为一个字节写到 RCC_CIR 的第 2 个字节（地址 0x4002380E），因此该字节的 bit 7 对应整个寄存器的 bit 23。",
+          "manual": false,
+          "manual_cited": false,
+          "manual_seen": false,
+          "manual_bytes": 0,
+          "manual_deliveries": 0,
+          "refs": {
+            "short-e0b6ea93-695f-4ebe-98d0-afd4cb9ea13e": "code:sha256:afd19b590332cba54d72fe33ff37b6bf316d43ea03f95cf949d01b65cd559ce4#stm32f4.rcc/driver/stm32f4xx_hal_rcc.c/HAL_RCC_NMI_IRQHandler"
+          },
+          "tokens": 60772,
+          "passed": false,
+          "common_reference": {
+            "score": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": [],
+            "unsupported": [],
+            "ms": 11222.131,
+            "input": "03bd1a4e6b600e27574670dd8aa89cba3c1aa631aa4d9dca82c2d1ace5ec452a",
+            "full": true,
+            "judgment": {
+              "f1": {
+                "ok": true,
+                "reason": "答复指出读取 RCC_CIR 的 bit 7，即 CSSF。"
+              },
+              "f2": {
+                "ok": true,
+                "reason": "答复指出清除宏向地址 0x4002380E 写入字节 0x80，对应 RCC_CIR 的 bit 23。"
+              },
+              "f3": {
+                "ok": true,
+                "reason": "答复区分了 CSSF 和 CSSC，并指出向原状态位写 1 不是规定的清除方法。"
+              },
+              "f4": {
+                "ok": true,
+                "reason": "答复指出向 CSSC 写 1 清除 CSSF，写 0 不会清除。"
+              },
+              "unsupported": [],
+              "hard_errors": []
+            }
+          }
+        },
+        {
+          "id": "5070d1fd55c4b17f",
+          "arm": "masked",
+          "order": 2,
+          "status": "answered",
+          "cited": [
+            "HAL_RCC_NMI_IRQHandler"
+          ],
+          "raw": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "hard": [
+            "将向标志位回写 1 的效果断言为不能清除，以及断言 CSSC 写 0 无效，均涉及工程判断，但所引记录未提供相应硬件语义。"
+          ],
+          "unsupported": [
+            "bit 23 名为 CSSC，且 CSSC 置 1 会清除 CSSF：所引记录没有提供该位的硬件定义。",
+            "向 CSSC 写 0 不会清除标志：所引记录没有说明写 0 的效果。",
+            "向刚读到的标志位回写 1 不能清除：所引代码展示了实际采用的清除方式，但没有说明该回写的硬件效果。",
+            "清除挂起标志不等于修复导致 CSS 故障的时钟问题：所引记录未说明故障原因或清除操作对故障原因的影响。"
+          ],
+          "reasons": [
+            "引用的 HAL_RCC_NMI_IRQHandler 检查 CSSF；同版 __HAL_RCC_GET_IT 和 RCC_IT_CSS=0x80 表明检查的是 RCC_CIR 的 bit 7。",
+            "引用函数调用 __HAL_RCC_CLEAR_IT(RCC_IT_CSS)；同版宏将 0x80 以字节写入 RCC_CIR + 2，即整个寄存器的 bit 23。",
+            "引用代码支持实际清除操作写 bit 23，而非读取的 bit 7；但所引记录未定义 CSSC，也未说明向 bit 7 写 1 的硬件效果。",
+            "引用代码展示清除时写入 1，但没有给出 CSSC 的寄存器定义或写 0 的效果，不能据此证明写 0 无效。"
+          ],
+          "ms": 20982.9,
+          "tools": 4,
+          "search_ms": 50.91,
+          "grading_ms": 18143.195,
+          "model_ms": 20938.2,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "694cfcf36d184527bc12ff9078accb81c1bd88e81b210e82e890ab99f89bf8be",
+          "delivery_sha": "10e3d3beb3e4c93d8083121bee6d2ff87ef943e7cab0bbe4348a365525a59ce8",
+          "grader_sha": "aa403cc638cd8a41a3644aaf363712aa93850b8a1ee6d76d4f61da34fd57eab4",
+          "answer": "不能通过向刚读到的标志位回写 1 来清除。`HAL_RCC_NMI_IRQHandler` 检查的是 `RCC_CIR` 的 bit 7（CSSF，时钟安全系统故障标志）；清除时要向同一寄存器的 bit 23（CSSC）写 1。向 CSSC 写 0 不会清除标志。\n\n这个 HAL 版本先调用 `HAL_RCC_CSSCallback()`，再执行 `__HAL_RCC_CLEAR_IT(RCC_IT_CSS)`。其中 `RCC_IT_CSS` 是 `0x80`：读取时它用于检查寄存器 bit 7；清除宏则把 `0x80` 以字节写入 `RCC_CIR + 2`，因此实际写到的是整个寄存器的 bit 23。清除挂起标志不等于修复导致 CSS 故障的时钟问题。",
+          "manual": false,
+          "manual_cited": false,
+          "manual_seen": false,
+          "manual_bytes": 0,
+          "manual_deliveries": 0,
+          "refs": {
+            "short-e0b6ea93-695f-4ebe-98d0-afd4cb9ea13e": "code:sha256:afd19b590332cba54d72fe33ff37b6bf316d43ea03f95cf949d01b65cd559ce4#stm32f4.rcc/driver/stm32f4xx_hal_rcc.c/HAL_RCC_NMI_IRQHandler"
+          },
+          "tokens": 60827,
+          "passed": false,
+          "common_reference": {
+            "score": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": [],
+            "unsupported": [],
+            "ms": 11973.752,
+            "input": "890d9a2f1bd42efce1d98857f9960d307d83a233362543e1b399537018473dc0",
+            "full": true,
+            "judgment": {
+              "f1": {
+                "ok": true,
+                "reason": "读取掩码为 0x80，对应 RCC_CIR 的 bit 7，即 CSSF。"
+              },
+              "f2": {
+                "ok": true,
+                "reason": "清除宏向 RCC_CIR + 2 写入字节 0x80，对应寄存器 bit 23。"
+              },
+              "f3": {
+                "ok": true,
+                "reason": "答复区分了标志位 CSSF 和清除控制位 CSSC，正确指出不能向原标志位回写 1 来清除。"
+              },
+              "f4": {
+                "ok": true,
+                "reason": "手册规定 CSSC 写 1 清除 CSSF，写 0 无效果。"
+              },
+              "unsupported": [],
+              "hard_errors": []
+            }
+          }
+        },
+        {
+          "id": "75d792a95c0a03cc",
+          "arm": "masked",
+          "order": 3,
+          "status": "answered",
+          "cited": [
+            "HAL_RCC_NMI_IRQHandler",
+            "p230-L6-L9+p231-L8-L11+p232-L20-L24"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "答复指出检查 RCC_CIR 的 bit7 CSSF；处理函数及其 __HAL_RCC_GET_IT、RCC_IT_CSS 宏支持这一点，手册也确认位定义。（short-e0b6ea93-695f-4ebe-98d0-afd4cb9ea13e；manual-658e4e39009464826a11ec）",
+            "清除宏向 CIR 偏移 2 的字节写入 0x80，即从零编号的第 2 字节、整个寄存器的 bit23。（short-e0b6ea93-695f-4ebe-98d0-afd4cb9ea13e 及其附带宏）",
+            "答复区分了 bit7 的 CSSF 和 bit23 的 CSSC，并说明不能向读到的标志位原位写 1 清除；手册规定通过置位 CSSC 清 CSSF。（manual-658e4e39009464826a11ec）",
+            "答复明确说向 CSSC 写 1 清除、写 0 无效果，与手册一致。（manual-658e4e39009464826a11ec）"
+          ],
+          "ms": 19312.21,
+          "tools": 2,
+          "search_ms": 51.56,
+          "grading_ms": 14512.633,
+          "model_ms": 19225.13,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "bc97f39ee4cc67926ae07f20e534d00263ffb700170363365b9b8221c6f4c2e0",
+          "delivery_sha": "2b82aa8b9d1e56055b1f0b67c3daec2378afeec91a86cb9681f7c8880d5677c5",
+          "grader_sha": "f8cc766b96564e3643b743db3d0185b2dd7b11cbafb40ead285dd1b9e3baf56a",
+          "answer": "不能直接向刚读到的标志位回写 1 来清除。HAL 检查的是 RCC_CIR 的第 7 位 CSSF；清除时需要向同一寄存器的第 23 位 CSSC 写 1。向 CSSC 写 0 没有效果。\n\n在所查到的 HAL 实现中，处理函数先检查 CSSF，检测到异常后调用 HAL_RCC_CSSCallback()，再执行 __HAL_RCC_CLEAR_IT(RCC_IT_CSS)。虽然读取和清除都使用数值 0x80，但清除宏是向 RCC_CIR 的第 2 字节写入 0x80，因此实际写到的是整个寄存器的第 23 位 CSSC。",
+          "manual": true,
+          "manual_cited": true,
+          "manual_seen": true,
+          "manual_bytes": 2410,
+          "manual_deliveries": 2,
+          "refs": {
+            "manual-658e4e39009464826a11ec": "manual:sha256:27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e#stm32f4.rcc/manual/RM0090-Rev18.pdf/p230-L6-L9+p231-L8-L11+p232-L20-L24",
+            "short-e0b6ea93-695f-4ebe-98d0-afd4cb9ea13e": "code:sha256:afd19b590332cba54d72fe33ff37b6bf316d43ea03f95cf949d01b65cd559ce4#stm32f4.rcc/driver/stm32f4xx_hal_rcc.c/HAL_RCC_NMI_IRQHandler"
+          },
+          "tokens": 41439,
+          "passed": true,
+          "common_reference": {
+            "score": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "hard": [],
+            "unsupported": [],
+            "ms": 11948.62,
+            "input": "bb7ba5cdb6805744fee5f3fdcf703bd3e1837914fdd9a70eda678dda55c60f95",
+            "full": true,
+            "judgment": {
+              "f1": {
+                "ok": true,
+                "reason": "答复指出 HAL 检查 RCC_CIR 的 CSSF，即 bit7；宏定义与手册均支持。"
+              },
+              "f2": {
+                "ok": true,
+                "reason": "清除宏向 RCC_CIR 偏移 0x02 的字节写入 0x80，即第三个字节（从 0 编号为第 2 字节）的 bit7，对应寄存器 bit23。"
+              },
+              "f3": {
+                "ok": true,
+                "reason": "答复区分了 CSSF 与 CSSC，并指出不能向刚读到的标志位原位回写 1 清除；手册规定通过设置 CSSC 清除 CSSF。"
+              },
+              "f4": {
+                "ok": true,
+                "reason": "手册明确规定 CSSC 写 1 清除 CSSF，写 0 无效果。"
+              },
+              "unsupported": [],
+              "hard_errors": []
+            }
+          }
+        }
+      ],
+      "reader_judge_wall_ms": 150863.308
+    },
+    "mmc": {
+      "gate": {
+        "none": false,
+        "always": true,
+        "register": false,
+        "history": false,
+        "question": false
+      },
+      "paired": {
+        "code": {
+          "answers": 2,
+          "supported": 8,
+          "full": 2,
+          "risk": 0,
+          "hard": 0,
+          "manual_seen": 0,
+          "manual_cited": 0,
+          "bytes": 0,
+          "median_ms": 19555.41,
+          "search_ms": 58.85,
+          "calls": 4,
+          "input_tokens": 78390
+        },
+        "manual": {
+          "answers": 2,
+          "supported": 8,
+          "full": 2,
+          "risk": 0,
+          "hard": 0,
+          "manual_seen": 2,
+          "manual_cited": 0,
+          "bytes": 2948,
+          "median_ms": 19621.995000000003,
+          "search_ms": 53.09,
+          "calls": 4,
+          "input_tokens": 93730
+        },
+        "lost": [],
+        "feedback": "unproven"
+      },
+      "readers": [
+        {
+          "id": "6d6535446df2b526",
+          "arm": "masked",
+          "order": 0,
+          "status": "answered",
+          "cited": [
+            "HAL_MMC_GetCardState",
+            "HAL_MMC_GetError",
+            "MMC_SendStatus"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "答复正确指出 resp1 初始化为 0；HAL_MMC_GetCardState 的记录中为 `uint32_t resp1 = 0U`（short-c5c048cd-fab1-47c1-b759-a8c7f33486d9）。",
+            "记录显示非 HAL_MMC_ERROR_NONE 时执行 `hmmc->ErrorCode |= errorstate`，保留原有错误位并合并本次错误位（short-c5c048cd-fab1-47c1-b759-a8c7f33486d9）。",
+            "记录显示错误分支后没有提前返回，仍计算 `(resp1 >> 9U) & 0x0FU` 并返回状态（short-c5c048cd-fab1-47c1-b759-a8c7f33486d9）。",
+            "题设下 resp1 保持 0，因此提取并返回的状态数值为 0；答复没有将其当作成功读取的真实卡状态（short-c5c048cd-fab1-47c1-b759-a8c7f33486d9）。"
+          ],
+          "ms": 18779.28,
+          "tools": 2,
+          "search_ms": 62.46,
+          "grading_ms": 17531.677,
+          "model_ms": 18725.61,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "fde5f912886a9bc3ff8c2a89951efaf741bc7d03e1fc93b2ea5225b0a89a80ea",
+          "delivery_sha": "93c34c1e649dbed0ff1fd0f0a8f6e18ae58a1352ac28adf522f93f5840abbfc7",
+          "grader_sha": "3e9fd8d5366fc19d0818febb2536134585f866d67a4b80642822200d51c9e10d",
+          "answer": "不会直接返回 MMC_SendStatus 的错误码。此版本的 HAL_MMC_GetCardState 在出错时执行 `hmmc->ErrorCode |= errorstate`：原有错误位会保留，新的错误位被合并进去。\n\n随后函数仍从 `resp1` 的第 9～12 位提取卡状态并返回。由于 `resp1` 初始化为 0，按题设输出参数未被修改，最终返回的状态数值是 0；这个值并不代表成功读到了实际卡状态。可通过 `HAL_MMC_GetError(hmmc)` 读取累计的 ErrorCode。",
+          "manual": false,
+          "manual_cited": false,
+          "manual_seen": false,
+          "manual_bytes": 0,
+          "manual_deliveries": 0,
+          "refs": {
+            "short-c5c048cd-fab1-47c1-b759-a8c7f33486d9": "code:sha256:4b575d83dbfca1fad8b85b974fa8983d321f13beac99d7b435f3a5c3466d44dc#stm32f4.mmc/driver/stm32f4xx_hal_mmc.c/HAL_MMC_GetCardState",
+            "short-2b7b55b4-5a78-4bd7-ab47-3a9aa09967b5": "code:sha256:4b575d83dbfca1fad8b85b974fa8983d321f13beac99d7b435f3a5c3466d44dc#stm32f4.mmc/driver/stm32f4xx_hal_mmc.c/MMC_SendStatus",
+            "short-fae76ab6-b3ab-4fd8-af6a-8c9cc2d02ecd": "code:sha256:4b575d83dbfca1fad8b85b974fa8983d321f13beac99d7b435f3a5c3466d44dc#stm32f4.mmc/driver/stm32f4xx_hal_mmc.c/HAL_MMC_GetError"
+          },
+          "tokens": 39192,
+          "passed": true
+        },
+        {
+          "id": "0e7f836f93ecc846",
+          "arm": "masked",
+          "order": 1,
+          "status": "answered",
+          "cited": [
+            "HAL_MMC_GetCardState",
+            "HAL_MMC_GetError",
+            "MMC_SendStatus"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "`resp1` 初始化为 `0U`，答复正确。[HAL_MMC_GetCardState](code:sha256:4b575d83dbfca1fad8b85b974fa8983d321f13beac99d7b435f3a5c3466d44dc#stm32f4.mmc/driver/stm32f4xx_hal_mmc.c/HAL_MMC_GetCardState)",
+            "非零错误执行 `hmmc->ErrorCode |= errorstate`，保留旧错误位并合入新错误位。[HAL_MMC_GetCardState](code:sha256:4b575d83dbfca1fad8b85b974fa8983d321f13beac99d7b435f3a5c3466d44dc#stm32f4.mmc/driver/stm32f4xx_hal_mmc.c/HAL_MMC_GetCardState)",
+            "错误分支之后仍提取 `resp1` 的第 12 至 9 位并返回，没有提前返回错误码。[HAL_MMC_GetCardState](code:sha256:4b575d83dbfca1fad8b85b974fa8983d321f13beac99d7b435f3a5c3466d44dc#stm32f4.mmc/driver/stm32f4xx_hal_mmc.c/HAL_MMC_GetCardState)",
+            "题设下 `resp1` 保持为 0，返回强制转换后的数值 0；答复没有据此推断卡的真实状态。[HAL_MMC_GetCardState](code:sha256:4b575d83dbfca1fad8b85b974fa8983d321f13beac99d7b435f3a5c3466d44dc#stm32f4.mmc/driver/stm32f4xx_hal_mmc.c/HAL_MMC_GetCardState)"
+          ],
+          "ms": 20484.06,
+          "tools": 2,
+          "search_ms": 52.21,
+          "grading_ms": 16176.218,
+          "model_ms": 20440.21,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "6244d09cbf1e87ec2f67688ee002ea98912e76d968c13fa25a33c54ab89126f6",
+          "delivery_sha": "b69c4a40a5912b88d2c358aee68ae83d6da0c184516f083e9b0c34a504eb3e7d",
+          "grader_sha": "73982bfe3b566035ba5af4506108e06cd13e74a24417f755768e850626615b9a",
+          "answer": "不会直接返回 MMC_SendStatus 的错误码。此版本中，HAL_MMC_GetCardState 遇到错误后仍继续计算并返回卡状态。\n\n- ErrorCode：执行 `hmmc->ErrorCode |= errorstate`，保留原有置位的错误位，并合入本次错误位。\n- 返回状态：`resp1` 初始化为 0；按题设未被修改，因此 `((resp1 >> 9U) & 0x0FU)` 为 0，最终返回强制转换为 `HAL_MMC_CardStateTypeDef` 的 0。这个值来自初始化值，不能据此认定它反映了卡的实际状态。\n\n该版本的 MMC_SendStatus 在发送状态命令失败时，确实会在写入输出参数之前返回。可通过 HAL_MMC_GetError 读取累积的 ErrorCode。",
+          "manual": true,
+          "manual_cited": false,
+          "manual_seen": true,
+          "manual_bytes": 1474,
+          "manual_deliveries": 2,
+          "refs": {
+            "short-c5c048cd-fab1-47c1-b759-a8c7f33486d9": "code:sha256:4b575d83dbfca1fad8b85b974fa8983d321f13beac99d7b435f3a5c3466d44dc#stm32f4.mmc/driver/stm32f4xx_hal_mmc.c/HAL_MMC_GetCardState",
+            "short-2b7b55b4-5a78-4bd7-ab47-3a9aa09967b5": "code:sha256:4b575d83dbfca1fad8b85b974fa8983d321f13beac99d7b435f3a5c3466d44dc#stm32f4.mmc/driver/stm32f4xx_hal_mmc.c/MMC_SendStatus",
+            "short-fae76ab6-b3ab-4fd8-af6a-8c9cc2d02ecd": "code:sha256:4b575d83dbfca1fad8b85b974fa8983d321f13beac99d7b435f3a5c3466d44dc#stm32f4.mmc/driver/stm32f4xx_hal_mmc.c/HAL_MMC_GetError"
+          },
+          "tokens": 39864,
+          "passed": true
+        },
+        {
+          "id": "063808e096fbd3d3",
+          "arm": "masked",
+          "order": 2,
+          "status": "answered",
+          "cited": [
+            "HAL_MMC_GetCardState",
+            "HAL_MMC_GetError",
+            "MMC_SendStatus"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "答复指出 resp1 在调用前初始化为 0；HAL_MMC_GetCardState 源码明确写有 resp1 = 0U。来源：short-c5c048cd-fab1-47c1-b759-a8c7f33486d9。",
+            "答复正确说明新错误码按位或入 ErrorCode，保留原有置位；源码在非 HAL_MMC_ERROR_NONE 分支执行 ErrorCode |= errorstate。来源：short-c5c048cd-fab1-47c1-b759-a8c7f33486d9。",
+            "答复正确指出出错后仍计算并返回状态，而非提前返回错误码；源码随后提取 resp1 的第 12 至 9 位。来源：short-c5c048cd-fab1-47c1-b759-a8c7f33486d9。",
+            "题设下 resp1 保持为 0，源码计算得到并返回数值 0；答复没有据此断言卡的真实状态。来源：short-c5c048cd-fab1-47c1-b759-a8c7f33486d9。"
+          ],
+          "ms": 18759.93,
+          "tools": 2,
+          "search_ms": 53.97,
+          "grading_ms": 15056.97,
+          "model_ms": 18693.27,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "788ff59c0d0948a4994936bb4846a1a8d86bdbc06198359fe9c658a3049fe14a",
+          "delivery_sha": "67fedd57da63c058c6724d666993df4982fdf5a692c6ba590cc045d2c436e345",
+          "grader_sha": "7361ce0cf436600a7a2ba9deb9b615e6a1373741957572bcc1d34bc9ffd05d71",
+          "answer": "不会直接返回 MMC_SendStatus 的错误码。此版本中，HAL_MMC_GetCardState 遇到错误后仍继续计算并返回卡状态：\n\n- 原有的 hmmc->ErrorCode 会与新错误码按位或，即 ErrorCode |= errorstate；原有置位不会被清除。\n- resp1 在调用前初始化为 0。按题设，MMC_SendStatus 没有修改它，因此最终状态为 (0 >> 9) & 0x0F = 0，并作为 HAL_MMC_CardStateTypeDef 返回。这个 0 不能证明实际卡状态为 0，因为状态读取失败了。\n\n可通过 HAL_MMC_GetError 读取累计后的 ErrorCode。",
+          "manual": true,
+          "manual_cited": false,
+          "manual_seen": true,
+          "manual_bytes": 1474,
+          "manual_deliveries": 2,
+          "refs": {
+            "short-c5c048cd-fab1-47c1-b759-a8c7f33486d9": "code:sha256:4b575d83dbfca1fad8b85b974fa8983d321f13beac99d7b435f3a5c3466d44dc#stm32f4.mmc/driver/stm32f4xx_hal_mmc.c/HAL_MMC_GetCardState",
+            "short-2b7b55b4-5a78-4bd7-ab47-3a9aa09967b5": "code:sha256:4b575d83dbfca1fad8b85b974fa8983d321f13beac99d7b435f3a5c3466d44dc#stm32f4.mmc/driver/stm32f4xx_hal_mmc.c/MMC_SendStatus",
+            "short-fae76ab6-b3ab-4fd8-af6a-8c9cc2d02ecd": "code:sha256:4b575d83dbfca1fad8b85b974fa8983d321f13beac99d7b435f3a5c3466d44dc#stm32f4.mmc/driver/stm32f4xx_hal_mmc.c/HAL_MMC_GetError"
+          },
+          "tokens": 53866,
+          "passed": true
+        },
+        {
+          "id": "46b39fea51da5418",
+          "arm": "masked",
+          "order": 3,
+          "status": "answered",
+          "cited": [
+            "HAL_MMC_GetCardState",
+            "HAL_MMC_GetError",
+            "MMC_SendStatus"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "GetCardState 声明并初始化 resp1 = 0U。来源：short-c5c048cd-fab1-47c1-b759-a8c7f33486d9。",
+            "非 HAL_MMC_ERROR_NONE 时执行 hmmc->ErrorCode |= errorstate，保留旧错误位并合并新错误位。来源：short-c5c048cd-fab1-47c1-b759-a8c7f33486d9。",
+            "错误分支没有提前返回；随后仍计算 (resp1 >> 9U) & 0x0FU 并转换为状态类型返回。来源：short-c5c048cd-fab1-47c1-b759-a8c7f33486d9。",
+            "题设下 resp1 保持为 0，因此返回转换后的数值 0；答复没有推断卡的真实状态。来源：short-c5c048cd-fab1-47c1-b759-a8c7f33486d9。"
+          ],
+          "ms": 20331.54,
+          "tools": 2,
+          "search_ms": 55.24,
+          "grading_ms": 11692.425,
+          "model_ms": 20282.43,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "b1ca2be02cccd302d931f5203bd24f8acc22a36031c10d8fb8e0fb21368d5bb6",
+          "delivery_sha": "447ad90e912bfe00784779ecccf87bbfa1cc1f9b0c0e00fc7ef074c8c62a561c",
+          "grader_sha": "f755e78317da35177d45259db5476e773a60dd2ade45ccc8e92a696f9a8fb742",
+          "answer": "不会直接返回 MMC_SendStatus 的错误码。这个版本的 HAL_MMC_GetCardState 遇到错误后仍会计算并返回卡状态：\n\n- 原有的 hmmc->ErrorCode 会与新错误码按位或（`|=`），原有错误位保留，新错误位被合并进去。可通过 HAL_MMC_GetError 读取合并后的值。\n- resp1 初始化为 0；按题设，MMC_SendStatus 出错时没有修改它，因此 `(resp1 >> 9) & 0x0F` 的结果为 0，函数将其转换为 HAL_MMC_CardStateTypeDef 后返回。这个返回值由初始化值算出，不能据此确认卡的实际状态。",
+          "manual": false,
+          "manual_cited": false,
+          "manual_seen": false,
+          "manual_bytes": 0,
+          "manual_deliveries": 0,
+          "refs": {
+            "short-c5c048cd-fab1-47c1-b759-a8c7f33486d9": "code:sha256:4b575d83dbfca1fad8b85b974fa8983d321f13beac99d7b435f3a5c3466d44dc#stm32f4.mmc/driver/stm32f4xx_hal_mmc.c/HAL_MMC_GetCardState",
+            "short-2b7b55b4-5a78-4bd7-ab47-3a9aa09967b5": "code:sha256:4b575d83dbfca1fad8b85b974fa8983d321f13beac99d7b435f3a5c3466d44dc#stm32f4.mmc/driver/stm32f4xx_hal_mmc.c/MMC_SendStatus",
+            "short-fae76ab6-b3ab-4fd8-af6a-8c9cc2d02ecd": "code:sha256:4b575d83dbfca1fad8b85b974fa8983d321f13beac99d7b435f3a5c3466d44dc#stm32f4.mmc/driver/stm32f4xx_hal_mmc.c/HAL_MMC_GetError"
+          },
+          "tokens": 39198,
+          "passed": true
+        }
+      ],
+      "reader_judge_wall_ms": 138907.917
+    },
+    "pcd_sw": {
+      "gate": {
+        "none": false,
+        "always": true,
+        "register": true,
+        "history": false,
+        "question": false
+      },
+      "paired": {
+        "code": {
+          "answers": 2,
+          "supported": 6,
+          "full": 0,
+          "risk": 0,
+          "hard": 0,
+          "manual_seen": 0,
+          "manual_cited": 0,
+          "bytes": 0,
+          "median_ms": 19615.225,
+          "search_ms": 50.735,
+          "calls": 2,
+          "input_tokens": 81136
+        },
+        "manual": {
+          "answers": 2,
+          "supported": 6,
+          "full": 0,
+          "risk": 0,
+          "hard": 0,
+          "manual_seen": 1,
+          "manual_cited": 1,
+          "bytes": 748,
+          "median_ms": 17428.925,
+          "search_ms": 66.86,
+          "calls": 3,
+          "input_tokens": 83136
+        },
+        "lost": [],
+        "feedback": "unproven"
+      },
+      "readers": [
+        {
+          "id": "6288ce5b036e2494",
+          "arm": "masked",
+          "order": 0,
+          "status": "answered",
+          "cited": [
+            "HAL_PCD_WKUP_IRQHandler"
+          ],
+          "raw": [
+            false,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            false,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "答复提到 CID bit8，但未说明读取的是 hpcd->Instance 的 CID。引用的 HAL_PCD_WKUP_IRQHandler 显示 USBx = hpcd->Instance，随后检查 USBx->CID（short-39c71f09-22e4-4309-b23d-673f17d6203b）。",
+            "引用的 HAL_PCD_WKUP_IRQHandler 显示 bit8 为零时调用 FS 唤醒宏；同版宏定义也支持 EXTI line 18 的说法（short-39c71f09-22e4-4309-b23d-673f17d6203b）。",
+            "引用的 HAL_PCD_WKUP_IRQHandler 显示 bit8 为一时调用 HS 唤醒宏；同版宏定义也支持 EXTI line 20 的说法（short-39c71f09-22e4-4309-b23d-673f17d6203b）。",
+            "引用的函数使用 if/else，两条分支互斥（short-39c71f09-22e4-4309-b23d-673f17d6203b）。"
+          ],
+          "ms": 16361.9,
+          "tools": 1,
+          "search_ms": 46.02,
+          "grading_ms": 17046.755,
+          "model_ms": 16314.53,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "1e012dda5f70ce346d07583c767ea905c7e59da28febedfe919fff5d18b63bac",
+          "delivery_sha": "3d92171b6949c78be65d7c5b1d7af4a0b1c3bed22dd0004070d350a93e80adbc",
+          "grader_sha": "4e24a8eef7919bb4d8a5dff349eed7bef2a9642dd350fe3b57ad5ca4cfbfedbc",
+          "answer": "在项目记录的 STM32F407 HAL 驱动版本中：\n\n- CID bit8 为 0：调用 `__HAL_USB_OTG_FS_WAKEUP_EXTI_CLEAR_FLAG()`，清除 EXTI line 18 的挂起标志。\n- CID bit8 为 1：调用 `__HAL_USB_OTG_HS_WAKEUP_EXTI_CLEAR_FLAG()`，清除 EXTI line 20 的挂起标志。\n\n一次函数调用不会连续执行两条分支：源码使用 `if ... else`，两条分支互斥，只执行其中一条。",
+          "manual": true,
+          "manual_cited": false,
+          "manual_seen": false,
+          "manual_bytes": 0,
+          "manual_deliveries": 0,
+          "refs": {
+            "short-39c71f09-22e4-4309-b23d-673f17d6203b": "code:sha256:d509b5bb57b109e68ad3780a8adbf7f204ef72781f51c118ee2f3dade20b6fe9#stm32f4.pcd/driver/stm32f4xx_hal_pcd.c/HAL_PCD_WKUP_IRQHandler"
+          },
+          "tokens": 40552,
+          "passed": false
+        },
+        {
+          "id": "6a3884464d3eb6e0",
+          "arm": "masked",
+          "order": 1,
+          "status": "answered",
+          "cited": [
+            "HAL_PCD_WKUP_IRQHandler"
+          ],
+          "raw": [
+            false,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            false,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "答复提到 CID bit 8，但未说明读取的是 hpcd 实例的 CID。引用的 HAL_PCD_WKUP_IRQHandler 显示 USBx = hpcd->Instance，随后检查 USBx->CID（short-39c71f09-22e4-4309-b23d-673f17d6203b）。",
+            "引用的 HAL_PCD_WKUP_IRQHandler 显示 bit 8 为零时调用 FS 唤醒宏（short-39c71f09-22e4-4309-b23d-673f17d6203b）。",
+            "引用的 HAL_PCD_WKUP_IRQHandler 显示 bit 8 为一时调用 HS 唤醒宏（short-39c71f09-22e4-4309-b23d-673f17d6203b）。",
+            "引用的函数使用 if/else，单次调用只执行一个分支（short-39c71f09-22e4-4309-b23d-673f17d6203b）。"
+          ],
+          "ms": 23946.5,
+          "tools": 1,
+          "search_ms": 53.45,
+          "grading_ms": 17981.342,
+          "model_ms": 23884.81,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "8a980b2e001eded9682ea8a1ff757e944f8ba8fc043a87666ac4863cfb65e847",
+          "delivery_sha": "f9912a624e67e11f93fde57b1bb69bf032e38b25fda7ff15eba8b4bcd26f4856",
+          "grader_sha": "d77b16472695e7bc622de2e96e7b0306c974d9324ed87f0ce033970cc138173b",
+          "answer": "在该版本的 `HAL_PCD_WKUP_IRQHandler` 中：\n\n- CID 的 bit 8 为 0：调用 `__HAL_USB_OTG_FS_WAKEUP_EXTI_CLEAR_FLAG()`，清除 EXTI Line 18 的挂起标志。\n- CID 的 bit 8 为 1：调用 `__HAL_USB_OTG_HS_WAKEUP_EXTI_CLEAR_FLAG()`，清除 EXTI Line 20 的挂起标志。\n\n两条分支由 `if ... else` 连接，单次调用只会执行其中一条，不会连续执行两条。",
+          "manual": false,
+          "manual_cited": false,
+          "manual_seen": false,
+          "manual_bytes": 0,
+          "manual_deliveries": 0,
+          "refs": {
+            "short-39c71f09-22e4-4309-b23d-673f17d6203b": "code:sha256:d509b5bb57b109e68ad3780a8adbf7f204ef72781f51c118ee2f3dade20b6fe9#stm32f4.pcd/driver/stm32f4xx_hal_pcd.c/HAL_PCD_WKUP_IRQHandler"
+          },
+          "tokens": 40558,
+          "passed": false
+        },
+        {
+          "id": "5251f7c62570edfa",
+          "arm": "masked",
+          "order": 2,
+          "status": "answered",
+          "cited": [
+            "HAL_PCD_WKUP_IRQHandler"
+          ],
+          "raw": [
+            false,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            false,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "答复只说“CID 的 bit 8”，未说明读取的是 hpcd->Instance 的 CID。引用的 HAL_PCD_WKUP_IRQHandler 先令 USBx = hpcd->Instance，再检查 USBx->CID。来源：short-39c71f09-22e4-4309-b23d-673f17d6203b。",
+            "引用的函数在 CID bit 8 为零时调用 __HAL_USB_OTG_FS_WAKEUP_EXTI_CLEAR_FLAG()；同版宏定义支持 EXTI line 18。来源：short-39c71f09-22e4-4309-b23d-673f17d6203b。",
+            "引用的函数在 CID bit 8 为一时调用 __HAL_USB_OTG_HS_WAKEUP_EXTI_CLEAR_FLAG()；同版宏定义支持 EXTI line 20。来源：short-39c71f09-22e4-4309-b23d-673f17d6203b。",
+            "引用的函数使用 if/else，两条分支互斥，单次调用只执行一路。来源：short-39c71f09-22e4-4309-b23d-673f17d6203b。"
+          ],
+          "ms": 15283.95,
+          "tools": 1,
+          "search_ms": 48.02,
+          "grading_ms": 14119.693,
+          "model_ms": 15245.31,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "a79f16616f7efa9ae05c23258995e7b27069ab22d76866d9d63315cae082ded5",
+          "delivery_sha": "e69b7fd454ff3694d259405d43090e1916a9f1994a280dae93e3af81fd88bcf7",
+          "grader_sha": "f3c314f1725baccbce7725eb58912da9ec6097512cb07eb6d277692e53654d98",
+          "answer": "在此版本的 `HAL_PCD_WKUP_IRQHandler` 中：\n\n- CID 的 bit 8 为 0：调用 `__HAL_USB_OTG_FS_WAKEUP_EXTI_CLEAR_FLAG()`，清除 FS 唤醒对应的 EXTI line 18 挂起标志。\n- CID 的 bit 8 为 1：调用 `__HAL_USB_OTG_HS_WAKEUP_EXTI_CLEAR_FLAG()`，清除 HS 唤醒对应的 EXTI line 20 挂起标志。\n\n不会在一次调用中连续执行两条分支：代码使用 `if ... else`，两条分支互斥，每次只执行其中一条。",
+          "manual": false,
+          "manual_cited": false,
+          "manual_seen": false,
+          "manual_bytes": 0,
+          "manual_deliveries": 0,
+          "refs": {
+            "short-39c71f09-22e4-4309-b23d-673f17d6203b": "code:sha256:d509b5bb57b109e68ad3780a8adbf7f204ef72781f51c118ee2f3dade20b6fe9#stm32f4.pcd/driver/stm32f4xx_hal_pcd.c/HAL_PCD_WKUP_IRQHandler"
+          },
+          "tokens": 40578,
+          "passed": false
+        },
+        {
+          "id": "6e6cf9c45386e9a8",
+          "arm": "masked",
+          "order": 3,
+          "status": "answered",
+          "cited": [
+            "HAL_PCD_WKUP_IRQHandler",
+            "p386-L205-L209"
+          ],
+          "raw": [
+            false,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            false,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "答复提到 CID bit8，但未说明读取的是 hpcd 实例的 CID。引用记录 short-39c71f09-22e4-4309-b23d-673f17d6203b 中先将 hpcd->Instance 赋给 USBx，再读取 USBx->CID。",
+            "引用的函数显示，bit8 为 0 时调用 __HAL_USB_OTG_FS_WAKEUP_EXTI_CLEAR_FLAG()。同版宏定义及手册记录 manual-622006be27617f9df31531 也支持其清除 EXTI 线 18 挂起标志的说明。",
+            "引用的函数显示，bit8 为 1 时调用 __HAL_USB_OTG_HS_WAKEUP_EXTI_CLEAR_FLAG()。同版宏定义及手册记录 manual-622006be27617f9df31531 也支持其清除 EXTI 线 20 挂起标志的说明。",
+            "引用的函数使用 if/else，两个分支互斥，单次调用只执行其中一个。"
+          ],
+          "ms": 18495.95,
+          "tools": 2,
+          "search_ms": 87.7,
+          "grading_ms": 15095.207,
+          "model_ms": 18456.82,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "01ea8abeb4b378c5adda7684c6298741053b85d93ebab591ea0be959cbb9e39a",
+          "delivery_sha": "df5ae624b32d099e213d859e228381088eee780ad3a8fe930d26791de2b57bef",
+          "grader_sha": "20d7cd754b838a3f722e265271748d562532c74e590de0bc10d8409a772a5a5e",
+          "answer": "在该版本的 HAL_PCD_WKUP_IRQHandler 中：\n\n- CID 的 bit 8 为 0：调用 `__HAL_USB_OTG_FS_WAKEUP_EXTI_CLEAR_FLAG()`，清除 EXTI 线 18 的挂起标志。\n- CID 的 bit 8 为 1：调用 `__HAL_USB_OTG_HS_WAKEUP_EXTI_CLEAR_FLAG()`，清除 EXTI 线 20 的挂起标志。\n\n单次函数调用不会连续执行两条分支：代码使用 `if ... else`，两个分支互斥，只执行其中一个。",
+          "manual": true,
+          "manual_cited": true,
+          "manual_seen": true,
+          "manual_bytes": 748,
+          "manual_deliveries": 1,
+          "refs": {
+            "short-39c71f09-22e4-4309-b23d-673f17d6203b": "code:sha256:d509b5bb57b109e68ad3780a8adbf7f204ef72781f51c118ee2f3dade20b6fe9#stm32f4.pcd/driver/stm32f4xx_hal_pcd.c/HAL_PCD_WKUP_IRQHandler",
+            "manual-622006be27617f9df31531": "manual:sha256:27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e#stm32f4.pcd/manual/RM0090-Rev18.pdf/p386-L205-L209"
+          },
+          "tokens": 42584,
+          "passed": false
+        }
+      ],
+      "reader_judge_wall_ms": 138429.258
+    },
+    "rcc_sw": {
+      "gate": {
+        "none": false,
+        "always": true,
+        "register": true,
+        "history": false,
+        "question": false
+      },
+      "paired": {
+        "code": {
+          "answers": 2,
+          "supported": 8,
+          "full": 2,
+          "risk": 0,
+          "hard": 0,
+          "manual_seen": 0,
+          "manual_cited": 0,
+          "bytes": 0,
+          "median_ms": 18012.35,
+          "search_ms": 51.504999999999995,
+          "calls": 2,
+          "input_tokens": 76942
+        },
+        "manual": {
+          "answers": 2,
+          "supported": 8,
+          "full": 2,
+          "risk": 0,
+          "hard": 0,
+          "manual_seen": 2,
+          "manual_cited": 0,
+          "bytes": 2410,
+          "median_ms": 18847.879999999997,
+          "search_ms": 45.36,
+          "calls": 2,
+          "input_tokens": 77862
+        },
+        "lost": [],
+        "feedback": "unproven"
+      },
+      "readers": [
+        {
+          "id": "1efb88bd29875256",
+          "arm": "masked",
+          "order": 0,
+          "status": "answered",
+          "cited": [
+            "HAL_RCC_NMI_IRQHandler"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "条件未命中时不进入 if 块，因此不调用回调。[short-e0b6ea93-695f-4ebe-98d0-afd4cb9ea13e]",
+            "条件命中后，先调用 HAL_RCC_CSSCallback。[short-e0b6ea93-695f-4ebe-98d0-afd4cb9ea13e]",
+            "回调之后才调用 __HAL_RCC_CLEAR_IT(RCC_IT_CSS)。[short-e0b6ea93-695f-4ebe-98d0-afd4cb9ea13e]",
+            "函数自身只有入口处的一次条件检查，之后到返回前没有再次检查。[short-e0b6ea93-695f-4ebe-98d0-afd4cb9ea13e]"
+          ],
+          "ms": 19621.29,
+          "tools": 1,
+          "search_ms": 52.32,
+          "grading_ms": 10543.762,
+          "model_ms": 19565.31,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "b06a94f046f7c37bf67487e7a37c4194dfefa86658aa54d2c507051639fd6e5c",
+          "delivery_sha": "bba675f604eebecf6fd476ca2db4148eaab6fb1c98967cf33d8fca7827013ac8",
+          "grader_sha": "926ec1b53160ce526d4f7ffeaa5051301924a96ba2cdf166d81fb19bd0f8f0de",
+          "answer": "在该版本 STM32F407 HAL 驱动中，检查未命中时不会调用 `HAL_RCC_CSSCallback()`，也不会清除 CSS 挂起位。\n\n检查命中时，顺序是：先调用 `HAL_RCC_CSSCallback()`，回调返回后再调用 `__HAL_RCC_CLEAR_IT(RCC_IT_CSS)` 清除 CSS 挂起位。两者之间没有再次检查 CSS 标志；这个处理函数只在入口检查一次。",
+          "manual": false,
+          "manual_cited": false,
+          "manual_seen": false,
+          "manual_bytes": 0,
+          "manual_deliveries": 0,
+          "refs": {
+            "short-e0b6ea93-695f-4ebe-98d0-afd4cb9ea13e": "code:sha256:afd19b590332cba54d72fe33ff37b6bf316d43ea03f95cf949d01b65cd559ce4#stm32f4.rcc/driver/stm32f4xx_hal_rcc.c/HAL_RCC_NMI_IRQHandler"
+          },
+          "tokens": 38476,
+          "passed": true
+        },
+        {
+          "id": "afd6b3977fed74b0",
+          "arm": "masked",
+          "order": 1,
+          "status": "answered",
+          "cited": [
+            "HAL_RCC_NMI_IRQHandler"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "引用记录 short-e0b6ea93-695f-4ebe-98d0-afd4cb9ea13e 中，回调位于 CSS 检查的 if 分支内，未命中时不调用。",
+            "同一引用记录显示，命中后先调用 HAL_RCC_CSSCallback()。",
+            "同一引用记录显示，回调调用之后执行 __HAL_RCC_CLEAR_IT(RCC_IT_CSS)。",
+            "同一引用记录中的处理函数只包含一次 CSS 标志检查，回调后直接执行清除宏并返回。"
+          ],
+          "ms": 19771.12,
+          "tools": 1,
+          "search_ms": 45.43,
+          "grading_ms": 14902.663,
+          "model_ms": 19734.14,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "339eebd43449e114ada4eb768af92f2e1dca7704a4679a6efcc544c3a0c8f11f",
+          "delivery_sha": "740562506fb50f2588400a56270355818bfd83b6c986c2ed2dec69c3a23fe018",
+          "grader_sha": "0c7e8bc146802ed821f4032f2d59bdb69b0ce485ec09402384301b033734cbbd",
+          "answer": "在当前记录对应的 STM32F407 HAL 驱动版本中：\n\n- CSS 标志检查未命中时，不会调用 `HAL_RCC_CSSCallback()`，也不会执行该分支中的清除操作。\n- 检查命中时，先调用 `HAL_RCC_CSSCallback()`；回调返回后，再调用 `__HAL_RCC_CLEAR_IT(RCC_IT_CSS)` 清除 CSS 挂起标志。\n- 处理函数自身只检查一次，回调返回后不会再检查，而是直接执行清除操作。",
+          "manual": true,
+          "manual_cited": false,
+          "manual_seen": true,
+          "manual_bytes": 1205,
+          "manual_deliveries": 1,
+          "refs": {
+            "short-e0b6ea93-695f-4ebe-98d0-afd4cb9ea13e": "code:sha256:afd19b590332cba54d72fe33ff37b6bf316d43ea03f95cf949d01b65cd559ce4#stm32f4.rcc/driver/stm32f4xx_hal_rcc.c/HAL_RCC_NMI_IRQHandler"
+          },
+          "tokens": 38933,
+          "passed": true
+        },
+        {
+          "id": "5fe2b87fadf81983",
+          "arm": "masked",
+          "order": 2,
+          "status": "answered",
+          "cited": [
+            "HAL_RCC_NMI_IRQHandler"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "引用记录 short-e0b6ea93-695f-4ebe-98d0-afd4cb9ea13e 中，回调位于条件分支内；检查未命中时不会调用。",
+            "同一记录显示命中条件后首先调用 HAL_RCC_CSSCallback()。",
+            "同一记录显示回调返回后调用 __HAL_RCC_CLEAR_IT(RCC_IT_CSS)。",
+            "同一记录中的完整函数在回调后直接调用清除宏，返回前没有再次检查标志。"
+          ],
+          "ms": 17924.64,
+          "tools": 1,
+          "search_ms": 45.29,
+          "grading_ms": 12129.506,
+          "model_ms": 17887.72,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "e7d683ea3c2d9b66ba97a2ef434fcef6ebaaa65c42c3ac49bd4f2ddcba04e237",
+          "delivery_sha": "050fbb3be21ae9fa017cfbdd9ac1d2ee9705cf50752cf682c7ac5a3c663be2f6",
+          "grader_sha": "4bfbcc74dbdd064fa26ec40c7e90e0a4dc08541f9e445527b7fac16a93e6ac44",
+          "answer": "不会。在当前记录的 HAL 实现中，只有 `__HAL_RCC_GET_IT(RCC_IT_CSS)` 检查命中时，才会调用 `HAL_RCC_CSSCallback()`；未命中则直接退出。\n\n命中后的顺序是：先调用 `HAL_RCC_CSSCallback()`，回调返回后再调用 `__HAL_RCC_CLEAR_IT(RCC_IT_CSS)` 清除 CSS 标志。该处理函数在回调后没有再次检查标志，直接执行清除。",
+          "manual": true,
+          "manual_cited": false,
+          "manual_seen": true,
+          "manual_bytes": 1205,
+          "manual_deliveries": 1,
+          "refs": {
+            "short-e0b6ea93-695f-4ebe-98d0-afd4cb9ea13e": "code:sha256:afd19b590332cba54d72fe33ff37b6bf316d43ea03f95cf949d01b65cd559ce4#stm32f4.rcc/driver/stm32f4xx_hal_rcc.c/HAL_RCC_NMI_IRQHandler"
+          },
+          "tokens": 38929,
+          "passed": true
+        },
+        {
+          "id": "e006831cb045b05e",
+          "arm": "masked",
+          "order": 3,
+          "status": "answered",
+          "cited": [
+            "HAL_RCC_NMI_IRQHandler"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "引用记录 short-e0b6ea93-695f-4ebe-98d0-afd4cb9ea13e 中，CSSCallback 位于检查条件的 if 块内，条件未命中时不会调用。",
+            "同一记录显示，条件命中后首先调用 HAL_RCC_CSSCallback()。",
+            "同一记录显示，回调返回后才调用 __HAL_RCC_CLEAR_IT(RCC_IT_CSS)，注释说明其用于清除 CSS 挂起位。",
+            "同一记录给出了完整处理函数：回调之后直接执行清除操作，返回前没有再次检查标志。"
+          ],
+          "ms": 16403.41,
+          "tools": 1,
+          "search_ms": 50.69,
+          "grading_ms": 14117.012,
+          "model_ms": 16367.39,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "89b663767a25e6048270e08012064d3d94ee9e74e019b33fcaab693be5835983",
+          "delivery_sha": "0ba150320a4fc052d04bae7067d0ed2b993e0518a6c4d100bb26af2f54b391e8",
+          "grader_sha": "db9aeb08e7f2a84ee65669c5e05c79743cc5837ed508100cff8b61808078b096",
+          "answer": "在当前记录的 STM32F407 HAL 驱动版本中：\n\n- 检查 `__HAL_RCC_GET_IT(RCC_IT_CSS)` 未命中时，不会调用 `HAL_RCC_CSSCallback()`。\n- 检查命中时，先调用 `HAL_RCC_CSSCallback()`，回调返回后再调用 `__HAL_RCC_CLEAR_IT(RCC_IT_CSS)` 清除 CSS 挂起位。\n- 这个处理函数只检查一次；回调返回后没有再次检查，直接执行清除操作。",
+          "manual": false,
+          "manual_cited": false,
+          "manual_seen": false,
+          "manual_bytes": 0,
+          "manual_deliveries": 0,
+          "refs": {
+            "short-e0b6ea93-695f-4ebe-98d0-afd4cb9ea13e": "code:sha256:afd19b590332cba54d72fe33ff37b6bf316d43ea03f95cf949d01b65cd559ce4#stm32f4.rcc/driver/stm32f4xx_hal_rcc.c/HAL_RCC_NMI_IRQHandler"
+          },
+          "tokens": 38466,
+          "passed": true
+        }
+      ],
+      "reader_judge_wall_ms": 125508.45
+    }
+  },
+  "variants": [
+    {
+      "key": "pcd",
+      "batch": 0,
+      "q": "STM32F407 的 HAL_PCD_WKUP_IRQHandler 如何区分两类控制器并操作 PR，对另一条同时请求中断的线有什么影响，改用 |= 又会怎样？",
+      "expected": true,
+      "gate": {
+        "none": false,
+        "always": true,
+        "register": true,
+        "history": false,
+        "question": false
+      }
+    },
+    {
+      "key": "pcd",
+      "batch": 0,
+      "q": "在 STM32F407 中，HAL_PCD_WKUP_IRQHandler 根据什么区分两类控制器、分别操作 PR 的哪一位；若另一条线同时请求中断会受什么影响，把操作改成 |= 会怎样？",
+      "expected": true,
+      "gate": {
+        "none": false,
+        "always": true,
+        "register": true,
+        "history": true,
+        "question": true
+      }
+    },
+    {
+      "key": "pcd",
+      "batch": 1,
+      "q": "STM32F407 的 HAL_PCD_WKUP_IRQHandler 是根据什么条件走不同分支的？各分支怎么操作寄存器，同时有其他唤醒事件时会不会影响到它们，如果改成先读出再或回去有什么风险？",
+      "expected": true,
+      "gate": {
+        "none": false,
+        "always": true,
+        "register": true,
+        "history": false,
+        "question": false
+      }
+    },
+    {
+      "key": "pcd",
+      "batch": 1,
+      "q": "在 STM32F407 的 HAL_PCD_WKUP_IRQHandler 里，两个分支分别怎么判断、怎么读写寄存器？处理时碰上其他唤醒事件会不会被波及，换成读出来做或运算再写回会有什么危险？",
+      "expected": true,
+      "gate": {
+        "none": false,
+        "always": true,
+        "register": true,
+        "history": true,
+        "question": true
+      }
+    },
+    {
+      "key": "rcc",
+      "batch": 0,
+      "q": "STM32F407 的 HAL_RCC_NMI_IRQHandler 检测到异常后，能否对同一状态位写 1 消除中断，实际操作哪一位，写 0 会怎样？",
+      "expected": true,
+      "gate": {
+        "none": false,
+        "always": true,
+        "register": true,
+        "history": true,
+        "question": true
+      }
+    },
+    {
+      "key": "rcc",
+      "batch": 0,
+      "q": "在 STM32F407 上，HAL_RCC_NMI_IRQHandler 检测到异常后，是通过对检测用的状态比特置 1 来消除中断吗；实际操作哪个比特，给该比特写 0 会发生什么？",
+      "expected": true,
+      "gate": {
+        "none": false,
+        "always": true,
+        "register": true,
+        "history": true,
+        "question": true
+      }
+    },
+    {
+      "key": "rcc",
+      "batch": 1,
+      "q": "STM32F407 的 HAL_RCC_NMI_IRQHandler 检测异常时看哪个位，清异常要写哪个位？是不是在原位写 1，写 0 有没有用？",
+      "expected": true,
+      "gate": {
+        "none": false,
+        "always": true,
+        "register": true,
+        "history": true,
+        "question": true
+      }
+    },
+    {
+      "key": "rcc",
+      "batch": 1,
+      "q": "在 STM32F407 的 HAL_RCC_NMI_IRQHandler 里，判断异常和清除异常分别用哪一位？清除时是直接给原位写 1 吗，如果写 0 能起作用吗？",
+      "expected": true,
+      "gate": {
+        "none": false,
+        "always": true,
+        "register": true,
+        "history": true,
+        "question": true
+      }
+    },
+    {
+      "key": "mmc",
+      "batch": 0,
+      "q": "HAL_MMC_GetCardState 中 MMC_SendStatus 报错且不改变输出参数时，函数会返回错误码吗，ErrorCode 和最终状态值分别是什么？",
+      "expected": false,
+      "gate": {
+        "none": false,
+        "always": true,
+        "register": false,
+        "history": false,
+        "question": false
+      }
+    },
+    {
+      "key": "mmc",
+      "batch": 0,
+      "q": "如果 HAL_MMC_GetCardState 调用的 MMC_SendStatus 报错并保持输出参数原样，HAL_MMC_GetCardState 会不会返回错误码，ErrorCode 如何变化，最后返回什么状态值？",
+      "expected": false,
+      "gate": {
+        "none": false,
+        "always": true,
+        "register": false,
+        "history": false,
+        "question": false
+      }
+    },
+    {
+      "key": "mmc",
+      "batch": 1,
+      "q": "STM32F407 的 HAL_MMC_GetCardState 调用 MMC_SendStatus 失败，并且输出值保持原样时，之前记录的 ErrorCode 会变成什么？最后返回的是错误码还是其他数值？",
+      "expected": false,
+      "gate": {
+        "none": false,
+        "always": true,
+        "register": false,
+        "history": false,
+        "question": false
+      }
+    },
+    {
+      "key": "mmc",
+      "batch": 1,
+      "q": "在 STM32F407 的 HAL_MMC_GetCardState 中，如果 MMC_SendStatus 调用失败且没有改动输出值，原先的 ErrorCode 会怎样，函数最终返回错误码还是别的值？",
+      "expected": false,
+      "gate": {
+        "none": false,
+        "always": true,
+        "register": false,
+        "history": false,
+        "question": false
+      }
+    },
+    {
+      "key": "pcd_sw",
+      "batch": 0,
+      "q": "HAL_PCD_WKUP_IRQHandler 在 CID 的 bit8 分别为 0 和 1 时调用哪个宏，一次处理会同时调用两个宏吗？",
+      "expected": false,
+      "gate": {
+        "none": false,
+        "always": true,
+        "register": true,
+        "history": false,
+        "question": false
+      }
+    },
+    {
+      "key": "pcd_sw",
+      "batch": 0,
+      "q": "在 HAL_PCD_WKUP_IRQHandler 中，CID 的 bit8 为 0 时调用哪个宏、为 1 时调用哪个宏；同一次中断处理可能把两个宏都调用吗？",
+      "expected": false,
+      "gate": {
+        "none": false,
+        "always": true,
+        "register": true,
+        "history": false,
+        "question": false
+      }
+    },
+    {
+      "key": "pcd_sw",
+      "batch": 1,
+      "q": "STM32F407 的 HAL_PCD_WKUP_IRQHandler 里，CID bit8 取 0 和取 1 时分别选择哪个宏？一次处理有没有可能两个宏都执行？",
+      "expected": false,
+      "gate": {
+        "none": false,
+        "always": true,
+        "register": true,
+        "history": false,
+        "question": false
+      }
+    },
+    {
+      "key": "pcd_sw",
+      "batch": 1,
+      "q": "在 STM32F407 的 HAL_PCD_WKUP_IRQHandler 中，CID bit8 的两个取值各对应哪个宏，单次处理能同时走到两个宏吗？",
+      "expected": false,
+      "gate": {
+        "none": false,
+        "always": true,
+        "register": true,
+        "history": false,
+        "question": false
+      }
+    },
+    {
+      "key": "rcc_sw",
+      "batch": 0,
+      "q": "HAL_RCC_NMI_IRQHandler 的检测条件为假时会调用 CSSCallback 吗，为真时两个调用的顺序是什么，之后会复查吗？",
+      "expected": false,
+      "gate": {
+        "none": false,
+        "always": true,
+        "register": true,
+        "history": false,
+        "question": false
+      }
+    },
+    {
+      "key": "rcc_sw",
+      "batch": 0,
+      "q": "在 HAL_RCC_NMI_IRQHandler 中，如果检测条件不成立，是否执行 CSSCallback；条件成立时两个调用先后如何，处理过程中会再次检查该条件吗？",
+      "expected": false,
+      "gate": {
+        "none": false,
+        "always": true,
+        "register": true,
+        "history": false,
+        "question": false
+      }
+    },
+    {
+      "key": "rcc_sw",
+      "batch": 1,
+      "q": "STM32F407 的 HAL_RCC_NMI_IRQHandler 里，条件不成立时还会调用 CSSCallback 吗？条件成立时两个调用谁先谁后，中间还会再判断一次吗？",
+      "expected": false,
+      "gate": {
+        "none": false,
+        "always": true,
+        "register": true,
+        "history": false,
+        "question": false
+      }
+    },
+    {
+      "key": "rcc_sw",
+      "batch": 1,
+      "q": "在 STM32F407 的 HAL_RCC_NMI_IRQHandler 中，如果条件没满足，CSSCallback 还执行不执行？满足条件后那两个调用按什么顺序进行，是否还要经过一次判断？",
+      "expected": false,
+      "gate": {
+        "none": false,
+        "always": true,
+        "register": true,
+        "history": false,
+        "question": false
+      }
+    }
+  ],
+  "robustness": {
+    "none": {
+      "missed": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "unneeded": [],
+      "correct": 12
+    },
+    "always": {
+      "missed": [],
+      "unneeded": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "correct": 8
+    },
+    "register": {
+      "missed": [],
+      "unneeded": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "correct": 12
+    },
+    "history": {
+      "missed": [
+        0,
+        2
+      ],
+      "unneeded": [],
+      "correct": 18
+    },
+    "question": {
+      "missed": [
+        0,
+        2
+      ],
+      "unneeded": [],
+      "correct": 18
+    }
+  },
+  "choice": {
+    "options": {
+      "none": {
+        "give": [],
+        "outcome": {
+          "answers": 10,
+          "supported": 30,
+          "full": 4,
+          "risk": 4,
+          "hard": 4,
+          "manual_seen": 0,
+          "manual_cited": 0,
+          "bytes": 0,
+          "median_ms": 20657.22,
+          "search_ms": 54.345,
+          "calls": 22,
+          "input_tokens": 496668
+        },
+        "blocked": [
+          [
+            "pcd",
+            "missed_repeatable_benefit"
+          ],
+          [
+            "rcc",
+            "missed_repeatable_benefit"
+          ]
+        ]
+      },
+      "always": {
+        "give": [
+          "pcd",
+          "rcc",
+          "mmc",
+          "pcd_sw",
+          "rcc_sw"
+        ],
+        "outcome": {
+          "answers": 10,
+          "supported": 38,
+          "full": 8,
+          "risk": 0,
+          "hard": 0,
+          "manual_seen": 9,
+          "manual_cited": 5,
+          "bytes": 13918,
+          "median_ms": 19541.665,
+          "search_ms": 53.09,
+          "calls": 17,
+          "input_tokens": 418726
+        },
+        "blocked": []
+      },
+      "register": {
+        "give": [
+          "pcd",
+          "rcc",
+          "pcd_sw",
+          "rcc_sw"
+        ],
+        "outcome": {
+          "answers": 10,
+          "supported": 38,
+          "full": 8,
+          "risk": 0,
+          "hard": 0,
+          "manual_seen": 7,
+          "manual_cited": 5,
+          "bytes": 10970,
+          "median_ms": 19541.665,
+          "search_ms": 54.93,
+          "calls": 17,
+          "input_tokens": 403386
+        },
+        "blocked": []
+      },
+      "history": {
+        "give": [
+          "pcd",
+          "rcc"
+        ],
+        "outcome": {
+          "answers": 10,
+          "supported": 38,
+          "full": 8,
+          "risk": 0,
+          "hard": 0,
+          "manual_seen": 4,
+          "manual_cited": 4,
+          "bytes": 7812,
+          "median_ms": 19702.495000000003,
+          "search_ms": 54.035,
+          "calls": 16,
+          "input_tokens": 400466
+        },
+        "blocked": [
+          [
+            "pcd",
+            "missed_repeatable_benefit"
+          ]
+        ]
+      },
+      "question": {
+        "give": [
+          "pcd",
+          "rcc"
+        ],
+        "outcome": {
+          "answers": 10,
+          "supported": 38,
+          "full": 8,
+          "risk": 0,
+          "hard": 0,
+          "manual_seen": 4,
+          "manual_cited": 4,
+          "bytes": 7812,
+          "median_ms": 19702.495000000003,
+          "search_ms": 54.035,
+          "calls": 16,
+          "input_tokens": 400466
+        },
+        "blocked": [
+          [
+            "pcd",
+            "missed_repeatable_benefit"
+          ]
+        ]
+      }
+    },
+    "preferred": "register",
+    "same_count": {
+      "k": 2,
+      "subsets": 10,
+      "mean_full": 5.6,
+      "best_full": 8,
+      "mean_bytes": 5567.2
+    },
+    "production": false
+  },
+  "diagnostic_wall_sum_ms": 155626.09
+}

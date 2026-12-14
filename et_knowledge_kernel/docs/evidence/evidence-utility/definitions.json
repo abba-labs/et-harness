@@ -1,0 +1,478 @@
+{
+  "APB2PERIPH_BASE": {
+    "quote": "#define APB2PERIPH_BASE       (PERIPH_BASE + 0x00010000UL)",
+    "start": 1138,
+    "end": 1138,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "ARM_MPU_ACCESS_ORDERED": {
+    "quote": "#define ARM_MPU_ACCESS_ORDERED ARM_MPU_ACCESS_(0U, 1U, 0U, 0U)",
+    "start": 130,
+    "end": 130,
+    "file": "mpu_armv7.h",
+    "sha": "b0b6da4ec744b5f547a94e60e24b0a6ff6bb7307d3f81a83d0b7c3a64dc29326"
+  },
+  "ARM_MPU_AP_FULL": {
+    "quote": "#define ARM_MPU_AP_FULL 3U ///!< MPU Access Permission full access",
+    "start": 66,
+    "end": 66,
+    "file": "mpu_armv7.h",
+    "sha": "b0b6da4ec744b5f547a94e60e24b0a6ff6bb7307d3f81a83d0b7c3a64dc29326"
+  },
+  "ARM_MPU_AP_NONE": {
+    "quote": "#define ARM_MPU_AP_NONE 0U ///!< MPU Access Permission no access",
+    "start": 63,
+    "end": 63,
+    "file": "mpu_armv7.h",
+    "sha": "b0b6da4ec744b5f547a94e60e24b0a6ff6bb7307d3f81a83d0b7c3a64dc29326"
+  },
+  "ARM_MPU_AP_RO": {
+    "quote": "#define ARM_MPU_AP_RO   6U ///!< MPU Access Permission read-only access",
+    "start": 68,
+    "end": 68,
+    "file": "mpu_armv7.h",
+    "sha": "b0b6da4ec744b5f547a94e60e24b0a6ff6bb7307d3f81a83d0b7c3a64dc29326"
+  },
+  "ARM_MPU_CACHEP_NOCACHE": {
+    "quote": "#define ARM_MPU_CACHEP_NOCACHE 0U",
+    "start": 159,
+    "end": 159,
+    "file": "mpu_armv7.h",
+    "sha": "b0b6da4ec744b5f547a94e60e24b0a6ff6bb7307d3f81a83d0b7c3a64dc29326"
+  },
+  "ARM_MPU_CACHEP_WB_NWA": {
+    "quote": "#define ARM_MPU_CACHEP_WB_NWA 3U",
+    "start": 174,
+    "end": 174,
+    "file": "mpu_armv7.h",
+    "sha": "b0b6da4ec744b5f547a94e60e24b0a6ff6bb7307d3f81a83d0b7c3a64dc29326"
+  },
+  "ARM_MPU_CACHEP_WB_WRA": {
+    "quote": "#define ARM_MPU_CACHEP_WB_WRA 1U",
+    "start": 164,
+    "end": 164,
+    "file": "mpu_armv7.h",
+    "sha": "b0b6da4ec744b5f547a94e60e24b0a6ff6bb7307d3f81a83d0b7c3a64dc29326"
+  },
+  "ARM_MPU_CACHEP_WT_NWA": {
+    "quote": "#define ARM_MPU_CACHEP_WT_NWA 2U",
+    "start": 169,
+    "end": 169,
+    "file": "mpu_armv7.h",
+    "sha": "b0b6da4ec744b5f547a94e60e24b0a6ff6bb7307d3f81a83d0b7c3a64dc29326"
+  },
+  "DSI": {
+    "quote": "#define DSI                 ((DSI_TypeDef *)DSI_BASE)",
+    "start": 1338,
+    "end": 1338,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "DSI_BASE": {
+    "quote": "#define DSI_BASE              (APB2PERIPH_BASE + 0x6C00UL)",
+    "start": 1200,
+    "end": 1200,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "DSI_CLTCR_HS2LP_TIME": {
+    "quote": "#define DSI_CLTCR_HS2LP_TIME          DSI_CLTCR_HS2LP_TIME_Msk                 /*!< High-Speed to Low-Power Time */",
+    "start": 8091,
+    "end": 8091,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "DSI_CLTCR_HS2LP_TIME_Msk": {
+    "quote": "#define DSI_CLTCR_HS2LP_TIME_Msk      (0x3FFUL << DSI_CLTCR_HS2LP_TIME_Pos)     /*!< 0x03FF0000 */",
+    "start": 8090,
+    "end": 8090,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "DSI_CLTCR_HS2LP_TIME_Pos": {
+    "quote": "#define DSI_CLTCR_HS2LP_TIME_Pos      (16U)                                    ",
+    "start": 8089,
+    "end": 8089,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "DSI_CLTCR_LP2HS_TIME": {
+    "quote": "#define DSI_CLTCR_LP2HS_TIME          DSI_CLTCR_LP2HS_TIME_Msk                 /*!< Low-Power to High-Speed Time */",
+    "start": 8057,
+    "end": 8057,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "DSI_CLTCR_LP2HS_TIME_Msk": {
+    "quote": "#define DSI_CLTCR_LP2HS_TIME_Msk      (0x3FFUL << DSI_CLTCR_LP2HS_TIME_Pos)     /*!< 0x000003FF */",
+    "start": 8056,
+    "end": 8056,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "DSI_CLTCR_LP2HS_TIME_Pos": {
+    "quote": "#define DSI_CLTCR_LP2HS_TIME_Pos      (0U)                                     ",
+    "start": 8055,
+    "end": 8055,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "DSI_DLTCR_HS2LP_TIME": {
+    "quote": "#define DSI_DLTCR_HS2LP_TIME          DSI_DLTCR_HS2LP_TIME_Msk                 /*!< High-Speed To Low-Power Time */",
+    "start": 8203,
+    "end": 8203,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "DSI_DLTCR_HS2LP_TIME_Msk": {
+    "quote": "#define DSI_DLTCR_HS2LP_TIME_Msk      (0xFFUL << DSI_DLTCR_HS2LP_TIME_Pos)      /*!< 0xFF000000 */",
+    "start": 8202,
+    "end": 8202,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "DSI_DLTCR_HS2LP_TIME_Pos": {
+    "quote": "#define DSI_DLTCR_HS2LP_TIME_Pos      (24U)                                    ",
+    "start": 8201,
+    "end": 8201,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "DSI_DLTCR_LP2HS_TIME": {
+    "quote": "#define DSI_DLTCR_LP2HS_TIME          DSI_DLTCR_LP2HS_TIME_Msk                 /*!< Low-Power To High-Speed Time */",
+    "start": 8175,
+    "end": 8175,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "DSI_DLTCR_LP2HS_TIME_Msk": {
+    "quote": "#define DSI_DLTCR_LP2HS_TIME_Msk      (0xFFUL << DSI_DLTCR_LP2HS_TIME_Pos)      /*!< 0x00FF0000 */",
+    "start": 8174,
+    "end": 8174,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "DSI_DLTCR_LP2HS_TIME_Pos": {
+    "quote": "#define DSI_DLTCR_LP2HS_TIME_Pos      (16U)                                    ",
+    "start": 8173,
+    "end": 8173,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "DSI_DLTCR_MRD_TIME": {
+    "quote": "#define DSI_DLTCR_MRD_TIME            DSI_DLTCR_MRD_TIME_Msk                   /*!< Maximum Read Time */",
+    "start": 8126,
+    "end": 8126,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "DSI_DLTCR_MRD_TIME_Msk": {
+    "quote": "#define DSI_DLTCR_MRD_TIME_Msk        (0x7FFFUL << DSI_DLTCR_MRD_TIME_Pos)      /*!< 0x00007FFF */",
+    "start": 8125,
+    "end": 8125,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "DSI_DLTCR_MRD_TIME_Pos": {
+    "quote": "#define DSI_DLTCR_MRD_TIME_Pos        (0U)                                     ",
+    "start": 8124,
+    "end": 8124,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "DSI_ONE_DATA_LANE": {
+    "quote": "#define DSI_ONE_DATA_LANE          0U",
+    "start": 694,
+    "end": 694,
+    "file": "stm32f4xx_hal_dsi.h",
+    "sha": "294dde5845f5f5a754bdea6989d3c304fa0e66a38c02459d7d0b05cba2086ec6"
+  },
+  "DSI_PCONFR_SW_TIME": {
+    "quote": "#define DSI_PCONFR_SW_TIME            DSI_PCONFR_SW_TIME_Msk                   /*!< Stop Wait Time */",
+    "start": 8250,
+    "end": 8250,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "DSI_PCONFR_SW_TIME_Msk": {
+    "quote": "#define DSI_PCONFR_SW_TIME_Msk        (0xFFUL << DSI_PCONFR_SW_TIME_Pos)        /*!< 0x0000FF00 */",
+    "start": 8249,
+    "end": 8249,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "DSI_PCONFR_SW_TIME_Pos": {
+    "quote": "#define DSI_PCONFR_SW_TIME_Pos        (8U)                                     ",
+    "start": 8248,
+    "end": 8248,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "DSI_RGB565": {
+    "quote": "#define DSI_RGB565                 0x00000000U /*!< The values 0x00000001 and 0x00000002 can also be used for the RGB565 color mode configuration */",
+    "start": 718,
+    "end": 718,
+    "file": "stm32f4xx_hal_dsi.h",
+    "sha": "294dde5845f5f5a754bdea6989d3c304fa0e66a38c02459d7d0b05cba2086ec6"
+  },
+  "DSI_RGB666": {
+    "quote": "#define DSI_RGB666                 0x00000003U /*!< The value 0x00000004 can also be used for the RGB666 color mode configuration                 */",
+    "start": 719,
+    "end": 719,
+    "file": "stm32f4xx_hal_dsi.h",
+    "sha": "294dde5845f5f5a754bdea6989d3c304fa0e66a38c02459d7d0b05cba2086ec6"
+  },
+  "DSI_TWO_DATA_LANES": {
+    "quote": "#define DSI_TWO_DATA_LANES         1U",
+    "start": 695,
+    "end": 695,
+    "file": "stm32f4xx_hal_dsi.h",
+    "sha": "294dde5845f5f5a754bdea6989d3c304fa0e66a38c02459d7d0b05cba2086ec6"
+  },
+  "DSI_VID_MODE_BURST": {
+    "quote": "#define DSI_VID_MODE_BURST        2U",
+    "start": 415,
+    "end": 415,
+    "file": "stm32f4xx_hal_dsi.h",
+    "sha": "294dde5845f5f5a754bdea6989d3c304fa0e66a38c02459d7d0b05cba2086ec6"
+  },
+  "DSI_VID_MODE_NB_EVENTS": {
+    "quote": "#define DSI_VID_MODE_NB_EVENTS    1U",
+    "start": 414,
+    "end": 414,
+    "file": "stm32f4xx_hal_dsi.h",
+    "sha": "294dde5845f5f5a754bdea6989d3c304fa0e66a38c02459d7d0b05cba2086ec6"
+  },
+  "DSI_VID_MODE_NB_PULSES": {
+    "quote": "#define DSI_VID_MODE_NB_PULSES    0U",
+    "start": 413,
+    "end": 413,
+    "file": "stm32f4xx_hal_dsi.h",
+    "sha": "294dde5845f5f5a754bdea6989d3c304fa0e66a38c02459d7d0b05cba2086ec6"
+  },
+  "DSI_WPCR0_FTXSMCL": {
+    "quote": "#define DSI_WPCR0_FTXSMCL             DSI_WPCR0_FTXSMCL_Msk                    /*!< Force clock lane in TX stop mode */",
+    "start": 9357,
+    "end": 9357,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "ETH_DMABMR_MB_Pos": {
+    "quote": "#define ETH_DMABMR_MB_Pos                             (26U)",
+    "start": 18025,
+    "end": 18025,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "ETH_DMABMR_PBL_4xPBL_8Beat": {
+    "quote": "#define ETH_DMABMR_PBL_4xPBL_8Beat                    0x01000200U              /* maximum number of beats to be transferred in one TxDMA (or both) transaction is 8 */",
+    "start": 18072,
+    "end": 18072,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "ETH_PTPTSCR_TSPFFMAE_Pos": {
+    "quote": "#define ETH_PTPTSCR_TSPFFMAE_Pos                      (18U)",
+    "start": 17916,
+    "end": 17916,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "FLASH_ACR_LATENCY_Pos": {
+    "quote": "#define FLASH_ACR_LATENCY_Pos          (0U)",
+    "start": 10291,
+    "end": 10291,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "FLASH_CR_ERRIE_Pos": {
+    "quote": "#define FLASH_CR_ERRIE_Pos             (25U)",
+    "start": 10393,
+    "end": 10393,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "HAL_DSI_ERROR_NONE": {
+    "quote": "#define HAL_DSI_ERROR_NONE              0U",
+    "start": 848,
+    "end": 848,
+    "file": "stm32f4xx_hal_dsi.h",
+    "sha": "294dde5845f5f5a754bdea6989d3c304fa0e66a38c02459d7d0b05cba2086ec6"
+  },
+  "HAL_IS_BIT_CLR": {
+    "quote": "#define HAL_IS_BIT_CLR(REG, BIT)         (((REG) & (BIT)) == 0U)",
+    "start": 62,
+    "end": 62,
+    "file": "stm32f4xx_hal_def.h",
+    "sha": "61c2562068aaf5959025c75f686a5a0017c95d46902bc7f5f49be15ba3122061"
+  },
+  "I2C_CCR_CCR": {
+    "quote": "#define I2C_CCR_CCR               I2C_CCR_CCR_Msk                              /*!<Clock Control Register in Fast/Standard mode (Master mode) */",
+    "start": 12796,
+    "end": 12796,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "IS_DSI_COLOR_CODING": {
+    "quote": "#define IS_DSI_COLOR_CODING(ColorCoding)            ((ColorCoding) <= 5U)",
+    "start": 1269,
+    "end": 1269,
+    "file": "stm32f4xx_hal_dsi.h",
+    "sha": "294dde5845f5f5a754bdea6989d3c304fa0e66a38c02459d7d0b05cba2086ec6"
+  },
+  "MPU_TYPE_RALIASES": {
+    "quote": "#define MPU_TYPE_RALIASES                  4U",
+    "start": 1238,
+    "end": 1238,
+    "file": "core_cm4.h",
+    "sha": "738dff259c25e68ed2529baf425315d8dae1af5dac6c11b66bfdef82e78e86c9"
+  },
+  "PERIPH_BASE": {
+    "quote": "#define PERIPH_BASE           0x40000000UL /*!< Peripheral base address in the alias region                                */",
+    "start": 1118,
+    "end": 1118,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "RCC_CSR_IWDGRSTF_Pos": {
+    "quote": "#define RCC_CSR_IWDGRSTF_Pos               (29U)",
+    "start": 14519,
+    "end": 14519,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "RCC_CSR_PINRSTF_Pos": {
+    "quote": "#define RCC_CSR_PINRSTF_Pos                (26U)",
+    "start": 14510,
+    "end": 14510,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "RCC_PLLN_MAX_VALUE": {
+    "quote": "#define RCC_PLLN_MAX_VALUE                432U",
+    "start": 20231,
+    "end": 20231,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "RCC_PLLN_MIN_VALUE": {
+    "quote": "#define RCC_PLLN_MIN_VALUE                 50U",
+    "start": 20230,
+    "end": 20230,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "SDIO_FIFOCNT_FIFOCOUNT": {
+    "quote": "#define SDIO_FIFOCNT_FIFOCOUNT         SDIO_FIFOCNT_FIFOCOUNT_Msk              /*!<Remaining number of words to be written to or read from the FIFO */",
+    "start": 15949,
+    "end": 15949,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "USB_OTG_DIEPINT_AHBERR_Pos": {
+    "quote": "#define USB_OTG_DIEPINT_AHBERR_Pos               (2U)",
+    "start": 19464,
+    "end": 19464,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "USB_OTG_DIEPINT_INEPNM_Pos": {
+    "quote": "#define USB_OTG_DIEPINT_INEPNM_Pos               (5U)",
+    "start": 19473,
+    "end": 19473,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "USB_OTG_DOEPINT_AHBERR_Pos": {
+    "quote": "#define USB_OTG_DOEPINT_AHBERR_Pos               (2U)",
+    "start": 19631,
+    "end": 19631,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "USB_OTG_DOEPINT_NAK_Pos": {
+    "quote": "#define USB_OTG_DOEPINT_NAK_Pos                  (13U)",
+    "start": 19649,
+    "end": 19649,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "USB_OTG_DOEPINT_OUTPKTERR_Pos": {
+    "quote": "#define USB_OTG_DOEPINT_OUTPKTERR_Pos            (8U)",
+    "start": 19646,
+    "end": 19646,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "USB_OTG_DOEPINT_STPKTRX_Pos": {
+    "quote": "#define USB_OTG_DOEPINT_STPKTRX_Pos              (15U)",
+    "start": 19655,
+    "end": 19655,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "USB_OTG_DOEPMSK_AHBERRM_Pos": {
+    "quote": "#define USB_OTG_DOEPMSK_AHBERRM_Pos              (2U)",
+    "start": 18747,
+    "end": 18747,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "USB_OTG_DOEPMSK_BERRM_Pos": {
+    "quote": "#define USB_OTG_DOEPMSK_BERRM_Pos                (12U)",
+    "start": 18768,
+    "end": 18768,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "USB_OTG_DOEPMSK_NAKM_Pos": {
+    "quote": "#define USB_OTG_DOEPMSK_NAKM_Pos                 (13U)",
+    "start": 18771,
+    "end": 18771,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "USB_OTG_DOEPMSK_NYETM_Pos": {
+    "quote": "#define USB_OTG_DOEPMSK_NYETM_Pos                (14U)",
+    "start": 18774,
+    "end": 18774,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "USB_OTG_FS_HOST_MAX_CHANNEL_NBR": {
+    "quote": "#define USB_OTG_FS_HOST_MAX_CHANNEL_NBR                12U",
+    "start": 20205,
+    "end": 20205,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "USB_OTG_HS_HOST_MAX_CHANNEL_NBR": {
+    "quote": "#define USB_OTG_HS_HOST_MAX_CHANNEL_NBR                16U",
+    "start": 20209,
+    "end": 20209,
+    "file": "stm32f469xx.h",
+    "sha": "efae2a501d459957c81cdf46ac8332ca83f674911c0ca2c5810e7751f1ad8e48"
+  },
+  "__HAL_LOCK": {
+    "quote": "  #define __HAL_LOCK(__HANDLE__)                                           \\\n                                do{                                        \\\n                                    if((__HANDLE__)->Lock == HAL_LOCKED)   \\\n                                    {                                      \\\n                                       return HAL_BUSY;                    \\\n                                    }                                      \\\n                                    else                                   \\\n                                    {                                      \\\n                                       (__HANDLE__)->Lock = HAL_LOCKED;    \\\n                                    }                                      \\\n                                  }while (0U)",
+    "start": 91,
+    "end": 101,
+    "file": "stm32f4xx_hal_def.h",
+    "sha": "61c2562068aaf5959025c75f686a5a0017c95d46902bc7f5f49be15ba3122061"
+  },
+  "__HAL_RESET_HANDLE_STATE": {
+    "quote": "#define __HAL_RESET_HANDLE_STATE(__HANDLE__) ((__HANDLE__)->State = 0U)",
+    "start": 85,
+    "end": 85,
+    "file": "stm32f4xx_hal_def.h",
+    "sha": "61c2562068aaf5959025c75f686a5a0017c95d46902bc7f5f49be15ba3122061"
+  },
+  "__HAL_UNLOCK": {
+    "quote": "  #define __HAL_UNLOCK(__HANDLE__)                                          \\\n                                  do{                                       \\\n                                      (__HANDLE__)->Lock = HAL_UNLOCKED;    \\\n                                    }while (0U)",
+    "start": 103,
+    "end": 106,
+    "file": "stm32f4xx_hal_def.h",
+    "sha": "61c2562068aaf5959025c75f686a5a0017c95d46902bc7f5f49be15ba3122061"
+  }
+}

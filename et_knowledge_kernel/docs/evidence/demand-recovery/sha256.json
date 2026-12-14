@@ -1,0 +1,9 @@
+{
+  "manifest.json": "440c9d6b9eb78fd30bf0bacc1bb9f64e6fa2646a38ff7e019fca4615c8fd8331",
+  "checks.json": "7718d0b5931db0a5cc4a3985b28c88b762990074a2f535f8542fcd8bfe0b596f",
+  "induction-v0.json": "000226ecfb517b235397fad5c06891a4c7b9217e1eeedec194855ae55f614449",
+  "learning.json": "ab03dbf6abe0cbdfc22cd58192cc5aef103a58ba6c500fb2eb70fce9af79f8f5",
+  "protocol.json": "bde9241c41f100353ac9e4c00f751f1fd36201f0834ea381ec2d2a19bf81eb66",
+  "results.json": "ca20d3e70d8b17e43248f089b9be76e4851fd064bc7d50e3775f4f29d4b81ae8",
+  "signals.json": "d31bfd3627791a35e3fe96d6ccdcbb05330d774ef8d279f7c67d512925083d8f"
+}

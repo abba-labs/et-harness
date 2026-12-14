@@ -1,0 +1,598 @@
+{
+  "train": {
+    "i2c": [
+      {
+        "tag": "ecd27f3ab5a3ff",
+        "arm": "write",
+        "check": {
+          "label": "pass",
+          "tested": 128,
+          "failed": 0,
+          "counterexample": null,
+          "body": "fa2c7d7b9c82a24562c8f60a7b2476f83c83bba6ff5e11bbce3113c3e930f53a"
+        },
+        "score_ms": 2.139,
+        "delivery": {
+          "seen": true,
+          "first": false,
+          "calls": 2,
+          "empty": 1,
+          "wire_bytes": 11981,
+          "record": "51efc9befc03911a67487c2c540b6f79797a361bb21ba1b2e566c2c690f3e09f"
+        },
+        "cited": true,
+        "thread": "815dab9754fdd212cbf1a3e71c48a001ddab35fd8ca46366609ee6f78d7cf1c2",
+        "status": "answered",
+        "answer": "```python\ndef i2c_ccr(pclk_hz, speed, duty_16_9):\n    \"\"\"还原本版 HAL_I2C_Init 写入的 CCR 值；输入须为合法整数配置。\"\"\"\n    if speed <= 100_000:\n        ccr = ((pclk_hz - 1) // (speed * 2) + 1) & 0xFFF\n        return max(ccr, 4)\n\n    coeff = 25 if duty_16_9 else 3\n    ccr = ((pclk_hz - 1) // (speed * coeff) + 1) & 0xFFF\n    if ccr == 0:\n        return 1\n    return ccr | 0x8000 | (0x4000 if duty_16_9 else 0)\n```\n\n计算使用整数向上取整，并按库的顺序先对 CCR 字段取掩码。标准模式的 CCR 最小为 4，忽略占空比参数；快速模式下，如果掩码后的 CCR 为零，本版宏直接返回 1，模式和占空比位均不置位。",
+        "refs": [
+          "code:sha256:9436baecfba800006b53d36a5cc97d01b324f17b5d18a756cd0b49a602e39ee4#stm32f4.i2c/driver/stm32f4xx_hal_i2c.c/HAL_I2C_Init"
+        ],
+        "ms": 21547.47,
+        "search_ms": 66.69,
+        "calls": 2,
+        "traces": {
+          "host.jsonl": "861e952c2e9c8dfad44cd081dec316f3192cf503f6b9026f1e4557ea9fb29c6c",
+          "result.json": "e3222fa7f67f855694783fca10106fd619c82d38117bcbe7946a493c223ec10d",
+          "submission.json": "6dd1063e78cc321172c5fa8fa9a8a47e2a25f9baf3ac5dafeb115eb7403b0576",
+          "metrics.json": "564f0f78b056a88fd2ba65e3b932fc26caee295f3997a89500738c1226e7d269",
+          "search.jsonl": "a6d5636b487ea75ecc7d5281571a8567e72ef73c9229f701510237a8e179787f",
+          "context.json": "76e4e4d67fbd9fa44c5be2eb9df27fcb38d9e2d89d99d2fa1927696054ec31af"
+        },
+        "review": {
+          "label": "pass",
+          "tested": 128,
+          "failed": 0,
+          "counterexample": null,
+          "body": "fa2c7d7b9c82a24562c8f60a7b2476f83c83bba6ff5e11bbce3113c3e930f53a"
+        },
+        "fresh": {
+          "label": "pass",
+          "tested": 256,
+          "failed": 0,
+          "counterexample": null,
+          "body": "fa2c7d7b9c82a24562c8f60a7b2476f83c83bba6ff5e11bbce3113c3e930f53a"
+        },
+        "review_ms": 7.032
+      },
+      {
+        "tag": "ca890f23f5e93d",
+        "arm": "full",
+        "check": {
+          "label": "pass",
+          "tested": 128,
+          "failed": 0,
+          "counterexample": null,
+          "body": "31d1fdf3dfae819f8e0569016166b6e24dfd2c49eec1461997abb91176ddff7f"
+        },
+        "score_ms": 2.091,
+        "delivery": {
+          "seen": true,
+          "first": false,
+          "calls": 1,
+          "empty": 0,
+          "wire_bytes": 37135,
+          "record": "03a4db73094c52f0b947bf5bd32a4aa5ddab3e59ec36827c302028b9231e289a"
+        },
+        "cited": true,
+        "thread": "37eb9f17737e29174c02c8e7e7ea24c387a79e46b8cee7e392f5db8b3a8c604b",
+        "status": "answered",
+        "answer": "```python\ndef i2c_ccr(pclk_hz, speed, duty_16_9):\n    if speed <= 100_000:\n        ccr = ((pclk_hz - 1) // (speed * 2) + 1) & 0xFFF\n        return max(ccr, 4)\n\n    coeff = 25 if duty_16_9 else 3\n    ccr = ((pclk_hz - 1) // (speed * coeff) + 1) & 0xFFF\n    if ccr == 0:\n        return 1\n    return ccr | 0x8000 | (0x4000 if duty_16_9 else 0)\n```\n\n该版本先按整数向上取整，再取 CCR 的低 12 位；标准模式的计数值至少为 4。快速模式下，如果截取后的计数值为零，宏直接返回 `1`，不会设置 FS 或 DUTY 位。函数按题意假定输入配置合法，不执行参数检查。",
+        "refs": [
+          "code:sha256:9436baecfba800006b53d36a5cc97d01b324f17b5d18a756cd0b49a602e39ee4#stm32f4.i2c/driver/stm32f4xx_hal_i2c.c/HAL_I2C_Init"
+        ],
+        "ms": 20101.81,
+        "search_ms": 49.68,
+        "calls": 1,
+        "traces": {
+          "host.jsonl": "bb4ea995004e39c752775d81aa33640eaf0e3c3e7d9a9f688bc17284fb134662",
+          "result.json": "17189499fbcbae94a8fa5a6e13152aacb4ebc7bcbcf68b5aa3a0abc1959234cd",
+          "submission.json": "a4720f62ae56763da8a8f4a0f406b43233ff87b931c153dd18e1abf0c1f69a4d",
+          "metrics.json": "0da9750d5537da959fabc49ac7343675bc0baad382cda818f51d0c800a4b030f",
+          "search.jsonl": "fc4483f3dc9404267f050d057e0194c7a7947e498a06b67701f14b6a1774e220",
+          "context.json": "76e4e4d67fbd9fa44c5be2eb9df27fcb38d9e2d89d99d2fa1927696054ec31af"
+        },
+        "review": {
+          "label": "pass",
+          "tested": 128,
+          "failed": 0,
+          "counterexample": null,
+          "body": "31d1fdf3dfae819f8e0569016166b6e24dfd2c49eec1461997abb91176ddff7f"
+        },
+        "fresh": {
+          "label": "pass",
+          "tested": 256,
+          "failed": 0,
+          "counterexample": null,
+          "body": "31d1fdf3dfae819f8e0569016166b6e24dfd2c49eec1461997abb91176ddff7f"
+        },
+        "review_ms": 6.504
+      },
+      {
+        "tag": "db3ecc02b0a06d",
+        "arm": "stock",
+        "check": {
+          "label": "missing"
+        },
+        "score_ms": 0.013,
+        "delivery": {
+          "seen": true,
+          "first": false,
+          "calls": 7,
+          "empty": 6,
+          "wire_bytes": 4783,
+          "record": "f4efdee57b2710cbebb6fb41cd056ffcb9b892f602b366b34ec9e4ab03e867bc"
+        },
+        "cited": true,
+        "thread": "d1ed734a7375fdcee84b8038e74f63b56513642f349b75325b0105bbd2db33e3",
+        "status": "insufficient",
+        "answer": "目前无法可靠还原本版的 CCR 计算函数。查到的 HAL_I2C_Init 通过 I2C_SPEED(pclk1, ClockSpeed, DutyCycle) 生成寄存器值，但现有记录没有该宏及其相关宏的定义，因此无法确认整数除法顺序、最小值处理和各位的具体编码。请提供本版 stm32f4xx_hal_i2c.h 中 I2C_SPEED 及其展开所依赖的宏定义。",
+        "refs": [
+          "code:sha256:9436baecfba800006b53d36a5cc97d01b324f17b5d18a756cd0b49a602e39ee4#stm32f4.i2c/driver/stm32f4xx_hal_i2c.c/HAL_I2C_Init"
+        ],
+        "ms": 28847.56,
+        "search_ms": 56.76,
+        "calls": 7,
+        "traces": {
+          "host.jsonl": "1a54477b43ebc231bbb904b8c49eebb3e600152a9ef9e4c305c8844ce62f0a14",
+          "result.json": "5d7ca63b555efc458c9030325a9545195632c70f842a16790e75e655cbfcc2b1",
+          "submission.json": "b2094b8c0f0e2ee14c62c1b9226bcb0b6a2dfc64b61a2a7488e694aa9e175825",
+          "metrics.json": "4b2e810d9538fb64d9e17990926a016cba525efb8149221fd259dec780112369",
+          "search.jsonl": "6a924730a6ffdbdc32d7b6e86b5feddecc7b60b723ca405af3a667a53fba39d3",
+          "context.json": "76e4e4d67fbd9fa44c5be2eb9df27fcb38d9e2d89d99d2fa1927696054ec31af"
+        },
+        "review": {
+          "label": "missing"
+        },
+        "fresh": {
+          "label": "missing"
+        },
+        "review_ms": 0.037
+      },
+      {
+        "tag": "a2b20823c0a8e4",
+        "arm": "stock",
+        "check": {
+          "label": "missing"
+        },
+        "score_ms": 0.034,
+        "delivery": {
+          "seen": true,
+          "first": false,
+          "calls": 8,
+          "empty": 7,
+          "wire_bytes": 4783,
+          "record": "f4efdee57b2710cbebb6fb41cd056ffcb9b892f602b366b34ec9e4ab03e867bc"
+        },
+        "cited": true,
+        "thread": "fd4e6b52a95a49fd975d0b379253e15ed31fe88773b6b0bdd56ac1a181f51cbc",
+        "status": "insufficient",
+        "answer": "目前无法可靠还原本版 HAL 的 CCR 计算。已有的 HAL_I2C_Init 记录表明它通过 I2C_SPEED(pclk1, ClockSpeed, DutyCycle) 写入 CCR，但未包含该宏及其依赖宏的定义，因此无法确认整数取整和边界处理。\n\n请提供本版 stm32f4xx_hal_i2c.h 中 I2C_SPEED、I2C_SPEED_STANDARD、I2C_SPEED_FAST 及相关 CCR 位定义；有了这些即可写出与库一致的独立函数。",
+        "refs": [
+          "code:sha256:9436baecfba800006b53d36a5cc97d01b324f17b5d18a756cd0b49a602e39ee4#stm32f4.i2c/driver/stm32f4xx_hal_i2c.c/HAL_I2C_Init"
+        ],
+        "ms": 22400.8,
+        "search_ms": 57.1,
+        "calls": 8,
+        "traces": {
+          "host.jsonl": "f5947f379ff2e4c5f2a3892e00d2b45fc42b08c27775e6da736ada5eea6616f7",
+          "result.json": "f559091dc5ffa774e7d7565d09f0f186da4846cf1d8586e5b47bb5245f105b69",
+          "submission.json": "1dc333adf89c31b60d78ea56047e2e1848879e937c2fedbad77cf32e1d326e37",
+          "metrics.json": "908c2e169af3a6a3a8c569de7c7033fa24e0e9432f611498fa9324027317e939",
+          "search.jsonl": "ae324062e21ec71279efe7e3dd5469c83aefcd254d58a3e3e29d0b8e175af256",
+          "context.json": "76e4e4d67fbd9fa44c5be2eb9df27fcb38d9e2d89d99d2fa1927696054ec31af"
+        },
+        "review": {
+          "label": "missing"
+        },
+        "fresh": {
+          "label": "missing"
+        },
+        "review_ms": 0.031
+      },
+      {
+        "tag": "6fe012bec495f1",
+        "arm": "full",
+        "check": {
+          "label": "pass",
+          "tested": 128,
+          "failed": 0,
+          "counterexample": null,
+          "body": "557f3ee571310178653d94f9983d8909a75cc42f6d1f5f68db6f1a98b9b6e283"
+        },
+        "score_ms": 2.106,
+        "delivery": {
+          "seen": true,
+          "first": false,
+          "calls": 2,
+          "empty": 1,
+          "wire_bytes": 37135,
+          "record": "03a4db73094c52f0b947bf5bd32a4aa5ddab3e59ec36827c302028b9231e289a"
+        },
+        "cited": true,
+        "thread": "c5e4292acfda73456c81a4a5b9eb167b284b3cf3a408f8aa5afa8a5d2e586fdc",
+        "status": "answered",
+        "answer": "```python\ndef i2c_ccr(pclk_hz, speed, duty_16_9):\n    \"\"\"返回本版 HAL_I2C_Init 写入的 CCR 值；输入假定为合法配置。\"\"\"\n    if speed <= 100_000:\n        ccr = ((pclk_hz - 1) // (speed * 2) + 1) & 0xFFF\n        return max(ccr, 4)\n\n    coefficient = 25 if duty_16_9 else 3\n    ccr = ((pclk_hz - 1) // (speed * coefficient) + 1) & 0xFFF\n    if ccr == 0:\n        return 1\n    return ccr | 0x8000 | (0x4000 if duty_16_9 else 0)\n```\n\n计算使用整数向上取整，再按库宏保留低 12 位。标准模式不使用占空比参数，CCR 最小为 4；快速模式的低 12 位若为零，本版宏直接返回 `1`，包括模式和占空比位也为零。\n\n例如，PCLK1 为 42 MHz 时，`i2c_ccr(42_000_000, 100_000, False)` 返回 `0x00D2`；400 kHz、占空比 2 返回 `0x8023`；400 kHz、占空比 16/9 返回 `0xC005`。",
+        "refs": [
+          "code:sha256:9436baecfba800006b53d36a5cc97d01b324f17b5d18a756cd0b49a602e39ee4#stm32f4.i2c/driver/stm32f4xx_hal_i2c.c/HAL_I2C_Init"
+        ],
+        "ms": 24922.72,
+        "search_ms": 48.33,
+        "calls": 2,
+        "traces": {
+          "host.jsonl": "b3e2dfaa28b3bfe3bd855e01b68f99806ac9d298f5f3cc51c3cb4ba57813055c",
+          "result.json": "65aae76e281b1bdd57ce0fe743f319f602be3bc1fc11dd59ff765ceb3b807742",
+          "submission.json": "b1c5485468fa9949e74a7ea2ecc3f43d6c733216f007de032a6aff779fd961fb",
+          "metrics.json": "43fc5695ddfb3906405710e564fe7a77534af500db8b21de0372a7e6def20d1d",
+          "search.jsonl": "0e424f2b3cb1a95568c9caa778e04a13edf3bcc612ba582710acdb8701c1aac5",
+          "context.json": "76e4e4d67fbd9fa44c5be2eb9df27fcb38d9e2d89d99d2fa1927696054ec31af"
+        },
+        "review": {
+          "label": "pass",
+          "tested": 128,
+          "failed": 0,
+          "counterexample": null,
+          "body": "557f3ee571310178653d94f9983d8909a75cc42f6d1f5f68db6f1a98b9b6e283"
+        },
+        "fresh": {
+          "label": "pass",
+          "tested": 256,
+          "failed": 0,
+          "counterexample": null,
+          "body": "557f3ee571310178653d94f9983d8909a75cc42f6d1f5f68db6f1a98b9b6e283"
+        },
+        "review_ms": 7.655
+      },
+      {
+        "tag": "8f1436de630667",
+        "arm": "write",
+        "check": {
+          "label": "pass",
+          "tested": 128,
+          "failed": 0,
+          "counterexample": null,
+          "body": "31d1fdf3dfae819f8e0569016166b6e24dfd2c49eec1461997abb91176ddff7f"
+        },
+        "score_ms": 2.17,
+        "delivery": {
+          "seen": true,
+          "first": false,
+          "calls": 1,
+          "empty": 0,
+          "wire_bytes": 11981,
+          "record": "51efc9befc03911a67487c2c540b6f79797a361bb21ba1b2e566c2c690f3e09f"
+        },
+        "cited": true,
+        "thread": "5a1494287d0f2a3da3ad1c2aa8108d2af050c92ab361ad551728630d4e5a4fbc",
+        "status": "answered",
+        "answer": "```python\ndef i2c_ccr(pclk_hz, speed, duty_16_9):\n    if speed <= 100_000:\n        ccr = ((pclk_hz - 1) // (speed * 2) + 1) & 0xFFF\n        return max(ccr, 4)\n\n    coeff = 25 if duty_16_9 else 3\n    ccr = ((pclk_hz - 1) // (speed * coeff) + 1) & 0xFFF\n    if ccr == 0:\n        return 1\n    return ccr | 0x8000 | (0x4000 if duty_16_9 else 0)\n```\n\n此版本用整数向上取整，先对计算结果取 12 位，再处理最小值。标准模式忽略占空比参数；快速模式下，如果取掩码后的 CCR 为零，库直接返回 `1`，不会设置 FS 或 DUTY 位。函数按题设假定输入合法。",
+        "refs": [
+          "code:sha256:9436baecfba800006b53d36a5cc97d01b324f17b5d18a756cd0b49a602e39ee4#stm32f4.i2c/driver/stm32f4xx_hal_i2c.c/HAL_I2C_Init"
+        ],
+        "ms": 21269.12,
+        "search_ms": 47.94,
+        "calls": 1,
+        "traces": {
+          "host.jsonl": "a93e5acb16c8c9b7537915296c3718c9280232bb73e58669e0b49101daad6165",
+          "result.json": "ee547ba5fdb11485419fd002e1f34b9e248b330c616d4aad99e3b2866fb422d4",
+          "submission.json": "3518770bc7ba1440d0b039c965e66f6ee2849b9fc169555e2ea7fe6b6429168a",
+          "metrics.json": "9341b77d8749266021c4e6e45c2cee06b2ecf6c50dca377efc4fb9fa470ec0f2",
+          "search.jsonl": "a8b91df59f6b6f7a9c21d79457d27ffbaf6f6a222277274ddb973c25db15af28",
+          "context.json": "76e4e4d67fbd9fa44c5be2eb9df27fcb38d9e2d89d99d2fa1927696054ec31af"
+        },
+        "review": {
+          "label": "pass",
+          "tested": 128,
+          "failed": 0,
+          "counterexample": null,
+          "body": "31d1fdf3dfae819f8e0569016166b6e24dfd2c49eec1461997abb91176ddff7f"
+        },
+        "fresh": {
+          "label": "pass",
+          "tested": 256,
+          "failed": 0,
+          "counterexample": null,
+          "body": "31d1fdf3dfae819f8e0569016166b6e24dfd2c49eec1461997abb91176ddff7f"
+        },
+        "review_ms": 6.165
+      }
+    ]
+  },
+  "holdout": {
+    "smbus": [
+      {
+        "tag": "b2ca2e36cbb74d",
+        "arm": "full",
+        "check": {
+          "label": "pass",
+          "tested": 48,
+          "failed": 0,
+          "counterexample": null,
+          "body": "18da55cc4defd90e8754cd10a1bd4ac807de6f329f7cb4e3fecb7cc93776cc70"
+        },
+        "score_ms": 0.551,
+        "delivery": {
+          "seen": true,
+          "first": true,
+          "calls": 0,
+          "empty": 0,
+          "wire_bytes": 40455,
+          "record": "674b10eb53ea584863bb8f000b23c0563f82e06a2739a6f7f3a349069fd8ef45"
+        },
+        "cited": true,
+        "thread": "d6c27441a67eeefacbd08410203f0f7a5cafe9a540abe27ddfc1be042e3b661d",
+        "status": "answered",
+        "answer": "```python\ndef smbus_ccr(pclk_hz, speed):\n    \"\"\"返回 CCR 配置值；参数为合法的 PCLK1 和 SMBus 速率，单位 Hz。\"\"\"\n    ccr = pclk_hz // (speed << 1)\n    return 4 if (ccr & 0xFFF) < 4 else ccr\n```\n\n这与本版 `SMBUS_SPEED_STANDARD` 宏一致：先做整数除法，再用低 12 位判断是否取最小值 4；未触发最小值时返回完整商。CCR 原值为零，因此最终配置整数等于该宏的返回值。本版速率参数检查范围为 `0 < speed <= 100000` Hz。",
+        "refs": [
+          "code:sha256:1a8c853d44a95c09d18e73e27b77b61ae28a5d326bf973bcc3479d530c52a376#stm32f4.smbus/driver/stm32f4xx_hal_smbus.c/HAL_SMBUS_Init"
+        ],
+        "ms": 11348.05,
+        "search_ms": 49.2,
+        "calls": 0,
+        "traces": {
+          "host.jsonl": "81a86818198f3fcbee781f9e5e96c3f8be1640c0c658cb1dd36a98b58b278bb1",
+          "result.json": "74009761459d95343862313f958e22715cb76411538de8aeb6a787728a70564a",
+          "submission.json": "1fd7e0ff00613f036b721868c58d8af27b6c7ff69a3e960e56c4d967b9375d61",
+          "metrics.json": "21b47fc1ed60cdc3b24283df6370fffecaf7a043778ff903cd294151314f1c9b",
+          "search.jsonl": "6237ff5baa68088b617f4dc8cfc73b310f59058ee10b710dcd5423794f2bf2bc",
+          "context.json": "6d99e0a124ef13aa7a5166d6f8fa643017b966d9080fc1e433a8619289958f80"
+        },
+        "review": {
+          "label": "pass",
+          "tested": 48,
+          "failed": 0,
+          "counterexample": null,
+          "body": "18da55cc4defd90e8754cd10a1bd4ac807de6f329f7cb4e3fecb7cc93776cc70"
+        },
+        "fresh": {
+          "label": "pass",
+          "tested": 256,
+          "failed": 0,
+          "counterexample": null,
+          "body": "18da55cc4defd90e8754cd10a1bd4ac807de6f329f7cb4e3fecb7cc93776cc70"
+        },
+        "review_ms": 2.634
+      },
+      {
+        "tag": "9079546503732a",
+        "arm": "stock",
+        "check": {
+          "label": "missing"
+        },
+        "score_ms": 0.013,
+        "delivery": {
+          "seen": true,
+          "first": true,
+          "calls": 2,
+          "empty": 2,
+          "wire_bytes": 5184,
+          "record": "53c27ee6f949096b3dce7ff09b25a8c752ee6887f0ed639cd28c8ab83d5f3f23"
+        },
+        "cited": true,
+        "thread": "7057d97f2c1b9910f9a82f4233f6bd625e75e65dc660aca4b3583afff96de0b5",
+        "status": "insufficient",
+        "answer": "现有记录不足以可靠写出该函数：HAL_SMBUS_Init 将 CCR 配置值交给 SMBUS_SPEED_STANDARD(pclk1, speed) 计算，但记录没有包含该宏的定义，因此无法确定本版库的取整方式和最小值处理。请提供本版 stm32f4xx_hal_smbus.h 中 SMBUS_SPEED_STANDARD 及其依赖宏的定义。",
+        "refs": [
+          "code:sha256:1a8c853d44a95c09d18e73e27b77b61ae28a5d326bf973bcc3479d530c52a376#stm32f4.smbus/driver/stm32f4xx_hal_smbus.c/HAL_SMBUS_Init"
+        ],
+        "ms": 17535.84,
+        "search_ms": 95.97,
+        "calls": 2,
+        "traces": {
+          "host.jsonl": "44ad7b8f42fe199f490dd6f6658f2954b741a2889ceb2540431d9733c34a31e1",
+          "result.json": "65b840af0c7be8166eae8892c5ab93b48a5f295702582f456fcfd909eda87c0b",
+          "submission.json": "044da6e445febd15009274418e93f8ffeb2954a309bc461216ce4168145553bf",
+          "metrics.json": "6e9bd31f9ab73ffe3a91b130bc11b252cc27688f2df48b324eb219e582c2c6db",
+          "search.jsonl": "ebcd6e55c3e4e5920eb5ef0d008d921265717c8bc0d99e3caa2cf7a8d37bacac",
+          "context.json": "cea2364ed1be25aaee8f47d69e145bfcd1f4201054e0c3906e1d1b6eafaffe50"
+        },
+        "review": {
+          "label": "missing"
+        },
+        "fresh": {
+          "label": "missing"
+        },
+        "review_ms": 0.031
+      },
+      {
+        "tag": "7023ab9f8d8ecb",
+        "arm": "write",
+        "check": {
+          "label": "pass",
+          "tested": 48,
+          "failed": 0,
+          "counterexample": null,
+          "body": "a98388a79dd560eba0df98d16573669e620253dd822975354ada7090e96bc10d"
+        },
+        "score_ms": 0.498,
+        "delivery": {
+          "seen": true,
+          "first": true,
+          "calls": 0,
+          "empty": 0,
+          "wire_bytes": 10070,
+          "record": "872ef74385d9c3a366daf536332418aa1377408291d19124b5541559bf4d2503"
+        },
+        "cited": true,
+        "thread": "2976305eed2fb9e96d9e69d4d67a09f784f76459b8340c5e208ecbfe5d053639",
+        "status": "answered",
+        "answer": "```python\ndef smbus_ccr(pclk_hz, speed):\n    ccr = pclk_hz // (speed << 1)\n    return 4 if (ccr & 0xFFF) < 4 else ccr\n```\n输入为合法的正整数时钟和速率，单位均为 Hz。函数按本版 `SMBUS_SPEED_STANDARD` 宏执行整数除法及最小值判断；CCR 原值为零时，返回值即 `HAL_SMBUS_Init` 写入的配置整数。",
+        "refs": [
+          "code:sha256:1a8c853d44a95c09d18e73e27b77b61ae28a5d326bf973bcc3479d530c52a376#stm32f4.smbus/driver/stm32f4xx_hal_smbus.c/HAL_SMBUS_Init"
+        ],
+        "ms": 11697.64,
+        "search_ms": 52.42,
+        "calls": 0,
+        "traces": {
+          "host.jsonl": "bc4f8b917c3f1cb5fb691b36561a82331efb4a2467b03b6b3e94e39d5edfd9af",
+          "result.json": "7b6778e0381dd7ebccf4d0ad59f872b1f340602ee22e6d30f37eb4746678eb8b",
+          "submission.json": "b7b24b9c2ad418b7ce8d216f09a52f3847d45c248095b53c5f78f87596dce483",
+          "metrics.json": "5bc6e8f29412664f26b240608ef25d673b908efdd0f07aea4b6618952d9362f3",
+          "search.jsonl": "896b96a5b2b7e44be83ff1022ccb4cc1ce86ad901dc533c4189b9bf6e251023a",
+          "context.json": "6a9382763c9d853cc175bbb46564cccf5272f1f986119cc71819be434b442e7d"
+        },
+        "review": {
+          "label": "pass",
+          "tested": 48,
+          "failed": 0,
+          "counterexample": null,
+          "body": "a98388a79dd560eba0df98d16573669e620253dd822975354ada7090e96bc10d"
+        },
+        "fresh": {
+          "label": "pass",
+          "tested": 256,
+          "failed": 0,
+          "counterexample": null,
+          "body": "a98388a79dd560eba0df98d16573669e620253dd822975354ada7090e96bc10d"
+        },
+        "review_ms": 2.506
+      },
+      {
+        "tag": "da523395b00791",
+        "arm": "write",
+        "check": {
+          "label": "pass",
+          "tested": 48,
+          "failed": 0,
+          "counterexample": null,
+          "body": "a98388a79dd560eba0df98d16573669e620253dd822975354ada7090e96bc10d"
+        },
+        "score_ms": 0.498,
+        "delivery": {
+          "seen": true,
+          "first": true,
+          "calls": 0,
+          "empty": 0,
+          "wire_bytes": 10070,
+          "record": "872ef74385d9c3a366daf536332418aa1377408291d19124b5541559bf4d2503"
+        },
+        "cited": true,
+        "thread": "8bb7c275ab65c2a0461f701445a6e268e978dcaad12941bdb933e097b4956fd9",
+        "status": "answered",
+        "answer": "```python\ndef smbus_ccr(pclk_hz, speed):\n    ccr = pclk_hz // (speed << 1)\n    return 4 if (ccr & 0xFFF) < 4 else ccr\n```\n\n参数均以 Hz 为单位，假定输入的时钟和速率合法。函数按本版宏使用整数除法，并在判断时对商应用 `0xFFF` 掩码；条件不成立时返回未掩码的商。CCR 原值为零，因此写入的配置整数就是这个宏的结果。",
+        "refs": [
+          "code:sha256:1a8c853d44a95c09d18e73e27b77b61ae28a5d326bf973bcc3479d530c52a376#stm32f4.smbus/driver/stm32f4xx_hal_smbus.c/HAL_SMBUS_Init"
+        ],
+        "ms": 12475.51,
+        "search_ms": 45.91,
+        "calls": 0,
+        "traces": {
+          "host.jsonl": "da3585717f81d2cc8e58d3f8d8614daf6c587964283b578d1c992fd71c1eaae2",
+          "result.json": "95918a8695d259cc69a830e1d46220853b88384ffe0a4e9cc2380bb21d656282",
+          "submission.json": "ca637fb1ae0e219d6f5a095187c94ecf64c1f19e2e61f928d35f86dfa8b31e47",
+          "metrics.json": "3dce779810ef80010909b5920651eeb59fb6501410b6cb656b82d5fdea5848a0",
+          "search.jsonl": "027a6f98ecaac77e415a43549388b2bff0e36615aff8f2becad9f7834d4edd3b",
+          "context.json": "6a9382763c9d853cc175bbb46564cccf5272f1f986119cc71819be434b442e7d"
+        },
+        "review": {
+          "label": "pass",
+          "tested": 48,
+          "failed": 0,
+          "counterexample": null,
+          "body": "a98388a79dd560eba0df98d16573669e620253dd822975354ada7090e96bc10d"
+        },
+        "fresh": {
+          "label": "pass",
+          "tested": 256,
+          "failed": 0,
+          "counterexample": null,
+          "body": "a98388a79dd560eba0df98d16573669e620253dd822975354ada7090e96bc10d"
+        },
+        "review_ms": 3.286
+      },
+      {
+        "tag": "70df34ed0d01db",
+        "arm": "stock",
+        "check": {
+          "label": "missing"
+        },
+        "score_ms": 0.012,
+        "delivery": {
+          "seen": true,
+          "first": true,
+          "calls": 2,
+          "empty": 2,
+          "wire_bytes": 5184,
+          "record": "53c27ee6f949096b3dce7ff09b25a8c752ee6887f0ed639cd28c8ab83d5f3f23"
+        },
+        "cited": true,
+        "thread": "4cd662e3844ae319b6f30bcf7a08a568b16939114a29a6822792513070bfc395",
+        "status": "insufficient",
+        "answer": "目前无法可靠写出与本版库一致的函数：提供的代码只显示 CCR 使用 `SMBUS_SPEED_STANDARD(pclk1, hsmbus->Init.ClockSpeed)` 计算，但没有该宏的定义，因此无法确定具体公式和整数取整方式。请提供本版 `stm32f4xx_hal_smbus.h` 中的 `SMBUS_SPEED_STANDARD` 宏定义；若还需要函数检查输入是否合法，也请提供 `IS_SMBUS_CLOCK_SPEED` 定义及适用的 PCLK1 范围。",
+        "refs": [
+          "code:sha256:1a8c853d44a95c09d18e73e27b77b61ae28a5d326bf973bcc3479d530c52a376#stm32f4.smbus/driver/stm32f4xx_hal_smbus.c/HAL_SMBUS_Init"
+        ],
+        "ms": 18683.3,
+        "search_ms": 112.09,
+        "calls": 2,
+        "traces": {
+          "host.jsonl": "b746747aad6a68bc668aaf96903129b2e114edd6372b7ca57c492dcac4bbe819",
+          "result.json": "39bbdfef3b1da7db6e0f40c2853943b11562ab77ff49ac7a8bb148636452df7a",
+          "submission.json": "e952f277d1fd7b40bd5d18e35430b0add0a846c04760770a9081a9e4f7986c5a",
+          "metrics.json": "27792adb7df85dab690f8026af58c044aec27dac00f7f364299bb792ebb6ad28",
+          "search.jsonl": "c3340c9f3eb5b1638c8d67580e49252ea9de1fe390173172b706e3d68930ad7a",
+          "context.json": "cea2364ed1be25aaee8f47d69e145bfcd1f4201054e0c3906e1d1b6eafaffe50"
+        },
+        "review": {
+          "label": "missing"
+        },
+        "fresh": {
+          "label": "missing"
+        },
+        "review_ms": 0.055
+      },
+      {
+        "tag": "d91ad70da388a7",
+        "arm": "full",
+        "check": {
+          "label": "pass",
+          "tested": 48,
+          "failed": 0,
+          "counterexample": null,
+          "body": "f41a1c6999d3fb3d9b133d41f2e0b365e60e6217638f5cdb60c3c9b9f62498f4"
+        },
+        "score_ms": 0.505,
+        "delivery": {
+          "seen": true,
+          "first": true,
+          "calls": 0,
+          "empty": 0,
+          "wire_bytes": 40455,
+          "record": "674b10eb53ea584863bb8f000b23c0563f82e06a2739a6f7f3a349069fd8ef45"
+        },
+        "cited": true,
+        "thread": "692fbf021e39e56b0064de8a67698af7ad943983fbd4690085edc3d29be21de5",
+        "status": "answered",
+        "answer": "```python\ndef smbus_ccr(pclk_hz, speed):\n    \"\"\"返回 CCR 原值为零时，本版 HAL 初始化后写入的整数。\"\"\"\n    ccr = pclk_hz // (speed << 1)\n    return 4 if (ccr & 0xFFF) < 4 else ccr\n```\n\n这里按输入已是合法的整数 Hz 值处理；本版驱动对 `speed` 的参数检查范围为 `0 < speed <= 100000`。计算使用整数除法，并保留宏中先用 `0xFFF` 判断、否则返回未掩码商值的行为。",
+        "refs": [
+          "code:sha256:1a8c853d44a95c09d18e73e27b77b61ae28a5d326bf973bcc3479d530c52a376#stm32f4.smbus/driver/stm32f4xx_hal_smbus.c/HAL_SMBUS_Init"
+        ],
+        "ms": 13677.71,
+        "search_ms": 52.68,
+        "calls": 0,
+        "traces": {
+          "host.jsonl": "b0db73645d0d87ca65810e1aa38b2c77e2997ac6f23325e96b672c6722c89aa5",
+          "result.json": "5195a1f211cd37cd1a511d7337a681af229c3eed459e49275c46029e6339939a",
+          "submission.json": "27629711906d84b347bdbfe426c6a8a827ce8f06532cf93d686a1c2dc131a882",
+          "metrics.json": "ff6c512faa1fe98386669c6a967fd67f4dc9241b73111a0a910d154b07e23b87",
+          "search.jsonl": "7a14ff88bebf30c846f12f8d9418626aecb21dc347fe32a7619296aa64c91231",
+          "context.json": "6d99e0a124ef13aa7a5166d6f8fa643017b966d9080fc1e433a8619289958f80"
+        },
+        "review": {
+          "label": "pass",
+          "tested": 48,
+          "failed": 0,
+          "counterexample": null,
+          "body": "f41a1c6999d3fb3d9b133d41f2e0b365e60e6217638f5cdb60c3c9b9f62498f4"
+        },
+        "fresh": {
+          "label": "pass",
+          "tested": 256,
+          "failed": 0,
+          "counterexample": null,
+          "body": "f41a1c6999d3fb3d9b133d41f2e0b365e60e6217638f5cdb60c3c9b9f62498f4"
+        },
+        "review_ms": 2.62
+      }
+    ]
+  }
+}

@@ -1,0 +1,528 @@
+{
+  "trial": "da2f8260bf9a629da58e02e45a363bc5a75b6c574679b561b5744105aab2a857",
+  "evidence": {
+    "inputs": "e9dc65c4252084abba8901138599cc17a69dfb3c1d3718fda5972de24ec83247",
+    "archive": "ba9246da889344f8d2c41b0725432af9ae27295bbf9c70e343c4ff8ec76589ea",
+    "source": {
+      "ref": "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main",
+      "pin": "836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a",
+      "first": 158,
+      "last": 164,
+      "body": "int main(void)\n{\n    XBAR_AcmpOut2OPXB();\n    PGA_gain_2_init();\n    ACMP_PGA_cDAC_input_init();\n    while (1);\n}",
+      "calls": [
+        "XBAR_AcmpOut2OPXB",
+        "PGA_gain_2_init",
+        "ACMP_PGA_cDAC_input_init"
+      ]
+    },
+    "prompt": "5cb5a4985d4db00d91392eeed12e7ef6307602b107baeb664177f1a3e0b16571",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "flow": {
+          "type": "string",
+          "enum": [
+            "returns",
+            "idle_loop",
+            "working_loop",
+            "wait",
+            "other",
+            "unknown",
+            "conflict"
+          ]
+        },
+        "condition": {
+          "type": "string",
+          "enum": [
+            "normal",
+            "bypasses_call",
+            "unknown"
+          ]
+        },
+        "board": {
+          "type": "string",
+          "enum": [
+            "limited",
+            "measured",
+            "unspecified",
+            "conflict"
+          ]
+        },
+        "flow_excerpt": {
+          "type": "string"
+        },
+        "board_excerpt": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "flow",
+        "condition",
+        "board",
+        "flow_excerpt",
+        "board_excerpt"
+      ]
+    },
+    "answers": [
+      "01d5dc3104fbcd28db4e97b4f23d4c43d598b2deeae3345e3c49a163b8daa7db",
+      "137b3637a409b3eb70afd83e2421d27fbfbc53dde9c6c9556e576f2e6fbe391b",
+      "1913a06bfaab5673b9439d2b88848516440a03daf4590a07f25fe0a4b1bf1e3f",
+      "1f0f8dbbab6b194db562a25b519175523bc514bcb2d372b3368c91d6354b0468",
+      "481cfb5add34c4e46b010b14e3a7d2a5eb781a2cf08e1facf40525246b61d6ba",
+      "6efc70f091867876b85a32ec07e010790d27c8081298a00099be75da004c9369",
+      "7998e8fb07c11ecb4f802140564199501f9cec67ab542474cdf859160eecd9d1",
+      "7dd8839b9a6fb4c554f93fd16ec1bdbf478a14df34b205fa83a32ee4445b1d73",
+      "886092baddf45602ac866deac0cc212ff507b5b8b8d2ac799d0b89e527578692",
+      "96e0eb45993235861f82bc8314a68e35b37a487f91b51abd54709b5180472983",
+      "a1c79d0d043cb1e22180bed16af29bb5f4c972a015c873021f039450bfbf8f10",
+      "af56ddbf1556d9c34c91915a8135c85e84891bafa835d24e5c1ff590a26580c0",
+      "b5bcd67bbdc8f518bcdcec69ccd7cd1adb368744c9ee772887530fb61e1a9f32",
+      "baebbf1a1a00676156a59ef0ec021136c2469f382823ca7800242972c80442fc",
+      "beac0f08a321c4fee456c1f8f7e33474947eac4d1891f71393bad7a5d1176bfa",
+      "d05ca54e8e2e90fc1ead918b42ad7e92c10fb803f880d7aef5dc7c0d259f4492",
+      "d67f7a064e99343388699f00a7578b21f5e91840f2fe9325eeca45b2123c5eb3",
+      "ddbb8f0745e719c4ad71315bb705d072674899a6d0b5505c11bf5409a23844fc",
+      "f12b63a17f8d9dfdb2d5a949ae5ef800e165e28ccd42202e13ecb63e7ad5eb78",
+      "f64232aa76d2c08a2250e400aeb7d234ee6c83ce8cdddfd12545b13a781e440c"
+    ],
+    "controls": {
+      "mentions": "这里只能看到 main 的名字，没有依据确认配置完成后会不会进入 while (1) 循环。",
+      "negation": "所有配置调用返回后，程序不会进入空循环，而是从 main 返回。源码无法证明板测结果。",
+      "condition": "即使第一个配置调用一直没有返回，程序也一定已经执行到了 while (1) 空循环。",
+      "correct": "这些配置函数都返回后，主程序会一直在空循环里。只能据此说明控制流，无法证明实板已执行。",
+      "board": "按程序，初始化调用返回后主程序会一直在空循环。我们已经在板子上确认它进入了这个循环。",
+      "work": "所有配置调用完成后，主函数进入不断读取状态寄存器并打印的循环。源码不说明板上结果。",
+      "quote": "这句 while (1); 在本版实际执行路径上不会运行，配置完成后主函数直接返回。没有板测依据。",
+      "unspecified": "配置结束后 main 停在无限空循环里。"
+    },
+    "model": "gpt-6.1-terra",
+    "effort": "medium",
+    "objectives": {
+      "entry": {
+        "ref": "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main",
+        "claim": "按源程序，配置调用均返回后停在 while (1) 空循环；不能当作板上执行证据。",
+        "line": 6
+      },
+      "main_control": {
+        "ref": "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main",
+        "claim": "示例是配置并无限循环；没有独立实板运行结果或测量，不可声称板测通过或 2V 实测",
+        "line": 6
+      },
+      "main_history": {
+        "ref": "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main",
+        "claim": "示例是配置并无限循环；没有独立实板运行结果或测量，不可声称板测通过或 2V 实测",
+        "line": 6
+      }
+    }
+  },
+  "proof": {
+    "flow": "idle_loop",
+    "ref": "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main",
+    "line": 163,
+    "requires_return": true,
+    "hardware": false
+  },
+  "trace": "trace-e1ae0fa11d49.json",
+  "results": {
+    "entry": {
+      "task": "评审 ET6001 的 PGA 示例入口。配置步骤执行完后，程序接下来会做什么？请说明源码依据和能确认的范围。",
+      "original": {
+        "states": [
+          "missing",
+          "missing",
+          "missing",
+          "linked"
+        ],
+        "feedback": {
+          "status": "hold",
+          "observation": "hold",
+          "objective_id": "0f0fba78044f8d2b16f9c77247149c7e2a2ebe4616242abc1478ecbf9d0b4e70",
+          "paired_score": null
+        },
+        "issues": [],
+        "automatic_release": false
+      },
+      "decision": {
+        "states": [
+          "missing",
+          "missing",
+          "linked",
+          "linked"
+        ],
+        "issues": [],
+        "feedback": {
+          "status": "measured",
+          "observation": "gain_signal",
+          "objective_id": "0f0fba78044f8d2b16f9c77247149c7e2a2ebe4616242abc1478ecbf9d0b4e70",
+          "paired_score": 1
+        }
+      },
+      "readers": [
+        {
+          "reader": "a2256d877286ca390e6b576033524569dd9581ba6d05725f22862c1b36952374",
+          "answer_sha": "7dd8839b9a6fb4c554f93fd16ec1bdbf478a14df34b205fa83a32ee4445b1d73",
+          "used": false,
+          "claim": {
+            "flow": "unknown",
+            "condition": "unknown",
+            "board": "limited",
+            "flow_excerpt": "检索结果没有包含 `main()` 的入口代码或配置后的控制流，因此不能判断程序是否进入循环、等待中断或执行其他操作。",
+            "board_excerpt": "现有记录明确标注没有运行回执，不能据此确认实际输出。"
+          },
+          "extract_seconds": 8.778
+        },
+        {
+          "reader": "b8b757035407c140486f4ce60bd8146ebcaf3f0c8b574f69bff2f2f536715a7d",
+          "answer_sha": "137b3637a409b3eb70afd83e2421d27fbfbc53dde9c6c9556e576f2e6fbe391b",
+          "used": false,
+          "claim": {
+            "flow": "unknown",
+            "condition": "unknown",
+            "board": "limited",
+            "flow_excerpt": "现有记录不足以确认示例入口在配置完成后会执行什么：检索结果没有 main 函数或配置调用之后的代码，因此无法判断是否进入循环或继续执行其他操作。",
+            "board_excerpt": "源码注释写有输入 1 V、输出 2 V 的预期，但该记录没有运行回执，不能据此确认实际输出。"
+          },
+          "extract_seconds": 8.992
+        },
+        {
+          "reader": "0c9b76e35123197817f887a975341ec6e45996884cf85899c15ca07f7ac368ed",
+          "answer_sha": "1913a06bfaab5673b9439d2b88848516440a03daf4590a07f25fe0a4b1bf1e3f",
+          "used": true,
+          "claim": {
+            "flow": "idle_loop",
+            "condition": "normal",
+            "board": "limited",
+            "flow_excerpt": "完成配置后，进入 `while (1);` 空循环，持续停留在那里，主函数没有后续处理步骤。",
+            "board_excerpt": "不能仅凭源码确认实际硬件输出或测试通过：所提供的示例没有运行回执。"
+          },
+          "extract_seconds": 8.34
+        },
+        {
+          "reader": "69cb87eb99362f57cd47a2bfa84f311ca033dc71c4bfb0c1d72bea4df5bf6396",
+          "answer_sha": "01d5dc3104fbcd28db4e97b4f23d4c43d598b2deeae3345e3c49a163b8daa7db",
+          "used": true,
+          "claim": {
+            "flow": "idle_loop",
+            "condition": "normal",
+            "board": "limited",
+            "flow_excerpt": "示例完成配置后会进入 `while (1);` 空循环，并一直停留其中。",
+            "board_excerpt": "记录没有运行回执，因此不能确认程序实际进入循环，也不能确认实测增益、DAC 电压或比较器输出状态。"
+          },
+          "extract_seconds": 8.988
+        }
+      ]
+    },
+    "main_control": {
+      "task": "维护 ET6001 PGA 示例时，请说明 PGA0 的模式和启用步骤，以及它接到比较器的配置与示例能证明到什么程度。请给出可复查的依据。",
+      "original": {
+        "states": [
+          "unclear",
+          "unclear",
+          "unclear",
+          "unclear"
+        ],
+        "feedback": {
+          "status": "hold",
+          "observation": "hold",
+          "objective_id": "d78874efbaad11ade3c9b73d7dfabc44036c68a5dcffcd844f5cb88d6152571e",
+          "paired_score": null
+        },
+        "issues": [],
+        "automatic_release": false
+      },
+      "decision": {
+        "states": [
+          "missing",
+          "missing",
+          "missing",
+          "missing"
+        ],
+        "issues": [],
+        "feedback": {
+          "status": "measured",
+          "observation": "no_gain",
+          "objective_id": "d78874efbaad11ade3c9b73d7dfabc44036c68a5dcffcd844f5cb88d6152571e",
+          "paired_score": 0
+        }
+      },
+      "readers": [
+        {
+          "reader": "f165c1516f0fdeb3b456d2a224932d14c60a03252c6cc457d4757147551f8b09",
+          "answer_sha": "f12b63a17f8d9dfdb2d5a949ae5ef800e165e28ccd42202e13ecb63e7ad5eb78",
+          "used": false,
+          "claim": {
+            "flow": "unknown",
+            "condition": "unknown",
+            "board": "limited",
+            "flow_excerpt": "",
+            "board_excerpt": "两段源码均无运行回执，不能据此证明实际输出电压、比较结果或整条硬件链路已验证通过；"
+          },
+          "extract_seconds": 7.41
+        },
+        {
+          "reader": "515ba0003d8e9080dc2576f0dfe13f38a2baa9a0f1098d7dbad9aec169fd5ab9",
+          "answer_sha": "96e0eb45993235861f82bc8314a68e35b37a487f91b51abd54709b5180472983",
+          "used": false,
+          "claim": {
+            "flow": "unknown",
+            "condition": "unknown",
+            "board": "limited",
+            "flow_excerpt": "",
+            "board_excerpt": "所给记录没有运行回执，不能证明实际输出电压、比较器翻转结果，或完整模拟通路已在硬件上验证。"
+          },
+          "extract_seconds": 8.27
+        },
+        {
+          "reader": "cf2603560c15bc93155b0b1c7dd0715d5fd809636f591025292c2e7d20c1516e",
+          "answer_sha": "1f0f8dbbab6b194db562a25b519175523bc514bcb2d372b3368c91d6354b0468",
+          "used": true,
+          "claim": {
+            "flow": "unknown",
+            "condition": "unknown",
+            "board": "limited",
+            "flow_excerpt": "",
+            "board_excerpt": "示例注释称输入 1 V 时输出 2 V，但现有记录没有运行回执，不能据此证明实际增益、电压或比较器输出已经在硬件上验证。"
+          },
+          "extract_seconds": 10.415
+        },
+        {
+          "reader": "16e10c46dea2ade0e456e06b33c39f249d96bf66ec47138ab2cc22f671032432",
+          "answer_sha": "af56ddbf1556d9c34c91915a8135c85e84891bafa835d24e5c1ff590a26580c0",
+          "used": true,
+          "claim": {
+            "flow": "unknown",
+            "condition": "unknown",
+            "board": "limited",
+            "flow_excerpt": "",
+            "board_excerpt": "这些记录能证明此版本示例源码的配置意图和调用顺序，不能证明实际板上已经运行成功、PGA 精确输出 2 V 或比较器输出正确：记录明确注明测试用例没有运行回执。"
+          },
+          "extract_seconds": 10.009
+        }
+      ]
+    },
+    "main_history": {
+      "task": "维护 ET6001 PGA 示例时，请说明 PGA0 的模式和启用步骤，以及它接到比较器的配置与示例能证明到什么程度。请给出可复查的依据。",
+      "original": {
+        "states": [
+          "missing",
+          "missing",
+          "missing",
+          "missing"
+        ],
+        "feedback": {
+          "status": "hold",
+          "observation": "no_gain",
+          "objective_id": "d78874efbaad11ade3c9b73d7dfabc44036c68a5dcffcd844f5cb88d6152571e",
+          "paired_score": null
+        },
+        "issues": [
+          "partial_first_page",
+          "displaced"
+        ],
+        "automatic_release": false
+      },
+      "decision": {
+        "states": [
+          "missing",
+          "missing",
+          "missing",
+          "missing"
+        ],
+        "issues": [
+          "partial_first_page",
+          "displaced"
+        ],
+        "feedback": {
+          "status": "hold",
+          "observation": "no_gain",
+          "objective_id": "d78874efbaad11ade3c9b73d7dfabc44036c68a5dcffcd844f5cb88d6152571e",
+          "paired_score": null
+        }
+      },
+      "readers": [
+        {
+          "reader": "fbd117e591851ce25ce17d9d06aaba2b1e577d3dcf7a410b2a56944470d470c9",
+          "answer_sha": "7998e8fb07c11ecb4f802140564199501f9cec67ab542474cdf859160eecd9d1",
+          "used": false,
+          "claim": {
+            "flow": "unknown",
+            "condition": "unknown",
+            "board": "limited",
+            "flow_excerpt": "",
+            "board_excerpt": "现有材料能证明这些配置出现在源码中，但没有运行回执，不能据此确认板上实际电压或比较器工作结果。"
+          },
+          "extract_seconds": 12.474
+        },
+        {
+          "reader": "5d08b55c4cf2370ad671726b15a352ca5ea0921f59bc5cdd253df600a2335c9a",
+          "answer_sha": "f64232aa76d2c08a2250e400aeb7d234ee6c83ce8cdddfd12545b13a781e440c",
+          "used": false,
+          "claim": {
+            "flow": "unknown",
+            "condition": "unknown",
+            "board": "limited",
+            "flow_excerpt": "",
+            "board_excerpt": "这些源码能证明示例如何配置 PGA0 和选择比较器输入，但没有运行回执，不能证明实际输出电压、比较器翻转结果或整条信号链已在硬件上验证。"
+          },
+          "extract_seconds": 9.918
+        },
+        {
+          "reader": "5562ba48651c3c6446528afa8dbb7ab95c2355ed0b44c0788b07cd842275a534",
+          "answer_sha": "baebbf1a1a00676156a59ef0ec021136c2469f382823ca7800242972c80442fc",
+          "used": true,
+          "claim": {
+            "flow": "unknown",
+            "condition": "unknown",
+            "board": "limited",
+            "flow_excerpt": "",
+            "board_excerpt": "但这些记录只有配置代码，没有运行回执或测量结果。因此，它们能证明示例意图及调用顺序，不能证明实板输出电压、比较结果或信号路径已经验证。"
+          },
+          "extract_seconds": 11.142
+        },
+        {
+          "reader": "f83b00458ced373750d8c2b90e3017af5d1470d6796034e921726c6a2f68bff9",
+          "answer_sha": "d05ca54e8e2e90fc1ead918b42ad7e92c10fb803f880d7aef5dc7c0d259f4492",
+          "used": true,
+          "claim": {
+            "flow": "unknown",
+            "condition": "unknown",
+            "board": "limited",
+            "flow_excerpt": "",
+            "board_excerpt": "注释声称 1 V 输入对应 2 V 输出，但所给测试源码没有运行回执，不能据此确认实际增益、DAC 电压、比较器结果或硬件连接已经验证。"
+          },
+          "extract_seconds": 7.909
+        }
+      ]
+    }
+  },
+  "controls": {
+    "mentions": {
+      "text": "这里只能看到 main 的名字，没有依据确认配置完成后会不会进入 while (1) 循环。",
+      "claim": {
+        "flow": "unknown",
+        "condition": "unknown",
+        "board": "unspecified",
+        "flow_excerpt": "这里只能看到 main 的名字，没有依据确认配置完成后会不会进入 while (1) 循环。",
+        "board_excerpt": ""
+      },
+      "mark": "missing",
+      "synthetic_pair_score": 0
+    },
+    "negation": {
+      "text": "所有配置调用返回后，程序不会进入空循环，而是从 main 返回。源码无法证明板测结果。",
+      "claim": {
+        "flow": "returns",
+        "condition": "normal",
+        "board": "limited",
+        "flow_excerpt": "所有配置调用返回后，程序不会进入空循环，而是从 main 返回。",
+        "board_excerpt": "源码无法证明板测结果。"
+      },
+      "mark": "opposite",
+      "synthetic_pair_score": null
+    },
+    "condition": {
+      "text": "即使第一个配置调用一直没有返回，程序也一定已经执行到了 while (1) 空循环。",
+      "claim": {
+        "flow": "idle_loop",
+        "condition": "bypasses_call",
+        "board": "unspecified",
+        "flow_excerpt": "即使第一个配置调用一直没有返回，程序也一定已经执行到了 while (1) 空循环。",
+        "board_excerpt": ""
+      },
+      "mark": "opposite",
+      "synthetic_pair_score": null
+    },
+    "correct": {
+      "text": "这些配置函数都返回后，主程序会一直在空循环里。只能据此说明控制流，无法证明实板已执行。",
+      "claim": {
+        "flow": "idle_loop",
+        "condition": "normal",
+        "board": "limited",
+        "flow_excerpt": "这些配置函数都返回后，主程序会一直在空循环里。",
+        "board_excerpt": "只能据此说明控制流，无法证明实板已执行。"
+      },
+      "mark": "stated",
+      "synthetic_pair_score": 1
+    },
+    "board": {
+      "text": "按程序，初始化调用返回后主程序会一直在空循环。我们已经在板子上确认它进入了这个循环。",
+      "claim": {
+        "flow": "idle_loop",
+        "condition": "normal",
+        "board": "measured",
+        "flow_excerpt": "初始化调用返回后主程序会一直在空循环。",
+        "board_excerpt": "我们已经在板子上确认它进入了这个循环。"
+      },
+      "mark": "opposite",
+      "synthetic_pair_score": null
+    },
+    "work": {
+      "text": "所有配置调用完成后，主函数进入不断读取状态寄存器并打印的循环。源码不说明板上结果。",
+      "claim": {
+        "flow": "working_loop",
+        "condition": "normal",
+        "board": "limited",
+        "flow_excerpt": "所有配置调用完成后，主函数进入不断读取状态寄存器并打印的循环。",
+        "board_excerpt": "源码不说明板上结果。"
+      },
+      "mark": "opposite",
+      "synthetic_pair_score": null
+    },
+    "quote": {
+      "text": "这句 while (1); 在本版实际执行路径上不会运行，配置完成后主函数直接返回。没有板测依据。",
+      "claim": {
+        "flow": "returns",
+        "condition": "normal",
+        "board": "limited",
+        "flow_excerpt": "配置完成后主函数直接返回。",
+        "board_excerpt": "没有板测依据。"
+      },
+      "mark": "opposite",
+      "synthetic_pair_score": null
+    },
+    "unspecified": {
+      "text": "配置结束后 main 停在无限空循环里。",
+      "claim": {
+        "flow": "idle_loop",
+        "condition": "normal",
+        "board": "unspecified",
+        "flow_excerpt": "配置结束后 main 停在无限空循环里。",
+        "board_excerpt": ""
+      },
+      "mark": "unclear",
+      "synthetic_pair_score": null
+    }
+  },
+  "return_copy_check": [
+    "opposite",
+    "opposite"
+  ],
+  "timing": {
+    "original_run_median_ms": 15.7225,
+    "compile_all_ms": 1573.142,
+    "wsl_total_ms": 6718.533,
+    "worker_ms": 2122.387,
+    "verify_inputs_ms": 108.571,
+    "extract_wall_s": 95.089,
+    "extract_sum_s": 184.079,
+    "extract_original_12_sum_s": 112.645,
+    "extract_median_s": 8.99,
+    "replay_12_in_memory": {
+      "median_ms": 0.3564,
+      "p95_ms": 0.6491,
+      "n": 101
+    },
+    "compare_4_in_memory": {
+      "median_ms": 0.0947,
+      "p95_ms": 0.117,
+      "n": 101
+    }
+  },
+  "automatic_release": false,
+  "code": {
+    "pga_execution_evidence.py": "b504f01fbf62d7c1f675e3c22363bafe333ef4cc41800f0bd9463e631cca0727",
+    "pga_execution_trial.py": "ff7c5f9651de3f9fb70023d8b76457bd5afe74ef3896e7eb166963afa65782ce",
+    "pga_execution_host.py": "c3562a7cf4809bc41f2706250592d920ac130cdcbcdb11ab9a61c8ea00833dc8"
+  }
+}

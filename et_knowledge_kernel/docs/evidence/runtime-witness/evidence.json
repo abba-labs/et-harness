@@ -1,0 +1,66 @@
+{
+  "lptim": {
+    "ip": "lptim",
+    "script": "fcf4ecb9698519c6d57efaf00a7158688a4ede1d68b2cdfa6baca514a7f24210",
+    "input_record": "7196135871b6f7860e2abcea40c3844a242cc283fc7a9ee3c17212c46cba6c47",
+    "program": "2012f9cb576b7f29cf53078e1b66895c462d66fd255dc95d8a10a2b6c39d8d23",
+    "reference": "4517586958ae052889237380ae75cdfcceb7d5df679992ed3f4d9ddb5cdd8464",
+    "cases": 512,
+    "fields": [
+      "h.Init.Clock.Source",
+      "h.Init.CounterSource",
+      "h.Init.Trigger.Source",
+      "h.Init.Clock.Prescaler",
+      "h.Init.OutputPolarity",
+      "h.Init.UpdateMode"
+    ],
+    "changed_keys": [
+      "h.Init.Clock.Prescaler"
+    ],
+    "different": 379,
+    "same_hits": 512,
+    "different_hits": 0,
+    "ms": 5527.423
+  },
+  "cryp": {
+    "ip": "cryp",
+    "script": "fcf4ecb9698519c6d57efaf00a7158688a4ede1d68b2cdfa6baca514a7f24210",
+    "input_record": "56da01f33a003f0541c4c1f3f7db953d84edb3a86b8ce190e9de5f1e59f5e976",
+    "program": "0ce25d9f3d7f628dc69371eac71140de86c075c4d5dd24701189fefe3aec84b7",
+    "reference": "c4f59b9e37d90c48763837639b63bbaafad16c092924334ee8435ddaddb22171",
+    "cases": 512,
+    "fields": [
+      "p.Algorithm",
+      "p.KeySize",
+      "p.DataType"
+    ],
+    "changed_keys": [
+      "p.KeySize"
+    ],
+    "different": 512,
+    "same_hits": 512,
+    "different_hits": 0,
+    "ms": 1196.924
+  },
+  "spdifrx": {
+    "ip": "spdifrx",
+    "script": "fcf4ecb9698519c6d57efaf00a7158688a4ede1d68b2cdfa6baca514a7f24210",
+    "input_record": "c371fc04d1967b0d0125bfa857b85dd72ffc60efb01ab27709d3d9df8347aad5",
+    "program": "28efc5294a1310b12d211bff768a3e1595db80d897587bf1ea109bdb88fe4a3d",
+    "reference": "28291ad3f9b6c3013fe8d50cc5a0fcb8283406b8cf5cfcaf47a4822e512dd140",
+    "cases": 512,
+    "fields": [
+      "p.DataFormat",
+      "p.StereoMode",
+      "p.PreambleTypeMask",
+      "p.ParityErrorMask"
+    ],
+    "changed_keys": [
+      "p.DataFormat"
+    ],
+    "different": 28,
+    "same_hits": 512,
+    "different_hits": 0,
+    "ms": 1215.834
+  }
+}

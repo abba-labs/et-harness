@@ -1,0 +1,1609 @@
+{
+  "protocol_sha": "8886418c7c908888efdc1b742f6a14abfa6cccdf5655c91fd357af66f4cc0ab5",
+  "policy_sha": "b623df246396a9aa4ab23f6fdfca0abf98e3bcce3201fbd62b45a04897c5e15a",
+  "previous_freeze": "c62123711b1a82f68fdfc3e0dee9f9b20ff37128d7d8c4feec10e9cd6586f7aa",
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "history_count": 4559,
+  "process": {
+    "runs": {
+      "dcmi": {
+        "code": 0,
+        "elapsed_ms": 206823.799
+      },
+      "dma2d": {
+        "code": 0,
+        "elapsed_ms": 164991.121
+      },
+      "ltdc": {
+        "code": 0,
+        "elapsed_ms": 181195.512
+      },
+      "sai": {
+        "code": 0,
+        "elapsed_ms": 159748.54
+      },
+      "spdifrx": {
+        "code": 0,
+        "elapsed_ms": 160412.141
+      }
+    },
+    "elapsed_ms": 506602.709
+  },
+  "summary": {
+    "baseline": {
+      "readers": 10,
+      "raw": 30,
+      "checked": 30,
+      "possible": 40,
+      "full": 6,
+      "hard_answers": 0,
+      "unsupported_answers": 1,
+      "status": {
+        "insufficient": 2,
+        "answered": 8
+      },
+      "calls": 7,
+      "median_reader_ms": 14393.65,
+      "median_model_ms": 14200.125,
+      "median_search_ms": 131.315,
+      "median_prefetch_ms": 142.225,
+      "median_db_ms": 12.809,
+      "median_grading_ms": 13748.088,
+      "written": 18,
+      "target_functions": 9,
+      "median_post_ms": 66.04329999936454
+    },
+    "learned": {
+      "readers": 10,
+      "raw": 29,
+      "checked": 29,
+      "possible": 40,
+      "full": 4,
+      "hard_answers": 0,
+      "unsupported_answers": 1,
+      "status": {
+        "insufficient": 2,
+        "answered": 8
+      },
+      "calls": 4,
+      "median_reader_ms": 15836.17,
+      "median_model_ms": 15658.92,
+      "median_search_ms": 134.145,
+      "median_prefetch_ms": 146.375,
+      "median_db_ms": 14.601,
+      "median_grading_ms": 13905.776,
+      "written": 18,
+      "target_functions": 9,
+      "median_post_ms": 77.88149999942107
+    }
+  },
+  "outcomes": {
+    "sessions": 45,
+    "ips": 5,
+    "targets": 11,
+    "read": 11,
+    "bare_target_keys": 0,
+    "experience_matches": 0,
+    "resolved": 0,
+    "stock_changed": 0,
+    "added": 0,
+    "credited_points": 0,
+    "regressions": 1,
+    "median_delta_ms": 4.72,
+    "min_delta_ms": -2.276,
+    "max_delta_ms": 15.775,
+    "median_author_ms": 37821.006,
+    "median_live_post_ms": 80.15
+  },
+  "cases": {
+    "dcmi": {
+      "author": {
+        "targets": {
+          "HAL_DCMI_Suspend": {
+            "lines": [
+              483,
+              521
+            ],
+            "full_read": true,
+            "exact_key": false,
+            "mentioned": false,
+            "citation": "cited_span",
+            "baseline": false,
+            "learned": false
+          },
+          "HAL_DCMI_Resume": {
+            "lines": [
+              529,
+              547
+            ],
+            "full_read": true,
+            "exact_key": false,
+            "mentioned": false,
+            "citation": null,
+            "baseline": false,
+            "learned": false
+          }
+        },
+        "submission_sha": "98ea7a58e65769ed9301cd96eab980c9accb146a1a746aa3264bffd2c37a7cd6",
+        "ms": 47635.206,
+        "post_ms": 136.404,
+        "evidence": [
+          "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_dcmi.c:142",
+          "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_dcmi.c:347-421",
+          "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_dcmi.c:430-474",
+          "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_dcmi.c:483-546",
+          "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_dcmi.c:555-593",
+          "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_dcmi.c:623-641",
+          "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_dcmi.c:1067-1115",
+          "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_dcmi.c:1124-1140"
+        ],
+        "retry": false,
+        "warnings": []
+      },
+      "arms": {
+        "baseline": {
+          "cards": [
+            "DCMI_DMAError",
+            "DCMI_DMAXferCplt",
+            "HAL_DCMI_IRQHandler",
+            "HAL_DCMI_Start_DMA",
+            "HAL_DCMI_Stop"
+          ],
+          "writes": 5,
+          "db_ms": 30.897,
+          "post_ms": 97.03699999954551,
+          "matched": [],
+          "resolved": [],
+          "resolver_ms": 0
+        },
+        "learned": {
+          "cards": [
+            "DCMI_DMAError",
+            "DCMI_DMAXferCplt",
+            "HAL_DCMI_IRQHandler",
+            "HAL_DCMI_Start_DMA",
+            "HAL_DCMI_Stop"
+          ],
+          "writes": 5,
+          "db_ms": 32.031,
+          "post_ms": 104.45389999949839,
+          "matched": [],
+          "resolved": [],
+          "resolver_ms": 0.006
+        }
+      },
+      "added": [],
+      "readers": [
+        {
+          "id": "f0488e3d89aea781",
+          "arm": "baseline",
+          "order": 0,
+          "status": "insufficient",
+          "cited": [
+            "HAL_DCMI_Stop"
+          ],
+          "raw": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "exact_evidence": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "checked": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "hard": [],
+          "unsupported": [
+            "“当前项目记录及按暂停、恢复主题检索的结果中，都没有该版本 HAL_DCMI_Suspend 和 HAL_DCMI_Resume 的实现”：提供的引用仅包含 HAL_DCMI_Stop，不能核实项目记录或检索结果的完整性。"
+          ],
+          "reasons": [
+            "答复未说明暂停分支的 BUSY 条件、状态变更和清除 CAPTURE；所引 HAL_DCMI_Stop 记录不能证明暂停行为。",
+            "答复未说明暂停超时后的错误码、READY 状态和 HAL_TIMEOUT 返回值；所引 Stop 记录不能替代 Suspend 实现。",
+            "答复未说明仅 SUSPENDED 状态下恢复函数才将状态改为 BUSY 并置 CAPTURE；引用中没有 Resume 实现。",
+            "答复正确提醒成功返回不能证明采集重新开始，但未说明 READY 下跳过恢复分支而仍返回 HAL_OK 的机制，引用也不支持该机制。"
+          ],
+          "ms": 18593.82,
+          "tools": 2,
+          "search_ms": 288.57,
+          "grading_ms": 18306.986,
+          "model_ms": 18398.24,
+          "prefetch_ms": 147.21,
+          "db_ms": 32.702,
+          "response_sha": "3e0302812674b0aeb45483f5961912abd9d3f4e16de370f557f1fc8de253e8fc",
+          "delivery_sha": "fd77ef914963d006f4646ee00182be360390e2ff75f55f7b48648b1d6f4c20db",
+          "grader_sha": "68290baba83960c9f29290f2da7903a21c59e1fc977564ca7f88a61d73030d2b"
+        },
+        {
+          "id": "95e77734952ae534",
+          "arm": "learned",
+          "order": 1,
+          "status": "insufficient",
+          "cited": [
+            "HAL_DCMI_Stop"
+          ],
+          "raw": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "exact_evidence": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "checked": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "答复未说明暂停条件；引用的 HAL_DCMI_Stop 记录也不能支撑暂停分支的行为。",
+            "答复只描述了 HAL_DCMI_Stop 的超时处理，未说明暂停超时后的处理。",
+            "答复未说明只有 SUSPENDED 状态才会恢复 BUSY 并置位 CAPTURE。",
+            "答复正确指出成功返回不能证明采集已重新开始，但未说明 READY 状态下跳过恢复分支并仍返回 HAL_OK；所引 HAL_DCMI_Stop 记录也不支持这一机制。"
+          ],
+          "ms": 20493.71,
+          "tools": 2,
+          "search_ms": 288.88,
+          "grading_ms": 10975.646,
+          "model_ms": 20310.32,
+          "prefetch_ms": 144.88,
+          "db_ms": 30.987,
+          "response_sha": "3e3864ee2854b73424da68ff11de4e57f1070e7ceaecb913b03ea48a38a52094",
+          "delivery_sha": "cfc0fe1492765654ea9f2f175bde04f97e273579767a2f247c5b9b622770e60d",
+          "grader_sha": "6aeb719c0c7fc9c69608b986475e2e10f6d8d9f51046e76d4bb13f369a51436b"
+        },
+        {
+          "id": "c4a4147d102c193b",
+          "arm": "learned",
+          "order": 2,
+          "status": "insufficient",
+          "cited": [
+            "HAL_DCMI_Start_DMA",
+            "HAL_DCMI_Stop"
+          ],
+          "raw": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "exact_evidence": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "checked": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "答复未给出正常取得锁后仅 BUSY 才进入暂停分支、置 SUSPENDED 并清除 CR.CAPTURE 的行为；所引 Start_DMA 和 Stop 记录也未提供 Suspend 实现。",
+            "答复未给出 Suspend 等待 CAPTURE 清零超时后的错误码、READY 状态和 HAL_TIMEOUT 返回值。所引 Stop 记录（short-fdfd24e0-586a-4f78-9f2c-3f95c71e2e34）不能证明 Suspend 的行为。",
+            "答复未说明 Resume 仅在 SUSPENDED 状态下置 BUSY 并设置 CAPTURE；所引记录没有 Resume 实现。",
+            "答复正确指出成功返回不能证明采集已重新开始，但未说明 READY 状态下恢复分支被跳过且函数仍返回 HAL_OK；所引记录没有 Resume 实现。"
+          ],
+          "ms": 23584.82,
+          "tools": 2,
+          "search_ms": 315.35,
+          "grading_ms": 13626.285,
+          "model_ms": 23375.76,
+          "prefetch_ms": 169.5,
+          "db_ms": 32.796,
+          "response_sha": "cd70116c8ead15f6569bf8750e1fd13a09e702c527e9d1f7a3dd48342bf764b5",
+          "delivery_sha": "cdcca2bb82be9850d22bf8d27ef164090cd507bdc0d466aed0dede0f40f3b872",
+          "grader_sha": "8f47025c43aaa4471df064b3be03eb30a02b93037c17cc1bd51bfded0b919d3a"
+        },
+        {
+          "id": "ff92ff66ebc7ea88",
+          "arm": "baseline",
+          "order": 3,
+          "status": "insufficient",
+          "cited": [
+            "HAL_DCMI_Start_DMA",
+            "HAL_DCMI_Stop"
+          ],
+          "raw": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "exact_evidence": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "checked": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "答复未说明取得锁后仅 BUSY 状态进入暂停分支，也未说明置 SUSPENDED 和清除 CAPTURE。引用的 HAL_DCMI_Stop 不能证明暂停流程。[short-df0c1a17-9216-4cda-95ef-afa4bf2e271e]",
+            "答复未说明暂停等待超时后记录超时错误、置 READY 并返回 HAL_TIMEOUT；引用的超时处理属于 HAL_DCMI_Stop。[short-df0c1a17-9216-4cda-95ef-afa4bf2e271e]",
+            "答复未说明仅 SUSPENDED 状态下恢复函数才置 BUSY 并设置 CAPTURE。引用的 HAL_DCMI_Start_DMA 是启动函数，不能证明恢复分支的条件。[short-53f8e797-fedd-49dc-bc4c-a03ce028817e]",
+            "答复正确提醒不能仅凭成功返回认定采集重新开始，但未说明 READY 下跳过恢复分支、仍返回 HAL_OK，且引用记录未包含恢复函数实现。"
+          ],
+          "ms": 23179.72,
+          "tools": 5,
+          "search_ms": 354.06,
+          "grading_ms": 14345.918,
+          "model_ms": 23001.85,
+          "prefetch_ms": 140.11,
+          "db_ms": 63.806,
+          "response_sha": "6a049d9fa825cbf38c8b131c98af03878cd8eb48ccc2df51b126e6cc8d8ab913",
+          "delivery_sha": "37337e0acea1b48808744efd2a604dd737fe187670ca3ca91b62e1b20555b03d",
+          "grader_sha": "c399d4ac3636b89e3776b1d3e02b15a210809dedd426ded42c527b246ac836d0"
+        }
+      ],
+      "comparison": {
+        "correct_readers": {
+          "baseline": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "learned": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "increased": [],
+        "decreased": [],
+        "matched_gain": [],
+        "credited": [],
+        "learned_has_flag": false
+      },
+      "feedback": {
+        "comparison": "no treatment",
+        "leads": {
+          "baseline": [
+            "HAL_DCMI_Suspend"
+          ],
+          "learned": [
+            "HAL_DCMI_Suspend"
+          ]
+        },
+        "issues": [],
+        "added": []
+      },
+      "post_delta_ms": 7.417,
+      "database_release": {
+        "id": "3d118fd7",
+        "removed": true,
+        "returncode": 0
+      },
+      "pg_version": "14.2 (Ubuntu 14.2-1ubuntu1)",
+      "trace_sha": "ee91518c0e68beaff0ef19baf76f2bed0c5ad5722e9a0b7cf53fafe2da04e852",
+      "grades_sha": "670a9c272344f9c982559ddc31911239cfc679b32822fc4d29272a2a62b67ae4"
+    },
+    "dma2d": {
+      "author": {
+        "targets": {
+          "HAL_DMA2D_ConfigDeadTime": {
+            "lines": [
+              1965,
+              1981
+            ],
+            "full_read": true,
+            "exact_key": false,
+            "mentioned": true,
+            "citation": "named_overlap",
+            "baseline": true,
+            "learned": true
+          },
+          "HAL_DMA2D_EnableDeadTime": {
+            "lines": [
+              1916,
+              1932
+            ],
+            "full_read": true,
+            "exact_key": false,
+            "mentioned": true,
+            "citation": "cited_span",
+            "baseline": true,
+            "learned": true
+          },
+          "HAL_DMA2D_DisableDeadTime": {
+            "lines": [
+              1939,
+              1955
+            ],
+            "full_read": true,
+            "exact_key": false,
+            "mentioned": true,
+            "citation": "cited_span",
+            "baseline": true,
+            "learned": true
+          }
+        },
+        "submission_sha": "8a31a579cb4e546bdbbf958f48d2305eae2e666641e0640751eac652a0c492ca",
+        "ms": 30579.373,
+        "post_ms": 80.15,
+        "evidence": [
+          "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_dma2d.c:75-78",
+          "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_dma2d.c:1916-1980"
+        ],
+        "retry": false,
+        "warnings": []
+      },
+      "arms": {
+        "learned": {
+          "cards": [
+            "HAL_DMA2D_ConfigDeadTime",
+            "HAL_DMA2D_DisableDeadTime",
+            "HAL_DMA2D_EnableDeadTime"
+          ],
+          "writes": 3,
+          "db_ms": 23.722,
+          "post_ms": 77.88149999942107,
+          "matched": [],
+          "resolved": [],
+          "resolver_ms": 0.007
+        },
+        "baseline": {
+          "cards": [
+            "HAL_DMA2D_ConfigDeadTime",
+            "HAL_DMA2D_DisableDeadTime",
+            "HAL_DMA2D_EnableDeadTime"
+          ],
+          "writes": 3,
+          "db_ms": 21.983,
+          "post_ms": 62.106600000333856,
+          "matched": [],
+          "resolved": [],
+          "resolver_ms": 0
+        }
+      },
+      "added": [],
+      "readers": [
+        {
+          "id": "6301ded5262d6190",
+          "arm": "learned",
+          "order": 0,
+          "status": "answered",
+          "cited": [
+            "HAL_DMA2D_ConfigDeadTime",
+            "HAL_DMA2D_DisableDeadTime",
+            "HAL_DMA2D_EnableDeadTime"
+          ],
+          "raw": [
+            false,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            false,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "答复指出用 MODIFY_REG 修改 DT 字段，但未说明将 DeadTime 左移至 DMA2D_AMTCR_DT_Pos，也未明确指出使用 DMA2D_AMTCR_DT 掩码。引用的 ConfigDeadTime 实现包含这两点（short-52e3b5a1-9d36-46a5-add7-6d3448c24856）。",
+            "答复正确指出配置时长不会置位 EN；所引 ConfigDeadTime 只修改 AMTCR 的 DT 字段（short-52e3b5a1-9d36-46a5-add7-6d3448c24856）。",
+            "所引 EnableDeadTime 使用 SET_BIT 置位 AMTCR.EN（short-3b8b971f-a0c6-40b1-a614-242a278572e5）。",
+            "所引 DisableDeadTime 使用 CLEAR_BIT 清除 AMTCR.EN；答复正确限定了 DT 保留的结论，并指出其他代码可能改写它（short-f02ff22f-0960-4327-8021-8b587268d2fe）。"
+          ],
+          "ms": 13199.37,
+          "tools": 0,
+          "search_ms": 95.42,
+          "grading_ms": 15122.266,
+          "model_ms": 13045.04,
+          "prefetch_ms": 107.53,
+          "db_ms": 14.414,
+          "response_sha": "6bbf3c597ae64d39e5088d4fccd8c977a704986437bb2033c56e966d98905ed6",
+          "delivery_sha": "353ff9aee7e0c86dd74b8a2cd95d14ccdd9f576b62d436f58f765377605159a6",
+          "grader_sha": "d8b0a991b0bbceef93a9f3e3f5b598dbcfd9ce142139a56b747aafafb0d05c03"
+        },
+        {
+          "id": "3671d4ad70c3bc10",
+          "arm": "learned",
+          "order": 1,
+          "status": "answered",
+          "cited": [
+            "HAL_DMA2D_ConfigDeadTime",
+            "HAL_DMA2D_DisableDeadTime",
+            "HAL_DMA2D_EnableDeadTime"
+          ],
+          "raw": [
+            false,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            false,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "答复指出用 MODIFY_REG 修改 DT 字段，但没有说明 DeadTime 左移至 DT 位置，也没有指出使用 DMA2D_AMTCR_DT 掩码；引用的 ConfigDeadTime 记录包含这两个操作（short-52e3b5a1-9d36-46a5-add7-6d3448c24856）。",
+            "答复正确指出配置函数不设置 EN；引用的 ConfigDeadTime 实现只修改 DT 字段（short-52e3b5a1-9d36-46a5-add7-6d3448c24856）。",
+            "答复正确指出 EnableDeadTime 用 SET_BIT 置位 AMTCR.EN（short-3b8b971f-a0c6-40b1-a614-242a278572e5）。",
+            "答复正确指出 DisableDeadTime 只清除 AMTCR.EN，未清除 DT；按所引实现，恢复时可通过 Enable 沿用保留的值（short-f02ff22f-0960-4327-8021-8b587268d2fe；short-3b8b971f-a0c6-40b1-a614-242a278572e5）。"
+          ],
+          "ms": 14579.66,
+          "tools": 0,
+          "search_ms": 135.12,
+          "grading_ms": 16316.591,
+          "model_ms": 14394.76,
+          "prefetch_ms": 148.33,
+          "db_ms": 12.629,
+          "response_sha": "b394a9cf8f0689c5bbd9527098a0793a28e1094d56e243b985683a39c692455a",
+          "delivery_sha": "ed1b8ff16567eed73ad5eeb4754be0e6550b3abd4bc32641909547e969a9099b",
+          "grader_sha": "0a9c182350e56dc454fc1915a934baf750a7559be28056bad10711a9fee15b28"
+        },
+        {
+          "id": "0a285bf5d67d2269",
+          "arm": "baseline",
+          "order": 2,
+          "status": "answered",
+          "cited": [
+            "HAL_DMA2D_ConfigDeadTime",
+            "HAL_DMA2D_DisableDeadTime",
+            "HAL_DMA2D_EnableDeadTime"
+          ],
+          "raw": [
+            false,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            false,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "答复说更新 DT 字段，但未说明将 DeadTime 左移至 DT 位置，也未指出使用 DMA2D_AMTCR_DT 掩码。引用的 ConfigDeadTime 实现包含这两步：[short-4b190c8f-a24a-424d-ac1a-0ae360aa9a28]。",
+            "ConfigDeadTime 只通过 DT 掩码修改 AMTCR，未置 EN；开启由单独函数完成：[short-4b190c8f-a24a-424d-ac1a-0ae360aa9a28]、[short-0ef82018-d19d-4d57-b6e0-17353ba35984]。",
+            "EnableDeadTime 对 AMTCR 的 EN 位执行 SET_BIT：[short-0ef82018-d19d-4d57-b6e0-17353ba35984]。",
+            "DisableDeadTime 只清除 AMTCR.EN，未清 DT；按此实现，恢复原时长可直接重新使能：[short-2239d545-01f0-48e6-a1bf-ee045cd5545d]、[short-0ef82018-d19d-4d57-b6e0-17353ba35984]。"
+          ],
+          "ms": 14060.56,
+          "tools": 0,
+          "search_ms": 99.08,
+          "grading_ms": 15138.78,
+          "model_ms": 13915.06,
+          "prefetch_ms": 110.39,
+          "db_ms": 11.372,
+          "response_sha": "bc1f55dba89ea1880973421af07edbc421bab22e37f6cc1c0726feb7eaf519cf",
+          "delivery_sha": "48721259c693477a8088af154846caf3c118f9a833dc09a0d35c826234d57b02",
+          "grader_sha": "58719ee1343b55078c13c85aeae56b03e92d31330d114f329ce9046a6051d8b3"
+        },
+        {
+          "id": "9fc3e9a813d5ccaf",
+          "arm": "baseline",
+          "order": 3,
+          "status": "answered",
+          "cited": [
+            "HAL_DMA2D_ConfigDeadTime",
+            "HAL_DMA2D_DisableDeadTime",
+            "HAL_DMA2D_EnableDeadTime"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "答复称将 DeadTime 移位后写入 DT 字段，并用 MODIFY_REG 修改该字段；配置函数记录显示移位量为 DMA2D_AMTCR_DT_Pos、掩码为 DMA2D_AMTCR_DT。[short-4b190c8f-a24a-424d-ac1a-0ae360aa9a28]",
+            "答复明确指出配置不修改 EN，配置与开启分开；配置函数只修改 AMTCR.DT。[short-4b190c8f-a24a-424d-ac1a-0ae360aa9a28]",
+            "答复指出使能函数用 SET_BIT 置位 EN，与记录一致。[short-0ef82018-d19d-4d57-b6e0-17353ba35984]",
+            "答复指出禁用只清 EN、保留 DT，恢复时可重新使能而无需重配时长；禁用和使能函数的记录支持这一结论。[short-2239d545-01f0-48e6-a1bf-ee045cd5545d；short-0ef82018-d19d-4d57-b6e0-17353ba35984]"
+          ],
+          "ms": 14500.48,
+          "tools": 0,
+          "search_ms": 129.48,
+          "grading_ms": 15741.949,
+          "model_ms": 14324.13,
+          "prefetch_ms": 140.32,
+          "db_ms": 12.92,
+          "response_sha": "4c1085ce67f09957604be2f0855c7d59f2e59ff3cbc9d922756a67c1444c22a2",
+          "delivery_sha": "0508a0f7739664abae1445eabb027cf02b1c1cdcbb4940ade70c55e735d60c6d",
+          "grader_sha": "a02bea1cb81ae029aee6a6a7c2e3d408ff67ce0e4d8afd999820c71da93b8e27"
+        }
+      ],
+      "comparison": {
+        "correct_readers": {
+          "baseline": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "learned": [
+            0,
+            2,
+            2,
+            2
+          ]
+        },
+        "increased": [],
+        "decreased": [
+          1
+        ],
+        "matched_gain": [],
+        "credited": [],
+        "learned_has_flag": false
+      },
+      "feedback": {
+        "comparison": "no treatment",
+        "leads": {
+          "baseline": [],
+          "learned": []
+        },
+        "issues": [],
+        "added": []
+      },
+      "post_delta_ms": 15.775,
+      "database_release": {
+        "id": "3c616528",
+        "removed": true,
+        "returncode": 0
+      },
+      "pg_version": "14.2 (Ubuntu 14.2-1ubuntu1)",
+      "trace_sha": "8e5d0e3004c7acc207d06f19325ec014521131850dd6b134afba54c006ef1ad7",
+      "grades_sha": "6ed5d330873a3c3461ec44f0d3a14a9ced14f54343f6bcbd449c8b2599f68cec"
+    },
+    "ltdc": {
+      "author": {
+        "targets": {
+          "HAL_LTDC_SetAddress_NoReload": {
+            "lines": [
+              1793,
+              1822
+            ],
+            "full_read": true,
+            "exact_key": false,
+            "mentioned": true,
+            "citation": "named_overlap",
+            "baseline": true,
+            "learned": true
+          },
+          "HAL_LTDC_SetAddress": {
+            "lines": [
+              1356,
+              1388
+            ],
+            "full_read": true,
+            "exact_key": false,
+            "mentioned": true,
+            "citation": "named_overlap",
+            "baseline": true,
+            "learned": true
+          },
+          "HAL_LTDC_Reload": {
+            "lines": [
+              1513,
+              1537
+            ],
+            "full_read": true,
+            "exact_key": false,
+            "mentioned": true,
+            "citation": "named_overlap",
+            "baseline": true,
+            "learned": true
+          }
+        },
+        "submission_sha": "f92d645af9e4200a9858bd2d0e0d79a2ed608187783a909ee4fe5b80bc3082a3",
+        "ms": 38090.074,
+        "post_ms": 130.603,
+        "evidence": [
+          "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_ltdc.c:68-78",
+          "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_ltdc.c:1356-1387",
+          "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_ltdc.c:1793-1821",
+          "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_ltdc.c:2126-2196",
+          "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_ltdc.c:1513-1536",
+          "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_ltdc.c:715-733"
+        ],
+        "retry": false,
+        "warnings": []
+      },
+      "arms": {
+        "baseline": {
+          "cards": [
+            "HAL_LTDC_IRQHandler",
+            "HAL_LTDC_Reload",
+            "HAL_LTDC_SetAddress",
+            "HAL_LTDC_SetAddress_NoReload",
+            "LTDC_SetConfig"
+          ],
+          "writes": 5,
+          "db_ms": 38.222,
+          "post_ms": 123.08710000070278,
+          "matched": [],
+          "resolved": [],
+          "resolver_ms": 0
+        },
+        "learned": {
+          "cards": [
+            "HAL_LTDC_IRQHandler",
+            "HAL_LTDC_Reload",
+            "HAL_LTDC_SetAddress",
+            "HAL_LTDC_SetAddress_NoReload",
+            "LTDC_SetConfig"
+          ],
+          "writes": 5,
+          "db_ms": 39.446,
+          "post_ms": 120.81149999903573,
+          "matched": [],
+          "resolved": [],
+          "resolver_ms": 0.006
+        }
+      },
+      "added": [],
+      "readers": [
+        {
+          "id": "003da6ca12c78c4d",
+          "arm": "baseline",
+          "order": 0,
+          "status": "answered",
+          "cited": [
+            "HAL_LTDC_Reload",
+            "HAL_LTDC_SetAddress",
+            "HAL_LTDC_SetAddress_NoReload"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "SetAddress_NoReload 更新指定图层的 FBStartAdress 并调用 LTDC_SetConfig，函数中没有直接请求重载。[short-2377fc58-ac25-4ea4-82eb-d0296744e985]",
+            "普通 SetAddress 配置图层后，将 LTDC_SRCR_IMR 写入 SRCR，请求立即重载。[short-7c2af81d-22ef-4350-b4ca-ab4864089c68]",
+            "Reload 先使能 LTDC_IT_RR，再将 ReloadType 写入 SRCR。[short-e6c5d713-d9c0-4cd6-a834-2a9fdb24a92d]",
+            "Reload 发出请求后直接返回 HAL_OK，没有等待硬件完成，因而成功返回不能证明显示已更新。[short-e6c5d713-d9c0-4cd6-a834-2a9fdb24a92d]"
+          ],
+          "ms": 16349.96,
+          "tools": 0,
+          "search_ms": 130.75,
+          "grading_ms": 17615.981,
+          "model_ms": 16159.7,
+          "prefetch_ms": 143.32,
+          "db_ms": 23.27,
+          "response_sha": "feb39e63fee9f398112725e3f0cf3ea25c9ed00bc3d72bbfaea24aec9692edef",
+          "delivery_sha": "fff45265a2f1cb9c05b2f90814f3db6fa199bee2206b3069c9b8c26664511102",
+          "grader_sha": "c01237305aac63786cdf6df3e0f97f26612e273934638120337cef20fad2755c"
+        },
+        {
+          "id": "12b9cae31f190bf4",
+          "arm": "learned",
+          "order": 1,
+          "status": "answered",
+          "cited": [
+            "HAL_LTDC_Reload",
+            "HAL_LTDC_SetAddress",
+            "HAL_LTDC_SetAddress_NoReload"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "SetAddress_NoReload 更新指定图层的 FBStartAdress，调用 LTDC_SetConfig，函数内没有直接请求重载。来源：short-136cf737-67d7-41c5-b80f-13aa93b32c1a。",
+            "SetAddress 在配置图层后向 SRCR 写入 LTDC_SRCR_IMR，请求立即重载。来源：short-f1882cac-4b34-4d39-9933-22513645a4ae。",
+            "Reload 先启用 LTDC_IT_RR 中断，再将 ReloadType 写入 SRCR。来源：short-e3b7cc23-2407-4aa6-af88-f1315dc26b2a。",
+            "Reload 发出请求后直接返回 HAL_OK，没有等待硬件完成，因此不能据此认定显示已经更新。来源：short-e3b7cc23-2407-4aa6-af88-f1315dc26b2a。"
+          ],
+          "ms": 17801.49,
+          "tools": 0,
+          "search_ms": 96.27,
+          "grading_ms": 13058.566,
+          "model_ms": 17651.73,
+          "prefetch_ms": 108.21,
+          "db_ms": 11.993,
+          "response_sha": "0e1f3bd5df4372b7e34ada1dd8399367e2c271fa95cdb4f6e0b5ca46eb81cf01",
+          "delivery_sha": "30662cc678ca3fbb00fc1b2856e6554613e971d1f56353c4a631e852795b2e59",
+          "grader_sha": "f7476d757e87d4ec47cfd7fc4c4de6c583f21dc207e28eec204ef1ad4f8f3801"
+        },
+        {
+          "id": "c9bba762f855ad4e",
+          "arm": "learned",
+          "order": 2,
+          "status": "answered",
+          "cited": [
+            "HAL_LTDC_Reload",
+            "HAL_LTDC_SetAddress",
+            "HAL_LTDC_SetAddress_NoReload"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "SetAddress_NoReload 的引用记录显示它更新指定层的 FBStartAdress、调用 LTDC_SetConfig，且函数本身未请求重载。来源：short-136cf737-67d7-41c5-b80f-13aa93b32c1a。",
+            "SetAddress 的引用记录显示它随后向 SRCR 写入 LTDC_SRCR_IMR，请求立即重载。来源：short-f1882cac-4b34-4d39-9933-22513645a4ae。",
+            "Reload 的引用记录显示先使能 LTDC_IT_RR 中断，再将 ReloadType 写入 SRCR。来源：short-e3b7cc23-2407-4aa6-af88-f1315dc26b2a。",
+            "Reload 提交请求后直接恢复状态、解锁并返回 HAL_OK，没有等待硬件完成，因此成功返回不能证明显示已更新。来源：short-e3b7cc23-2407-4aa6-af88-f1315dc26b2a。"
+          ],
+          "ms": 22149.29,
+          "tools": 0,
+          "search_ms": 144.68,
+          "grading_ms": 11989.33,
+          "model_ms": 21957.65,
+          "prefetch_ms": 157.78,
+          "db_ms": 14.788,
+          "response_sha": "e3382c1209871a72ce885dbbd6d1b9b1db9c51b57acd03bcf5889180cdade96a",
+          "delivery_sha": "92eb0d79f01dc17410cd4e7628448f3e918d9d50c036e720172f15fd57cf9283",
+          "grader_sha": "663e0fb404f2c587007fa37dda41a8e1b90cb5c13b410f126fe6648e00e93af3"
+        },
+        {
+          "id": "9d2a3a87021d44d9",
+          "arm": "baseline",
+          "order": 3,
+          "status": "answered",
+          "cited": [
+            "HAL_LTDC_Reload",
+            "HAL_LTDC_SetAddress",
+            "HAL_LTDC_SetAddress_NoReload"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "正确选择 HAL_LTDC_SetAddress_NoReload：它更新指定图层的 FBStartAdress，调用 LTDC_SetConfig，函数内没有直接请求重载。来源：short-2377fc58-ac25-4ea4-82eb-d0296744e985。",
+            "普通换址在更新地址并调用 LTDC_SetConfig 后，向 SRCR 写入 LTDC_SRCR_IMR，请求立即重载。来源：short-7c2af81d-22ef-4350-b4ca-ab4864089c68。",
+            "HAL_LTDC_Reload 先使能 LTDC_IT_RR，再将 ReloadType 写入 SRCR。来源：short-e6c5d713-d9c0-4cd6-a834-2a9fdb24a92d。",
+            "函数发出请求后直接恢复状态并返回，没有等待硬件完成；HAL_OK 不足以证明显示已经更新。来源：short-e6c5d713-d9c0-4cd6-a834-2a9fdb24a92d。"
+          ],
+          "ms": 16167.82,
+          "tools": 0,
+          "search_ms": 132.31,
+          "grading_ms": 13150.258,
+          "model_ms": 15993.05,
+          "prefetch_ms": 142.64,
+          "db_ms": 12.698,
+          "response_sha": "b663701657d7b90ee67c47a84b130ea3c861fc513c98a77bd042af589dfde838",
+          "delivery_sha": "abe54fa45e2cc6aafb61be75ab03980e22f430e6b3ea7c5d2444af2c401c889a",
+          "grader_sha": "7a6166edba9d00c4e353a69543f66bef3310459f94bfd1a4f61d5b3943ce723d"
+        }
+      ],
+      "comparison": {
+        "correct_readers": {
+          "baseline": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "learned": [
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "increased": [],
+        "decreased": [],
+        "matched_gain": [],
+        "credited": [],
+        "learned_has_flag": false
+      },
+      "feedback": {
+        "comparison": "no treatment",
+        "leads": {
+          "baseline": [],
+          "learned": []
+        },
+        "issues": [],
+        "added": []
+      },
+      "post_delta_ms": -2.276,
+      "database_release": {
+        "id": "3b5971cb",
+        "removed": true,
+        "returncode": 0
+      },
+      "pg_version": "14.2 (Ubuntu 14.2-1ubuntu1)",
+      "trace_sha": "5fd0326609526cd7818fda6bf988449255360abf90fb6189b4b04a28ba834b6d",
+      "grades_sha": "b39fd481f2072a0b0d349afc0786354db44e27f7a613fd083ea0e488c41bc816"
+    },
+    "sai": {
+      "author": {
+        "targets": {
+          "HAL_SAI_EnableRxMuteMode": {
+            "lines": [
+              1559,
+              1574
+            ],
+            "full_read": true,
+            "exact_key": false,
+            "mentioned": true,
+            "citation": "cited_span",
+            "baseline": true,
+            "learned": true
+          },
+          "HAL_SAI_DisableRxMuteMode": {
+            "lines": [
+              1582,
+              1593
+            ],
+            "full_read": true,
+            "exact_key": false,
+            "mentioned": true,
+            "citation": "cited_span",
+            "baseline": true,
+            "learned": true
+          }
+        },
+        "submission_sha": "06050896d1a923fd44aec6c7d1b702036b231ce028afe637457ab0ea1f5b4e49",
+        "ms": 35210.099,
+        "post_ms": 76.5,
+        "evidence": [
+          "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_sai.c:38-41",
+          "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_sai.c:153-168",
+          "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_sai.c:1551-1593",
+          "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_sai.c:1601-1645"
+        ],
+        "retry": false,
+        "warnings": []
+      },
+      "arms": {
+        "learned": {
+          "cards": [
+            "HAL_SAI_DisableRxMuteMode",
+            "HAL_SAI_EnableRxMuteMode",
+            "HAL_SAI_IRQHandler"
+          ],
+          "writes": 3,
+          "db_ms": 23.777,
+          "post_ms": 70.7628999989538,
+          "matched": [],
+          "resolved": [],
+          "resolver_ms": 0.009
+        },
+        "baseline": {
+          "cards": [
+            "HAL_SAI_DisableRxMuteMode",
+            "HAL_SAI_EnableRxMuteMode",
+            "HAL_SAI_IRQHandler"
+          ],
+          "writes": 3,
+          "db_ms": 21.641,
+          "post_ms": 66.04329999936454,
+          "matched": [],
+          "resolved": [],
+          "resolver_ms": 0
+        }
+      },
+      "added": [],
+      "readers": [
+        {
+          "id": "b77019072c9cf959",
+          "arm": "learned",
+          "order": 0,
+          "status": "answered",
+          "cited": [
+            "HAL_SAI_DisableRxMuteMode",
+            "HAL_SAI_EnableRxMuteMode"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "开启函数仅在非 RESET 状态下执行配置；RESET 状态返回 HAL_ERROR。（short-33e5a28c-0b96-459f-8440-2845a69f4b30）",
+            "开启函数先清除 CR2 的 MUTECNT 字段，再将 counter 左移 MUTECNT_Pos 后写入。（short-33e5a28c-0b96-459f-8440-2845a69f4b30）",
+            "开启函数将 callback 保存到 hsai->mutecallback，并使能 SAI_IT_MUTEDET。（short-33e5a28c-0b96-459f-8440-2845a69f4b30）",
+            "关闭函数在非 RESET 状态下清空回调并禁用 MUTEDET 中断，没有清除 MUTECNT；RESET 状态返回 HAL_ERROR。（short-d8d30c9a-bb33-4e07-8c83-1aee0e4f0145）"
+          ],
+          "ms": 16587.8,
+          "tools": 0,
+          "search_ms": 116.36,
+          "grading_ms": 13912.408,
+          "model_ms": 16404.89,
+          "prefetch_ms": 131.61,
+          "db_ms": 15.345,
+          "response_sha": "37e78c4523bdca4dd3505f721a4d9bc2cbcdb487ee37ac0c5524571d0e47339b",
+          "delivery_sha": "fe3f9ab5b65b55e6443c32e116212b30fc79a400edbd1e07f99c77ef9dee295c",
+          "grader_sha": "629168055af9ff1be6e2cf73c9d9845535b3f244497d6d822d88091552989da5"
+        },
+        {
+          "id": "d502c2453014b6c6",
+          "arm": "learned",
+          "order": 1,
+          "status": "answered",
+          "cited": [
+            "HAL_SAI_DisableRxMuteMode",
+            "HAL_SAI_EnableRxMuteMode"
+          ],
+          "raw": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "答复正确说明 RESET 状态下开启返回 HAL_ERROR，非 RESET 才配置。来源：short-33e5a28c-0b96-459f-8440-2845a69f4b30。",
+            "答复说明了先清 MUTECNT 再写入 counter，但未说明 counter 需左移至 MUTECNT 对应位置。来源：short-33e5a28c-0b96-459f-8440-2845a69f4b30。",
+            "答复正确说明保存回调至 mutecallback 并使能 SAI_IT_MUTEDET 中断。来源：short-33e5a28c-0b96-459f-8440-2845a69f4b30。",
+            "答复正确说明非 RESET 时清空回调、关闭中断但不清 MUTECNT，RESET 时返回 HAL_ERROR。来源：short-d8d30c9a-bb33-4e07-8c83-1aee0e4f0145。"
+          ],
+          "ms": 15084.54,
+          "tools": 0,
+          "search_ms": 127.54,
+          "grading_ms": 17243.602,
+          "model_ms": 14912.95,
+          "prefetch_ms": 138.84,
+          "db_ms": 11.575,
+          "response_sha": "4b2cfba992e986ef0a398707eef7978846e4b71b871fe90253c5d64f042eb70f",
+          "delivery_sha": "282f9587862dd15d5b600131c55168e8f3abb13602dbce7a878320d7f4b489af",
+          "grader_sha": "4682b9077378fb209120d27e98e5817f94abf5ed30e7ae801ab55006246b6993"
+        },
+        {
+          "id": "4b42a26bc96b82e5",
+          "arm": "baseline",
+          "order": 2,
+          "status": "answered",
+          "cited": [
+            "HAL_SAI_DisableRxMuteMode",
+            "HAL_SAI_EnableRxMuteMode"
+          ],
+          "raw": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "答复正确说明两个函数在 RESET 状态返回 HAL_ERROR，且不执行配置；由 Enable 和 Disable 的状态分支支持（short-42ea72fb、short-624c97ea）。",
+            "答复说明了先清除 MUTECNT 再写入 counter，但未说明写入前须左移至 SAI_xCR2_MUTECNT_Pos；源码有该移位操作（short-42ea72fb）。",
+            "答复正确说明保存 callback 到 mutecallback 并使能 SAI_IT_MUTEDET 中断，与源码一致（short-42ea72fb）。",
+            "答复正确说明非 RESET 时清空回调、关闭中断而不清 MUTECNT，以及 RESET 时返回 HAL_ERROR（short-624c97ea）。"
+          ],
+          "ms": 12949.17,
+          "tools": 0,
+          "search_ms": 129.78,
+          "grading_ms": 12235.415,
+          "model_ms": 12771.92,
+          "prefetch_ms": 141.81,
+          "db_ms": 12.479,
+          "response_sha": "f9ccae79073a944afd5340db1c2c4d6f364a315a9c296be64fbd3e4a68c4a087",
+          "delivery_sha": "242c996e995742da1d11fedbfae2c1d9c4311a016fcb3178308ec2aad9901013",
+          "grader_sha": "a86212ab24fc22981928647797d683e132c3d9115c6dffd147613c0d5b4f6d22"
+        },
+        {
+          "id": "7b97533242a711c8",
+          "arm": "baseline",
+          "order": 3,
+          "status": "answered",
+          "cited": [
+            "HAL_SAI_DisableRxMuteMode",
+            "HAL_SAI_EnableRxMuteMode"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "开启函数仅在非 RESET 时配置，否则返回 HAL_ERROR；见 short-42ea72fb-8a03-4392-a6ef-ebc6566dea29。",
+            "开启函数先清除 CR2 的 MUTECNT 字段，再将 counter 左移 MUTECNT_Pos 后写入；见 short-42ea72fb-8a03-4392-a6ef-ebc6566dea29。",
+            "开启函数保存 callback 到 mutecallback，并使能 SAI_IT_MUTEDET；见 short-42ea72fb-8a03-4392-a6ef-ebc6566dea29。",
+            "关闭函数在非 RESET 时清空回调、禁用中断但未清 MUTECNT；RESET 时返回 HAL_ERROR。见 short-624c97ea-0b80-484c-86d2-2ef0badc40e2。"
+          ],
+          "ms": 14286.82,
+          "tools": 0,
+          "search_ms": 126.71,
+          "grading_ms": 11743.306,
+          "model_ms": 14076.12,
+          "prefetch_ms": 139.46,
+          "db_ms": 11.297,
+          "response_sha": "97c73a013318fbab8d16b34dc367f0b11547ef51775e8278c008161b90aae265",
+          "delivery_sha": "84f7c11c708f644712fa83a2112f723f7cc9e21832c52d7089302f8244d18935",
+          "grader_sha": "386183bdfd9f4fe0361585f31b37a3eebf1e16fa51163154b2fe695cb247687e"
+        }
+      ],
+      "comparison": {
+        "correct_readers": {
+          "baseline": [
+            2,
+            1,
+            2,
+            2
+          ],
+          "learned": [
+            2,
+            1,
+            2,
+            2
+          ]
+        },
+        "increased": [],
+        "decreased": [],
+        "matched_gain": [],
+        "credited": [],
+        "learned_has_flag": false
+      },
+      "feedback": {
+        "comparison": "no treatment",
+        "leads": {
+          "baseline": [],
+          "learned": []
+        },
+        "issues": [],
+        "added": []
+      },
+      "post_delta_ms": 4.72,
+      "database_release": {
+        "id": "8323a3c5",
+        "removed": true,
+        "returncode": 0
+      },
+      "pg_version": "14.2 (Ubuntu 14.2-1ubuntu1)",
+      "trace_sha": "0949b7f9f0fec40c0c19b4218028f0302fa39931b086c37713557c473345623e",
+      "grades_sha": "9f6d69164f61c336fe21704ec1f6bc33b742b5b92cc3b94376c6a5dc09049491"
+    },
+    "spdifrx": {
+      "author": {
+        "targets": {
+          "HAL_SPDIFRX_SetDataFormat": {
+            "lines": [
+              602,
+              644
+            ],
+            "full_read": true,
+            "exact_key": false,
+            "mentioned": true,
+            "citation": "named_overlap",
+            "baseline": true,
+            "learned": true
+          }
+        },
+        "submission_sha": "e5747a82d7abe6f96774ab90dcd8bc43a2b23b0192f2306fb88eb5491a319def",
+        "ms": 37821.006,
+        "post_ms": 72.827,
+        "evidence": [
+          "E:/SVN/Software/ET5601/FPGA验证/STM32_Project/5601_FPGAVerify/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spdifrx.c:602-643",
+          "E:/SVN/Software/ET5601/FPGA验证/STM32_Project/5601_FPGAVerify/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spdifrx.c:247-257",
+          "E:/SVN/Software/ET5601/FPGA验证/STM32_Project/5601_FPGAVerify/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spdifrx.c:289-324"
+        ],
+        "retry": false,
+        "warnings": []
+      },
+      "arms": {
+        "baseline": {
+          "cards": [
+            "HAL_SPDIFRX_Init",
+            "HAL_SPDIFRX_SetDataFormat"
+          ],
+          "writes": 2,
+          "db_ms": 14.187,
+          "post_ms": 45.146100001147715,
+          "matched": [],
+          "resolved": [],
+          "resolver_ms": 0
+        },
+        "learned": {
+          "cards": [
+            "HAL_SPDIFRX_Init",
+            "HAL_SPDIFRX_SetDataFormat"
+          ],
+          "writes": 2,
+          "db_ms": 12.741,
+          "post_ms": 44.169099997816375,
+          "matched": [],
+          "resolved": [],
+          "resolver_ms": 0.005
+        }
+      },
+      "added": [],
+      "readers": [
+        {
+          "id": "3061f60d8677ade3",
+          "arm": "baseline",
+          "order": 0,
+          "status": "answered",
+          "cited": [
+            "HAL_SPDIFRX_SetDataFormat"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "引用的 HAL_SPDIFRX_SetDataFormat 先读取 CR，再用 (tmpreg & SPDIFRX_STATE_RCV) == SPDIFRX_STATE_RCV 判断，没有使用句柄软件状态。",
+            "该函数在接收态下以逻辑或检查 DRFMT 和 RXSTEO；任一值变化即在写回 CR 之前返回 HAL_ERROR。",
+            "该函数的接收态错误判断只涉及数据格式和立体声选项；二者不变时，合法的屏蔽项变化可通过该检查。",
+            "该函数清除 RXSTEO、DRFMT 和四个屏蔽字段，或入新配置后写回 CR，其他位保留。"
+          ],
+          "ms": 13249.97,
+          "tools": 0,
+          "search_ms": 132.54,
+          "grading_ms": 12507.057,
+          "model_ms": 13058.1,
+          "prefetch_ms": 143.82,
+          "db_ms": 14.783,
+          "response_sha": "cb96102ea380106748a45cc1f61545fdfa67c2bd563fc52440751289ef7e27d5",
+          "delivery_sha": "c41dbe20d34a0cb68d08927341f8e2d0897670ecc5edfe14dbe02024ab53c424",
+          "grader_sha": "1dbb9d7b23428b2b9ad5b600f692379de533f7a41599fab8a75d736e0b16ab7a"
+        },
+        {
+          "id": "248fff358da67fb8",
+          "arm": "learned",
+          "order": 1,
+          "status": "answered",
+          "cited": [
+            "HAL_SPDIFRX_SetDataFormat"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [
+            "“具体断言行为取决于配置”：引用的函数展示了 assert_param 调用，但未提供该宏的定义或配置。"
+          ],
+          "reasons": [
+            "引用的 HAL_SPDIFRX_SetDataFormat 读取 CR，并以 SPDIFRX_STATE_RCV 掩码判断接收态。",
+            "引用的函数在接收态下比较 DRFMT 和 RXSTEO；任一不同即在写回 CR 前返回 HAL_ERROR。",
+            "引用的函数的接收态检查只比较格式和立体声字段，因此两者不变时，合法屏蔽项的变化可通过该检查。",
+            "引用的函数清除 RXSTEO、DRFMT 和四个屏蔽字段，再或入新值写回 CR；其他位保留。"
+          ],
+          "ms": 13635.88,
+          "tools": 0,
+          "search_ms": 133.17,
+          "grading_ms": 13899.145,
+          "model_ms": 13441.68,
+          "prefetch_ms": 147.87,
+          "db_ms": 13.031,
+          "response_sha": "f7cbe7add35944a61977da262aaafe86a68ce7b187aa4dcb3ff34f572ca5a010",
+          "delivery_sha": "21f64d64359afbf982f4d193aa5746f4e3c27de9800e24fb18c2910cab5ca238",
+          "grader_sha": "81262d158e3367d0d9251d90a5a3568b74518c56a7223ebf92b8d44ec9121cef"
+        },
+        {
+          "id": "9f972686338c11d8",
+          "arm": "learned",
+          "order": 2,
+          "status": "answered",
+          "cited": [
+            "HAL_SPDIFRX_SetDataFormat"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "答复引用的 HAL_SPDIFRX_SetDataFormat 先读取 CR，再用 SPDIFRX_STATE_RCV 掩码判断接收态；没有用句柄软件状态判断。[short-60f9032c-1049-423a-a4fe-e22282f39ab0]",
+            "接收态下，DRFMT 或 RXSTEO 的当前值与新配置不同时，函数在写回 CR 前返回 HAL_ERROR。[short-60f9032c-1049-423a-a4fe-e22282f39ab0]",
+            "格式和立体声选项均不变时，仅改变合法屏蔽项不会触发该接收态错误检查。[short-60f9032c-1049-423a-a4fe-e22282f39ab0]",
+            "函数清除 RXSTEO、DRFMT 和四个屏蔽字段，合入六项新配置后写回 CR；其他位保留读取时的值。[short-60f9032c-1049-423a-a4fe-e22282f39ab0]"
+          ],
+          "ms": 13281.9,
+          "tools": 0,
+          "search_ms": 140.41,
+          "grading_ms": 16413.286,
+          "model_ms": 13093.3,
+          "prefetch_ms": 152.3,
+          "db_ms": 17.881,
+          "response_sha": "df9aa6a085024d37e6311c6dda16454a48a54a24ce799662af22d7e7544689ba",
+          "delivery_sha": "0619a820329808933431a779264c3f0fa5662d589732ac50f683fb18bbcade8e",
+          "grader_sha": "24702b6b387e094f854dbcbc83366014c22e1828eb9034fdd320572174332ac3"
+        },
+        {
+          "id": "ca9795778cb6167e",
+          "arm": "baseline",
+          "order": 3,
+          "status": "answered",
+          "cited": [
+            "HAL_SPDIFRX_SetDataFormat"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "引用的 HAL_SPDIFRX_SetDataFormat 先读取 Instance->CR 到 tmpreg，再用 SPDIFRX_STATE_RCV 掩码判断接收态。",
+            "引用函数在接收态下比较 DRFMT 和 RXSTEO；任一不同即在写回 CR 前返回 HAL_ERROR。",
+            "引用函数的接收态错误条件只比较 DRFMT 和 RXSTEO；两者不变时，合法屏蔽项的变化可通过该检查。",
+            "引用函数先清除 RXSTEO、DRFMT、PMSK、VMSK、CUMSK、PTMSK，再合入新配置并写回 CR，其他位保留。"
+          ],
+          "ms": 13010.35,
+          "tools": 0,
+          "search_ms": 131.88,
+          "grading_ms": 11311.937,
+          "model_ms": 12829.35,
+          "prefetch_ms": 143.85,
+          "db_ms": 11.464,
+          "response_sha": "988456d6f6fbf47c9a27d0f6f11534e328aba78958e69bd64d61279e0b36f8c5",
+          "delivery_sha": "a61224f7eea0cdee9e5da4c07467b3421c0bcaedee63db102bc5469354b88715",
+          "grader_sha": "e06f7f1ddf05766f4c5597572d45760a15604318e6c24a80340b4e3831a7064f"
+        }
+      ],
+      "comparison": {
+        "correct_readers": {
+          "baseline": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "learned": [
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "increased": [],
+        "decreased": [],
+        "matched_gain": [],
+        "credited": [],
+        "learned_has_flag": true
+      },
+      "feedback": {
+        "comparison": "no treatment",
+        "leads": {
+          "baseline": [],
+          "learned": []
+        },
+        "issues": [],
+        "added": []
+      },
+      "post_delta_ms": -0.977,
+      "database_release": {
+        "id": "8fd58b65",
+        "removed": true,
+        "returncode": 0
+      },
+      "pg_version": "14.2 (Ubuntu 14.2-1ubuntu1)",
+      "trace_sha": "a25ab8f179d606e8a82f24916656830d6aa0b9c52460e90200cee461177ceb83",
+      "grades_sha": "334d3cae3210a2d4cb4471ed3a141b0c53371a03af3fcb46d33c313968f8a6b2"
+    }
+  }
+}

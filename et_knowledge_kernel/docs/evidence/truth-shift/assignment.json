@@ -1,0 +1,315 @@
+{
+  "code": "631774763c76ad51e09e85fba7c2150e8a408faa418481c73ab270406733f98b",
+  "server": "61a0c971ae6f221ce91a5c34c9dfb50b4ed3b8cd38b14b4c8408f3ede8bef4db",
+  "protocol": "20d2958038c9fc40bcdd29b90873739313a4d4d4d3ac1d39262128c72a41c730",
+  "header_ms": 5267.883,
+  "probe": "0eccd89344128773f624711b8572027aedd2332f9fd0ef38c28573279f6518f3",
+  "groups": {
+    "rx": {
+      "config": {
+        "peripherals": {
+          "stm32f4.eth": "ETH"
+        },
+        "project": "stm32f4.eth",
+        "source": "",
+        "code_pins": {
+          "stm32f4.eth/driver/stm32f4xx_hal_eth.c": "66747d43b7234473d73a06e2f0ad12743be1c0a8f22808c5a10753812af47bb7",
+          "stm32f4.eth/driver/stm32f407xx.h": "caa27bcf154eb9472464bb7d998a5242ae5b933cbd1b20deaff9e3d1b058b808",
+          "stm32f4.eth/driver/stm32f4xx_hal_eth.h": "2e71f2adc7234ce55c6a100ed740fe6e7b46120d3a36a7e2c128e7d0835c5b53",
+          "stm32f4.eth/driver/stm32f4xx.h": "b6ec6184ed8efe67d5edd9402011ebfcc30b2d981c7f4eb69086113369bbe264"
+        },
+        "manual_pins": {
+          "stm32f4.eth/manual/RM0090-Rev18.pdf": "27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e"
+        }
+      },
+      "gate": {
+        "none": false,
+        "old": true,
+        "adaptive": true,
+        "always": true,
+        "matched": [
+          "BASE",
+          "CLEAR",
+          "PERIPH"
+        ]
+      },
+      "variants": {
+        "c6341ad7c9b22259": {
+          "manual": false,
+          "shelf": "88835863f822c99b5552962be30077e827e956710267c540b0e3e9a440abe57c"
+        },
+        "77b4e789c909cccd": {
+          "manual": true,
+          "shelf": "04d25ca8a89f8598541a493654cd4a5d2111864a92c62822efc604e85e070069"
+        },
+        "38206804510f3586": {
+          "manual": true,
+          "shelf": "04d25ca8a89f8598541a493654cd4a5d2111864a92c62822efc604e85e070069"
+        },
+        "9ff524f5b70e2c02": {
+          "manual": false,
+          "shelf": "88835863f822c99b5552962be30077e827e956710267c540b0e3e9a440abe57c"
+        }
+      },
+      "code_card": "ac9ca72171ca1d83381b58ab376d2d4030daec82201995274061b8404fa56092",
+      "excerpt": "56afaae5e9c85bf30f38258683c77d762088fea355937e7bf858f6416e0f75cb",
+      "page_ms": 77.966,
+      "route_us": 540.4,
+      "count": 67,
+      "ref": "manual:sha256:27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e#stm32f4.eth/manual/RM0090-Rev18.pdf/p1226-L17-L25+p1228-L5-L14"
+    },
+    "pmt": {
+      "config": {
+        "peripherals": {
+          "stm32f4.eth": "ETH"
+        },
+        "project": "stm32f4.eth",
+        "source": "",
+        "code_pins": {
+          "stm32f4.eth/driver/stm32f4xx_hal_eth.c": "66747d43b7234473d73a06e2f0ad12743be1c0a8f22808c5a10753812af47bb7",
+          "stm32f4.eth/driver/stm32f407xx.h": "caa27bcf154eb9472464bb7d998a5242ae5b933cbd1b20deaff9e3d1b058b808",
+          "stm32f4.eth/driver/stm32f4xx_hal_eth.h": "2e71f2adc7234ce55c6a100ed740fe6e7b46120d3a36a7e2c128e7d0835c5b53",
+          "stm32f4.eth/driver/stm32f4xx.h": "b6ec6184ed8efe67d5edd9402011ebfcc30b2d981c7f4eb69086113369bbe264"
+        },
+        "manual_pins": {
+          "stm32f4.eth/manual/RM0090-Rev18.pdf": "27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e"
+        }
+      },
+      "gate": {
+        "none": false,
+        "old": true,
+        "adaptive": true,
+        "always": true,
+        "matched": [
+          "BASE",
+          "CLEAR",
+          "PERIPH"
+        ]
+      },
+      "variants": {
+        "a243071070f7d445": {
+          "manual": true,
+          "shelf": "48a7cd6ec8b5961013250fdef5226bd4cbe6de233b8e854ec3428aeb9d466d2e"
+        },
+        "ea28f8a85c644c9c": {
+          "manual": false,
+          "shelf": "de447f6212a17d42b1e42cb6e332bbb16210c3fc528c7088855f0cecb40688b9"
+        },
+        "2efcc03414f016b5": {
+          "manual": false,
+          "shelf": "de447f6212a17d42b1e42cb6e332bbb16210c3fc528c7088855f0cecb40688b9"
+        },
+        "4ce08ed1b9ee5f4f": {
+          "manual": true,
+          "shelf": "48a7cd6ec8b5961013250fdef5226bd4cbe6de233b8e854ec3428aeb9d466d2e"
+        }
+      },
+      "code_card": "ac9ca72171ca1d83381b58ab376d2d4030daec82201995274061b8404fa56092",
+      "excerpt": "b98daf4d6eb222be7abc86a39f577017f791218df331e453a1283935342e9b15",
+      "page_ms": 63.762,
+      "route_us": 246.3,
+      "count": 67,
+      "ref": "manual:sha256:27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e#stm32f4.eth/manual/RM0090-Rev18.pdf/p1201-L70-L75+p1204-L56-L60"
+    },
+    "sample": {
+      "config": {
+        "peripherals": {
+          "stm32f4.rng": "RNG"
+        },
+        "project": "stm32f4.rng",
+        "source": "",
+        "code_pins": {
+          "stm32f4.rng/driver/stm32f4xx_hal_rng.c": "e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76",
+          "stm32f4.rng/driver/stm32f4xx_hal_rng.h": "68c00f0beeeafbd64d3e4c54549c9ad58fc7ce7eef6286f5c8f91c4006cd195d",
+          "stm32f4.rng/driver/stm32f407xx.h": "caa27bcf154eb9472464bb7d998a5242ae5b933cbd1b20deaff9e3d1b058b808",
+          "stm32f4.rng/driver/stm32f4xx_hal_def.h": "61c2562068aaf5959025c75f686a5a0017c95d46902bc7f5f49be15ba3122061"
+        },
+        "manual_pins": {
+          "stm32f4.rng/manual/RM0090-Rev18.pdf": "27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e"
+        }
+      },
+      "gate": {
+        "none": false,
+        "old": false,
+        "adaptive": true,
+        "always": true,
+        "matched": [
+          "CLEAR"
+        ]
+      },
+      "variants": {
+        "38cc40f04fa5f1c2": {
+          "manual": false,
+          "shelf": "807a2208f012357098dd94fd4340b9eb74bd36372d905c3fc68f260b7eef604f"
+        },
+        "07d91bcf135baaa9": {
+          "manual": true,
+          "shelf": "642ed568743e13f556ab9e0e4a7f22476123abef189da9008bde515198c94425"
+        },
+        "6f49cae4f9c75568": {
+          "manual": true,
+          "shelf": "642ed568743e13f556ab9e0e4a7f22476123abef189da9008bde515198c94425"
+        },
+        "2d32997278ca5e6e": {
+          "manual": false,
+          "shelf": "807a2208f012357098dd94fd4340b9eb74bd36372d905c3fc68f260b7eef604f"
+        }
+      },
+      "code_card": "0d08c18d2623b7792bcf0a2454e40e717dcb382fe8ed886e6e9291f833934214",
+      "excerpt": "473479944306196943ebdbcb485b21a316ca9bdfd4965e439239b1580e8afb19",
+      "page_ms": 72.31,
+      "route_us": 94.4,
+      "count": 21,
+      "ref": "manual:sha256:27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e#stm32f4.rng/manual/RM0090-Rev18.pdf/p768-L32-L45+p770-L6-L12"
+    },
+    "status": {
+      "config": {
+        "peripherals": {
+          "stm32f4.rng": "RNG"
+        },
+        "project": "stm32f4.rng",
+        "source": "",
+        "code_pins": {
+          "stm32f4.rng/driver/stm32f4xx_hal_rng.c": "e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76",
+          "stm32f4.rng/driver/stm32f4xx_hal_rng.h": "68c00f0beeeafbd64d3e4c54549c9ad58fc7ce7eef6286f5c8f91c4006cd195d",
+          "stm32f4.rng/driver/stm32f407xx.h": "caa27bcf154eb9472464bb7d998a5242ae5b933cbd1b20deaff9e3d1b058b808",
+          "stm32f4.rng/driver/stm32f4xx_hal_def.h": "61c2562068aaf5959025c75f686a5a0017c95d46902bc7f5f49be15ba3122061"
+        },
+        "manual_pins": {
+          "stm32f4.rng/manual/RM0090-Rev18.pdf": "27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e"
+        }
+      },
+      "gate": {
+        "none": false,
+        "old": false,
+        "adaptive": true,
+        "always": true,
+        "matched": [
+          "CLEAR"
+        ]
+      },
+      "variants": {
+        "9c5adeb7fbdbf495": {
+          "manual": true,
+          "shelf": "9255d51f732ef8760b40ec36e4b51d98f8a1a0ae1b6c94161247354c48346f60"
+        },
+        "2811aa687a3b04a6": {
+          "manual": false,
+          "shelf": "a391229b17abdcf22f78668d9afcdfc590a4bfd045b0316c2a86e77afb334760"
+        },
+        "8da0bc0d4d009f4c": {
+          "manual": false,
+          "shelf": "a391229b17abdcf22f78668d9afcdfc590a4bfd045b0316c2a86e77afb334760"
+        },
+        "c9b0e5deec026bfd": {
+          "manual": true,
+          "shelf": "9255d51f732ef8760b40ec36e4b51d98f8a1a0ae1b6c94161247354c48346f60"
+        }
+      },
+      "code_card": "0d08c18d2623b7792bcf0a2454e40e717dcb382fe8ed886e6e9291f833934214",
+      "excerpt": "ab5fbe0e5b81b8846d87f2e77427eb37dddea8d28d163053d0eb1c9109ebe28c",
+      "page_ms": 76.004,
+      "route_us": 86.5,
+      "count": 21,
+      "ref": "manual:sha256:27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e#stm32f4.rng/manual/RM0090-Rev18.pdf/p769-L121-L125+p770-L23-L26"
+    },
+    "fifo": {
+      "config": {
+        "peripherals": {
+          "stm32f4.nand": "NAND"
+        },
+        "project": "stm32f4.nand",
+        "source": "",
+        "code_pins": {
+          "stm32f4.nand/driver/stm32f4xx_hal_nand.c": "7155acdd5a62f75ed5ce4234c6bbb2606de3841f6db9e545e520241f8ee2d194",
+          "stm32f4.nand/driver/stm32f4xx_ll_fsmc.h": "66f6d491cc5cbc38611088533ec50868260f5fe5c3e9848286e46fb47005d443"
+        },
+        "manual_pins": {
+          "stm32f4.nand/manual/RM0090-Rev18.pdf": "27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e"
+        }
+      },
+      "gate": {
+        "none": false,
+        "old": false,
+        "adaptive": true,
+        "always": true,
+        "matched": [
+          "CLEAR"
+        ]
+      },
+      "variants": {
+        "78fe25f5089ea1ec": {
+          "manual": false,
+          "shelf": "8f6864a95dc114f0c5a1ae8ea1ad09f4340fe9f48bd511a189b862478e6b5118"
+        },
+        "f673b6f00ef5740a": {
+          "manual": true,
+          "shelf": "27385b9fc899fd770bc6637ce3f59ed9defb6dd1eb983a90d11b3d18eee72720"
+        },
+        "d8a0e2accdd3ad7b": {
+          "manual": true,
+          "shelf": "27385b9fc899fd770bc6637ce3f59ed9defb6dd1eb983a90d11b3d18eee72720"
+        },
+        "015934deb58e74bb": {
+          "manual": false,
+          "shelf": "8f6864a95dc114f0c5a1ae8ea1ad09f4340fe9f48bd511a189b862478e6b5118"
+        }
+      },
+      "code_card": "c5823e25177dc1833cd68427fd7e36d5145ad34119e75027c9ddb3f616d5dac9",
+      "excerpt": "b17899e3c3f0605fe82507d44b14d8517151ab8c25f02835c347b9c12775cebe",
+      "page_ms": 64.077,
+      "route_us": 68.5,
+      "count": 13,
+      "ref": "manual:sha256:27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e#stm32f4.nand/manual/RM0090-Rev18.pdf/p1594-L5-L14+p1595-L17-L21"
+    },
+    "edge": {
+      "config": {
+        "peripherals": {
+          "stm32f4.nand": "NAND"
+        },
+        "project": "stm32f4.nand",
+        "source": "",
+        "code_pins": {
+          "stm32f4.nand/driver/stm32f4xx_hal_nand.c": "7155acdd5a62f75ed5ce4234c6bbb2606de3841f6db9e545e520241f8ee2d194",
+          "stm32f4.nand/driver/stm32f4xx_ll_fsmc.h": "66f6d491cc5cbc38611088533ec50868260f5fe5c3e9848286e46fb47005d443"
+        },
+        "manual_pins": {
+          "stm32f4.nand/manual/RM0090-Rev18.pdf": "27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e"
+        }
+      },
+      "gate": {
+        "none": false,
+        "old": false,
+        "adaptive": true,
+        "always": true,
+        "matched": [
+          "CLEAR"
+        ]
+      },
+      "variants": {
+        "3a2368b3b8ef04cd": {
+          "manual": true,
+          "shelf": "59d2d1031582ab6b890df34c2730f0cb000ff07999f276a08a4b033a223c4b6a"
+        },
+        "a2ad881028d10dc2": {
+          "manual": false,
+          "shelf": "40b996d2b496a170e36b83858a1482932f3f8c63dee942c66952fe8b1a507f7b"
+        },
+        "5090527b4a900a1a": {
+          "manual": false,
+          "shelf": "40b996d2b496a170e36b83858a1482932f3f8c63dee942c66952fe8b1a507f7b"
+        },
+        "00978d924309b88a": {
+          "manual": true,
+          "shelf": "59d2d1031582ab6b890df34c2730f0cb000ff07999f276a08a4b033a223c4b6a"
+        }
+      },
+      "code_card": "c5823e25177dc1833cd68427fd7e36d5145ad34119e75027c9ddb3f616d5dac9",
+      "excerpt": "60e5ec25ab506dbff44ef8c77c9c673af6f34f0e8b68485d03739b9be1975a73",
+      "page_ms": 62.299,
+      "route_us": 67.1,
+      "count": 13,
+      "ref": "manual:sha256:27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e#stm32f4.nand/manual/RM0090-Rev18.pdf/p1594-L5-L12+p1595-L34-L50"
+    }
+  }
+}

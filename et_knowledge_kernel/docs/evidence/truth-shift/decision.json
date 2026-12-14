@@ -1,0 +1,12 @@
+{
+  "changed": [
+    "sample",
+    "status"
+  ],
+  "repairs": [],
+  "risks": [],
+  "choice": "old",
+  "production": false,
+  "training": "64f5ce6ca7451fc8fe88ef6a18955bc4a51bbea559d88505e70aebd7161c8d3a",
+  "checker": "5838e9bf60f91ce7ed46dcf73f5bff8e5f5de7b12b888df30794dc3eac8ad307"
+}

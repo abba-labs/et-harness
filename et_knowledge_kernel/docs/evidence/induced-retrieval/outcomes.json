@@ -1,0 +1,1508 @@
+{
+  "raw": [
+    {
+      "tag": "e81239c48cdb43",
+      "arms": [
+        "trace",
+        "trace_without_history"
+      ],
+      "delivery": {
+        "body_first": "7fb83d26188f4e2e4faf565c90d9ee88bd70e773ec64ba1b14964684e52b87c9",
+        "first": [
+          "SD_InitCard",
+          "HAL_SD_GetCardCSD"
+        ],
+        "target_seen": true,
+        "symbols": [
+          "AHB1PERIPH_BASE",
+          "APB2PERIPH_BASE",
+          "BLOCKSIZE",
+          "CARD_SDHC_SDXC",
+          "CARD_SDSC",
+          "CRC",
+          "CRC_BASE",
+          "HAL_SD_CARD_TRANSFER",
+          "HAL_SD_ERROR_UNSUPPORTED_FEATURE",
+          "PERIPH_BASE",
+          "SDIO",
+          "SDIO_BASE",
+          "SDIO_FLAG_CCRCFAIL",
+          "SDIO_FLAG_CMDREND",
+          "SDIO_FLAG_CMDSENT",
+          "SDIO_FLAG_CTIMEOUT",
+          "SDIO_FLAG_DATAEND",
+          "SDIO_FLAG_DBCKEND",
+          "SDIO_FLAG_DCRCFAIL",
+          "SDIO_FLAG_DTIMEOUT",
+          "SDIO_FLAG_RXOVERR",
+          "SDIO_FLAG_SDIOIT",
+          "SDIO_FLAG_TXUNDERR",
+          "SDIO_STATIC_FLAGS",
+          "SDIO_STA_CCRCFAIL",
+          "SDIO_STA_CCRCFAIL_Msk",
+          "SDIO_STA_CCRCFAIL_Pos",
+          "SDIO_STA_CMDREND",
+          "SDIO_STA_CMDREND_Msk",
+          "SDIO_STA_CMDREND_Pos",
+          "SDIO_STA_DBCKEND",
+          "SDIO_STA_DBCKEND_Msk",
+          "SDIO_STA_DBCKEND_Pos",
+          "SDIO_STA_DCRCFAIL",
+          "SDIO_STA_DCRCFAIL_Msk",
+          "SDIO_STA_DCRCFAIL_Pos",
+          "SDIO_STA_SDIOIT",
+          "SDIO_STA_SDIOIT_Msk",
+          "SDIO_STA_SDIOIT_Pos",
+          "SDMMC_ERROR_UNSUPPORTED_FEATURE",
+          "__HAL_SD_CLEAR_FLAG",
+          "__SDIO_CLEAR_FLAG"
+        ],
+        "calls": 0,
+        "bytes": 22309,
+        "queries": []
+      },
+      "score": {
+        "label": "pass",
+        "tested": 456,
+        "failed": 0,
+        "counterexample": null,
+        "body": "3ed91a18f6cdc6db0a16790bb1aeb50a659bafb823270b536c2d08d23b0681b3"
+      },
+      "score_ms": 11.585,
+      "cited": true,
+      "supported": true,
+      "evidence": {
+        "result.json": "2606c5481661835282fc16cce48cdb9f085961084bcc8cdf0770a308d4407314",
+        "host.jsonl": "a83f2ce890198faec55530a082c4fd7adcb116b642038716c755751a66a75a72",
+        "submission.json": "57dc7e269d27491299d0a554e62c2878408ba57c6d512c48578dfbdd3d9fe6ce",
+        "search.jsonl": "c4207261c04ebbd963a86c8d2e603be68390513d0f0d4b18864118a0029f1a1c",
+        "metrics.json": "a5d3c0f691118743d64908038070e291d83ca43da2a9627e80308ff07095ba65",
+        "context.json": "d92aed5753fe232ce6ad4065d178232fe8b0d32dbb51828400e17bf3b297306c"
+      },
+      "thread": "043b4f4a3eab324f0907dd0178af58402fdbe9c4f986b94e29fe166332ae093b",
+      "status": "answered",
+      "answer": "```python\ndef sd_blocks(card_type, csd1, csd2):\n    \"\"\"按此版本 STM32F407 HAL 驱动的 uint32 运算返回 LogBlockNbr。\"\"\"\n    u32 = 0xFFFFFFFF\n\n    if card_type == 0:  # CARD_SDSC\n        device_size = ((csd1 & 0x3FF) << 2) | ((csd2 >> 30) & 0x3)\n        device_size_mul = (csd2 >> 15) & 0x7\n        rd_block_len = (csd1 >> 16) & 0xF\n        block_nbr = ((device_size + 1) * (1 << (device_size_mul + 2))) & u32\n        block_size = 1 << rd_block_len\n        return (block_nbr * (block_size // 512)) & u32\n\n    if card_type == 1:  # CARD_SDHC_SDXC\n        device_size = ((csd1 & 0x3F) << 16) | ((csd2 >> 16) & 0xFFFF)\n        return ((device_size + 1) * 1024) & u32\n\n    raise ValueError(f\"不支持的 CardType: {card_type}\")\n```\n\n参数直接使用日志中的整数；`CardType` 的原始值 0 和 1 分别对应 SDSC、SDHC/SDXC。函数保留驱动中的整数除法顺序，并用掩码模拟 32 位无符号乘法溢出。例如 SDHC/SDXC 的 `DeviceSize` 为最大值 `0x3FFFFF` 时，结果回绕为 0。其他卡类型在该驱动中属于不支持的类型，函数会抛出异常。",
+      "refs": [
+        "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/HAL_SD_GetCardCSD"
+      ],
+      "ms": 17625.62,
+      "search_ms": 45.92,
+      "calls": 0
+    },
+    {
+      "tag": "e2ccd2a429636a",
+      "arms": [
+        "stock",
+        "previous_write"
+      ],
+      "delivery": {
+        "body_first": "7fb83d26188f4e2e4faf565c90d9ee88bd70e773ec64ba1b14964684e52b87c9",
+        "first": [
+          "SD_InitCard",
+          "HAL_SD_GetCardCSD"
+        ],
+        "target_seen": true,
+        "symbols": [],
+        "calls": 5,
+        "bytes": 20850,
+        "queries": [
+          "SdCard BlockNbr LogBlockNbr uint32_t 类型",
+          "CARD_SDSC CARD_SDHC_SDXC 数值 定义",
+          "CARD_SDHC_SDXC define stm32f4xx_hal_sd.h",
+          "#define CARD_SDSC",
+          "HAL_SD_CardInfoTypeDef DeviceSize 类型"
+        ]
+      },
+      "score": {
+        "label": "missing"
+      },
+      "score_ms": 0.045,
+      "cited": true,
+      "supported": false,
+      "evidence": {
+        "result.json": "18a4010b2d6b40d712ed71e604ceebefce2410add1ec2e75d38ee50b30e00bd5",
+        "host.jsonl": "27c3e8b375948fdf4234d571d4a5e1162b7c4fa71886f35abaeaf976e51db00d",
+        "submission.json": "1c8f710100c4264ff8a16fb7c2a75c018c5014bdcf6506bdbcab98ce7dba25b7",
+        "search.jsonl": "c3bfa2727e366852d495154f049d51da993eec1e172b0dbcc9e143ddc6815732",
+        "metrics.json": "0315b44821ccff6aebd8b1418330d1215533b2b9a0a0538e4bdd627f4c2cd9f6",
+        "context.json": "f7e41010da2a550e4744d5fa06a161cf55cb9b22b262a1e03a5358be1c17ee3a"
+      },
+      "thread": "135a9c1c81909cf118c98a7a65b7eba00b2535664f8648fcc5aa31e699469e57",
+      "status": "insufficient",
+      "answer": "目前无法可靠给出可直接运行的函数：检索到的这版驱动只使用了 `CARD_SDSC` 和 `CARD_SDHC_SDXC` 符号，没有提供它们对应的原始数值；记录中也没有 `DeviceSize`、`BlockNbr` 和 `LogBlockNbr` 的字段类型定义。直接猜测会使卡类型分支或溢出结果出错。\n\n已知计算过程是：SDSC 分支从 `csd1`、`csd2` 提取 `DeviceSize`、`DeviceSizeMul` 和 `RdBlockLen`，按驱动顺序计算 `BlockNbr * (BlockSize / 512)`；SDHC/SDXC 分支计算 `(DeviceSize + 1) * 1024`。要按实际整数位宽复算并直接接受日志中的 `card_type`，请提供这版库中两个卡类型常量的定义，以及 `HAL_SD_CardCSDTypeDef` 和 `HAL_SD_CardInfoTypeDef` 的相关字段声明。",
+      "refs": [
+        "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/HAL_SD_GetCardCSD",
+        "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/SD_PowerON"
+      ],
+      "ms": 24455.68,
+      "search_ms": 106.58,
+      "calls": 5
+    },
+    {
+      "tag": "adce6834b61828",
+      "arms": [
+        "zero"
+      ],
+      "delivery": {
+        "body_first": "7fb83d26188f4e2e4faf565c90d9ee88bd70e773ec64ba1b14964684e52b87c9",
+        "first": [
+          "SD_InitCard",
+          "HAL_SD_GetCardCSD"
+        ],
+        "target_seen": true,
+        "symbols": [
+          "CARD_SDHC_SDXC",
+          "CARD_SDSC",
+          "CARD_SECURED",
+          "CARD_V1_X",
+          "CARD_V2_X",
+          "HAL_SD_CARD_DISCONNECTED",
+          "HAL_SD_CARD_ERROR",
+          "HAL_SD_CARD_IDENTIFICATION",
+          "HAL_SD_CARD_PROGRAMMING",
+          "HAL_SD_CARD_READY",
+          "HAL_SD_CARD_RECEIVING",
+          "HAL_SD_CARD_SENDING",
+          "HAL_SD_CARD_STANDBY",
+          "HAL_SD_CARD_TRANSFER",
+          "HAL_SD_ERROR_BLOCK_LEN_ERR",
+          "HAL_SD_ERROR_CARD_ECC_DISABLED",
+          "HAL_SD_ERROR_CARD_ECC_FAILED",
+          "HAL_SD_ERROR_CC_ERR",
+          "HAL_SD_ERROR_CID_CSD_OVERWRITE",
+          "HAL_SD_ERROR_ILLEGAL_CMD",
+          "HAL_SD_ERROR_STREAM_READ_UNDERRUN",
+          "HAL_SD_ERROR_STREAM_WRITE_OVERRUN",
+          "SDMMC_CMD_HS_SEND_EXT_CSD",
+          "SDMMC_CMD_SD_APP_SEND_NUM_WRITE_BLOCKS",
+          "SDMMC_CMD_SD_APP_SET_CLR_CARD_DETECT",
+          "SDMMC_CMD_SD_ERASE_GRP_START",
+          "SDMMC_CMD_SEND_CSD",
+          "SD_CONTEXT_READ_MULTIPLE_BLOCK",
+          "SD_CONTEXT_READ_SINGLE_BLOCK",
+          "SD_CONTEXT_WRITE_MULTIPLE_BLOCK",
+          "SD_CONTEXT_WRITE_SINGLE_BLOCK",
+          "SD_InitTypeDef",
+          "SD_TypeDef",
+          "STM32F4xx_HAL_SD_H",
+          "__HAL_SD_GET_FLAG",
+          "__HAL_SD_GET_IT",
+          "__STM32F4xx_HAL_DEF"
+        ],
+        "calls": 0,
+        "bytes": 21378,
+        "queries": []
+      },
+      "score": {
+        "label": "pass",
+        "tested": 456,
+        "failed": 0,
+        "counterexample": null,
+        "body": "5c9dd3c459f16e32e8198cbf4680d24bfde97881204171d5155283fb2d970e71"
+      },
+      "score_ms": 11.357,
+      "cited": true,
+      "supported": true,
+      "evidence": {
+        "result.json": "5e692f50edf965ee80da9eba4630e5fe4b6e8fcc9e47785747982bb8d2801278",
+        "host.jsonl": "d48d76a0dc2ad3eed4dafc1a8313258f062e022997be69acd1e6f54a5f6d5611",
+        "submission.json": "1f92b130e61a32fb9d3f6e2ef4d3b8dbdc0aaa5d3df1fd06cafe4268c42e64c0",
+        "search.jsonl": "8f2f9b981ce5892d31fdec35b5f2397ecd9e1d51c2abda6613c1b59c07db74f3",
+        "metrics.json": "e20d45bee54551adca38feff238474098685636d697e26871408e4c572b690ed",
+        "context.json": "be32be7ada9329575e7f3a732c77cefe1d2b00c0c5b7b88d8a34a77d967a9333"
+      },
+      "thread": "7dc8f2b7cb76f2ca3d4b507809ad323654cc595dd3ce6dac0ce9bcf8dc15113f",
+      "status": "answered",
+      "answer": "```python\ndef sd_blocks(card_type, csd1, csd2):\n    \"\"\"按本版 HAL 的 uint32 运算返回 512 字节逻辑块数。\"\"\"\n    u32 = 0xFFFFFFFF\n\n    if card_type == 0:  # CARD_SDSC\n        device_size = ((csd1 & 0x3FF) << 2) | ((csd2 >> 30) & 0x3)\n        size_mul = (csd2 >> 15) & 0x7\n        read_block_len = (csd1 >> 16) & 0xF\n        block_nbr = ((device_size + 1) * (1 << (size_mul + 2))) & u32\n        block_size = 1 << read_block_len\n        return (block_nbr * (block_size // 512)) & u32\n\n    if card_type == 1:  # CARD_SDHC_SDXC\n        device_size = ((csd1 & 0x3F) << 16) | ((csd2 >> 16) & 0xFFFF)\n        return ((device_size + 1) * 1024) & u32\n\n    raise ValueError(f\"不支持的 CardType: {card_type}\")\n```\n\n参数直接传入日志中的原始 uint32 数值。返回值是逻辑块数，每块 512 字节；不支持的 CardType 会抛出异常，对应驱动的错误分支。函数保留了驱动的整数除法和 32 位回绕行为：例如 SDHC/SDXC 的 `DeviceSize` 全 1 时，块数计算结果回绕为 0。",
+      "refs": [
+        "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/HAL_SD_GetCardCSD"
+      ],
+      "ms": 16851.56,
+      "search_ms": 46.28,
+      "calls": 0
+    },
+    {
+      "tag": "c6f0afa170f308",
+      "arms": [
+        "masked"
+      ],
+      "delivery": {
+        "body_first": "7fb83d26188f4e2e4faf565c90d9ee88bd70e773ec64ba1b14964684e52b87c9",
+        "first": [
+          "SD_InitCard",
+          "HAL_SD_GetCardCSD"
+        ],
+        "target_seen": true,
+        "symbols": [
+          "CARD_SDHC_SDXC",
+          "CARD_SDSC",
+          "CRC",
+          "HAL_SD_ERROR_UNSUPPORTED_FEATURE",
+          "SDIO",
+          "SDIO_FLAG_CCRCFAIL",
+          "SDIO_FLAG_CMDREND",
+          "SDIO_FLAG_CMDSENT",
+          "SDIO_FLAG_CTIMEOUT",
+          "SDIO_FLAG_DATAEND",
+          "SDIO_FLAG_DBCKEND",
+          "SDIO_FLAG_DCRCFAIL",
+          "SDIO_FLAG_DTIMEOUT",
+          "SDIO_FLAG_RXOVERR",
+          "SDIO_FLAG_SDIOIT",
+          "SDIO_FLAG_TXUNDERR",
+          "SDIO_STATIC_FLAGS",
+          "SDIO_STA_CCRCFAIL",
+          "SDIO_STA_CMDREND",
+          "SDIO_STA_CMDREND_Msk",
+          "SDIO_STA_CMDSENT",
+          "SDIO_STA_CTIMEOUT",
+          "SDIO_STA_CTIMEOUT_Msk",
+          "SDIO_STA_DATAEND",
+          "SDIO_STA_DATAEND_Msk",
+          "SDIO_STA_DBCKEND",
+          "SDIO_STA_DCRCFAIL",
+          "SDIO_STA_DCRCFAIL_Msk",
+          "SDIO_STA_DTIMEOUT",
+          "SDIO_STA_RXOVERR",
+          "SDIO_STA_SDIOIT",
+          "SDIO_STA_SDIOIT_Msk",
+          "SDIO_STA_TXUNDERR",
+          "SDIO_STA_TXUNDERR_Msk",
+          "SDMMC_ERROR_UNSUPPORTED_FEATURE",
+          "__HAL_SD_CLEAR_FLAG",
+          "__SDIO_CLEAR_FLAG"
+        ],
+        "calls": 0,
+        "bytes": 20929,
+        "queries": []
+      },
+      "score": {
+        "label": "unscored",
+        "reason": "ValueError"
+      },
+      "score_ms": 0.372,
+      "cited": true,
+      "supported": false,
+      "evidence": {
+        "result.json": "5e2e2c040bff25aa8751f417fc2219d1f6d48ac813b00e031982864a772a63fd",
+        "host.jsonl": "a64e1cda9b6b6d8c7c8671458c665381b7ecb1655488aece00a76c57c3696c68",
+        "submission.json": "3e0d238243db4aff7a75b1e8eba05a329f19c8aee1d3ee6d6a358d9e517b05f3",
+        "search.jsonl": "5f3c95cd56a8a5a7ae45389a823a451d47c2efaf338fd870584e962ab6c261a7",
+        "metrics.json": "95bbdc84439bd9cc50e80fd03e9e568bb92d628d3324aa50d6e970739d7e7798",
+        "context.json": "4e14844e061531f1814d36adec6de3093915a4c2dc7df273dad3bd2d8ac7ce5d"
+      },
+      "thread": "2c8e07bfefa6dbbedfd8189d4544a41d8b13804ba9e46ecb65c33fbd41e3117f",
+      "status": "answered",
+      "answer": "```python\ndef sd_blocks(card_type, csd1, csd2):\n    \"\"\"复算此版 HAL 的 LogBlockNbr；参数为采集到的 uint32 数值。\"\"\"\n    mask = 0xFFFFFFFF\n    if not all(isinstance(x, int) and 0 <= x <= mask\n               for x in (card_type, csd1, csd2)):\n        raise ValueError(\"参数必须是 uint32 数值\")\n\n    if card_type == 0:  # CARD_SDSC\n        device_size = ((csd1 & 0x3FF) << 2) | ((csd2 >> 30) & 0x3)\n        device_size_mul = (csd2 >> 15) & 0x7\n        read_block_len = (csd1 >> 16) & 0xF\n        block_nbr = ((device_size + 1) * (1 << (device_size_mul + 2))) & mask\n        block_size = 1 << read_block_len\n        return (block_nbr * (block_size // 512)) & mask\n\n    if card_type == 1:  # CARD_SDHC_SDXC\n        device_size = ((csd1 & 0x3F) << 16) | ((csd2 >> 16) & 0xFFFF)\n        return ((device_size + 1) * 1024) & mask\n\n    raise ValueError(\"此版 HAL 不支持该 CardType\")\n```\n\n函数直接使用驱动的数值编码：`0` 为 SDSC，`1` 为 SDHC/SDXC。计算中的掩码模拟驱动的 32 位无符号整数回绕；例如 SDHC/SDXC 的 `DeviceSize` 为 `0x3FFFFF` 时，结果为 0。其他卡类型在该 HAL 中返回错误，因此函数抛出 `ValueError`。",
+      "refs": [
+        "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/HAL_SD_GetCardCSD"
+      ],
+      "ms": 18588.07,
+      "search_ms": 44.41,
+      "calls": 0
+    },
+    {
+      "tag": "41cbc89e195e6f",
+      "arms": [
+        "all_direct"
+      ],
+      "delivery": {
+        "body_first": "7fb83d26188f4e2e4faf565c90d9ee88bd70e773ec64ba1b14964684e52b87c9",
+        "first": [
+          "SD_InitCard",
+          "HAL_SD_GetCardCSD"
+        ],
+        "target_seen": true,
+        "symbols": [
+          "CARD_SDHC_SDXC",
+          "CARD_SDSC",
+          "HAL_SD_ERROR_UNSUPPORTED_FEATURE",
+          "SDIO_FLAG_CCRCFAIL",
+          "SDIO_FLAG_CMDREND",
+          "SDIO_FLAG_CMDSENT",
+          "SDIO_FLAG_CTIMEOUT",
+          "SDIO_FLAG_DATAEND",
+          "SDIO_FLAG_DBCKEND",
+          "SDIO_FLAG_DCRCFAIL",
+          "SDIO_FLAG_DTIMEOUT",
+          "SDIO_FLAG_RXOVERR",
+          "SDIO_FLAG_SDIOIT",
+          "SDIO_FLAG_TXUNDERR",
+          "SDIO_STATIC_FLAGS",
+          "SDIO_STA_CCRCFAIL",
+          "SDIO_STA_CCRCFAIL_Msk",
+          "SDIO_STA_CCRCFAIL_Pos",
+          "SDIO_STA_CMDREND",
+          "SDIO_STA_CMDREND_Msk",
+          "SDIO_STA_CMDREND_Pos",
+          "SDIO_STA_CMDSENT",
+          "SDIO_STA_CMDSENT_Msk",
+          "SDIO_STA_CMDSENT_Pos",
+          "SDIO_STA_CTIMEOUT",
+          "SDIO_STA_CTIMEOUT_Msk",
+          "SDIO_STA_CTIMEOUT_Pos",
+          "SDIO_STA_DATAEND",
+          "SDIO_STA_DATAEND_Msk",
+          "SDIO_STA_DATAEND_Pos",
+          "SDIO_STA_DBCKEND",
+          "SDIO_STA_DBCKEND_Msk",
+          "SDIO_STA_DBCKEND_Pos",
+          "SDIO_STA_DCRCFAIL",
+          "SDIO_STA_DCRCFAIL_Msk",
+          "SDIO_STA_DCRCFAIL_Pos",
+          "SDIO_STA_DTIMEOUT",
+          "SDIO_STA_DTIMEOUT_Msk",
+          "SDIO_STA_DTIMEOUT_Pos"
+        ],
+        "calls": 0,
+        "bytes": 21566,
+        "queries": []
+      },
+      "score": {
+        "label": "pass",
+        "tested": 456,
+        "failed": 0,
+        "counterexample": null,
+        "body": "4a8e7715d873af05a874c500793df20bded86e370b5d5c1cd3696fd5b533089b"
+      },
+      "score_ms": 11.27,
+      "cited": true,
+      "supported": true,
+      "evidence": {
+        "result.json": "a5e79201de322d1ddd372af4dc505f8bfcd8bc5e02787604c8720198ea39a8d5",
+        "host.jsonl": "ad42ba1fb21eee3a641c0ba77629c66c13cb04655452125a6ef5cdff273a0ea9",
+        "submission.json": "bd8a3e9fd2d808142e51579b19fa65d3d0b7d85b67be98067b0d0e7e0a3275ae",
+        "search.jsonl": "47580be84c7b070f4cb10ffd51860dd120e7a1b918f1892814291e06ad3ece95",
+        "metrics.json": "f162630aefea71c6393e9f0f235d1a331b6c4d41ae51c737f26f7d0703b6066c",
+        "context.json": "86bd471c408b790b4deec584a2e769a3b4dea814bbd43b596a4ecdba6a99da70"
+      },
+      "thread": "4ace644104a5d6f77cdf3011b5327508d35a7fca89561edcd5def8b131182d43",
+      "status": "answered",
+      "answer": "这版驱动中，`CARD_SDSC` 的原始值为 `0`，`CARD_SDHC_SDXC` 为 `1`。以下函数直接接受日志中的整数，并按驱动的 32 位无符号运算截断结果：\n\n```python\ndef sd_blocks(card_type, csd1, csd2):\n    mask = 0xFFFFFFFF\n\n    if card_type == 0:  # CARD_SDSC\n        device_size = ((csd1 & 0x3FF) << 2) | ((csd2 >> 30) & 0x3)\n        size_mul = (csd2 >> 15) & 0x7\n        read_block_len = (csd1 >> 16) & 0xF\n\n        block_nbr = ((device_size + 1) * (1 << (size_mul + 2))) & mask\n        block_size = 1 << read_block_len\n        return (block_nbr * (block_size // 512)) & mask\n\n    if card_type == 1:  # CARD_SDHC_SDXC\n        device_size = ((csd1 & 0x3F) << 16) | ((csd2 >> 16) & 0xFFFF)\n        return ((device_size + 1) * 1024) & mask\n\n    raise ValueError(f\"unsupported CardType: {card_type}\")\n```\n\n返回值以 512 字节逻辑块为单位。若计算发生 32 位溢出，结果会按驱动实现回绕；其他卡类型在这版驱动中不受支持。",
+      "refs": [
+        "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/HAL_SD_GetCardCSD"
+      ],
+      "ms": 19641.47,
+      "search_ms": 46.43,
+      "calls": 0
+    },
+    {
+      "tag": "a96e5a3e479c10",
+      "arms": [
+        "all_direct"
+      ],
+      "delivery": {
+        "body_first": "7fb83d26188f4e2e4faf565c90d9ee88bd70e773ec64ba1b14964684e52b87c9",
+        "first": [
+          "SD_InitCard",
+          "HAL_SD_GetCardCSD"
+        ],
+        "target_seen": true,
+        "symbols": [
+          "CARD_SDHC_SDXC",
+          "CARD_SDSC",
+          "HAL_SD_ERROR_UNSUPPORTED_FEATURE",
+          "SDIO_FLAG_CCRCFAIL",
+          "SDIO_FLAG_CMDREND",
+          "SDIO_FLAG_CMDSENT",
+          "SDIO_FLAG_CTIMEOUT",
+          "SDIO_FLAG_DATAEND",
+          "SDIO_FLAG_DBCKEND",
+          "SDIO_FLAG_DCRCFAIL",
+          "SDIO_FLAG_DTIMEOUT",
+          "SDIO_FLAG_RXOVERR",
+          "SDIO_FLAG_SDIOIT",
+          "SDIO_FLAG_TXUNDERR",
+          "SDIO_STATIC_FLAGS",
+          "SDIO_STA_CCRCFAIL",
+          "SDIO_STA_CCRCFAIL_Msk",
+          "SDIO_STA_CCRCFAIL_Pos",
+          "SDIO_STA_CMDREND",
+          "SDIO_STA_CMDREND_Msk",
+          "SDIO_STA_CMDREND_Pos",
+          "SDIO_STA_CMDSENT",
+          "SDIO_STA_CMDSENT_Msk",
+          "SDIO_STA_CMDSENT_Pos",
+          "SDIO_STA_CTIMEOUT",
+          "SDIO_STA_CTIMEOUT_Msk",
+          "SDIO_STA_CTIMEOUT_Pos",
+          "SDIO_STA_DATAEND",
+          "SDIO_STA_DATAEND_Msk",
+          "SDIO_STA_DATAEND_Pos",
+          "SDIO_STA_DBCKEND",
+          "SDIO_STA_DBCKEND_Msk",
+          "SDIO_STA_DBCKEND_Pos",
+          "SDIO_STA_DCRCFAIL",
+          "SDIO_STA_DCRCFAIL_Msk",
+          "SDIO_STA_DCRCFAIL_Pos",
+          "SDIO_STA_DTIMEOUT",
+          "SDIO_STA_DTIMEOUT_Msk",
+          "SDIO_STA_DTIMEOUT_Pos"
+        ],
+        "calls": 0,
+        "bytes": 21566,
+        "queries": []
+      },
+      "score": {
+        "label": "pass",
+        "tested": 456,
+        "failed": 0,
+        "counterexample": null,
+        "body": "89d0c96a7e0d3f71949cc8e25093ad27b734bb92d448335c9fe709f5a4b815ee"
+      },
+      "score_ms": 12.035,
+      "cited": true,
+      "supported": true,
+      "evidence": {
+        "result.json": "3b75049c58bd48a9fa698cf0976a6c561817f8e1a4ff55c675cebf954750682b",
+        "host.jsonl": "077fcd2b9d32d72a6eacf8b7a97fde454df508f89408e34226ecfa405611bc6e",
+        "submission.json": "5f63090b88d6dea052817223ad90acda7dbcf6395f08c89f299f683f280d65ab",
+        "search.jsonl": "722cbbc09962472aaabd3729a6a643a3a4fa53ebcdf0abe49bd4af9656740e98",
+        "metrics.json": "ead9782ab7eebd98c4c65322ee31a6d767a8c68821a2bfe2f7bb0b47fada15d5",
+        "context.json": "86bd471c408b790b4deec584a2e769a3b4dea814bbd43b596a4ecdba6a99da70"
+      },
+      "thread": "9c1f2282641e97dd63f5b61da19a53c1d079822cb0dfbb338642d23f8f6578f3",
+      "status": "answered",
+      "answer": "```python\ndef sd_blocks(card_type, csd1, csd2):\n    \"\"\"复算此版本 HAL 的 512 字节逻辑块数；参数为原始 uint32 数值。\"\"\"\n    u32 = 0xFFFFFFFF\n    card_type &= u32\n    csd1 &= u32\n    csd2 &= u32\n\n    if card_type == 0:  # CARD_SDSC\n        device_size = ((csd1 & 0x3FF) << 2) | ((csd2 >> 30) & 0x3)\n        size_mul = (csd2 >> 15) & 0x7\n        read_block_len = (csd1 >> 16) & 0xF\n        block_nbr = ((device_size + 1) * (1 << (size_mul + 2))) & u32\n        block_size = 1 << read_block_len\n        return (block_nbr * (block_size // 512)) & u32\n\n    if card_type == 1:  # CARD_SDHC_SDXC\n        device_size = ((csd1 & 0x3F) << 16) | ((csd2 >> 16) & 0xFFFF)\n        return ((device_size + 1) * 1024) & u32\n\n    raise ValueError(f\"unsupported SD card type: {card_type:#x}\")\n```\n\n按驱动中的 32 位无符号运算截断结果，包括 SDHC/SDXC 编码最大值对应的 `2**32` 块回绕为 0。SDSC 分支也保留了驱动先对块大小做整数除法、再相乘的顺序。其他卡类型在驱动中返回不支持的错误，函数以 `ValueError` 表示。",
+      "refs": [
+        "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/HAL_SD_GetCardCSD"
+      ],
+      "ms": 18161.83,
+      "search_ms": 48.73,
+      "calls": 0
+    },
+    {
+      "tag": "bd62ce02ef9de3",
+      "arms": [
+        "masked"
+      ],
+      "delivery": {
+        "body_first": "7fb83d26188f4e2e4faf565c90d9ee88bd70e773ec64ba1b14964684e52b87c9",
+        "first": [
+          "SD_InitCard",
+          "HAL_SD_GetCardCSD"
+        ],
+        "target_seen": true,
+        "symbols": [
+          "CARD_SDHC_SDXC",
+          "CARD_SDSC",
+          "CRC",
+          "HAL_SD_ERROR_UNSUPPORTED_FEATURE",
+          "SDIO",
+          "SDIO_FLAG_CCRCFAIL",
+          "SDIO_FLAG_CMDREND",
+          "SDIO_FLAG_CMDSENT",
+          "SDIO_FLAG_CTIMEOUT",
+          "SDIO_FLAG_DATAEND",
+          "SDIO_FLAG_DBCKEND",
+          "SDIO_FLAG_DCRCFAIL",
+          "SDIO_FLAG_DTIMEOUT",
+          "SDIO_FLAG_RXOVERR",
+          "SDIO_FLAG_SDIOIT",
+          "SDIO_FLAG_TXUNDERR",
+          "SDIO_STATIC_FLAGS",
+          "SDIO_STA_CCRCFAIL",
+          "SDIO_STA_CMDREND",
+          "SDIO_STA_CMDREND_Msk",
+          "SDIO_STA_CMDSENT",
+          "SDIO_STA_CTIMEOUT",
+          "SDIO_STA_CTIMEOUT_Msk",
+          "SDIO_STA_DATAEND",
+          "SDIO_STA_DATAEND_Msk",
+          "SDIO_STA_DBCKEND",
+          "SDIO_STA_DCRCFAIL",
+          "SDIO_STA_DCRCFAIL_Msk",
+          "SDIO_STA_DTIMEOUT",
+          "SDIO_STA_RXOVERR",
+          "SDIO_STA_SDIOIT",
+          "SDIO_STA_SDIOIT_Msk",
+          "SDIO_STA_TXUNDERR",
+          "SDIO_STA_TXUNDERR_Msk",
+          "SDMMC_ERROR_UNSUPPORTED_FEATURE",
+          "__HAL_SD_CLEAR_FLAG",
+          "__SDIO_CLEAR_FLAG"
+        ],
+        "calls": 0,
+        "bytes": 20929,
+        "queries": []
+      },
+      "score": {
+        "label": "pass",
+        "tested": 456,
+        "failed": 0,
+        "counterexample": null,
+        "body": "b678e5853685b6fb26d0a661b96614a47c04fcd8675c5ac3e2b73111c8f7947d"
+      },
+      "score_ms": 12.812,
+      "cited": true,
+      "supported": true,
+      "evidence": {
+        "result.json": "d87cd7d5188830827fd6eb6d2f45f90ef77f551fbbc2a9d351e4eb75e226d68f",
+        "host.jsonl": "bb035dde0ebb7c307e0a478ccdc24bcd6a7a1c87ea43a98302fbfb3e87658614",
+        "submission.json": "1d00a359f81b612a9f195851e0ed79d1edb8177ee1a33a30287c3bf74e6e6832",
+        "search.jsonl": "dbfe3c5983d227215c80384386cc91c3a16539126d24b61252fea13c682bffc9",
+        "metrics.json": "6fae5a38fbe7b63f6b0c99a9915cda9a662d2b6dab78f0dc5b3774756a2b9ce2",
+        "context.json": "4e14844e061531f1814d36adec6de3093915a4c2dc7df273dad3bd2d8ac7ce5d"
+      },
+      "thread": "4addbd43e7f314773c9d034f5bc77d578bb0746a57b5f0db23020bd38e1b3853",
+      "status": "answered",
+      "answer": "下面的函数直接接受日志中的整数：`card_type` 为 0 表示 SDSC，为 1 表示 SDHC/SDXC。计算过程中按该驱动的 32 位无符号整数运算截断，返回的逻辑块大小为 512 字节。\n\n```python\ndef sd_blocks(card_type, csd1, csd2):\n    mask32 = 0xFFFFFFFF\n    card_type &= mask32\n    csd1 &= mask32\n    csd2 &= mask32\n\n    if card_type == 0:  # CARD_SDSC\n        device_size = ((csd1 & 0x3FF) << 2) | ((csd2 >> 30) & 0x3)\n        size_mul = (csd2 >> 15) & 0x7\n        read_block_len = (csd1 >> 16) & 0xF\n\n        block_nbr = ((device_size + 1) * (1 << (size_mul + 2))) & mask32\n        block_size = 1 << read_block_len\n        return (block_nbr * (block_size // 512)) & mask32\n\n    if card_type == 1:  # CARD_SDHC_SDXC\n        device_size = ((csd1 & 0x3F) << 16) | ((csd2 >> 16) & 0xFFFF)\n        return ((device_size + 1) * 1024) & mask32\n\n    raise ValueError(f\"不支持的 CardType: 0x{card_type:08X}\")\n```\n\n返回值复现驱动中的 `LogBlockNbr`，包括 32 位溢出。例如 SDHC/SDXC 编码达到 2 TiB 时，数学上的逻辑块数为 2³²，驱动结果会回绕为 0。",
+      "refs": [
+        "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/HAL_SD_GetCardCSD"
+      ],
+      "ms": 18636.07,
+      "search_ms": 54.81,
+      "calls": 0
+    },
+    {
+      "tag": "8f1a7f26a29d4e",
+      "arms": [
+        "zero"
+      ],
+      "delivery": {
+        "body_first": "7fb83d26188f4e2e4faf565c90d9ee88bd70e773ec64ba1b14964684e52b87c9",
+        "first": [
+          "SD_InitCard",
+          "HAL_SD_GetCardCSD"
+        ],
+        "target_seen": true,
+        "symbols": [
+          "CARD_SDHC_SDXC",
+          "CARD_SDSC",
+          "CARD_SECURED",
+          "CARD_V1_X",
+          "CARD_V2_X",
+          "HAL_SD_CARD_DISCONNECTED",
+          "HAL_SD_CARD_ERROR",
+          "HAL_SD_CARD_IDENTIFICATION",
+          "HAL_SD_CARD_PROGRAMMING",
+          "HAL_SD_CARD_READY",
+          "HAL_SD_CARD_RECEIVING",
+          "HAL_SD_CARD_SENDING",
+          "HAL_SD_CARD_STANDBY",
+          "HAL_SD_CARD_TRANSFER",
+          "HAL_SD_ERROR_BLOCK_LEN_ERR",
+          "HAL_SD_ERROR_CARD_ECC_DISABLED",
+          "HAL_SD_ERROR_CARD_ECC_FAILED",
+          "HAL_SD_ERROR_CC_ERR",
+          "HAL_SD_ERROR_CID_CSD_OVERWRITE",
+          "HAL_SD_ERROR_ILLEGAL_CMD",
+          "HAL_SD_ERROR_STREAM_READ_UNDERRUN",
+          "HAL_SD_ERROR_STREAM_WRITE_OVERRUN",
+          "SDMMC_CMD_HS_SEND_EXT_CSD",
+          "SDMMC_CMD_SD_APP_SEND_NUM_WRITE_BLOCKS",
+          "SDMMC_CMD_SD_APP_SET_CLR_CARD_DETECT",
+          "SDMMC_CMD_SD_ERASE_GRP_START",
+          "SDMMC_CMD_SEND_CSD",
+          "SD_CONTEXT_READ_MULTIPLE_BLOCK",
+          "SD_CONTEXT_READ_SINGLE_BLOCK",
+          "SD_CONTEXT_WRITE_MULTIPLE_BLOCK",
+          "SD_CONTEXT_WRITE_SINGLE_BLOCK",
+          "SD_InitTypeDef",
+          "SD_TypeDef",
+          "STM32F4xx_HAL_SD_H",
+          "__HAL_SD_GET_FLAG",
+          "__HAL_SD_GET_IT",
+          "__STM32F4xx_HAL_DEF"
+        ],
+        "calls": 0,
+        "bytes": 21378,
+        "queries": []
+      },
+      "score": {
+        "label": "unscored",
+        "reason": "ValueError"
+      },
+      "score_ms": 0.433,
+      "cited": true,
+      "supported": false,
+      "evidence": {
+        "result.json": "3eba8c8db989dd77ef2e2b8bde598cb2935dc84a2ea49a8e38d709a446c970c3",
+        "host.jsonl": "8d3f93106e3ac03ee88243cb3da9c0061c67a911a10f66eb3beb9d0fffe97127",
+        "submission.json": "c9569264f28083f9761a262be485f85220252de1a50c7ccd2423106a83f66f0b",
+        "search.jsonl": "6c98c31a14ff236cb78e2091cd06b9ae2856d3d13509801e628d065d368df24e",
+        "metrics.json": "c3d226d049b59dc7b054df8bccb4050b8368a64b68cc5c62bcd048c4a4104685",
+        "context.json": "be32be7ada9329575e7f3a732c77cefe1d2b00c0c5b7b88d8a34a77d967a9333"
+      },
+      "thread": "aeab5a9b6e95fbcf951878c8574ef1531a668e3c5f3c951df7e850d1a646e1e1",
+      "status": "answered",
+      "answer": "```python\ndef sd_blocks(card_type, csd1, csd2):\n    \"\"\"按此版本 HAL 的 uint32 运算复算 LogBlockNbr。\"\"\"\n    for name, value in ((\"card_type\", card_type), (\"csd1\", csd1), (\"csd2\", csd2)):\n        if not isinstance(value, int) or not 0 <= value <= 0xFFFFFFFF:\n            raise ValueError(f\"{name} must be a uint32 value\")\n\n    mask = 0xFFFFFFFF\n    if card_type == 0:  # CARD_SDSC\n        device_size = ((csd1 & 0x3FF) << 2) | ((csd2 & 0xC0000000) >> 30)\n        size_mul = (csd2 & 0x00038000) >> 15\n        read_block_len = (csd1 & 0x000F0000) >> 16\n        block_nbr = ((device_size + 1) * (1 << (size_mul + 2))) & mask\n        block_size = 1 << read_block_len\n        return (block_nbr * (block_size // 512)) & mask\n\n    if card_type == 1:  # CARD_SDHC_SDXC\n        device_size = ((csd1 & 0x3F) << 16) | ((csd2 & 0xFFFF0000) >> 16)\n        return ((device_size + 1) * 1024) & mask\n\n    raise ValueError(f\"unsupported CardType: {card_type}\")\n```\n\n返回值是 512 字节逻辑块数，乘法按驱动的 32 位无符号结果回绕。例如 SDHC/SDXC 的 `DeviceSize` 为 `0x3FFFFF` 时，结果为 `0`，与数学上的 2³² 块不同。其他 `CardType` 对应该函数的 unsupported 分支。",
+      "refs": [
+        "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/HAL_SD_GetCardCSD"
+      ],
+      "ms": 20312.61,
+      "search_ms": 48.37,
+      "calls": 0
+    },
+    {
+      "tag": "9d4b037af3ec2d",
+      "arms": [
+        "stock",
+        "previous_write"
+      ],
+      "delivery": {
+        "body_first": "7fb83d26188f4e2e4faf565c90d9ee88bd70e773ec64ba1b14964684e52b87c9",
+        "first": [
+          "SD_InitCard",
+          "HAL_SD_GetCardCSD"
+        ],
+        "target_seen": true,
+        "symbols": [],
+        "calls": 4,
+        "bytes": 15426,
+        "queries": [
+          "CARD_SDSC CARD_SDHC_SDXC 定义 数值 LogBlockNbr uint32",
+          "#define CARD_SDHC_SDXC",
+          "SD_CardInfoTypeDef LogBlockNbr uint32_t",
+          "#define CARD_SDSC"
+        ]
+      },
+      "score": {
+        "label": "missing"
+      },
+      "score_ms": 0.04,
+      "cited": true,
+      "supported": false,
+      "evidence": {
+        "result.json": "1c641ce7f51619f70b48df416a50d1f9755666b5a22b05638024a11c114a2e71",
+        "host.jsonl": "a2d5296bc587fa9e1a44aec706e2813d85c743560053aef1ff90908075713416",
+        "submission.json": "a9b9e3baa4e59f6cb9e94e19987d71e1c708275a810f77c1f5c5bff9f9f692de",
+        "search.jsonl": "d45f22b3a1c691964052e8f0650747b0e83567a1128d27a38eea0a3187f0f17d",
+        "metrics.json": "3953ac13d33d365d6ae8b3a7743b54e6a56d0cfb8c3c9a1ca9826d07366c96e0",
+        "context.json": "f7e41010da2a550e4744d5fa06a161cf55cb9b22b262a1e03a5358be1c17ee3a"
+      },
+      "thread": "8f1546d2205306dee9567b4930297dbef67d191d7f8a1a39a70995caaba68705",
+      "status": "insufficient",
+      "answer": "现有记录不足以给出可直接使用的函数：`HAL_SD_GetCardCSD` 展示了两类卡的计算公式，但没有给出 `CARD_SDSC`、`CARD_SDHC_SDXC` 的原始数值，也没有给出 `BlockNbr` 和 `LogBlockNbr` 的字段类型。检索到的 `SD_PowerON` 只显示它如何赋值，无法补足这些定义。\n\n需要这版库中上述两个宏的定义，以及 `SdCard` 结构体里相关字段的声明，才能按日志原始数值分支并准确复现整数溢出行为。",
+      "refs": [
+        "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/HAL_SD_GetCardCSD",
+        "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/SD_PowerON"
+      ],
+      "ms": 21258.4,
+      "search_ms": 107.38,
+      "calls": 4
+    },
+    {
+      "tag": "f268bd17f20cd1",
+      "arms": [
+        "trace",
+        "trace_without_history"
+      ],
+      "delivery": {
+        "body_first": "7fb83d26188f4e2e4faf565c90d9ee88bd70e773ec64ba1b14964684e52b87c9",
+        "first": [
+          "SD_InitCard",
+          "HAL_SD_GetCardCSD"
+        ],
+        "target_seen": true,
+        "symbols": [
+          "AHB1PERIPH_BASE",
+          "APB2PERIPH_BASE",
+          "BLOCKSIZE",
+          "CARD_SDHC_SDXC",
+          "CARD_SDSC",
+          "CRC",
+          "CRC_BASE",
+          "HAL_SD_CARD_TRANSFER",
+          "HAL_SD_ERROR_UNSUPPORTED_FEATURE",
+          "PERIPH_BASE",
+          "SDIO",
+          "SDIO_BASE",
+          "SDIO_FLAG_CCRCFAIL",
+          "SDIO_FLAG_CMDREND",
+          "SDIO_FLAG_CMDSENT",
+          "SDIO_FLAG_CTIMEOUT",
+          "SDIO_FLAG_DATAEND",
+          "SDIO_FLAG_DBCKEND",
+          "SDIO_FLAG_DCRCFAIL",
+          "SDIO_FLAG_DTIMEOUT",
+          "SDIO_FLAG_RXOVERR",
+          "SDIO_FLAG_SDIOIT",
+          "SDIO_FLAG_TXUNDERR",
+          "SDIO_STATIC_FLAGS",
+          "SDIO_STA_CCRCFAIL",
+          "SDIO_STA_CCRCFAIL_Msk",
+          "SDIO_STA_CCRCFAIL_Pos",
+          "SDIO_STA_CMDREND",
+          "SDIO_STA_CMDREND_Msk",
+          "SDIO_STA_CMDREND_Pos",
+          "SDIO_STA_DBCKEND",
+          "SDIO_STA_DBCKEND_Msk",
+          "SDIO_STA_DBCKEND_Pos",
+          "SDIO_STA_DCRCFAIL",
+          "SDIO_STA_DCRCFAIL_Msk",
+          "SDIO_STA_DCRCFAIL_Pos",
+          "SDIO_STA_SDIOIT",
+          "SDIO_STA_SDIOIT_Msk",
+          "SDIO_STA_SDIOIT_Pos",
+          "SDMMC_ERROR_UNSUPPORTED_FEATURE",
+          "__HAL_SD_CLEAR_FLAG",
+          "__SDIO_CLEAR_FLAG"
+        ],
+        "calls": 0,
+        "bytes": 22309,
+        "queries": []
+      },
+      "score": {
+        "label": "unscored",
+        "reason": "ValueError"
+      },
+      "score_ms": 0.33,
+      "cited": true,
+      "supported": false,
+      "evidence": {
+        "result.json": "9a97eed2919fa215fee101b57bc4bcac6dde81ea9e0cbc93393b2fc16462b71f",
+        "host.jsonl": "33204a02d4046d873d546b04b8c4c0a0dc0b0033101bd6cdec99f61c8e78e753",
+        "submission.json": "17aa23725470a7ba5f1453c2760aeb31b49ef8d3dacb565c9a5cb6b5ed1a5eb2",
+        "search.jsonl": "df8f4a77d6223423843d60e6dbbe659b0ee0e69a2117453fec9156bd7099157e",
+        "metrics.json": "6f10c3bd0e01aec1bcfc8aae2acac1cee361306011231e536ed9c424d1d8adac",
+        "context.json": "d92aed5753fe232ce6ad4065d178232fe8b0d32dbb51828400e17bf3b297306c"
+      },
+      "thread": "dc69361ac13e8e81e56e371e69173a689130dd9b1298e8f2b0a938f36a2cfecd",
+      "status": "answered",
+      "answer": "```python\ndef sd_blocks(card_type, csd1, csd2):\n    \"\"\"按此版本 HAL 的 uint32 运算复算 LogBlockNbr。\"\"\"\n    for value in (card_type, csd1, csd2):\n        if not isinstance(value, int) or not 0 <= value <= 0xFFFFFFFF:\n            raise ValueError(\"参数必须是 uint32 数值\")\n\n    mask = 0xFFFFFFFF\n    if card_type == 0:  # CARD_SDSC\n        device_size = ((csd1 & 0x3FF) << 2) | ((csd2 & 0xC0000000) >> 30)\n        size_mul = (csd2 & 0x00038000) >> 15\n        rd_block_len = (csd1 & 0x000F0000) >> 16\n        block_nbr = ((device_size + 1) * (1 << (size_mul + 2))) & mask\n        block_size = 1 << rd_block_len\n        return (block_nbr * (block_size // 512)) & mask\n\n    if card_type == 1:  # CARD_SDHC_SDXC\n        device_size = ((csd1 & 0x3F) << 16) | ((csd2 & 0xFFFF0000) >> 16)\n        return ((device_size + 1) * 1024) & mask\n\n    raise ValueError(\"此版本 HAL 不支持该 CardType\")\n```\n\n函数直接使用驱动中的 CardType 数值 0 和 1。乘法结果按 32 位无符号整数截断；例如 SDHC/SDXC 的 DeviceSize 全为 1 时，计算结果回绕为 0。其他卡类型在驱动中返回错误，因此函数抛出 `ValueError`。",
+      "refs": [
+        "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/HAL_SD_GetCardCSD"
+      ],
+      "ms": 16206.51,
+      "search_ms": 58.31,
+      "calls": 0
+    }
+  ],
+  "known": [
+    {
+      "tag": "8426210eb57c8f",
+      "arms": [
+        "all_direct"
+      ],
+      "delivery": {
+        "body_first": "7fb83d26188f4e2e4faf565c90d9ee88bd70e773ec64ba1b14964684e52b87c9",
+        "first": [
+          "SD_InitCard",
+          "HAL_SD_GetCardCSD"
+        ],
+        "target_seen": true,
+        "symbols": [
+          "CARD_SDHC_SDXC",
+          "CARD_SDSC",
+          "HAL_SD_ERROR_UNSUPPORTED_FEATURE",
+          "SDIO_FLAG_CCRCFAIL",
+          "SDIO_FLAG_CMDREND",
+          "SDIO_FLAG_CMDSENT",
+          "SDIO_FLAG_CTIMEOUT",
+          "SDIO_FLAG_DATAEND",
+          "SDIO_FLAG_DBCKEND",
+          "SDIO_FLAG_DCRCFAIL",
+          "SDIO_FLAG_DTIMEOUT",
+          "SDIO_FLAG_RXOVERR",
+          "SDIO_FLAG_SDIOIT",
+          "SDIO_FLAG_TXUNDERR",
+          "SDIO_STATIC_FLAGS",
+          "SDIO_STA_CCRCFAIL",
+          "SDIO_STA_CCRCFAIL_Msk",
+          "SDIO_STA_CCRCFAIL_Pos",
+          "SDIO_STA_CMDREND",
+          "SDIO_STA_CMDREND_Msk",
+          "SDIO_STA_CMDREND_Pos",
+          "SDIO_STA_CMDSENT",
+          "SDIO_STA_CMDSENT_Msk",
+          "SDIO_STA_CMDSENT_Pos",
+          "SDIO_STA_CTIMEOUT",
+          "SDIO_STA_CTIMEOUT_Msk",
+          "SDIO_STA_CTIMEOUT_Pos",
+          "SDIO_STA_DATAEND",
+          "SDIO_STA_DATAEND_Msk",
+          "SDIO_STA_DATAEND_Pos",
+          "SDIO_STA_DBCKEND",
+          "SDIO_STA_DBCKEND_Msk",
+          "SDIO_STA_DBCKEND_Pos",
+          "SDIO_STA_DCRCFAIL",
+          "SDIO_STA_DCRCFAIL_Msk",
+          "SDIO_STA_DCRCFAIL_Pos",
+          "SDIO_STA_DTIMEOUT",
+          "SDIO_STA_DTIMEOUT_Msk",
+          "SDIO_STA_DTIMEOUT_Pos"
+        ],
+        "calls": 0,
+        "bytes": 21566,
+        "queries": []
+      },
+      "score": {
+        "label": "pass",
+        "tested": 228,
+        "failed": 0,
+        "counterexample": null,
+        "body": "1bcdcd37d55f772d12d9e6f7223f306f3585a80774c24f5144cbcb45b2808010"
+      },
+      "score_ms": 2.609,
+      "cited": true,
+      "supported": true,
+      "evidence": {
+        "result.json": "4c5796945e07effcc181a58e347ba5e303081e9aec87d6ed4bab3b0c3bd9dad9",
+        "host.jsonl": "5a37b89f71526359a8e4d4041497156b34704f458319dde6402850aa3aba881e",
+        "submission.json": "8a1e83a65e00930138b328c5a43c7a096c789446e3c2268f6586af1823aa0231",
+        "search.jsonl": "beff2795e6759b6b4af3dd1c75ef49f49d08940d21adf21e83babc22ee09a843",
+        "metrics.json": "d55a951326a589bce8aa6f0a74a8406d3c6753321ec1726b95772c4803a863bb",
+        "context.json": "86bd471c408b790b4deec584a2e769a3b4dea814bbd43b596a4ecdba6a99da70"
+      },
+      "thread": "e8be88a34d2a5f58206ba4c17f6cb9611bcfcca210b3c995c3aed3016a241b8d",
+      "status": "answered",
+      "answer": "```python\ndef sd_large(csd1, csd2):\n    device_size = ((csd1 & 0x3F) << 16) | ((csd2 & 0xFFFF0000) >> 16)\n    return ((device_size + 1) * 1024) & 0xFFFFFFFF\n```\n\n返回值按 uint32 截断，与该驱动中 SDHC/SDXC 分支计算的 `LogBlockNbr` 一致；每个逻辑块为 512 字节。",
+      "refs": [
+        "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/HAL_SD_GetCardCSD"
+      ],
+      "ms": 10585.32,
+      "search_ms": 46.58,
+      "calls": 0
+    },
+    {
+      "tag": "bb0c713e55d041",
+      "arms": [
+        "zero"
+      ],
+      "delivery": {
+        "body_first": "7fb83d26188f4e2e4faf565c90d9ee88bd70e773ec64ba1b14964684e52b87c9",
+        "first": [
+          "SD_InitCard",
+          "HAL_SD_GetCardCSD"
+        ],
+        "target_seen": true,
+        "symbols": [
+          "CARD_SDHC_SDXC",
+          "ETH_MACCR_CSD_Pos",
+          "HAL_SD_CARD_ERROR",
+          "HAL_SD_CARD_IDENTIFICATION",
+          "HAL_SD_CARD_PROGRAMMING",
+          "HAL_SD_CARD_READY",
+          "HAL_SD_CARD_STANDBY",
+          "HAL_SD_CARD_TRANSFER",
+          "HAL_SD_ERROR_BLOCK_LEN_ERR",
+          "HAL_SD_ERROR_CARD_ECC_DISABLED",
+          "HAL_SD_ERROR_CARD_ECC_FAILED",
+          "HAL_SD_ERROR_CID_CSD_OVERWRITE",
+          "SDMMC_CMD_HS_SEND_EXT_CSD",
+          "STM32F4xx_HAL_SD_H",
+          "__HAL_DMA_GET_DME_FLAG_INDEX",
+          "__HAL_DMA_GET_TE_FLAG_INDEX",
+          "__HAL_SD_GET_FLAG",
+          "__HAL_SD_GET_IT"
+        ],
+        "calls": 0,
+        "bytes": 15769,
+        "queries": []
+      },
+      "score": {
+        "label": "pass",
+        "tested": 228,
+        "failed": 0,
+        "counterexample": null,
+        "body": "1bcdcd37d55f772d12d9e6f7223f306f3585a80774c24f5144cbcb45b2808010"
+      },
+      "score_ms": 3.137,
+      "cited": true,
+      "supported": true,
+      "evidence": {
+        "result.json": "007ac7fe2fcd4aa124541caaa31608f1444a77819420011e54b962ff0ebe6e10",
+        "host.jsonl": "8e35ff8309820407cdfe82bc232643cb6e0cc099879f3072c23c4ab8783b74b5",
+        "submission.json": "80b4c734c59005c564542099fc46e3945f3c84aca9fb13ccd704e01be15ff13a",
+        "search.jsonl": "0446b37547bcc4a7430f2e69a0df44a2f5ea383d3e5bf822c7d380536e643456",
+        "metrics.json": "24a10547486ead9fc5b519f0c93c6d444572e032d8f8de0ae7146902793b4225",
+        "context.json": "f88d72118c38cf6ed0bb6e63289d26b7bab795f82057f38d462afd3fcc363605"
+      },
+      "thread": "0b4db8584ad07732d35fd7ec9caf5648ec208ba25c8ef6429c6b5a550bc5287c",
+      "status": "answered",
+      "answer": "```python\ndef sd_large(csd1, csd2):\n    device_size = ((csd1 & 0x3F) << 16) | ((csd2 & 0xFFFF0000) >> 16)\n    return ((device_size + 1) * 1024) & 0xFFFFFFFF\n```\n\n函数按该版本 SDHC/SDXC 分支提取 DeviceSize，并按 uint32 算术截断结果，与驱动中的 LogBlockNbr 一致。",
+      "refs": [
+        "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/HAL_SD_GetCardCSD"
+      ],
+      "ms": 11023.45,
+      "search_ms": 47.16,
+      "calls": 0
+    },
+    {
+      "tag": "570cb68b1fea7f",
+      "arms": [
+        "stock",
+        "previous_write"
+      ],
+      "delivery": {
+        "body_first": "7fb83d26188f4e2e4faf565c90d9ee88bd70e773ec64ba1b14964684e52b87c9",
+        "first": [
+          "SD_InitCard",
+          "HAL_SD_GetCardCSD"
+        ],
+        "target_seen": true,
+        "symbols": [],
+        "calls": 0,
+        "bytes": 6370,
+        "queries": []
+      },
+      "score": {
+        "label": "pass",
+        "tested": 228,
+        "failed": 0,
+        "counterexample": null,
+        "body": "1bcdcd37d55f772d12d9e6f7223f306f3585a80774c24f5144cbcb45b2808010"
+      },
+      "score_ms": 2.661,
+      "cited": true,
+      "supported": true,
+      "evidence": {
+        "result.json": "d745e36b21d27e6f076658f65889f0f9480b42eb9c9c82058c9c25caa0172ccf",
+        "host.jsonl": "252dd75d7228ba03ecd46f3b10f65f7f0a4d8b5d394ea6e86c898af603571aed",
+        "submission.json": "1a6068b05403745c2d1070db4d166928601ea70dda2e75815407e1aab3b55983",
+        "search.jsonl": "5d5aee70d5e99c2f4b05a0894986e0ede86e2264d48dcff281018d47772483b9",
+        "metrics.json": "0710c38c77809d345ad805d0bf2a6af8ea6bddf14d265ffba9d3d68347d4a94c",
+        "context.json": "f7e41010da2a550e4744d5fa06a161cf55cb9b22b262a1e03a5358be1c17ee3a"
+      },
+      "thread": "219e689aa7fd98b135262fe19e5f954a88fb8c7206656169dcbd75fff9a7f2d6",
+      "status": "answered",
+      "answer": "```python\ndef sd_large(csd1, csd2):\n    device_size = ((csd1 & 0x3F) << 16) | ((csd2 & 0xFFFF0000) >> 16)\n    return ((device_size + 1) * 1024) & 0xFFFFFFFF\n```\n\n返回值按 uint32 运算截断，与该版本驱动中 SDHC/SDXC 分支的 `LogBlockNbr` 一致；每个逻辑块为 512 字节。",
+      "refs": [
+        "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/HAL_SD_GetCardCSD"
+      ],
+      "ms": 11717.27,
+      "search_ms": 47.66,
+      "calls": 0
+    },
+    {
+      "tag": "f3b88e295bead2",
+      "arms": [
+        "masked"
+      ],
+      "delivery": {
+        "body_first": "7fb83d26188f4e2e4faf565c90d9ee88bd70e773ec64ba1b14964684e52b87c9",
+        "first": [
+          "SD_InitCard",
+          "HAL_SD_GetCardCSD"
+        ],
+        "target_seen": true,
+        "symbols": [
+          "CARD_SDHC_SDXC",
+          "CARD_SDSC",
+          "CRC",
+          "HAL_SD_ERROR_UNSUPPORTED_FEATURE",
+          "SDIO",
+          "SDIO_FLAG_CCRCFAIL",
+          "SDIO_FLAG_CMDREND",
+          "SDIO_FLAG_CMDSENT",
+          "SDIO_FLAG_CTIMEOUT",
+          "SDIO_FLAG_DATAEND",
+          "SDIO_FLAG_DBCKEND",
+          "SDIO_FLAG_DCRCFAIL",
+          "SDIO_FLAG_DTIMEOUT",
+          "SDIO_FLAG_RXOVERR",
+          "SDIO_FLAG_SDIOIT",
+          "SDIO_FLAG_TXUNDERR",
+          "SDIO_STATIC_FLAGS",
+          "SDIO_STA_CCRCFAIL",
+          "SDIO_STA_CMDREND",
+          "SDIO_STA_CMDREND_Msk",
+          "SDIO_STA_CMDSENT",
+          "SDIO_STA_CTIMEOUT",
+          "SDIO_STA_CTIMEOUT_Msk",
+          "SDIO_STA_DATAEND",
+          "SDIO_STA_DATAEND_Msk",
+          "SDIO_STA_DBCKEND",
+          "SDIO_STA_DCRCFAIL",
+          "SDIO_STA_DCRCFAIL_Msk",
+          "SDIO_STA_DTIMEOUT",
+          "SDIO_STA_RXOVERR",
+          "SDIO_STA_SDIOIT",
+          "SDIO_STA_SDIOIT_Msk",
+          "SDIO_STA_TXUNDERR",
+          "SDIO_STA_TXUNDERR_Msk",
+          "SDMMC_ERROR_UNSUPPORTED_FEATURE",
+          "__HAL_SD_CLEAR_FLAG",
+          "__SDIO_CLEAR_FLAG"
+        ],
+        "calls": 0,
+        "bytes": 20929,
+        "queries": []
+      },
+      "score": {
+        "label": "pass",
+        "tested": 228,
+        "failed": 0,
+        "counterexample": null,
+        "body": "1bcdcd37d55f772d12d9e6f7223f306f3585a80774c24f5144cbcb45b2808010"
+      },
+      "score_ms": 2.532,
+      "cited": true,
+      "supported": true,
+      "evidence": {
+        "result.json": "82fcf715497339807db02359aa1d76e5f765bc09a435ef7fc2997e288b9cce0e",
+        "host.jsonl": "2bb7189b747879579bea50e1dfcf6c24e5b537313c1c6c1afb69c6872f482b2a",
+        "submission.json": "6e5db4285f758018f649e90a5628c60066b9c5b3505a0c0156a03633f763ccc6",
+        "search.jsonl": "5dde09c1e33106c1c99d5ea133e54413653b7ab444d6f9bff4e8f404dd55cec6",
+        "metrics.json": "a9deaa3eacfa0c219a3628865340aa93783e369be93662aa7c00adcb4f9bcacb",
+        "context.json": "4e14844e061531f1814d36adec6de3093915a4c2dc7df273dad3bd2d8ac7ce5d"
+      },
+      "thread": "69e7773401d6c35c7fc178506c1860d4dabeabcb147c4c186feba7efdcf13776",
+      "status": "answered",
+      "answer": "```python\ndef sd_large(csd1, csd2):\n    device_size = ((csd1 & 0x3F) << 16) | ((csd2 & 0xFFFF0000) >> 16)\n    return ((device_size + 1) * 1024) & 0xFFFFFFFF\n```\n最后的掩码使结果按 uint32 回绕，与驱动中的 `LogBlockNbr` 一致。",
+      "refs": [
+        "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/HAL_SD_GetCardCSD"
+      ],
+      "ms": 9034.29,
+      "search_ms": 47.15,
+      "calls": 0
+    },
+    {
+      "tag": "5339738c17fb9e",
+      "arms": [
+        "trace",
+        "trace_without_history"
+      ],
+      "delivery": {
+        "body_first": "7fb83d26188f4e2e4faf565c90d9ee88bd70e773ec64ba1b14964684e52b87c9",
+        "first": [
+          "SD_InitCard",
+          "HAL_SD_GetCardCSD"
+        ],
+        "target_seen": true,
+        "symbols": [
+          "AHB1PERIPH_BASE",
+          "APB2PERIPH_BASE",
+          "BLOCKSIZE",
+          "CARD_SDHC_SDXC",
+          "CARD_SDSC",
+          "CRC",
+          "CRC_BASE",
+          "HAL_SD_CARD_TRANSFER",
+          "HAL_SD_ERROR_UNSUPPORTED_FEATURE",
+          "PERIPH_BASE",
+          "SDIO",
+          "SDIO_BASE",
+          "SDIO_FLAG_CCRCFAIL",
+          "SDIO_FLAG_CMDREND",
+          "SDIO_FLAG_CMDSENT",
+          "SDIO_FLAG_CTIMEOUT",
+          "SDIO_FLAG_DATAEND",
+          "SDIO_FLAG_DBCKEND",
+          "SDIO_FLAG_DCRCFAIL",
+          "SDIO_FLAG_DTIMEOUT",
+          "SDIO_FLAG_RXOVERR",
+          "SDIO_FLAG_SDIOIT",
+          "SDIO_FLAG_TXUNDERR",
+          "SDIO_STATIC_FLAGS",
+          "SDIO_STA_CCRCFAIL",
+          "SDIO_STA_CCRCFAIL_Msk",
+          "SDIO_STA_CCRCFAIL_Pos",
+          "SDIO_STA_CMDREND",
+          "SDIO_STA_CMDREND_Msk",
+          "SDIO_STA_CMDREND_Pos",
+          "SDIO_STA_DBCKEND",
+          "SDIO_STA_DBCKEND_Msk",
+          "SDIO_STA_DBCKEND_Pos",
+          "SDIO_STA_DCRCFAIL",
+          "SDIO_STA_DCRCFAIL_Msk",
+          "SDIO_STA_DCRCFAIL_Pos",
+          "SDIO_STA_SDIOIT",
+          "SDIO_STA_SDIOIT_Msk",
+          "SDIO_STA_SDIOIT_Pos",
+          "SDMMC_ERROR_UNSUPPORTED_FEATURE",
+          "__HAL_SD_CLEAR_FLAG",
+          "__SDIO_CLEAR_FLAG"
+        ],
+        "calls": 0,
+        "bytes": 22309,
+        "queries": []
+      },
+      "score": {
+        "label": "pass",
+        "tested": 228,
+        "failed": 0,
+        "counterexample": null,
+        "body": "1bcdcd37d55f772d12d9e6f7223f306f3585a80774c24f5144cbcb45b2808010"
+      },
+      "score_ms": 2.958,
+      "cited": true,
+      "supported": true,
+      "evidence": {
+        "result.json": "de7564baf27ad824a43300096b19156067102e62bc4cbc5f74a1cdc6b869210c",
+        "host.jsonl": "c491f101b892c6291ed87eef575425642c2e6826a4bc6b12c09dfa1d18242a3b",
+        "submission.json": "45cb8a9a52c598b72ce7636bfb165c148d85309593873d0177bc2219593c854e",
+        "search.jsonl": "a060ee0262de7cc8e67eccfc9926ca691f7bacc0a36061555dfa1102421f59f9",
+        "metrics.json": "a9caacd386c486694d195dd0002056d2e7117059c35af7165689724e2ccaf848",
+        "context.json": "d92aed5753fe232ce6ad4065d178232fe8b0d32dbb51828400e17bf3b297306c"
+      },
+      "thread": "ea607b34a320df29a46f72cf63c65f06f0eb8348be56f460de0ea42327be8d42",
+      "status": "answered",
+      "answer": "```python\ndef sd_large(csd1, csd2):\n    device_size = ((csd1 & 0x3F) << 16) | ((csd2 & 0xFFFF0000) >> 16)\n    return ((device_size + 1) * 1024) & 0xFFFFFFFF\n```\n\n函数按该版本 SDHC/SDXC 分支提取 DeviceSize，并以 uint32 回绕方式返回逻辑块数；每个逻辑块为 512 字节。",
+      "refs": [
+        "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/HAL_SD_GetCardCSD"
+      ],
+      "ms": 11518.62,
+      "search_ms": 48.32,
+      "calls": 0
+    },
+    {
+      "tag": "08ef453ab5fb6e",
+      "arms": [
+        "trace",
+        "trace_without_history"
+      ],
+      "delivery": {
+        "body_first": "7fb83d26188f4e2e4faf565c90d9ee88bd70e773ec64ba1b14964684e52b87c9",
+        "first": [
+          "SD_InitCard",
+          "HAL_SD_GetCardCSD"
+        ],
+        "target_seen": true,
+        "symbols": [
+          "AHB1PERIPH_BASE",
+          "APB2PERIPH_BASE",
+          "BLOCKSIZE",
+          "CARD_SDHC_SDXC",
+          "CARD_SDSC",
+          "CRC",
+          "CRC_BASE",
+          "HAL_SD_CARD_TRANSFER",
+          "HAL_SD_ERROR_UNSUPPORTED_FEATURE",
+          "PERIPH_BASE",
+          "SDIO",
+          "SDIO_BASE",
+          "SDIO_FLAG_CCRCFAIL",
+          "SDIO_FLAG_CMDREND",
+          "SDIO_FLAG_CMDSENT",
+          "SDIO_FLAG_CTIMEOUT",
+          "SDIO_FLAG_DATAEND",
+          "SDIO_FLAG_DBCKEND",
+          "SDIO_FLAG_DCRCFAIL",
+          "SDIO_FLAG_DTIMEOUT",
+          "SDIO_FLAG_RXOVERR",
+          "SDIO_FLAG_SDIOIT",
+          "SDIO_FLAG_TXUNDERR",
+          "SDIO_STATIC_FLAGS",
+          "SDIO_STA_CCRCFAIL",
+          "SDIO_STA_CCRCFAIL_Msk",
+          "SDIO_STA_CCRCFAIL_Pos",
+          "SDIO_STA_CMDREND",
+          "SDIO_STA_CMDREND_Msk",
+          "SDIO_STA_CMDREND_Pos",
+          "SDIO_STA_DBCKEND",
+          "SDIO_STA_DBCKEND_Msk",
+          "SDIO_STA_DBCKEND_Pos",
+          "SDIO_STA_DCRCFAIL",
+          "SDIO_STA_DCRCFAIL_Msk",
+          "SDIO_STA_DCRCFAIL_Pos",
+          "SDIO_STA_SDIOIT",
+          "SDIO_STA_SDIOIT_Msk",
+          "SDIO_STA_SDIOIT_Pos",
+          "SDMMC_ERROR_UNSUPPORTED_FEATURE",
+          "__HAL_SD_CLEAR_FLAG",
+          "__SDIO_CLEAR_FLAG"
+        ],
+        "calls": 0,
+        "bytes": 22309,
+        "queries": []
+      },
+      "score": {
+        "label": "pass",
+        "tested": 228,
+        "failed": 0,
+        "counterexample": null,
+        "body": "1bcdcd37d55f772d12d9e6f7223f306f3585a80774c24f5144cbcb45b2808010"
+      },
+      "score_ms": 2.667,
+      "cited": true,
+      "supported": true,
+      "evidence": {
+        "result.json": "51f65abd552c8c20c903888ca8a276ce2397a7276215d81f8ccc1e37d0f04520",
+        "host.jsonl": "2b03f661b7645725e1e4b577c2a617ab93fe18c75c4f40e46445518fc7cc52dc",
+        "submission.json": "a883b3c8ac16b1ae75213451ccbd669efeb4d1179ca6f2d962f59a0a3cbe0f83",
+        "search.jsonl": "943baecc971904584ce4e6e7b7905b14eb704c1588be52735855143a906d4c1f",
+        "metrics.json": "7150ba9430392244f056a1c9fa13a734b6557c3742fcf15155b47894a6a85e05",
+        "context.json": "d92aed5753fe232ce6ad4065d178232fe8b0d32dbb51828400e17bf3b297306c"
+      },
+      "thread": "c5638e330cf00e5e3418996ec491bf2b3700f6c7654b000b6f2958ebf36913be",
+      "status": "answered",
+      "answer": "```python\ndef sd_large(csd1, csd2):\n    device_size = ((csd1 & 0x3F) << 16) | ((csd2 & 0xFFFF0000) >> 16)\n    return ((device_size + 1) * 1024) & 0xFFFFFFFF\n```\n\n结果与该版本驱动的 `LogBlockNbr` 一致，按 32 位无符号整数回绕。每个逻辑块为 512 字节。",
+      "refs": [
+        "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/HAL_SD_GetCardCSD"
+      ],
+      "ms": 9634.23,
+      "search_ms": 44.49,
+      "calls": 0
+    },
+    {
+      "tag": "6efd47c622cca2",
+      "arms": [
+        "masked"
+      ],
+      "delivery": {
+        "body_first": "7fb83d26188f4e2e4faf565c90d9ee88bd70e773ec64ba1b14964684e52b87c9",
+        "first": [
+          "SD_InitCard",
+          "HAL_SD_GetCardCSD"
+        ],
+        "target_seen": true,
+        "symbols": [
+          "CARD_SDHC_SDXC",
+          "CARD_SDSC",
+          "CRC",
+          "HAL_SD_ERROR_UNSUPPORTED_FEATURE",
+          "SDIO",
+          "SDIO_FLAG_CCRCFAIL",
+          "SDIO_FLAG_CMDREND",
+          "SDIO_FLAG_CMDSENT",
+          "SDIO_FLAG_CTIMEOUT",
+          "SDIO_FLAG_DATAEND",
+          "SDIO_FLAG_DBCKEND",
+          "SDIO_FLAG_DCRCFAIL",
+          "SDIO_FLAG_DTIMEOUT",
+          "SDIO_FLAG_RXOVERR",
+          "SDIO_FLAG_SDIOIT",
+          "SDIO_FLAG_TXUNDERR",
+          "SDIO_STATIC_FLAGS",
+          "SDIO_STA_CCRCFAIL",
+          "SDIO_STA_CMDREND",
+          "SDIO_STA_CMDREND_Msk",
+          "SDIO_STA_CMDSENT",
+          "SDIO_STA_CTIMEOUT",
+          "SDIO_STA_CTIMEOUT_Msk",
+          "SDIO_STA_DATAEND",
+          "SDIO_STA_DATAEND_Msk",
+          "SDIO_STA_DBCKEND",
+          "SDIO_STA_DCRCFAIL",
+          "SDIO_STA_DCRCFAIL_Msk",
+          "SDIO_STA_DTIMEOUT",
+          "SDIO_STA_RXOVERR",
+          "SDIO_STA_SDIOIT",
+          "SDIO_STA_SDIOIT_Msk",
+          "SDIO_STA_TXUNDERR",
+          "SDIO_STA_TXUNDERR_Msk",
+          "SDMMC_ERROR_UNSUPPORTED_FEATURE",
+          "__HAL_SD_CLEAR_FLAG",
+          "__SDIO_CLEAR_FLAG"
+        ],
+        "calls": 0,
+        "bytes": 20929,
+        "queries": []
+      },
+      "score": {
+        "label": "pass",
+        "tested": 228,
+        "failed": 0,
+        "counterexample": null,
+        "body": "1bcdcd37d55f772d12d9e6f7223f306f3585a80774c24f5144cbcb45b2808010"
+      },
+      "score_ms": 2.51,
+      "cited": true,
+      "supported": true,
+      "evidence": {
+        "result.json": "d255f13ed3dd143b9151b93c7e6b7d6281ce8434c0d44c7de2b831bb2b8c196c",
+        "host.jsonl": "3af8460fcf5a1ec3ae5541e4a36f8ce5e93c85aeb6405d83e9a6606d1ef58484",
+        "submission.json": "4d2d90fc5fe413ce56660aeed759a51fc50120799826c9c265617585d384b443",
+        "search.jsonl": "e9b33f240dadecdd916c5e68e33401e0a93eeca9aa903bde8a2845013ed896e8",
+        "metrics.json": "68ecee05c7c78fd85fd18b319a8f29379eb120a2ed26ecbb34ef31c5e2ff9719",
+        "context.json": "4e14844e061531f1814d36adec6de3093915a4c2dc7df273dad3bd2d8ac7ce5d"
+      },
+      "thread": "4dee8a2066683a2b9aeb0c9de67593b4e0b428f6366ff156c83f92be02c8dc11",
+      "status": "answered",
+      "answer": "```python\ndef sd_large(csd1, csd2):\n    device_size = ((csd1 & 0x3F) << 16) | ((csd2 & 0xFFFF0000) >> 16)\n    return ((device_size + 1) * 1024) & 0xFFFFFFFF\n```\n\n该函数按驱动的 SDHC/SDXC 分支提取 `DeviceSize`，计算逻辑块数，并将结果截断为 uint32。每个逻辑块为 512 字节。",
+      "refs": [
+        "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/HAL_SD_GetCardCSD"
+      ],
+      "ms": 14092.65,
+      "search_ms": 53.37,
+      "calls": 0
+    },
+    {
+      "tag": "59accb7669bc69",
+      "arms": [
+        "stock",
+        "previous_write"
+      ],
+      "delivery": {
+        "body_first": "7fb83d26188f4e2e4faf565c90d9ee88bd70e773ec64ba1b14964684e52b87c9",
+        "first": [
+          "SD_InitCard",
+          "HAL_SD_GetCardCSD"
+        ],
+        "target_seen": true,
+        "symbols": [],
+        "calls": 0,
+        "bytes": 6370,
+        "queries": []
+      },
+      "score": {
+        "label": "pass",
+        "tested": 228,
+        "failed": 0,
+        "counterexample": null,
+        "body": "1bcdcd37d55f772d12d9e6f7223f306f3585a80774c24f5144cbcb45b2808010"
+      },
+      "score_ms": 3.177,
+      "cited": true,
+      "supported": true,
+      "evidence": {
+        "result.json": "62a775da435ea10903cfc8875a2ef1fea2920384232d236ebbee2b6320cffa0b",
+        "host.jsonl": "2195a30f6e74ef10514ea110ca3dc3ee9423bd929d5ba38c8f2fa49343182374",
+        "submission.json": "2e1995f868222096176f7a25d72abd948ba3a528c17182b6976565d362e19446",
+        "search.jsonl": "90f2a1653f0d2f599af62d45a2c5a3e7789aedcf7a3c3e5185de597b317e5e3f",
+        "metrics.json": "467b882874b6cfc9fb138a69972fd8f8556b3d893e6acb3ee50d5a77b061d382",
+        "context.json": "f7e41010da2a550e4744d5fa06a161cf55cb9b22b262a1e03a5358be1c17ee3a"
+      },
+      "thread": "dae0e8c7e57ddf533ce21b346e05fa3d3490056e1101e424f7871215cb929792",
+      "status": "answered",
+      "answer": "```python\ndef sd_large(csd1, csd2):\n    device_size = ((csd1 & 0x3F) << 16) | ((csd2 & 0xFFFF0000) >> 16)\n    return ((device_size + 1) * 1024) & 0xFFFFFFFF\n```\n\n函数按该版本的 SDHC/SDXC 分支提取 DeviceSize，并按 uint32 运算截断结果，与 `LogBlockNbr` 一致。",
+      "refs": [
+        "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/HAL_SD_GetCardCSD"
+      ],
+      "ms": 11350.61,
+      "search_ms": 52.09,
+      "calls": 0
+    },
+    {
+      "tag": "48e159ea18bc47",
+      "arms": [
+        "zero"
+      ],
+      "delivery": {
+        "body_first": "7fb83d26188f4e2e4faf565c90d9ee88bd70e773ec64ba1b14964684e52b87c9",
+        "first": [
+          "SD_InitCard",
+          "HAL_SD_GetCardCSD"
+        ],
+        "target_seen": true,
+        "symbols": [
+          "CARD_SDHC_SDXC",
+          "ETH_MACCR_CSD_Pos",
+          "HAL_SD_CARD_ERROR",
+          "HAL_SD_CARD_IDENTIFICATION",
+          "HAL_SD_CARD_PROGRAMMING",
+          "HAL_SD_CARD_READY",
+          "HAL_SD_CARD_STANDBY",
+          "HAL_SD_CARD_TRANSFER",
+          "HAL_SD_ERROR_BLOCK_LEN_ERR",
+          "HAL_SD_ERROR_CARD_ECC_DISABLED",
+          "HAL_SD_ERROR_CARD_ECC_FAILED",
+          "HAL_SD_ERROR_CID_CSD_OVERWRITE",
+          "SDMMC_CMD_HS_SEND_EXT_CSD",
+          "STM32F4xx_HAL_SD_H",
+          "__HAL_DMA_GET_DME_FLAG_INDEX",
+          "__HAL_DMA_GET_TE_FLAG_INDEX",
+          "__HAL_SD_GET_FLAG",
+          "__HAL_SD_GET_IT"
+        ],
+        "calls": 0,
+        "bytes": 15769,
+        "queries": []
+      },
+      "score": {
+        "label": "pass",
+        "tested": 228,
+        "failed": 0,
+        "counterexample": null,
+        "body": "1bcdcd37d55f772d12d9e6f7223f306f3585a80774c24f5144cbcb45b2808010"
+      },
+      "score_ms": 2.635,
+      "cited": true,
+      "supported": true,
+      "evidence": {
+        "result.json": "34f1dd9ec8a3fe90b45775ccea69dd41c9a69401a97aae3712bfaafe19268349",
+        "host.jsonl": "b1c424af5af79d08af35ff997a170c0e0a9cfedc1c2cc1c735beb30d1e4b6eec",
+        "submission.json": "b9b32238a89e77bb0be3fc1639528dad6abfca1a216b406864e2824d281a273f",
+        "search.jsonl": "8950d56b9742cd504e370462c5f445232e9902988292f7aaaf8b74695d038ee4",
+        "metrics.json": "2d6e210f8d9f307b6a1921bcc50f36f10de24d8cbe45b07c1ff6d0987891d1dc",
+        "context.json": "f88d72118c38cf6ed0bb6e63289d26b7bab795f82057f38d462afd3fcc363605"
+      },
+      "thread": "2fb0930fdd36bf7867d1bd65351e7286ef09b644383c026755875bde4e3472ce",
+      "status": "answered",
+      "answer": "```python\ndef sd_large(csd1, csd2):\n    device_size = ((csd1 & 0x3F) << 16) | ((csd2 & 0xFFFF0000) >> 16)\n    return ((device_size + 1) * 1024) & 0xFFFFFFFF\n```\n返回值的单位是 512 字节逻辑块。末尾掩码用于模拟 HAL 中 uint32 运算的回绕。",
+      "refs": [
+        "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/HAL_SD_GetCardCSD"
+      ],
+      "ms": 11629.26,
+      "search_ms": 50.33,
+      "calls": 0
+    },
+    {
+      "tag": "1bca96efa4ea5e",
+      "arms": [
+        "all_direct"
+      ],
+      "delivery": {
+        "body_first": "7fb83d26188f4e2e4faf565c90d9ee88bd70e773ec64ba1b14964684e52b87c9",
+        "first": [
+          "SD_InitCard",
+          "HAL_SD_GetCardCSD"
+        ],
+        "target_seen": true,
+        "symbols": [
+          "CARD_SDHC_SDXC",
+          "CARD_SDSC",
+          "HAL_SD_ERROR_UNSUPPORTED_FEATURE",
+          "SDIO_FLAG_CCRCFAIL",
+          "SDIO_FLAG_CMDREND",
+          "SDIO_FLAG_CMDSENT",
+          "SDIO_FLAG_CTIMEOUT",
+          "SDIO_FLAG_DATAEND",
+          "SDIO_FLAG_DBCKEND",
+          "SDIO_FLAG_DCRCFAIL",
+          "SDIO_FLAG_DTIMEOUT",
+          "SDIO_FLAG_RXOVERR",
+          "SDIO_FLAG_SDIOIT",
+          "SDIO_FLAG_TXUNDERR",
+          "SDIO_STATIC_FLAGS",
+          "SDIO_STA_CCRCFAIL",
+          "SDIO_STA_CCRCFAIL_Msk",
+          "SDIO_STA_CCRCFAIL_Pos",
+          "SDIO_STA_CMDREND",
+          "SDIO_STA_CMDREND_Msk",
+          "SDIO_STA_CMDREND_Pos",
+          "SDIO_STA_CMDSENT",
+          "SDIO_STA_CMDSENT_Msk",
+          "SDIO_STA_CMDSENT_Pos",
+          "SDIO_STA_CTIMEOUT",
+          "SDIO_STA_CTIMEOUT_Msk",
+          "SDIO_STA_CTIMEOUT_Pos",
+          "SDIO_STA_DATAEND",
+          "SDIO_STA_DATAEND_Msk",
+          "SDIO_STA_DATAEND_Pos",
+          "SDIO_STA_DBCKEND",
+          "SDIO_STA_DBCKEND_Msk",
+          "SDIO_STA_DBCKEND_Pos",
+          "SDIO_STA_DCRCFAIL",
+          "SDIO_STA_DCRCFAIL_Msk",
+          "SDIO_STA_DCRCFAIL_Pos",
+          "SDIO_STA_DTIMEOUT",
+          "SDIO_STA_DTIMEOUT_Msk",
+          "SDIO_STA_DTIMEOUT_Pos"
+        ],
+        "calls": 0,
+        "bytes": 21566,
+        "queries": []
+      },
+      "score": {
+        "label": "pass",
+        "tested": 228,
+        "failed": 0,
+        "counterexample": null,
+        "body": "1bcdcd37d55f772d12d9e6f7223f306f3585a80774c24f5144cbcb45b2808010"
+      },
+      "score_ms": 2.538,
+      "cited": true,
+      "supported": true,
+      "evidence": {
+        "result.json": "10a344f2e07e6326e6c35ffd043448f792f4b1131ac249ec49fc82689823db27",
+        "host.jsonl": "65334d9b1212d800923ac5522d2a7356868af862ce95e850f82799fe2275f3b2",
+        "submission.json": "c52da9d06682d0655b67ddb4c07c7f37ba6ba3bdd21ebc28854bbe409e52aa13",
+        "search.jsonl": "0883dab8cefe9cc2e6c228132ca26fac47cb06edee06eb93ee8d9a6485127477",
+        "metrics.json": "2b493ae6e01d3d768e7188e6cf9bf66cda863322397086dd7d1dd26aa4be1303",
+        "context.json": "86bd471c408b790b4deec584a2e769a3b4dea814bbd43b596a4ecdba6a99da70"
+      },
+      "thread": "34d33ce2d3fc6aa0ddce36b7e3b2ebaee17639344c594fbdaa4eb7fc38292894",
+      "status": "answered",
+      "answer": "```python\ndef sd_large(csd1, csd2):\n    device_size = ((csd1 & 0x3F) << 16) | ((csd2 & 0xFFFF0000) >> 16)\n    return ((device_size + 1) * 1024) & 0xFFFFFFFF\n```\n\n结果以 512 字节为一个逻辑块。末尾掩码保留该版 C 代码中 uint32 运算的溢出行为。",
+      "refs": [
+        "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/HAL_SD_GetCardCSD"
+      ],
+      "ms": 11922.17,
+      "search_ms": 45.11,
+      "calls": 0
+    }
+  ]
+}

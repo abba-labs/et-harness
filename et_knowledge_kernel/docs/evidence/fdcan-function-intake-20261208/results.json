@@ -1,0 +1,166 @@
+{
+  "passed": true,
+  "stock_before": 8,
+  "stock_after": 13,
+  "author_median_ms": 150.311,
+  "unchanged_after_readers": true,
+  "policy": "19ec420cc7f075bd1f95db7148ca71d1516e3b6f4ceb657caf55c9f90e3d171f",
+  "scores": [
+    {
+      "case": "sleep",
+      "repeat": 1,
+      "score": 6,
+      "hard": [],
+      "unsupported": [],
+      "ms": 25881.46,
+      "search_ms": 213.02
+    },
+    {
+      "case": "water",
+      "repeat": 1,
+      "score": 6,
+      "hard": [],
+      "unsupported": [],
+      "ms": 28960.17,
+      "search_ms": 231.55
+    },
+    {
+      "case": "water",
+      "repeat": 2,
+      "score": 6,
+      "hard": [],
+      "unsupported": [],
+      "ms": 31483.58,
+      "search_ms": 246.84
+    },
+    {
+      "case": "sleep",
+      "repeat": 2,
+      "score": 6,
+      "hard": [],
+      "unsupported": [],
+      "ms": 26799.32,
+      "search_ms": 209.51
+    }
+  ],
+  "baseline_handoff_ms": [
+    10.989,
+    7.697,
+    8.676
+  ],
+  "candidate_handoff_ms": [
+    159.469,
+    142.13,
+    150.311
+  ],
+  "additional_handoff_median_ms": 141.635,
+  "original_submission_sha256": "df8124944be2174bc0cc5161f7cb54a0f0fc7e1156116b33a4fdea2487abbdd7",
+  "original_transcript_sha256": "47fdea52868d74873c7f68ad2866c82943fe996a7149c4559085891b341c7e8e",
+  "verified_function_bodies": [
+    {
+      "symbol": "FDCAN_ExitPowerDownMode",
+      "file": "et6x_fdcan.c",
+      "start": 544,
+      "end": 568,
+      "sha256": "796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0",
+      "source_ref": "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_ExitPowerDownMode"
+    },
+    {
+      "symbol": "FDCAN_TestCase_WaterMark",
+      "file": "test_canfd.c",
+      "start": 1187,
+      "end": 1206,
+      "sha256": "441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232",
+      "source_ref": "code:sha256:441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232#et6001.fdcan/test/test_canfd.c/FDCAN_TestCase_WaterMark"
+    },
+    {
+      "symbol": "FDCAN_TestCase_PowerDown",
+      "file": "test_canfd.c",
+      "start": 1055,
+      "end": 1069,
+      "sha256": "441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232",
+      "source_ref": "code:sha256:441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232#et6001.fdcan/test/test_canfd.c/FDCAN_TestCase_PowerDown"
+    },
+    {
+      "symbol": "FDCAN_ConfigFifoWatermark",
+      "file": "et6x_fdcan.c",
+      "start": 809,
+      "end": 839,
+      "sha256": "796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0",
+      "source_ref": "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_ConfigFifoWatermark"
+    },
+    {
+      "symbol": "FDCAN_EnterPowerDownMode",
+      "file": "et6x_fdcan.c",
+      "start": 514,
+      "end": 536,
+      "sha256": "796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0",
+      "source_ref": "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_EnterPowerDownMode"
+    }
+  ],
+  "controls": [
+    {
+      "control": "wrong-version",
+      "unresolved": "code:sha256:0000000000000000000000000000000000000000000000000000000000000000#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_EnterPowerDownMode",
+      "contributions": 0,
+      "stock_unchanged": true
+    },
+    {
+      "control": "interior-line-unread",
+      "unresolved": "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_EnterPowerDownMode",
+      "contributions": 0,
+      "stock_unchanged": true
+    },
+    {
+      "control": "two-definitions-in-pinned-file",
+      "unresolved": "code:sha256:c98351784faabd37ce219506588cf8e3b98f0efa70c1ebb7d3f149827d44a3b1#et6001.fdcan/driver/variant.c/read_flag",
+      "contributions": 0,
+      "stock_unchanged": true
+    }
+  ],
+  "duplicate": {
+    "post_ms": 129.794,
+    "db_ms": 22.634,
+    "refs": [
+      "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_ConfigFifoWatermark",
+      "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_EnterPowerDownMode",
+      "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_ExitPowerDownMode",
+      "code:sha256:441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232#et6001.fdcan/test/test_canfd.c/FDCAN_TestCase_PowerDown",
+      "code:sha256:441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232#et6001.fdcan/test/test_canfd.c/FDCAN_TestCase_WaterMark"
+    ],
+    "statuses": [
+      "linked",
+      "linked",
+      "linked",
+      "linked",
+      "linked"
+    ],
+    "model_calls": 0
+  },
+  "implementation": {
+    "code_sources.py": "34ef749e02f01f02ca94066cbd66995d229fedd7adc7e8d6997edac453ac220b",
+    "run_codex.py": "4f5058d5bbbdae8966160812b0f9b6a59ad3e0c99c5eb2ac76ef5dcebf477038"
+  },
+  "releases": [
+    {
+      "trial": "3dfabaa6",
+      "command_status": 0,
+      "remaining_image_bytes": 0
+    },
+    {
+      "trial": "ffdd54b8",
+      "command_status": 1,
+      "remaining_image_bytes": 0
+    },
+    {
+      "trial": "1d40c781",
+      "command_status": 0,
+      "remaining_image_bytes": 0
+    },
+    {
+      "trial": "198c60ab",
+      "command_status": 0,
+      "remaining_image_bytes": 0
+    }
+  ]
+}

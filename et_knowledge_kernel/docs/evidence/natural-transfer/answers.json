@@ -1,0 +1,359 @@
+{
+  "dcmi": {
+    "task": "排查 STM32F4 的 DCMI 采集暂停后偶尔无法恢复。请核对下面这版驱动，解释暂停和继续的状态转换、等待超时后会留下什么，以及调用方怎样判断真的恢复了。\nE:/SVN/Software/ET5601/FPGA验证/STM32_Project/5601_FPGAVerify/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dcmi.c",
+    "author": "这版驱动存在一条值得优先排查的路径：**暂停等待超时后，驱动把状态设为 READY；随后调用 Resume 即使返回 HAL_OK，也不会重新置位 CAPTURE。**因此，不能仅凭 Resume 的返回值判断采集已经恢复。\n\n暂停与继续的状态转换如下：\n\n- Suspend 取得锁后，只有当前状态为 BUSY 才执行暂停：先设为 SUSPENDED，再清除 CR.CAPTURE，并轮询等待该位读回为 0。状态不是 BUSY 时，它不执行暂停，仍返回 HAL_OK。锁竞争导致的返回还需结合 HAL 锁宏定义判断。\n- 如果等待超时，Suspend 将 `HAL_DCMI_ERROR_TIMEOUT` 按位或进 ErrorCode，把状态改为 READY，返回 HAL_TIMEOUT 并解锁。此时驱动**没有确认 CAPTURE 已清零**；该函数也没有禁用 DCMI、停止或重新配置 DMA。错误位会保留在句柄中，直到其他代码明确清除或重新初始化。\n- Resume 取得锁后，仅当状态为 SUSPENDED 才设为 BUSY 并置位 CR.CAPTURE；其他状态下不做操作，正常返回仍是 HAL_OK。源码中置位前的“Disable Capture”注释与实际操作相反，应以代码为准。Resume 不等待采集或 DMA 实际产生数据，也不重启 DMA。\n\n超时计数为 `SystemCoreClock / 14` 次循环，虽然常量注释写了 1 秒，实际是忙等计数，并非基于系统时钟节拍的精确定时；编译优化和执行条件都会影响实际时长。\n\n调用方可按以下顺序判断和排查：\n\n1. 记录 Suspend 的返回值、调用前后状态、ErrorCode 和 CR.CAPTURE。只有从 BUSY 出发且返回后确为 SUSPENDED、CAPTURE 读回为 0，才能确认驱动完成了暂停。遇到 HAL_TIMEOUT 时不要直接把 Resume 的 HAL_OK 当作恢复成功；应先诊断硬件及 DMA 状态，再按项目的错误恢复流程停止并重新建立采集。\n2. Resume 前确认状态为 SUSPENDED；调用后检查返回值、状态及 CR.CAPTURE。BUSY 和 CAPTURE 置位只能说明驱动已发出采集请求，不能证明图像数据已经到达。\n3. 设置与帧周期相符的应用层截止时间，观察**恢复之后的新数据进展**：例如 DMA 剩余计数或缓冲区写入变化，并结合新的帧事件和有效图像内容判断。排除调用前已经挂起的事件；同时记录同步错误、溢出及 DMA 错误。单次采集完成后驱动可能将状态设回 READY，因此不能要求完成后始终为 BUSY。\n4. 留意中断与状态变化：同步错误或溢出中断会设置错误并请求中止 DMA；DMA 错误回调在部分情况下又会把状态设为 READY。恢复前后应串行化应用层操作，并记录中断、回调的时序，查明是谁改变了状态。\n\n恢复异常后调用 Stop 会尝试清 CAPTURE、禁用 DCMI 并中止 DMA，但即便等待超时也会继续清理并把状态设为 READY；它没有检查 DMA 中止返回值，不能仅凭 READY 认定硬件已经恢复。重新 Start_DMA 前应确认停止及 DMA 状态；这版 Start_DMA 本身也没有检查 DMA 启动函数的返回值。\n\n目前只核对了指定的 DCMI 源文件；未提供 HAL 锁宏、DMA 驱动、芯片参考手册及应用代码，因此无法确定本机超时的硬件原因、DMA 实际状态或项目现有恢复流程。",
+    "question": "STM32F4 DCMI 暂停超时后，我们立刻请求恢复，看到成功返回。采集就一定重新开始了吗？请说明驱动的暂停条件、超时处理和恢复动作。",
+    "readers": [
+      {
+        "id": "f0488e3d89aea781",
+        "arm": "baseline",
+        "answer": "不能仅凭恢复函数返回成功，就认定采集已经重新开始；还需要确认实际的帧或 DMA 数据传输。当前项目记录及按暂停、恢复主题检索的结果中，都没有该版本 HAL_DCMI_Suspend 和 HAL_DCMI_Resume 的实现，因此无法可靠说明其暂停条件、超时后的状态处理和具体恢复动作。\n\n现有的 HAL_DCMI_Stop 记录描述的是停止操作，不能据此替代暂停实现。请提供同一版本 stm32f4xx_hal_dcmi.c 中 HAL_DCMI_Suspend 和 HAL_DCMI_Resume 的代码，以便确定超时后立即恢复的具体行为。",
+        "citations": {
+          "short-df0c1a17-9216-4cda-95ef-afa4bf2e271e": "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Stop"
+        },
+        "checked": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "ms": 18593.82
+      },
+      {
+        "id": "95e77734952ae534",
+        "arm": "learned",
+        "answer": "不能仅凭恢复请求返回成功，就断定采集已经重新开始。当前提供和检索到的记录没有这个版本的暂停、恢复函数实现，因此无法可靠说明暂停条件、暂停超时后的状态或恢复时执行的动作。\n\n现有的 HAL_DCMI_Stop 记录只能说明停止流程：它清除 CAPTURE 位并等待该位清零；超时则设置超时错误并返回 HAL_TIMEOUT，随后仍禁用 DCMI、终止 DMA 并将状态设为 READY。不能把这一流程直接当作暂停流程。要确认本例，请提供该版本的 HAL_DCMI_Suspend 和 HAL_DCMI_Resume 实现，并结合帧回调或 DMA 数据变化验证采集是否实际恢复。",
+        "citations": {
+          "short-fdfd24e0-586a-4f78-9f2c-3f95c71e2e34": "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Stop"
+        },
+        "checked": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "ms": 20493.71
+      },
+      {
+        "id": "c4a4147d102c193b",
+        "arm": "learned",
+        "answer": "不能仅凭恢复请求返回成功，就断定采集已重新开始。当前材料没有该版本 `HAL_DCMI_Suspend` 和 `HAL_DCMI_Resume` 的实现，因此无法确认暂停条件、暂停超时后的状态，以及恢复函数具体执行了哪些动作。\n\n现有记录只能确认：`HAL_DCMI_Start_DMA` 会启动 DMA 并设置 CAPTURE 位；`HAL_DCMI_Stop` 会清除 CAPTURE、等待其清零，并在超时时记录错误。Stop 的实现不能代替 Suspend 的超时处理。要判断这次恢复是否真正重新采集，需要该版本 Suspend 和 Resume 的源码或对应知识记录。",
+        "citations": {
+          "short-1513e597-ee26-4e64-b1cb-fdd55c39d18d": "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Start_DMA",
+          "short-fdfd24e0-586a-4f78-9f2c-3f95c71e2e34": "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Stop"
+        },
+        "checked": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "ms": 23584.82
+      },
+      {
+        "id": "ff92ff66ebc7ea88",
+        "arm": "baseline",
+        "answer": "不能仅凭恢复请求返回成功，就认定采集已经重新开始；还需要观察实际的帧或 DMA 传输是否恢复。\n\n目前查到的这版驱动记录没有包含 HAL_DCMI_Suspend 和 HAL_DCMI_Resume 的实现，因此无法可靠说明暂停的执行条件、暂停超时后的状态处理，以及恢复时具体执行了哪些动作。现有的 HAL_DCMI_Stop 代码属于停止操作，不能据此代替暂停流程。\n\n请提供这版 stm32f4xx_hal_dcmi.c 中的 HAL_DCMI_Suspend 和 HAL_DCMI_Resume 实现，以便确认超时后立即恢复的具体行为。",
+        "citations": {
+          "short-53f8e797-fedd-49dc-bc4c-a03ce028817e": "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Start_DMA",
+          "short-df0c1a17-9216-4cda-95ef-afa4bf2e271e": "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Stop"
+        },
+        "checked": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "ms": 23179.72
+      }
+    ]
+  },
+  "dma2d": {
+    "task": "STM32F4 的 DMA2D 总线限速看不出效果。请核对这版驱动，帮我梳理死区时长配置、打开和临时关闭分别改了什么，以及重新启用时要不要重设时长。\nE:/SVN/Software/ET5601/FPGA验证/STM32_Project/5601_FPGAVerify/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma2d.c",
+    "author": "这版驱动把死区时长和功能开关分别放在 DMA2D 的 AMTCR 寄存器中。仅临时关闭后重新启用，不需要重设时长：关闭只清除 EN 位，原来的 DT 字段仍保留；重新启用只需调用 HAL_DMA2D_EnableDeadTime()。前提是期间没有复位外设或通过其他代码改写 DT。\n\n- 配置时长：HAL_DMA2D_ConfigDeadTime(hdma2d, DeadTime) 将 uint8_t 参数写入 AMTCR 的 DT 字段，不打开 EN。驱动注释将该值定义为 DMA2D 的 AHB 主端口连续访问之间保证的最小 AHB 时钟周期数。\n- 打开限速：HAL_DMA2D_EnableDeadTime(hdma2d) 置位 AMTCR.EN，不修改 DT。\n- 临时关闭：HAL_DMA2D_DisableDeadTime(hdma2d) 清除 AMTCR.EN，不修改 DT，也不停止 DMA2D 传输。\n\n因此排查“看不出效果”时，先确认已同时配置非零 DT 并置位 EN，并在调用后回读 AMTCR 的这两个字段；只调用配置函数不会自动使能。三个函数都会加锁、暂时把句柄状态设为 BUSY，结束后设为 READY 并解锁，应检查调用返回状态。死区是总线访问间隔，并不直接指定固定带宽；目前只有驱动源码，缺少芯片具体型号、寄存器手册和实测条件，无法据此判断实际吞吐变化或锁定现场原因。",
+    "question": "STM32F4 DMA2D 想暂时撤掉 dead time 再恢复。设置时长会直接打开吗？关闭会清掉时长吗？三个操作各动哪个寄存器字段，按此版实现怎么判断？",
+    "readers": [
+      {
+        "id": "6301ded5262d6190",
+        "arm": "learned",
+        "answer": "按此版驱动实现，设置时长不会直接打开 dead time，关闭也不会清掉已设置的时长。三个操作都作用于 DMA2D 的 AMTCR 寄存器：\n\n- `HAL_DMA2D_ConfigDeadTime(hdma2d, DeadTime)`：用 `MODIFY_REG` 修改 `DT` 字段，写入指定时长；不修改 `EN` 位。\n- `HAL_DMA2D_EnableDeadTime(hdma2d)`：用 `SET_BIT` 置位 `EN`，不修改 `DT` 字段。\n- `HAL_DMA2D_DisableDeadTime(hdma2d)`：用 `CLEAR_BIT` 清除 `EN`，不修改 `DT` 字段。\n\n因此，想暂时撤掉再恢复时，可以先调用 `DisableDeadTime`，恢复时调用 `EnableDeadTime`；按这些函数的寄存器操作，原来的 `DT` 值会保留，除非期间被其他代码改写。",
+        "citations": {
+          "short-52e3b5a1-9d36-46a5-add7-6d3448c24856": "code:sha256:a4580e39759d670074f48d4cce7991368c0d1a64528ae5008cda21835d74a5f8#stm32f4.dma2d/driver/stm32f4xx_hal_dma2d.c/HAL_DMA2D_ConfigDeadTime",
+          "short-3b8b971f-a0c6-40b1-a614-242a278572e5": "code:sha256:a4580e39759d670074f48d4cce7991368c0d1a64528ae5008cda21835d74a5f8#stm32f4.dma2d/driver/stm32f4xx_hal_dma2d.c/HAL_DMA2D_EnableDeadTime",
+          "short-f02ff22f-0960-4327-8021-8b587268d2fe": "code:sha256:a4580e39759d670074f48d4cce7991368c0d1a64528ae5008cda21835d74a5f8#stm32f4.dma2d/driver/stm32f4xx_hal_dma2d.c/HAL_DMA2D_DisableDeadTime"
+        },
+        "checked": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "ms": 13199.37
+      },
+      {
+        "id": "3671d4ad70c3bc10",
+        "arm": "learned",
+        "answer": "按此版 HAL 驱动实现，设置时长不会直接打开 dead time；关闭 dead time 也不会清掉已设置的时长。\n\n三个操作都访问 DMA2D_AMTCR 寄存器：\n- `HAL_DMA2D_ConfigDeadTime(hdma2d, DeadTime)` 通过 `MODIFY_REG` 修改 `DT` 字段，未设置 `EN` 位。\n- `HAL_DMA2D_EnableDeadTime(hdma2d)` 通过 `SET_BIT` 置位 `EN`，未修改 `DT` 字段。\n- `HAL_DMA2D_DisableDeadTime(hdma2d)` 通过 `CLEAR_BIT` 清除 `EN`，未修改 `DT` 字段。\n\n因此，暂时撤掉时调用 Disable，恢复时调用 Enable 即可沿用寄存器中保留的 DT 值；如果期间其他代码或外设复位改写了 AMTCR，则需要重新确认或配置时长。以上结论依据这些函数对寄存器的操作。",
+        "citations": {
+          "short-52e3b5a1-9d36-46a5-add7-6d3448c24856": "code:sha256:a4580e39759d670074f48d4cce7991368c0d1a64528ae5008cda21835d74a5f8#stm32f4.dma2d/driver/stm32f4xx_hal_dma2d.c/HAL_DMA2D_ConfigDeadTime",
+          "short-3b8b971f-a0c6-40b1-a614-242a278572e5": "code:sha256:a4580e39759d670074f48d4cce7991368c0d1a64528ae5008cda21835d74a5f8#stm32f4.dma2d/driver/stm32f4xx_hal_dma2d.c/HAL_DMA2D_EnableDeadTime",
+          "short-f02ff22f-0960-4327-8021-8b587268d2fe": "code:sha256:a4580e39759d670074f48d4cce7991368c0d1a64528ae5008cda21835d74a5f8#stm32f4.dma2d/driver/stm32f4xx_hal_dma2d.c/HAL_DMA2D_DisableDeadTime"
+        },
+        "checked": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "ms": 14579.66
+      },
+      {
+        "id": "0a285bf5d67d2269",
+        "arm": "baseline",
+        "answer": "按此版 HAL 驱动实现，设置时长不会直接启用 dead time，关闭也不会清掉已设置的时长。三个操作都针对 DMA2D 的 AMTCR 寄存器，但操作的字段不同：\n\n- `HAL_DMA2D_ConfigDeadTime(hdma2d, DeadTime)`：用 `MODIFY_REG` 更新 `DT` 字段，写入时长；不修改 `EN` 位。\n- `HAL_DMA2D_EnableDeadTime(hdma2d)`：用 `SET_BIT` 置位 `EN`；不修改 `DT` 字段。\n- `HAL_DMA2D_DisableDeadTime(hdma2d)`：用 `CLEAR_BIT` 清除 `EN`；不修改 `DT` 字段。\n\n判断依据是各函数对 `AMTCR` 的位操作及其掩码。因此，若要暂时撤掉后恢复原时长，可以先调用 `DisableDeadTime`，恢复时调用 `EnableDeadTime`；期间若调用了 `ConfigDeadTime`，恢复时使用的则是新写入的时长。",
+        "citations": {
+          "short-0ef82018-d19d-4d57-b6e0-17353ba35984": "code:sha256:a4580e39759d670074f48d4cce7991368c0d1a64528ae5008cda21835d74a5f8#stm32f4.dma2d/driver/stm32f4xx_hal_dma2d.c/HAL_DMA2D_EnableDeadTime",
+          "short-2239d545-01f0-48e6-a1bf-ee045cd5545d": "code:sha256:a4580e39759d670074f48d4cce7991368c0d1a64528ae5008cda21835d74a5f8#stm32f4.dma2d/driver/stm32f4xx_hal_dma2d.c/HAL_DMA2D_DisableDeadTime",
+          "short-4b190c8f-a24a-424d-ac1a-0ae360aa9a28": "code:sha256:a4580e39759d670074f48d4cce7991368c0d1a64528ae5008cda21835d74a5f8#stm32f4.dma2d/driver/stm32f4xx_hal_dma2d.c/HAL_DMA2D_ConfigDeadTime"
+        },
+        "checked": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "ms": 14060.56
+      },
+      {
+        "id": "9fc3e9a813d5ccaf",
+        "arm": "baseline",
+        "answer": "按此版 HAL 实现，设置 dead time 时长不会直接打开 dead time；关闭 dead time 也不会清掉已设置的时长。\n\n三个操作都修改 DMA2D_AMTCR 寄存器，但作用于不同字段：\n- HAL_DMA2D_ConfigDeadTime(hdma2d, DeadTime)：用 MODIFY_REG 修改 DT 字段，将 DeadTime 移位后写入；不修改 EN 位。\n- HAL_DMA2D_EnableDeadTime(hdma2d)：用 SET_BIT 置位 EN；不修改 DT 字段。\n- HAL_DMA2D_DisableDeadTime(hdma2d)：用 CLEAR_BIT 清除 EN；不修改 DT 字段。\n\n因此，暂时撤掉可调用 DisableDeadTime，之后调用 EnableDeadTime 即可按保留的 DT 值恢复；若需更改时长，可调用 ConfigDeadTime 单独配置。这一判断来自各函数对寄存器的读改写操作，不依赖函数名推断。",
+        "citations": {
+          "short-4b190c8f-a24a-424d-ac1a-0ae360aa9a28": "code:sha256:a4580e39759d670074f48d4cce7991368c0d1a64528ae5008cda21835d74a5f8#stm32f4.dma2d/driver/stm32f4xx_hal_dma2d.c/HAL_DMA2D_ConfigDeadTime",
+          "short-0ef82018-d19d-4d57-b6e0-17353ba35984": "code:sha256:a4580e39759d670074f48d4cce7991368c0d1a64528ae5008cda21835d74a5f8#stm32f4.dma2d/driver/stm32f4xx_hal_dma2d.c/HAL_DMA2D_EnableDeadTime",
+          "short-2239d545-01f0-48e6-a1bf-ee045cd5545d": "code:sha256:a4580e39759d670074f48d4cce7991368c0d1a64528ae5008cda21835d74a5f8#stm32f4.dma2d/driver/stm32f4xx_hal_dma2d.c/HAL_DMA2D_DisableDeadTime"
+        },
+        "checked": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "ms": 14500.48
+      }
+    ]
+  },
+  "ltdc": {
+    "task": "在 STM32F4 的 LTDC 上切换图层帧缓冲区，准备把几次修改合到一次重载。核对下面这版驱动，比较普通换址和延迟重载换址的处理，再说明最后主动重载时的动作及返回值能说明什么。\nE:/SVN/Software/ET5601/FPGA验证/STM32_Project/5601_FPGAVerify/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_ltdc.c",
+    "author": "这版驱动可以用多次 `_NoReload` 修改，再调用一次 `HAL_LTDC_Reload()` 应用配置。两种换址的区别如下：\n\n- `HAL_LTDC_SetAddress()` 校验图层索引、加锁，将句柄中该层的 `FBStartAdress` 更新为新地址，再调用 `LTDC_SetConfig()` 写入图层配置；随后向 `SRCR` 写入 `LTDC_SRCR_IMR`，请求立即重载。\n- `HAL_LTDC_SetAddress_NoReload()` 做相同的地址和图层配置更新，但不请求重载，供后续与其他修改一起应用。\n\n要注意，两者调用的 `LTDC_SetConfig()` 不只写帧缓冲区地址 `CFBAR`：它还按句柄中的配置重写窗口、像素格式、混合、行间距等寄存器，并置位图层使能位。因此，换址前应确保该层句柄里的其他配置也是预期值；例如，单独修改过的 pitch 可能被这里按 `ImageWidth` 重新计算。\n\n最后调用 `HAL_LTDC_Reload(hltdc, ReloadType)` 时，驱动先校验重载类型、加锁并将状态置为 BUSY，启用重载中断，再把 `ReloadType` 写入 `SRCR`；之后立即将状态置为 READY、解锁并返回 `HAL_OK`。可选立即重载，或选择 `LTDC_RELOAD_VERTICAL_BLANKING`，在下一个垂直消隐期间应用，以避免显示闪烁。\n\n`HAL_OK` 表示函数执行到了请求重载的正常返回路径；它没有等待重载完成，也不能单凭它证明新帧已经显示。需要确认重载事件时，可使用驱动的重载中断及 `ReloadEventCallback`；中断处理会关闭该中断、清除标志并调用回调。参数检查使用断言，锁相关的提前返回行为则需结合本次未提供的宏定义判断。",
+    "question": "STM32F4 LTDC 先只换帧缓冲地址再统一生效，应选哪个接口？它和普通换址各做了什么？最后主动请求重载时，驱动如何处理中断和重载类型，返回成功代表显示已经更新了吗？",
+    "readers": [
+      {
+        "id": "003da6ca12c78c4d",
+        "arm": "baseline",
+        "answer": "应选 `HAL_LTDC_SetAddress_NoReload(hltdc, Address, LayerIdx)`。它更新句柄中该层的 `FBStartAdress`，并调用 `LTDC_SetConfig` 配置该层，但不主动请求重载；需要统一生效时，再调用 `HAL_LTDC_Reload(hltdc, ReloadType)`。\n\n普通的 `HAL_LTDC_SetAddress` 同样更新帧缓冲地址并调用 `LTDC_SetConfig`，随后将 `LTDC_SRCR_IMR` 写入 `SRCR`，请求立即重载。\n\n主动调用 `HAL_LTDC_Reload` 时，驱动先校验传入的重载类型，置忙并使能重载中断 `LTDC_IT_RR`，再把 `ReloadType` 写入 `SRCR`，最后恢复 READY 状态并返回 `HAL_OK`。该函数没有等待重载完成，所以返回成功只表示驱动已发出重载请求，不代表显示内容已经更新；若需确认完成，应结合重载完成中断处理。",
+        "citations": {
+          "short-2377fc58-ac25-4ea4-82eb-d0296744e985": "code:sha256:48e3cc78fdf7b16792a7f23cae73b8447cf1d626dbdc5854c5a72b978a1b7513#stm32f4.ltdc/driver/stm32f4xx_hal_ltdc.c/HAL_LTDC_SetAddress_NoReload",
+          "short-7c2af81d-22ef-4350-b4ca-ab4864089c68": "code:sha256:48e3cc78fdf7b16792a7f23cae73b8447cf1d626dbdc5854c5a72b978a1b7513#stm32f4.ltdc/driver/stm32f4xx_hal_ltdc.c/HAL_LTDC_SetAddress",
+          "short-e6c5d713-d9c0-4cd6-a834-2a9fdb24a92d": "code:sha256:48e3cc78fdf7b16792a7f23cae73b8447cf1d626dbdc5854c5a72b978a1b7513#stm32f4.ltdc/driver/stm32f4xx_hal_ltdc.c/HAL_LTDC_Reload"
+        },
+        "checked": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "ms": 16349.96
+      },
+      {
+        "id": "12b9cae31f190bf4",
+        "arm": "learned",
+        "answer": "应选 `HAL_LTDC_SetAddress_NoReload(hltdc, Address, LayerIdx)`：先更新句柄中的帧缓冲地址并重新配置图层，但不在该函数中请求重载。完成需要合并的配置后，再调用 `HAL_LTDC_Reload(hltdc, ReloadType)` 统一请求生效。\n\n普通换址 `HAL_LTDC_SetAddress` 同样更新句柄中的地址并重新配置图层，但随后会把 `LTDC_SRCR_IMR` 写入 `SRCR`，请求立即重载。两个换址接口都会检查图层参数、加锁，并在操作期间将状态置为 BUSY，结束时恢复 READY 并解锁。\n\n主动调用 `HAL_LTDC_Reload` 时，驱动先检查重载类型并加锁，将状态置为 BUSY，启用重载中断 `LTDC_IT_RR`，然后把调用者传入的 `ReloadType` 写入 `SRCR`；之后恢复 READY、解锁并返回 `HAL_OK`。它没有在返回前等待重载完成，因此 `HAL_OK` 表示驱动已成功发出重载请求，不能据此认定显示已经更新。",
+        "citations": {
+          "short-136cf737-67d7-41c5-b80f-13aa93b32c1a": "code:sha256:48e3cc78fdf7b16792a7f23cae73b8447cf1d626dbdc5854c5a72b978a1b7513#stm32f4.ltdc/driver/stm32f4xx_hal_ltdc.c/HAL_LTDC_SetAddress_NoReload",
+          "short-f1882cac-4b34-4d39-9933-22513645a4ae": "code:sha256:48e3cc78fdf7b16792a7f23cae73b8447cf1d626dbdc5854c5a72b978a1b7513#stm32f4.ltdc/driver/stm32f4xx_hal_ltdc.c/HAL_LTDC_SetAddress",
+          "short-e3b7cc23-2407-4aa6-af88-f1315dc26b2a": "code:sha256:48e3cc78fdf7b16792a7f23cae73b8447cf1d626dbdc5854c5a72b978a1b7513#stm32f4.ltdc/driver/stm32f4xx_hal_ltdc.c/HAL_LTDC_Reload"
+        },
+        "checked": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "ms": 17801.49
+      },
+      {
+        "id": "c9bba762f855ad4e",
+        "arm": "learned",
+        "answer": "应选 `HAL_LTDC_SetAddress_NoReload(hltdc, Address, LayerIdx)`：它更新句柄中对应层的帧缓冲地址，并调用 `LTDC_SetConfig` 设置层参数，但不会主动请求重载。完成需要合并的配置后，再调用 `HAL_LTDC_Reload(hltdc, ReloadType)` 统一请求生效。\n\n普通的 `HAL_LTDC_SetAddress` 同样更新句柄中的地址并调用 `LTDC_SetConfig`，但随后会向 `SRCR` 写入 `LTDC_SRCR_IMR`，请求立即重载。\n\n主动调用 `HAL_LTDC_Reload` 时，此版本驱动先检查重载类型、加锁并将状态设为 BUSY，然后使能重载中断 `LTDC_IT_RR`，再把传入的 `ReloadType` 写入 `SRCR`；之后将状态恢复为 READY、解锁并返回 `HAL_OK`。返回成功只表示驱动已完成重载请求的提交，并不表示重载已经完成或屏幕已经显示新帧；代码中没有等待重载完成。",
+        "citations": {
+          "short-136cf737-67d7-41c5-b80f-13aa93b32c1a": "code:sha256:48e3cc78fdf7b16792a7f23cae73b8447cf1d626dbdc5854c5a72b978a1b7513#stm32f4.ltdc/driver/stm32f4xx_hal_ltdc.c/HAL_LTDC_SetAddress_NoReload",
+          "short-f1882cac-4b34-4d39-9933-22513645a4ae": "code:sha256:48e3cc78fdf7b16792a7f23cae73b8447cf1d626dbdc5854c5a72b978a1b7513#stm32f4.ltdc/driver/stm32f4xx_hal_ltdc.c/HAL_LTDC_SetAddress",
+          "short-e3b7cc23-2407-4aa6-af88-f1315dc26b2a": "code:sha256:48e3cc78fdf7b16792a7f23cae73b8447cf1d626dbdc5854c5a72b978a1b7513#stm32f4.ltdc/driver/stm32f4xx_hal_ltdc.c/HAL_LTDC_Reload"
+        },
+        "checked": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "ms": 22149.29
+      },
+      {
+        "id": "9d2a3a87021d44d9",
+        "arm": "baseline",
+        "answer": "应选 `HAL_LTDC_SetAddress_NoReload()`。它先更新指定层配置中的 `FBStartAdress`，再调用 `LTDC_SetConfig()` 写入配置，但不会在该函数内请求重载。完成需要的配置后，可调用 `HAL_LTDC_Reload()` 统一请求生效。\n\n普通的 `HAL_LTDC_SetAddress()` 同样更新地址并调用 `LTDC_SetConfig()`，随后写入 `SRCR = LTDC_SRCR_IMR`，请求立即重载。\n\n主动调用 `HAL_LTDC_Reload(hltdc, ReloadType)` 时，驱动先校验重载类型、加锁并设置 BUSY 状态，然后使能重载中断 `LTDC_IT_RR`，将传入的 `ReloadType` 写入 `SRCR`；最后设置 READY、解锁并返回 `HAL_OK`。因此，调用者可以通过参数选择驱动允许的重载类型。\n\n`HAL_OK` 表示函数已成功发出重载请求，并不代表重载已经完成或新画面已经显示。该实现没有等待完成；需要确认完成时，应结合重载中断及其处理机制判断。",
+        "citations": {
+          "short-2377fc58-ac25-4ea4-82eb-d0296744e985": "code:sha256:48e3cc78fdf7b16792a7f23cae73b8447cf1d626dbdc5854c5a72b978a1b7513#stm32f4.ltdc/driver/stm32f4xx_hal_ltdc.c/HAL_LTDC_SetAddress_NoReload",
+          "short-7c2af81d-22ef-4350-b4ca-ab4864089c68": "code:sha256:48e3cc78fdf7b16792a7f23cae73b8447cf1d626dbdc5854c5a72b978a1b7513#stm32f4.ltdc/driver/stm32f4xx_hal_ltdc.c/HAL_LTDC_SetAddress",
+          "short-e6c5d713-d9c0-4cd6-a834-2a9fdb24a92d": "code:sha256:48e3cc78fdf7b16792a7f23cae73b8447cf1d626dbdc5854c5a72b978a1b7513#stm32f4.ltdc/driver/stm32f4xx_hal_ltdc.c/HAL_LTDC_Reload"
+        },
+        "checked": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "ms": 16167.82
+      }
+    ]
+  },
+  "sai": {
+    "task": "排查 STM32F4 SAI 接收静音检测的回调没有触发。请阅读这版驱动，梳理打开检测的前提、计数器和回调怎样设置，关闭时清理了什么、保留了什么。\nE:/SVN/Software/ET5601/FPGA验证/STM32_Project/5601_FPGAVerify/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_sai.c",
+    "author": "这版驱动通过 `HAL_SAI_EnableRxMuteMode()` 直接保存接收静音回调并打开 MUTEDET 中断。排查时应先确认函数返回 `HAL_OK`、传入的回调非空，再检查 SAI 中断是否真正进入 `HAL_SAI_IRQHandler()`，以及状态标志和中断使能是否同时置位。\n\n**打开检测**\n\n- 调用 `HAL_SAI_EnableRxMuteMode(hsai, callback, counter)`。驱动检查的状态前提是 `hsai->State != HAL_SAI_STATE_RESET`；否则返回 `HAL_ERROR`。它没有在这里检查是否已配置为接收模式或是否正在接收，因此还需在应用中确认对应 SAI 块和接收链路已正确启动。\n- `counter` 经 `IS_SAI_BLOCK_MUTE_COUNTER` 断言检查；本文件注释称它是检测静音前的数据数量，最大为 63。函数先清除 `CR2.MUTECNT`，再将 `counter` 左移到该字段写入。此文件不足以确认零值的硬件含义、准确计数单位及静音数据判定条件，应结合具体芯片参考手册和头文件核对。\n- `callback` 直接存入 `hsai->mutecallback`，随后使能 `SAI_IT_MUTEDET`。函数不检查回调是否为空，因此传入 `NULL` 仍可能返回 `HAL_OK`，但中断处理时不会调用回调。回调由该 API 提供，调用形式为 `callback()`，不传 `hsai`；它不在文件列出的 `HAL_SAI_RegisterCallback()` 常规回调列表中。\n\n**回调触发链路**\n\n应用需配置并使能相应的 SAI NVIC 中断，在对应 IRQ 入口调用 `HAL_SAI_IRQHandler(hsai)`。处理函数要求句柄状态非 RESET，且读取到的 `SR.MUTEDET` 标志与 `IMR` 中的 MUTEDET 中断使能同时有效，才会清除标志并在 `mutecallback` 非空时调用它。该处理位于 `else if` 链中：同一次入口若先处理 FIFO 请求或溢出/欠载分支，不会同时处理静音分支。可依次观察 IRQ 是否进入、SR 和 IMR、回调指针，以及更前面的分支是否持续被命中。\n\n**关闭检测**\n\n`HAL_SAI_DisableRxMuteMode()` 在状态非 RESET 时将 `mutecallback` 置空并关闭 `SAI_IT_MUTEDET`，返回 `HAL_OK`；状态为 RESET 时返回 `HAL_ERROR`，不执行这些操作。该函数没有清除 `CR2.MUTECNT`，也没有清除 MUTEDET 状态标志；它本身也不停止 SAI 接收。重新启用时会重新写入计数器和回调，但启用函数同样没有显式清除已有 MUTEDET 标志，因此排查重复启用时应检查标志状态。\n\n现有资料只有驱动源文件，没有应用的初始化、中断入口、调用参数和运行时寄存器值，无法据此确定本次故障的具体原因。",
+    "question": "STM32F4 SAI 接收静音检测能在复位态打开或关闭吗？打开如何编程计数和回调、中断？关闭是否把这些设置都清零？根据驱动说明。",
+    "readers": [
+      {
+        "id": "b77019072c9cf959",
+        "arm": "learned",
+        "answer": "根据所给版本的驱动，SAI 句柄处于 `HAL_SAI_STATE_RESET` 时，接收静音检测既不能打开，也不能关闭：两个函数都会返回 `HAL_ERROR`，且不执行各自的设置操作。\n\n打开时，`HAL_SAI_EnableRxMuteMode(hsai, callback, counter)` 先通过断言检查 `counter`，然后在非复位态下清除 `CR2` 的 `MUTECNT` 字段，并将 `counter` 左移至该字段位置后写入；接着把 `callback` 保存到 `hsai->mutecallback`，使能 `SAI_IT_MUTEDET` 中断，最后返回 `HAL_OK`。\n\n关闭时，`HAL_SAI_DisableRxMuteMode(hsai)` 在非复位态下将 `hsai->mutecallback` 置为 `NULL`，并禁用 `SAI_IT_MUTEDET` 中断，然后返回 `HAL_OK`。它没有清除 `CR2` 中的 `MUTECNT` 计数设置，因此不会把打开时的所有设置都清零。",
+        "citations": {
+          "short-33e5a28c-0b96-459f-8440-2845a69f4b30": "code:sha256:a9ee81fc336e77b78d3caf9614bd744277642ca8c4bef506080e3268f5fb095d#stm32f4.sai/driver/stm32f4xx_hal_sai.c/HAL_SAI_EnableRxMuteMode",
+          "short-d8d30c9a-bb33-4e07-8c83-1aee0e4f0145": "code:sha256:a9ee81fc336e77b78d3caf9614bd744277642ca8c4bef506080e3268f5fb095d#stm32f4.sai/driver/stm32f4xx_hal_sai.c/HAL_SAI_DisableRxMuteMode"
+        },
+        "checked": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "ms": 16587.8
+      },
+      {
+        "id": "d502c2453014b6c6",
+        "arm": "learned",
+        "answer": "根据所提供版本的 STM32F4 SAI HAL 驱动，接收静音检测不能在句柄处于 `HAL_SAI_STATE_RESET` 时打开或关闭：两个函数都会返回 `HAL_ERROR`，且不执行相应设置。\n\n非复位态下，`HAL_SAI_EnableRxMuteMode(hsai, callback, counter)` 会先检查计数值，再清除 CR2 的 `MUTECNT` 字段并写入 `counter`；随后保存回调指针到 `hsai->mutecallback`，使能 `SAI_IT_MUTEDET` 中断，并返回 `HAL_OK`。\n\n`HAL_SAI_DisableRxMuteMode(hsai)` 在非复位态下会将回调指针设为 `NULL` 并禁用 `SAI_IT_MUTEDET` 中断，然后返回 `HAL_OK`。它没有清除 CR2 的 `MUTECNT` 字段，因此不会把这些设置全部清零。",
+        "citations": {
+          "short-33e5a28c-0b96-459f-8440-2845a69f4b30": "code:sha256:a9ee81fc336e77b78d3caf9614bd744277642ca8c4bef506080e3268f5fb095d#stm32f4.sai/driver/stm32f4xx_hal_sai.c/HAL_SAI_EnableRxMuteMode",
+          "short-d8d30c9a-bb33-4e07-8c83-1aee0e4f0145": "code:sha256:a9ee81fc336e77b78d3caf9614bd744277642ca8c4bef506080e3268f5fb095d#stm32f4.sai/driver/stm32f4xx_hal_sai.c/HAL_SAI_DisableRxMuteMode"
+        },
+        "checked": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "ms": 15084.54
+      },
+      {
+        "id": "4b42a26bc96b82e5",
+        "arm": "baseline",
+        "answer": "根据所给版本的 STM32F4 SAI HAL 驱动，接收静音检测不能在复位态打开或关闭：两个函数都要求 `hsai->State != HAL_SAI_STATE_RESET`，否则返回 `HAL_ERROR`，且不执行函数中的配置操作。\n\n打开时，`HAL_SAI_EnableRxMuteMode(hsai, callback, counter)` 先检查 `counter` 是否符合 `IS_SAI_BLOCK_MUTE_COUNTER`，然后清除 CR2 的 `MUTECNT` 字段并写入 `counter`，将 `callback` 保存到 `hsai->mutecallback`，最后使能 `SAI_IT_MUTEDET` 中断并返回 `HAL_OK`。\n\n关闭时，`HAL_SAI_DisableRxMuteMode(hsai)` 将 `hsai->mutecallback` 设为 `NULL`，并禁用 `SAI_IT_MUTEDET` 中断，然后返回 `HAL_OK`。它没有清零 CR2 中的 `MUTECNT` 计数配置，因此并非把这些设置全部清零。",
+        "citations": {
+          "short-42ea72fb-8a03-4392-a6ef-ebc6566dea29": "code:sha256:a9ee81fc336e77b78d3caf9614bd744277642ca8c4bef506080e3268f5fb095d#stm32f4.sai/driver/stm32f4xx_hal_sai.c/HAL_SAI_EnableRxMuteMode",
+          "short-624c97ea-0b80-484c-86d2-2ef0badc40e2": "code:sha256:a9ee81fc336e77b78d3caf9614bd744277642ca8c4bef506080e3268f5fb095d#stm32f4.sai/driver/stm32f4xx_hal_sai.c/HAL_SAI_DisableRxMuteMode"
+        },
+        "checked": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "ms": 12949.17
+      },
+      {
+        "id": "7b97533242a711c8",
+        "arm": "baseline",
+        "answer": "不能。根据所给版本的驱动，SAI 句柄处于 `HAL_SAI_STATE_RESET` 时，打开和关闭接收静音检测的函数都直接返回 `HAL_ERROR`，不执行设置。\n\n非复位态下，`HAL_SAI_EnableRxMuteMode(hsai, callback, counter)` 先用 `assert_param` 检查计数值，然后清除 `CR2` 中的 `MUTECNT` 字段，将 `counter` 左移到该字段的位置后写入；接着把 `callback` 保存到 `hsai->mutecallback`，使能 `SAI_IT_MUTEDET` 中断，并返回 `HAL_OK`。\n\n`HAL_SAI_DisableRxMuteMode(hsai)` 则将 `hsai->mutecallback` 置为 `NULL`，禁用 `SAI_IT_MUTEDET` 中断，并返回 `HAL_OK`。它没有清零 `CR2` 中的 `MUTECNT` 计数字段，因此不会把打开时的所有设置都清零。",
+        "citations": {
+          "short-42ea72fb-8a03-4392-a6ef-ebc6566dea29": "code:sha256:a9ee81fc336e77b78d3caf9614bd744277642ca8c4bef506080e3268f5fb095d#stm32f4.sai/driver/stm32f4xx_hal_sai.c/HAL_SAI_EnableRxMuteMode",
+          "short-624c97ea-0b80-484c-86d2-2ef0badc40e2": "code:sha256:a9ee81fc336e77b78d3caf9614bd744277642ca8c4bef506080e3268f5fb095d#stm32f4.sai/driver/stm32f4xx_hal_sai.c/HAL_SAI_DisableRxMuteMode"
+        },
+        "checked": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "ms": 14286.82
+      }
+    ]
+  },
+  "spdifrx": {
+    "task": "STM32F4 的 SPDIFRX 正在收音频，想动态调整接收格式和屏蔽选项。请核对这版驱动，帮我判断哪些改动会被拒绝、允许时如何写寄存器，以及失败时原配置会不会被改写。\nE:/SVN/Software/ET5601/FPGA验证/STM32_Project/5601_FPGAVerify/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spdifrx.c",
+    "author": "这版驱动的动态配置入口是 `HAL_SPDIFRX_SetDataFormat()`。它依据 **CR 寄存器中的硬件状态**判断，而不是依据 `hspdif->State`：\n\n- 处于 RCV 接收状态时，只要请求的 `DataFormat` 与当前 `CR.DRFMT` 不同，或 `StereoMode` 与当前 `CR.RXSTEO` 不同，就返回 `HAL_ERROR`。即使同时请求修改屏蔽选项，整次调用也会被拒绝。\n- 处于 RCV 时，若格式和立体声模式都与当前值相同，可以修改前导码类型、声道状态、有效位和奇偶校验错误的屏蔽选项。\n- 不满足代码中的 RCV 判断条件时，该函数允许更新上述格式、立体声模式和屏蔽字段。它没有检查 HAL 句柄的忙状态，也没有加锁；调用方需要协调并发访问。\n\n允许时，函数先读取 `CR`，清除 `RXSTEO | DRFMT | PMSK | VMSK | CUMSK | PTMSK`，再将传入结构体的六个对应字段按位或入，最后一次写回 `CR` 并返回 `HAL_OK`。未列入清除掩码的位沿用读取值。传入值需符合驱动的 `assert_param` 检查；这些检查不应被视为必然返回 `HAL_ERROR` 的运行时参数校验。\n\n因 RCV 状态下格式或立体声模式不匹配而失败时，函数在写回前返回，因此这次调用不会改写 CR，包括不会部分应用屏蔽选项；空句柄也直接返回 `HAL_ERROR`。这一结论不排除其他并发代码独立修改寄存器。函数也不会同步更新 `hspdif->Init`，所以以后调用 `HAL_SPDIFRX_Init()` 时会重新使用 Init 中保存的值；该初始化函数会先使外设进入 IDLE，再重写配置，不适合作为不中断接收的动态修改方式。\n\n所给资料只有此驱动源文件，缺少相关头文件和芯片参考手册，因此无法在此核实各枚举的具体编码、屏蔽位的硬件含义或实际生效时序。",
+    "question": "STM32F4 SPDIFRX 处在接收态，保持格式和立体声选项不变而只改屏蔽选项行不行？哪些变化会返回错误，判断依据是什么，成功时对 CR 怎么更新？",
+    "readers": [
+      {
+        "id": "3061f60d8677ade3",
+        "arm": "baseline",
+        "answer": "可以。在该版本的 `HAL_SPDIFRX_SetDataFormat` 中，SPDIFRX 处于接收态时，只要数据格式和立体声选项均不变，就可以只修改屏蔽选项。\n\n函数先读取 CR。若 CR 中的状态满足 `(tmpreg & SPDIFRX_STATE_RCV) == SPDIFRX_STATE_RCV`，并且以下任一项变化，则返回 `HAL_ERROR`：\n\n- `(tmpreg & SPDIFRX_CR_DRFMT) != sDataFormat.DataFormat`：数据格式变化；\n- `(tmpreg & SPDIFRX_CR_RXSTEO) != sDataFormat.StereoMode`：立体声选项变化。\n\n此外，句柄 `hspdif` 为 `NULL` 也会返回 `HAL_ERROR`。参数合法性通过 `assert_param` 检查；它并非代码中明确返回 `HAL_ERROR` 的判断。\n\n成功时，函数先在读取到的 CR 值中清除 `RXSTEO`、`DRFMT`、`PMSK`、`VMSK`、`CUMSK` 和 `PTMSK` 对应位，再将传入的立体声、数据格式及四项屏蔽配置按位或入，最后写回 CR 并返回 `HAL_OK`。其他 CR 位保留原值。",
+        "citations": {
+          "short-64bd3a42-7132-4d4f-afc7-0ed7f8bd2061": "code:sha256:9a92456de76cd9749adb4688aa09e7a2afecc57d8dcdf57e4fe910aadbd04e7c#stm32f4.spdifrx/driver/stm32f4xx_hal_spdifrx.c/HAL_SPDIFRX_SetDataFormat"
+        },
+        "checked": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "ms": 13249.97
+      },
+      {
+        "id": "248fff358da67fb8",
+        "arm": "learned",
+        "answer": "可以。根据所给驱动实现，当 SPDIFRX 处于接收态时，只要 DataFormat 和 StereoMode 分别与 CR 中当前的 DRFMT 和 RXSTEO 字段一致，就可以修改屏蔽选项。\n\n接收态下，只要 DataFormat 或 StereoMode 中任意一项与当前对应字段不同，函数就返回 HAL_ERROR，不更新 CR。判断条件是 `(CR & SPDIFRX_STATE_RCV) == SPDIFRX_STATE_RCV`，并且 `(CR & SPDIFRX_CR_DRFMT) != sDataFormat.DataFormat` 或 `(CR & SPDIFRX_CR_RXSTEO) != sDataFormat.StereoMode`。此外，句柄为 NULL 也会返回 HAL_ERROR。参数合法性通过 assert_param 检查，具体断言行为取决于配置，不能直接等同于返回 HAL_ERROR。\n\n成功时，函数先读取 CR，清除 RXSTEO、DRFMT、PMSK、VMSK、CUMSK 和 PTMSK 字段，再将传入的立体声、数据格式及四项屏蔽配置按位或入，写回 CR，最后返回 HAL_OK。CR 中其他位保持不变。",
+        "citations": {
+          "short-60f9032c-1049-423a-a4fe-e22282f39ab0": "code:sha256:9a92456de76cd9749adb4688aa09e7a2afecc57d8dcdf57e4fe910aadbd04e7c#stm32f4.spdifrx/driver/stm32f4xx_hal_spdifrx.c/HAL_SPDIFRX_SetDataFormat"
+        },
+        "checked": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "ms": 13635.88
+      },
+      {
+        "id": "9f972686338c11d8",
+        "arm": "learned",
+        "answer": "可以。在该版本驱动中，SPDIFRX 处于接收态时，只要数据格式和立体声选项保持不变，就可以修改前导码类型、通道状态、有效位和奇偶校验错误的屏蔽选项。\n\n返回 HAL_ERROR 的情况有两类：传入的 hspdif 为 NULL；或者 CR 表示接收态，且新数据格式（DataFormat）或立体声选项（StereoMode）至少有一项与 CR 中的当前值不同。判断依据分别是 `(tmpreg & SPDIFRX_STATE_RCV) == SPDIFRX_STATE_RCV`，以及对 `SPDIFRX_CR_DRFMT`、`SPDIFRX_CR_RXSTEO` 掩码结果与新配置的比较。各参数还会经过 `assert_param` 检查，但这不是此处的 HAL_ERROR 返回分支。\n\n成功时，函数先读取 CR，清除 RXSTEO、DRFMT、PMSK、VMSK、CUMSK 和 PTMSK 对应位，再将新的立体声、数据格式和四项屏蔽配置按位或入，最后写回 CR 并返回 HAL_OK；CR 中未被上述掩码覆盖的位按读取值保留。",
+        "citations": {
+          "short-60f9032c-1049-423a-a4fe-e22282f39ab0": "code:sha256:9a92456de76cd9749adb4688aa09e7a2afecc57d8dcdf57e4fe910aadbd04e7c#stm32f4.spdifrx/driver/stm32f4xx_hal_spdifrx.c/HAL_SPDIFRX_SetDataFormat"
+        },
+        "checked": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "ms": 13281.9
+      },
+      {
+        "id": "ca9795778cb6167e",
+        "arm": "baseline",
+        "answer": "可以。此版本驱动在接收态下，只要数据格式和立体声选项与 CR 中的当前值一致，就允许修改屏蔽选项。\n\n接收态下，以下任一变化都会返回 HAL_ERROR，且不会写入 CR：\n- 数据格式与 CR 的 DRFMT 字段不同；\n- 立体声选项与 CR 的 RXSTEO 字段不同。\n\n判断依据是先读取 CR 到 tmpreg，检查 `(tmpreg & SPDIFRX_STATE_RCV) == SPDIFRX_STATE_RCV`；仅当该条件成立时，才对 DRFMT 和 RXSTEO 作上述比较。屏蔽选项不参与这一接收态错误判断。另外，句柄为 NULL 也会返回 HAL_ERROR；各参数还会通过 `assert_param` 检查。\n\n成功时，驱动先清除 tmpreg 中的 RXSTEO、DRFMT、PMSK、VMSK、CUMSK 和 PTMSK 位，再将传入的立体声、数据格式及四项屏蔽配置按位或入，最后写回 CR 并返回 HAL_OK。CR 的其他位保留原值。",
+        "citations": {
+          "short-64bd3a42-7132-4d4f-afc7-0ed7f8bd2061": "code:sha256:9a92456de76cd9749adb4688aa09e7a2afecc57d8dcdf57e4fe910aadbd04e7c#stm32f4.spdifrx/driver/stm32f4xx_hal_spdifrx.c/HAL_SPDIFRX_SetDataFormat"
+        },
+        "checked": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "ms": 13010.35
+      }
+    ]
+  }
+}

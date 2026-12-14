@@ -1,0 +1,18 @@
+{
+  "runner": "40723fa436ecd600d716bc979413dcbaf03dff810e4c39d1079d097581b8f7b8",
+  "previous": "05c902686a860caa3d6c214ab29072d1455b17467afc7aee9a3fb177cb45492a",
+  "start": "trace2",
+  "source": "cc573c52da074e6ca1e65c06deeefaa7c551d18b3278d218a4d13fe50e3f19a5",
+  "inputs": {
+    "trace0": "684853cf97dddc0d6796068720811713e673c66b2d448d99e3ef579e8f80df1e",
+    "control0": "71a581a48d91b3319494e91e77862b1eeb3f166a6e07ce13ff319d0523d4e9c1",
+    "control1": "71a581a48d91b3319494e91e77862b1eeb3f166a6e07ce13ff319d0523d4e9c1",
+    "trace1": "684853cf97dddc0d6796068720811713e673c66b2d448d99e3ef579e8f80df1e",
+    "trace2": "684853cf97dddc0d6796068720811713e673c66b2d448d99e3ef579e8f80df1e",
+    "control2": "71a581a48d91b3319494e91e77862b1eeb3f166a6e07ce13ff319d0523d4e9c1"
+  },
+  "prompt": "897d0cf0db7d9348e69aeb20eb6cac57357bf943539b6abd75e2fc95673c7623",
+  "items": 48,
+  "cap": 4000,
+  "criterion": "Supplementary round after complete rejection. Same candidate for both pools (fewest missing, shortest, id). Only treatment sees independently measured missing names. Same three attempts and previous eligibility test. No CEC inputs or results in either generation or decision. Reuse exact old CEC reader sessions for byte-identical records; new B sessions for all other views."
+}

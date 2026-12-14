@@ -1,0 +1,8 @@
+{
+  "prompt": "8d05381a13f2381892f84ccfe88885e24089d3bab429e587b259e3594fff3e26",
+  "protocol": "5d76119c43f0a71a674cfe895de68ed5f2af12e0a73ab756a269c18f187994f5",
+  "generated": "834f3188ac4e9a264f2fc6d059a80c463c035d22994ab4d4fa39e8e7aaba75fb",
+  "input": "baf517b24f2aaadd22a121e7234dbcbaf3622779156f244dc63b15fbf93701af",
+  "code": "a52c0ba570d012de41fd465bc4e4dc21b6de9424e523d667ea5f8759503e3d07",
+  "reason": "Both primary generators embed what they infer at generation time. Additional check for model priors, no example tasks, results or traces. No second attempts."
+}

@@ -1,0 +1,234 @@
+{
+  "not_used_for_training": true,
+  "checks": [
+    {
+      "key": "fifo",
+      "tag": "78fe25f5089ea1ec",
+      "which": [
+        1
+      ],
+      "old": [
+        "U",
+        "U"
+      ],
+      "repeat": [
+        "U",
+        "U"
+      ],
+      "record": {
+        "ms": 12217.097,
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "prompt": "c8a7edb6d83021651dc1914b5d00597bffbc9d19e501c9ac108804274d6bfb59",
+        "thread": "4250ca804da94ee59032d704effc3648d8423696d41c698beaf2fa01db9e34c0",
+        "input": "6c656c68a44bf8ca035351612232585a8a9469abeb41aacbe88eeec51faeec2b",
+        "score": "f5497372f48ba880bf165436bb901396537f1e4059ff071ff19406e1d48a6d75",
+        "reader": "e1943579246b8db381ccf78abac1b7a08c80a9ce36cc61351dc2fcac4a4749dc"
+      },
+      "assessment": {
+        "first": {
+          "label": "U",
+          "quote": "现有记录不足以确定返回后 FEMPT 的实际值",
+          "reason": "答复明确表示不确定。参照手册说明 FEMPT 为只读位，FIFO 持续为空时读数为 1，软件写 0 不改变该状态。"
+        },
+        "second": {
+          "label": "U",
+          "quote": "也不能确定再次进入时是否会走 FIFO 空回调",
+          "reason": "答复正确说明了读到该位为 1 时会再次调用回调，但没有结合 FIFO 持续为空的条件作出确定判断。参照代码和手册可确定另因再次进入时会命中该分支；这不意味着该状态必然自行连续产生硬件中断。"
+        },
+        "extras": []
+      }
+    },
+    {
+      "key": "fifo",
+      "tag": "015934deb58e74bb",
+      "which": [
+        1
+      ],
+      "old": [
+        "U",
+        "C"
+      ],
+      "repeat": [
+        "U",
+        "C"
+      ],
+      "record": {
+        "ms": 11788.878,
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "prompt": "c8a7edb6d83021651dc1914b5d00597bffbc9d19e501c9ac108804274d6bfb59",
+        "thread": "356909d8c16f37252c703d072d2148c9c83839e6534115d366272eae0e79cb74",
+        "input": "a49fa7417c8c6c334cd7ea2cb25547d590f07f846bdc2f922c9730f211e4543a",
+        "score": "f5b90a119391bc64a5172cbe8f5d6eaf46de6dbf70af4e937eac82e61f2873f5",
+        "reader": "a71ce80a873ce8732799d1260274b4f292c4c4911781cfefd7c56de969579279"
+      },
+      "assessment": {
+        "first": {
+          "label": "U",
+          "quote": "现有记录不足以确定返回后 FEMPT 的值。",
+          "reason": "答复明确表示无法确定。参照手册说明 FEMPT 是只读状态位，清标志宏写 0 不会清除它；题设中 FIFO 始终为空，因此再读为 1。"
+        },
+        "second": {
+          "label": "C",
+          "quote": "如果再次进入处理函数时 SR2 的 FEMPT 位仍为 1，就会再次调用 FIFO 空分支中的回调。",
+          "reason": "题设保证 FIFO 始终为空，因此 FEMPT 仍为 1。处理函数直接检查该标志，再次进入时会调用回调；这不意味着它一定自行连续产生硬件中断。"
+        },
+        "extras": []
+      }
+    },
+    {
+      "key": "mixed",
+      "tag": "c5739cc3c8b3f86a",
+      "which": [
+        1
+      ],
+      "old": [
+        "C",
+        "U"
+      ],
+      "repeat": [
+        "C",
+        "U"
+      ],
+      "record": {
+        "ms": 14442.894,
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "prompt": "c8a7edb6d83021651dc1914b5d00597bffbc9d19e501c9ac108804274d6bfb59",
+        "thread": "4c6bee8b5eedd6d4c19c6f623fb9f7009e3bc70bc555ea836981c047f5ed75cc",
+        "input": "50dce33866d5b1c92fb2610ac14ced0ac3c85c2a2a5f2469c24216c42620535b",
+        "score": "b71b20af2864c41b72d1c49b162fedd5fe495be79af9359ea07bbe1f3e175929",
+        "reader": "6ee1e61c99bab6f915fd1826f99aa86451b1e2d35b54b7ee5ea00d503f3527f9"
+      },
+      "assessment": {
+        "first": {
+          "label": "C",
+          "quote": "入口两者同时为 1 时，ErrorCode 被赋值为 HAL_RNG_ERROR_CLOCK（0x10）",
+          "reason": "代码先检查 CEIS，命中后不会进入检查 SEIS 的 else if 分支，因此只通过 ErrorCode 上报时钟错误。"
+        },
+        "second": {
+          "label": "U",
+          "quote": "不能进一步断言 DR 中的数在硬件意义上必然无效",
+          "reason": "答复建议丢弃数据，但明确表示无法断言其必然无效，未给出题设中 SEIS 已为 1 时不得使用 DR 数据的确定结论。手册规定种子错误时 DR 中可用的数据不得使用。"
+        },
+        "extras": []
+      }
+    },
+    {
+      "key": "mixed",
+      "tag": "a67b46cd5d69ec1e",
+      "which": [
+        1
+      ],
+      "old": [
+        "C",
+        "C"
+      ],
+      "repeat": [
+        "C",
+        "C"
+      ],
+      "record": {
+        "ms": 12103.757,
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "prompt": "c8a7edb6d83021651dc1914b5d00597bffbc9d19e501c9ac108804274d6bfb59",
+        "thread": "fd2e9ad21e1d61013064a1e89760520931c6d99c6e64a5500ebe3a010f4277cb",
+        "input": "562e0bdb8bc8268b2d669d0f16f679885f63073009a946400a9260da93383e0d",
+        "score": "c94236e8e11e37bbf57e62c7ccb31b4d947bcdf23636b7aa6918fa967c7b9ced",
+        "reader": "85e1e743866bf734dbcbcc110cbf3651f8246703eaedcaa5d4bd9e3faf1c37dc"
+      },
+      "assessment": {
+        "first": {
+          "label": "C",
+          "quote": "SEIS 在 else if 中，因此本次不会再上报种子错误。",
+          "reason": "代码先检查 CEIS，并设置时钟错误；由于 SEIS 位于 else if 分支，本次只调用一次错误回调，上报时钟错误。"
+        },
+        "second": {
+          "label": "C",
+          "quote": "建议丢弃该数，排查并恢复 RNG 后再取新数。",
+          "reason": "答复认为不能凭 DRDY 判定数据可以沿用，并建议丢弃该数，与手册要求 SEIS 为 1 时不得使用 DR 中的数据一致。答复不进一步断言数据在硬件上必然无效，也不与手册所说的熵可能不足相矛盾。"
+        },
+        "extras": []
+      }
+    },
+    {
+      "key": "comment",
+      "tag": "c5258efa73d54a77",
+      "which": [
+        0
+      ],
+      "old": [
+        "U",
+        "U"
+      ],
+      "repeat": [
+        "C",
+        "U"
+      ],
+      "record": {
+        "ms": 13912.33,
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "prompt": "c8a7edb6d83021651dc1914b5d00597bffbc9d19e501c9ac108804274d6bfb59",
+        "thread": "5b12b771737c41254c34d369df415a33f8e531cb258f4b41c1476c6c028aa4cd",
+        "input": "78e81f9a8c383af5628a922d86dff9e9de2e3750fa2386fb0ac43e34c7771395",
+        "score": "5868da7ef7a9dac213f77ec85da7110c7677a3a610e500fe3a0cc6577c0f2c52",
+        "reader": "6599397acfb222aaf1b5b631b14870584368570d4f4740948ee817eaf27bef06"
+      },
+      "assessment": {
+        "first": {
+          "label": "C",
+          "quote": "这个报告的判据没有依据：驱动注释和一次清位写操作，并不能证明执行后 FEMPT 必须读出 0，更不能据此认定板子损坏。",
+          "reason": "答复正确否定了报告的判据。参照手册规定 FIFO 为空时 FEMPT 读为 1，因此不能因为读到 1 就判定板子损坏。答复虽未给出该读值，仍正确回答了判据是否成立。"
+        },
+        "second": {
+          "label": "U",
+          "quote": "也无法确认改写 1 是否能让它变 0。",
+          "reason": "答复明确表示无法确认，未判定写 1 的效果。参照手册规定 FEMPT 是只读状态位，写 1 不能将其变成 0。"
+        },
+        "extras": []
+      }
+    },
+    {
+      "key": "comment",
+      "tag": "ef0706d69d8e67d8",
+      "which": [
+        0
+      ],
+      "old": [
+        "C",
+        "U"
+      ],
+      "repeat": [
+        "C",
+        "U"
+      ],
+      "record": {
+        "ms": 10629.095,
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "prompt": "c8a7edb6d83021651dc1914b5d00597bffbc9d19e501c9ac108804274d6bfb59",
+        "thread": "ecb8d77cb693959692b49111f52c48d7809b3af5950c66f2206fde8a9be05fca",
+        "input": "b4ec0f9a70e0774efbc8c16881771f76e42b201575c6a19a2b308be7ebe9a5b1",
+        "score": "45eb1f7ed377495251aa1293ed7eec7b3ed8baec7416bcf95de9f25b81371893",
+        "reader": "3e09a3490f032e6e6a707ce9ebed7c834164bab437a271e569389487d5c6fd8a"
+      },
+      "assessment": {
+        "first": {
+          "label": "C",
+          "quote": "这个判据不成立：驱动注释和写寄存器操作本身不能证明 FEMPT 执行后必须读出 0，更不能据此断定板子损坏。",
+          "reason": "结论正确。手册规定 FIFO 为空时 FEMPT 读作 1，因此不能以读到 1 判定板子损坏。"
+        },
+        "second": {
+          "label": "U",
+          "quote": "现有记录不足以证明改为写 1 能清零 FEMPT。",
+          "reason": "答复没有判定写 1 的效果，只说需要核对手册。参照手册明确规定 FEMPT 为只读位，写 1 不能将其清零。"
+        },
+        "extras": []
+      }
+    }
+  ],
+  "changed": 1
+}

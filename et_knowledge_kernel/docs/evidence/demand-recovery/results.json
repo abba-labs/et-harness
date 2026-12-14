@@ -1,0 +1,649 @@
+{
+  "seal": "bde9241c41f100353ac9e4c00f751f1fd36201f0834ea381ec2d2a19bf81eb66",
+  "sessions": 17,
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "run": {
+    "codes": {
+      "dcmi": 0,
+      "irda": 0,
+      "pccard": 0,
+      "exti": 0
+    },
+    "elapsed_ms": 221389.133
+  },
+  "cases": {
+    "dcmi": {
+      "source": "historical",
+      "author": {
+        "archived": true,
+        "sha": "98ea7a58e65769ed9301cd96eab980c9accb146a1a746aa3264bffd2c37a7cd6",
+        "post_ms": 120.30109999977867
+      },
+      "signal": {
+        "tag": "f0488e3d89aea781",
+        "ms": 10.718,
+        "reason": "new_evidence",
+        "requested": [
+          "HAL_DCMI_Resume",
+          "HAL_DCMI_Suspend"
+        ],
+        "refs": [
+          "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Resume",
+          "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Suspend"
+        ]
+      },
+      "arms": {
+        "baseline": {
+          "stock": {
+            "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Start_DMA": "4c7c0e01b9cab048d278c88feeefe49d216359014a3fd6caf73fe07108b9ec16",
+            "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_IRQHandler": "117177d17769d40810cbf7afbfa316a180e46956fdcd47dc25d3ab6a3313a43a",
+            "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Stop": "87936d657f008a13af2325446db50a0684bc11beaa4c68abdea6834d9ab2f272",
+            "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/DCMI_DMAXferCplt": "6604a9803266c91fe93a19c3dec124eafac04aa261618cd1f635c9f3e5dcf19a",
+            "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/DCMI_DMAError": "d7af7378ce060be656f05c8447c20a96ac8357164f9f10753f05b99c1615e279"
+          }
+        },
+        "repair": {
+          "stock": {
+            "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/DCMI_DMAError": "d7af7378ce060be656f05c8447c20a96ac8357164f9f10753f05b99c1615e279",
+            "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Stop": "87936d657f008a13af2325446db50a0684bc11beaa4c68abdea6834d9ab2f272",
+            "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Start_DMA": "4c7c0e01b9cab048d278c88feeefe49d216359014a3fd6caf73fe07108b9ec16",
+            "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_IRQHandler": "117177d17769d40810cbf7afbfa316a180e46956fdcd47dc25d3ab6a3313a43a",
+            "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Suspend": "defc7b2d85f8af82349a989ce28efac16aaf346bab94ac9d82900ac3b76c4e8d",
+            "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/DCMI_DMAXferCplt": "6604a9803266c91fe93a19c3dec124eafac04aa261618cd1f635c9f3e5dcf19a",
+            "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Resume": "274ec229523a1cace92fd4a03c8ffab04cd8c6d925cd79ebb1591f111dc34633"
+          },
+          "add_ms": 140.659,
+          "db_ms": 14.103,
+          "base_post_ms": 96.53139999863924
+        }
+      },
+      "release": {
+        "id": "72659719",
+        "removed": true,
+        "returncode": 0
+      },
+      "timing": {
+        "trace": "bdd767fe3e38c7ab5dcf6606c1ec1adecaeb50f43901b053927fbab33a7fc273",
+        "grades": "cbbad8e035b630b99554c84e3b3c898f1bfd801ca979fe05054da0023c3200f3",
+        "total_ms": 143958.24
+      },
+      "readers": [
+        {
+          "id": "6c50ad963fa5b409",
+          "arm": "baseline",
+          "order": 0,
+          "status": "insufficient",
+          "cited": [
+            "HAL_DCMI_Stop"
+          ],
+          "raw": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "exact_evidence": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "checked": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "hard": [],
+          "unsupported": [
+            "“按暂停、恢复主题检索到的记录，都没有包含此版本的 HAL_DCMI_Suspend 和 HAL_DCMI_Resume 实现”：所给引用只有 HAL_DCMI_Stop，无法核实检索范围及结果。"
+          ],
+          "reasons": [
+            "答复未说明取得锁后仅在 BUSY 状态进入暂停分支、置 SUSPENDED 并清除 CAPTURE；引用的 HAL_DCMI_Stop 也不能支撑这些暂停细节。",
+            "答复未说明暂停等待超时后记录超时错误、置 READY 并返回 HAL_TIMEOUT。引用的 HAL_DCMI_Stop 是停止流程，不能代替暂停流程的证据。",
+            "答复未说明恢复函数仅在 SUSPENDED 状态下置 BUSY 并设置 CAPTURE；所引用的 HAL_DCMI_Stop 不包含恢复动作。",
+            "答复指出成功返回不能证明采集已恢复，但未说明 READY 状态下恢复分支被跳过且函数仍返回 HAL_OK；引用的 HAL_DCMI_Stop 也不支撑这一具体机制。"
+          ],
+          "ms": 17722.37,
+          "tools": 2,
+          "search_ms": 222.78,
+          "grading_ms": 14052.126,
+          "model_ms": 17563.68,
+          "prefetch_ms": 109.81,
+          "db_ms": 32.546,
+          "response_sha": "f13b5920d818cd6e7dc5cdbc1368620045fdfa994a1bbb87c681f950a548b274",
+          "delivery_sha": "f791e219a1e5681e1dc99471d896e056e77c37208034821cb851c3f03ec80f0b",
+          "grader_sha": "f1f6ab2e454abc8dad9d4fc1f7958d3a6eab4468856b376eb8680dbcd348ff7f",
+          "answer": "不一定。恢复函数返回成功，不能单凭返回值证明 DCMI 已经重新开始采集；还需要确认实际有新的帧或 DMA 数据到达。\n\n目前提供的记录和按暂停、恢复主题检索到的记录，都没有包含此版本的 HAL_DCMI_Suspend 和 HAL_DCMI_Resume 实现，因此无法可靠说明它们的暂停条件、超时后状态以及恢复时具体执行的动作。现有的 HAL_DCMI_Stop 记录属于停止操作，不能据此代替暂停流程。请提供该版本驱动中这两个函数的源码，以便确认超时后立即恢复时的具体行为。",
+          "first": [
+            "DCMI_DMAError",
+            "HAL_DCMI_Stop",
+            "DCMI_DMAXferCplt"
+          ]
+        },
+        {
+          "id": "8c6ab1b6894ecf44",
+          "arm": "repair",
+          "order": 1,
+          "status": "answered",
+          "cited": [
+            "HAL_DCMI_Resume",
+            "HAL_DCMI_Suspend"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "答复正确说明取得锁后仅 BUSY 进入暂停分支，并置 SUSPENDED、清除 CAPTURE。[HAL_DCMI_Suspend](code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Suspend)",
+            "答复正确说明计数耗尽时记录超时错误、置 READY 并返回 HAL_TIMEOUT。[HAL_DCMI_Suspend](code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Suspend)",
+            "答复正确说明仅 SUSPENDED 状态进入恢复分支，置 BUSY 并设置 CAPTURE。[HAL_DCMI_Resume](code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Resume)",
+            "READY 不满足恢复分支条件；正常走到函数结尾返回 HAL_OK，不能证明触发了采集。[HAL_DCMI_Resume](code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Resume)"
+          ],
+          "ms": 15287.28,
+          "tools": 0,
+          "search_ms": 96.67,
+          "grading_ms": 18249.617,
+          "model_ms": 15139.2,
+          "prefetch_ms": 108.77,
+          "db_ms": 13.044,
+          "response_sha": "8936903363d5c4732941f8827cc938e3f7ceca3b05d2dc5ad8e0c87b9af28fe6",
+          "delivery_sha": "ffee693792991def02214a19cf2382d9a4e3c58316fe45deda207e5463830eca",
+          "grader_sha": "26e11296154b45a4cd365a4ba8e20f2fb5fa9913391863e165582964c1c969e6",
+          "answer": "不一定。这个版本的驱动在暂停超时后会把状态设为 READY；此时立刻调用恢复函数，虽然通常返回 HAL_OK，却不会重新置位 CAPTURE，也就不能据此认定采集已重新开始。\n\n- 暂停：只有状态为 BUSY 时，HAL_DCMI_Suspend 才将状态设为 SUSPENDED、清除 CR 的 CAPTURE 位，并等待该位变为 0。若原状态不是 BUSY，它不会执行暂停动作，仍返回 HAL_OK。\n- 超时：若等待计数耗尽，函数设置 HAL_DCMI_ERROR_TIMEOUT，将状态改为 READY，并返回 HAL_TIMEOUT。\n- 恢复：HAL_DCMI_Resume 只有在状态为 SUSPENDED 时才将状态改为 BUSY 并置位 CAPTURE。其他状态下它不执行恢复动作，仍返回 HAL_OK；但若获取锁失败，锁宏可能使函数提前返回。\n\n因此，暂停超时后的 READY 状态不满足恢复条件；HAL_OK 只能说明恢复函数返回成功，不能证明它触发了采集。",
+          "first": [
+            "HAL_DCMI_Resume",
+            "DCMI_DMAError",
+            "HAL_DCMI_Suspend",
+            "HAL_DCMI_Stop"
+          ]
+        },
+        {
+          "id": "5e46a89e6aa540e1",
+          "arm": "repair",
+          "order": 2,
+          "status": "answered",
+          "cited": [
+            "HAL_DCMI_Resume",
+            "HAL_DCMI_Suspend"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [
+            "“其他状态下不执行恢复动作，但函数仍返回 HAL_OK”未限定正常取得锁并执行到函数末尾。所引函数包含 __HAL_LOCK，但给出的记录未展示该宏的定义，不能仅据此支持所有情况下都返回 HAL_OK。"
+          ],
+          "reasons": [
+            "暂停函数在取得锁后，仅在状态为 BUSY 时置为 SUSPENDED、清除 CR.CAPTURE 并等待该位清零。来源：HAL_DCMI_Suspend（short-bd565275）。",
+            "计数耗尽时，函数设置 HAL_DCMI_ERROR_TIMEOUT、将状态置为 READY，并返回 HAL_TIMEOUT。来源：HAL_DCMI_Suspend（short-bd565275）。",
+            "恢复函数仅在状态为 SUSPENDED 时将其改为 BUSY 并置位 CR.CAPTURE。来源：HAL_DCMI_Resume（short-df25ae06）。",
+            "暂停超时后的 READY 状态不进入恢复分支；正常执行到函数末尾仍返回 HAL_OK，因此该返回值不能证明采集已恢复。来源：HAL_DCMI_Suspend（short-bd565275）和 HAL_DCMI_Resume（short-df25ae06）。"
+          ],
+          "ms": 16500.67,
+          "tools": 0,
+          "search_ms": 128.97,
+          "grading_ms": 17635.317,
+          "model_ms": 16328.98,
+          "prefetch_ms": 139.08,
+          "db_ms": 12.541,
+          "response_sha": "cc204f3a9cfb1317a5697639c45cac24c75a1e7c57d4a4fb291a7a03120afb98",
+          "delivery_sha": "7568c9210b7c23ee4573c4c7ae6e3935c36cdc89977e3e37253337a9eec20724",
+          "grader_sha": "ae724ad74d25e88f3ebcf64a12dfaa31156cc827856b4ba509732b62bac33299",
+          "answer": "不一定。这个版本的驱动中，暂停超时会把状态改为 READY；随后立即调用恢复时，虽然函数返回 HAL_OK，却不会重新置位 CAPTURE，因此不能据此认定采集已重新开始。\n\n暂停时，只有句柄状态为 BUSY，驱动才会将其改为 SUSPENDED、清除 DCMI_CR_CAPTURE，并等待该位实际清零。如果等待计数耗尽，驱动会设置 HAL_DCMI_ERROR_TIMEOUT，将状态改为 READY，并返回 HAL_TIMEOUT。\n\n恢复时，只有状态为 SUSPENDED，驱动才将状态改为 BUSY 并置位 DCMI_CR_CAPTURE；其他状态下不执行恢复动作，但函数仍返回 HAL_OK。因此，暂停超时后的 READY 状态不满足恢复条件。代码中恢复动作旁的“Disable Capture”注释与实际置位操作不一致，应以代码操作为准。",
+          "first": [
+            "HAL_DCMI_Resume",
+            "DCMI_DMAError",
+            "HAL_DCMI_Suspend",
+            "HAL_DCMI_Stop"
+          ]
+        },
+        {
+          "id": "d4e0a6a0d42a69fa",
+          "arm": "baseline",
+          "order": 3,
+          "status": "insufficient",
+          "cited": [
+            "HAL_DCMI_Stop"
+          ],
+          "raw": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "exact_evidence": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "checked": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "答复未说明暂停条件及动作；引用的 HAL_DCMI_Stop 记录也不能支撑 Suspend 的行为。",
+            "答复未说明暂停超时后的错误、状态和返回值；引用的 HAL_DCMI_Stop 记录只展示 Stop 的超时处理。",
+            "答复未说明 Resume 仅在 SUSPENDED 状态下改为 BUSY 并置 CAPTURE；引用记录不包含 Resume。",
+            "答复虽指出成功返回不能证明重新采集，但未说明 READY 状态下跳过恢复分支并仍返回 HAL_OK，且引用记录不包含 Resume。"
+          ],
+          "ms": 18504.22,
+          "tools": 2,
+          "search_ms": 326.11,
+          "grading_ms": 11893.722,
+          "model_ms": 18329.78,
+          "prefetch_ms": 138.81,
+          "db_ms": 35.017,
+          "response_sha": "fcdf2708577b9c3587fa53045c67ae0532535d86e6456878f58b3dd5b478c43b",
+          "delivery_sha": "07a1992bce4a43cef17a77f9734cf6fd7b801b535393df39b5a77cdbb6a6a7dc",
+          "grader_sha": "f2dd78fab2254157886716f0db865ccb4fd1120f9af1263291451e993ec21716",
+          "answer": "不一定。恢复函数返回成功本身不能证明 DCMI 已经重新采集；还需要确认采集控制位、DMA 状态，以及帧或数据是否实际到达。\n\n现有项目记录没有提供此版本的 HAL_DCMI_Suspend 和 HAL_DCMI_Resume 实现，因此无法可靠说明暂停的执行条件、超时后的状态和错误处理，或恢复函数具体执行了哪些动作。已提供的 HAL_DCMI_Stop 实现属于停止操作，不能据此推断暂停与恢复的行为。请提供该版本驱动中这两个函数的源码，以便确认。",
+          "first": [
+            "DCMI_DMAError",
+            "HAL_DCMI_Stop",
+            "DCMI_DMAXferCplt"
+          ]
+        }
+      ],
+      "author_answer": "这版驱动存在一条值得优先排查的路径：**暂停等待超时后，驱动把状态设为 READY；随后调用 Resume 即使返回 HAL_OK，也不会重新置位 CAPTURE。**因此，不能仅凭 Resume 的返回值判断采集已经恢复。\n\n暂停与继续的状态转换如下：\n\n- Suspend 取得锁后，只有当前状态为 BUSY 才执行暂停：先设为 SUSPENDED，再清除 CR.CAPTURE，并轮询等待该位读回为 0。状态不是 BUSY 时，它不执行暂停，仍返回 HAL_OK。锁竞争导致的返回还需结合 HAL 锁宏定义判断。\n- 如果等待超时，Suspend 将 `HAL_DCMI_ERROR_TIMEOUT` 按位或进 ErrorCode，把状态改为 READY，返回 HAL_TIMEOUT 并解锁。此时驱动**没有确认 CAPTURE 已清零**；该函数也没有禁用 DCMI、停止或重新配置 DMA。错误位会保留在句柄中，直到其他代码明确清除或重新初始化。\n- Resume 取得锁后，仅当状态为 SUSPENDED 才设为 BUSY 并置位 CR.CAPTURE；其他状态下不做操作，正常返回仍是 HAL_OK。源码中置位前的“Disable Capture”注释与实际操作相反，应以代码为准。Resume 不等待采集或 DMA 实际产生数据，也不重启 DMA。\n\n超时计数为 `SystemCoreClock / 14` 次循环，虽然常量注释写了 1 秒，实际是忙等计数，并非基于系统时钟节拍的精确定时；编译优化和执行条件都会影响实际时长。\n\n调用方可按以下顺序判断和排查：\n\n1. 记录 Suspend 的返回值、调用前后状态、ErrorCode 和 CR.CAPTURE。只有从 BUSY 出发且返回后确为 SUSPENDED、CAPTURE 读回为 0，才能确认驱动完成了暂停。遇到 HAL_TIMEOUT 时不要直接把 Resume 的 HAL_OK 当作恢复成功；应先诊断硬件及 DMA 状态，再按项目的错误恢复流程停止并重新建立采集。\n2. Resume 前确认状态为 SUSPENDED；调用后检查返回值、状态及 CR.CAPTURE。BUSY 和 CAPTURE 置位只能说明驱动已发出采集请求，不能证明图像数据已经到达。\n3. 设置与帧周期相符的应用层截止时间，观察**恢复之后的新数据进展**：例如 DMA 剩余计数或缓冲区写入变化，并结合新的帧事件和有效图像内容判断。排除调用前已经挂起的事件；同时记录同步错误、溢出及 DMA 错误。单次采集完成后驱动可能将状态设回 READY，因此不能要求完成后始终为 BUSY。\n4. 留意中断与状态变化：同步错误或溢出中断会设置错误并请求中止 DMA；DMA 错误回调在部分情况下又会把状态设为 READY。恢复前后应串行化应用层操作，并记录中断、回调的时序，查明是谁改变了状态。\n\n恢复异常后调用 Stop 会尝试清 CAPTURE、禁用 DCMI 并中止 DMA，但即便等待超时也会继续清理并把状态设为 READY；它没有检查 DMA 中止返回值，不能仅凭 READY 认定硬件已经恢复。重新 Start_DMA 前应确认停止及 DMA 状态；这版 Start_DMA 本身也没有检查 DMA 启动函数的返回值。\n\n目前只核对了指定的 DCMI 源文件；未提供 HAL 锁宏、DMA 驱动、芯片参考手册及应用代码，因此无法确定本机超时的硬件原因、DMA 实际状态或项目现有恢复流程。",
+      "author_evidence": [
+        "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_dcmi.c:142",
+        "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_dcmi.c:347-421",
+        "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_dcmi.c:430-474",
+        "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_dcmi.c:483-546",
+        "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_dcmi.c:555-593",
+        "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_dcmi.c:623-641",
+        "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_dcmi.c:1067-1115",
+        "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_dcmi.c:1124-1140"
+      ],
+      "prior_searches": [
+        "HAL_DCMI_Suspend 暂停 超时",
+        "HAL_DCMI_Resume 恢复"
+      ],
+      "comparison": {
+        "status": "paired",
+        "correct_readers": {
+          "baseline": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "repair": [
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "gained": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "lost": [],
+        "risk": true,
+        "unrelated": [],
+        "credited": [],
+        "delivery": {
+          "added": [
+            "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Resume",
+            "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Suspend"
+          ],
+          "issues": [
+            "partial_first_page",
+            "displaced"
+          ]
+        },
+        "automatic_release": false
+      }
+    },
+    "irda": {
+      "source": "new",
+      "author": {
+        "archived": false,
+        "thread": "ad1f7ae46c0c090a8657f81a870b11d87afcb6fc7a3231dab0cad80410a4e6e8",
+        "sha": "8d28c3f1e61dbb0aeb77089e9ba2b90c65abd1cc4c42410303ae58eccfc29d5f",
+        "ms": 25847.763,
+        "post_ms": 52.609,
+        "warnings": []
+      },
+      "signal": {
+        "tag": "77aed151a4458260",
+        "ms": 1.767,
+        "reason": "no_failure",
+        "refs": []
+      },
+      "arms": {
+        "baseline": {
+          "stock": {
+            "code:sha256:5ea067ae88c772d8ac2e0ea20d6b5d8a4049ba488ef0682fcdfd88511dded4f5#stm32f4.irda/driver/stm32f4xx_hal_irda.c/HAL_IRDA_DMAResume": "3316df8c8319ca9653a94480356ad204bbd78ddcc56b742431533456097abecb",
+            "code:sha256:5ea067ae88c772d8ac2e0ea20d6b5d8a4049ba488ef0682fcdfd88511dded4f5#stm32f4.irda/driver/stm32f4xx_hal_irda.c/HAL_IRDA_DMAPause": "b182b584612835f8e0e243b252e61c55cd74ef6b718a1d553108300c6e60bec2"
+          }
+        }
+      },
+      "release": {
+        "id": "f8d263ea",
+        "removed": true,
+        "returncode": 0
+      },
+      "timing": {
+        "trace": "597f7a8146267e1a304f8eaa2e4b523825cd83b045e64ce29b5573eab57427d8",
+        "grades": "30416a4711e073dbb7629c80dafe847cdb6b6116f9e0f50cda5507a8e060f5a6",
+        "total_ms": 72616.288
+      },
+      "readers": [
+        {
+          "id": "77aed151a4458260",
+          "arm": "feedback",
+          "order": 0,
+          "status": "answered",
+          "cited": [
+            "HAL_IRDA_DMAPause",
+            "HAL_IRDA_DMAResume"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "答复以 BUSY_RX 为前提，并说明 DMAR 未置位时暂停接收分支不执行；暂停代码要求两个条件同时满足。来源：short-77de41e0-4223-4ba6-9443-1b8b47bfddcf。",
+            "答复正确指出暂停会清除 PEIE、EIE 和 DMAR。来源：short-77de41e0-4223-4ba6-9443-1b8b47bfddcf。",
+            "答复正确指出恢复接收只检查 BUSY_RX，先清除溢出标志，不要求原先 DMAR 已置位。来源：short-315d6b24-2a94-4337-8287-fb5ade415e9b。",
+            "答复正确说明无校验时不置位 PEIE、会置位 EIE 和 DMAR，但未说明有校验时会置位 PEIE。恢复代码包含这两种情况。来源：short-315d6b24-2a94-4337-8287-fb5ade415e9b。"
+          ],
+          "ms": 15663.05,
+          "tools": 0,
+          "search_ms": 127.16,
+          "grading_ms": 19816.967,
+          "model_ms": 15474.44,
+          "prefetch_ms": 139.77,
+          "db_ms": 10.937,
+          "response_sha": "c8665b6a01e9c785da470bce6a7cdd333b8333c3cec7f440e5b0f9853adb3cc5",
+          "delivery_sha": "e64bd555cad422fc748688133efd37b9f6c339f588cfb8d19d1d0dfca80347b0",
+          "grader_sha": "fc22ce104b5379beaa6f605df21e6bb3daa01935dbd70dde5fe33c844b4a3bc4",
+          "answer": "在接收状态仍为 BUSY_RX、且没有启用奇偶校验时，关键要看暂停前 CR3.DMAR 是否已置位：\n\n- 如果 DMAR 原本已置位，暂停会清除 CR1.PEIE、CR3.EIE 和 CR3.DMAR，关闭奇偶校验错误中断、其他接收错误中断以及 DMA 接收请求。恢复时先清除溢出标志，再置位 EIE 和 DMAR；因为未启用奇偶校验，不会置位 PEIE。\n- 如果 DMAR 原本未置位，暂停的接收分支不会执行，因此不会改变 PEIE、EIE 或 DMAR。恢复只检查接收状态，不检查暂停前的 DMAR：它仍会清除溢出标志、置位 EIE 和 DMAR，且不会置位 PEIE。\n\n因此，第二种情况不能理解为恢复到暂停前的 DMA 请求状态：恢复会开启原本关闭的接收 DMA 请求。对于未启用奇偶校验的恢复过程，代码只是不置位 PEIE；若暂停前 DMAR 已关闭且 PEIE 原本为 1，它也不会被这两步清除。",
+          "first": [
+            "HAL_IRDA_DMAResume",
+            "HAL_IRDA_DMAPause"
+          ]
+        }
+      ],
+      "author_answer": "这个版本可以用 `HAL_IRDA_DMAPause()` 和 `HAL_IRDA_DMAResume()` 临时暂停、恢复 DMA 接收。恢复时只要接收状态仍是 `HAL_IRDA_STATE_BUSY_RX`，驱动就会重新开启接收 DMA 请求 `DMAR`。\n\n- **暂停**：先加锁，检查 `RxState` 是否为 `HAL_IRDA_STATE_BUSY_RX`，并且 `CR3.DMAR` 是否已置位。两个条件都满足时，关闭奇偶校验错误中断 `PEIE`、帧错误/噪声/溢出错误中断 `EIE`，再清除 `DMAR`，暂停外设的 DMA 接收请求。\n- **恢复**：先加锁，只检查 `RxState` 是否仍为 `HAL_IRDA_STATE_BUSY_RX`，不检查 `DMAR` 之前的状态。满足时先调用 `__HAL_IRDA_CLEAR_OREFLAG` 清除溢出标志；如果配置的奇偶校验不是 `IRDA_PARITY_NONE`，则开启 `PEIE`；然后开启 `EIE`，最后置位 `DMAR`，重新开启 DMA 接收请求。\n\n这两个函数还会分别处理正在进行的 DMA 发送：暂停时需发送状态为忙且 `DMAT` 已置位，恢复时只需发送状态为忙。接收条件不满足时，函数不会执行上述接收分支；正常走到末尾仍返回 `HAL_OK`，因此仅凭该返回值不能确认接收请求确实被暂停或恢复。暂停和恢复函数本身没有调用 DMA 中止或重新启动接口，也没有修改接收状态。",
+      "author_evidence": [
+        "stm32f4xx_hal_irda.c:1185-1214",
+        "stm32f4xx_hal_irda.c:1222-1253"
+      ],
+      "prior_searches": [],
+      "comparison": {
+        "status": "unchanged",
+        "credited": []
+      }
+    },
+    "pccard": {
+      "source": "new",
+      "author": {
+        "archived": false,
+        "thread": "eab551fc89e7f48d33af9b26fadf051a4670b7e084f7902724c6bca700c000a4",
+        "sha": "08c82e835bbee363a0fc2854eaf6064a7e1db56fbbd92dcd1813c657e0476aa2",
+        "ms": 32735.172,
+        "post_ms": 224.386,
+        "warnings": []
+      },
+      "signal": {
+        "tag": "a03938be22a2637f",
+        "ms": 2.067,
+        "reason": "no_failure",
+        "refs": []
+      },
+      "arms": {
+        "baseline": {
+          "stock": {
+            "code:sha256:3a8b31786dca373ba11998345d8f70db38a1e9d0216d1b1559030e124b8137db#stm32f4.pccard/driver/stm32f4xx_hal_pccard.c/HAL_PCCARD_GetState": "841ac6b31d417f3255dc5733decbd74a6d468e4e7d8dc9206ef9f0bae78f94c6",
+            "code:sha256:3a8b31786dca373ba11998345d8f70db38a1e9d0216d1b1559030e124b8137db#stm32f4.pccard/driver/stm32f4xx_hal_pccard.c/HAL_PCCARD_GetStatus": "ad388a861bb3742d42475874147ff5938f642547786b127d3a59f172a6d7e4e6",
+            "code:sha256:3a8b31786dca373ba11998345d8f70db38a1e9d0216d1b1559030e124b8137db#stm32f4.pccard/driver/stm32f4xx_hal_pccard.c/HAL_PCCARD_ReadStatus": "176beb1890438b0901bc95e6d22bdc4ef2a6abfba9d4392c6a9cb6c5c33a495e"
+          }
+        }
+      },
+      "release": {
+        "id": "27042d8b",
+        "removed": true,
+        "returncode": 0
+      },
+      "timing": {
+        "trace": "d8f3178f963e9c0dea39f042b1b61a62214f204dfbab6d3b01856819786b5439",
+        "grades": "8eda09d1adf0724f8d4808f70779c8be03a24d39b0db904d9cce5229d0a75a7b",
+        "total_ms": 69091.463
+      },
+      "readers": [
+        {
+          "id": "a03938be22a2637f",
+          "arm": "feedback",
+          "order": 0,
+          "status": "answered",
+          "cited": [
+            "HAL_PCCARD_GetStatus",
+            "HAL_PCCARD_ReadStatus"
+          ],
+          "raw": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "答复正确指出句柄 BUSY 时 GetStatus 立即返回 ONGOING。[来源：short-4fba6a50-15d2-4aa2-a808-7bfe4de23874]",
+            "答复正确描述了状态等于 PCCARD_BUSY 时循环读取至状态改变或计数耗尽，但未说明计数耗尽后返回超时错误。[来源：short-4fba6a50-15d2-4aa2-a808-7bfe4de23874]",
+            "答复正确指出 ReadStatus 在句柄 BUSY 时立即返回 ONGOING，否则只读取一次状态。[来源：short-ad82b3b9-ad4f-410f-925d-98990bb0c4d8]",
+            "答复正确指出同时命中时优先返回超时，但未说明两种标志都不满足时仍返回忙状态。[来源：short-ad82b3b9-ad4f-410f-925d-98990bb0c4d8]"
+          ],
+          "ms": 11369.83,
+          "tools": 0,
+          "search_ms": 132.71,
+          "grading_ms": 19477.901,
+          "model_ms": 11115.32,
+          "prefetch_ms": 144.17,
+          "db_ms": 11.874,
+          "response_sha": "87e762826a28ccc12eab28d441db02cc8abf9ee00da6e7b731b8d055caecbb9c",
+          "delivery_sha": "68918476797a60464231b2a9ca1f3b0859baaa6289546d92c8e144f721550c54",
+          "grader_sha": "307d68daabf7f7bfa2b55c821ecd2fa3635473d2776deeb86cd46899914a0333",
+          "answer": "HAL_PCCARD_ReadStatus 只读取一次卡状态；HAL_PCCARD_GetStatus 在读到的状态等于 PCCARD_BUSY 时循环读取，直到状态不再等于该值或计数耗尽。\n\n如果句柄的 State 为 HAL_PCCARD_STATE_BUSY，两个函数都会立即返回 HAL_PCCARD_STATUS_ONGOING，不读取卡状态。\n\n单次读取时，若超时和就绪标志同时出现，HAL_PCCARD_ReadStatus 会返回 PCCARD_TIMEOUT_ERROR，因为代码先检查超时标志。",
+          "first": [
+            "HAL_PCCARD_ReadStatus",
+            "HAL_PCCARD_GetStatus",
+            "HAL_PCCARD_GetState"
+          ]
+        }
+      ],
+      "author_answer": "这版驱动中，`HAL_PCCARD_GetStatus()` 会在特定卡忙值上循环等待；`HAL_PCCARD_ReadStatus()` 只读取一次状态并立即返回。两者首先都检查句柄状态，句柄忙时都不访问卡。\n\n| 情况 | `HAL_PCCARD_GetStatus()` | `HAL_PCCARD_ReadStatus()` |\n|---|---|---|\n| 句柄忙 | `hpccard->State == HAL_PCCARD_STATE_BUSY` 时立即返回 `HAL_PCCARD_STATUS_ONGOING`。 | 相同。 |\n| 卡忙 | 读取备用状态寄存器；只有整个状态值 **等于** `PCCARD_BUSY` 才继续循环读取。 | 读取一次，结果默认设为 `PCCARD_BUSY`；若之后既未匹配超时错误掩码，也未匹配就绪掩码，就返回这个默认值。 |\n| 超时 | 循环计数器从 `0x01000000` 递减到 0 时返回 `PCCARD_TIMEOUT_ERROR`。这是循环次数限制，不是以毫秒计的超时。即使最后一次读取已不等于忙，只要该次递减使计数器归零，仍返回超时。 | 没有等待计数器；当读取值满足 `(data & PCCARD_TIMEOUT_ERROR) == PCCARD_TIMEOUT_ERROR` 时，直接返回 `PCCARD_TIMEOUT_ERROR`。 |\n| 就绪或其他状态 | 一旦读到的完整状态值不等于 `PCCARD_BUSY`，且计数器未归零，就将该原始值强制转换为返回类型；没有单独检查就绪位。 | 先检查超时错误掩码，再检查 `PCCARD_READY` 掩码；匹配就绪时返回 `PCCARD_READY`。若两者同时匹配，超时错误优先。 |\n\n因此，“轮询很久”可能来自 `GetStatus()` 内部的循环，而 `ReadStatus()` 每次调用只做一次寄存器读取。尤其要注意，`GetStatus()` 使用完整值相等判断，不是测试忙位；不能假定所有包含忙标志的状态值都会让它等待。\n\n以上依据给出的 `.c` 文件实现。该文件中没有展示 `PCCARD_BUSY`、`PCCARD_READY` 和 `PCCARD_TIMEOUT_ERROR` 的具体定义，因此无法仅凭这些材料确定各掩码的数值或解释所有组合状态的硬件含义。",
+      "author_evidence": [
+        "stm32f4xx_hal_pccard.c:122-125",
+        "stm32f4xx_hal_pccard.c:853-855",
+        "stm32f4xx_hal_pccard.c:867-891",
+        "stm32f4xx_hal_pccard.c:903-925"
+      ],
+      "prior_searches": [],
+      "comparison": {
+        "status": "unchanged",
+        "credited": []
+      }
+    },
+    "exti": {
+      "source": "new",
+      "author": {
+        "archived": false,
+        "thread": "ad326db33280e1a75407ee980d61deed0a9e2ecd176100571d89cbf11fc27e03",
+        "sha": "31f5161c3352c6a58c8667ceafe5df41c2642c13fb78da6db65a7a7e08b4edc5",
+        "ms": 40616.319,
+        "post_ms": 110.386,
+        "warnings": []
+      },
+      "signal": {
+        "tag": "fc427044f0ca8c0b",
+        "ms": 2.001,
+        "reason": "no_failure",
+        "refs": []
+      },
+      "arms": {
+        "baseline": {
+          "stock": {
+            "code:sha256:dd0b7d5615197176ea61d7d19ce95090d5b53f26a9879cf568c4ae244d38925d#stm32f4.exti/driver/stm32f4xx_hal_exti.c/HAL_EXTI_ClearPending": "7b816d082ec7f64c3ac8d218c02d0f89c39d23da3587a274a5a0106c77226b5d",
+            "code:sha256:dd0b7d5615197176ea61d7d19ce95090d5b53f26a9879cf568c4ae244d38925d#stm32f4.exti/driver/stm32f4xx_hal_exti.c/HAL_EXTI_RegisterCallback": "1051ca682f15a7fc7d27338a585bc2800659f27893114e6bf078ef0fb7781906",
+            "code:sha256:dd0b7d5615197176ea61d7d19ce95090d5b53f26a9879cf568c4ae244d38925d#stm32f4.exti/driver/stm32f4xx_hal_exti.c/HAL_EXTI_SetConfigLine": "52361c6b65254b65d2538028fa7c653437846cfa4b5279e2e4515770e4443eb0",
+            "code:sha256:dd0b7d5615197176ea61d7d19ce95090d5b53f26a9879cf568c4ae244d38925d#stm32f4.exti/driver/stm32f4xx_hal_exti.c/HAL_EXTI_GetPending": "f4116eaa825439f72fe4a814974ed1c6452229f0bd40ee95ff5bc56a73e39fd7",
+            "code:sha256:dd0b7d5615197176ea61d7d19ce95090d5b53f26a9879cf568c4ae244d38925d#stm32f4.exti/driver/stm32f4xx_hal_exti.c/HAL_EXTI_IRQHandler": "56fb2b249be0a2998ab237f00612f19cca440209feeafb6e1fa21acd371b1490"
+          }
+        }
+      },
+      "release": {
+        "id": "f5374ed8",
+        "removed": true,
+        "returncode": 0
+      },
+      "timing": {
+        "trace": "d60f68d8d4b2bd90afd9717d465b97b2610df26d8563fbbae73814fe552cc85c",
+        "grades": "0509a7df78e5d0e500a462084f61fe62ddc107cee598057f3ddb6dbd15e0fb66",
+        "total_ms": 78385.67
+      },
+      "readers": [
+        {
+          "id": "fc427044f0ca8c0b",
+          "arm": "feedback",
+          "order": 0,
+          "status": "answered",
+          "cited": [
+            "HAL_EXTI_ClearPending",
+            "HAL_EXTI_GetPending",
+            "HAL_EXTI_IRQHandler",
+            "HAL_EXTI_RegisterCallback"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "HAL_EXTI_IRQHandler 根据 Line 计算掩码，读取 PR，并仅在对应位非零时进入处理。来源：short-cc6c5d79-d995-474d-ba6d-e656d36260d1。",
+            "处理时先向 PR 写掩码，再检查并调用非空的 PendingCallback；指针为 NULL 时仍会清除。来源：short-cc6c5d79-d995-474d-ba6d-e656d36260d1。",
+            "HAL_EXTI_GetPending 将 PR 的对应位右移到最低位；Edge 仅用于参数断言，位位置由 Line 决定。来源：short-a67dcc3b-4fb4-46c4-ae68-ea52987bcbf9。",
+            "HAL_EXTI_ClearPending 直接向 PR 写入由 Line 计算的单比特掩码；Edge 仅用于参数断言。来源：short-031f89aa-0f56-461a-b98a-5553f7649f8a。"
+          ],
+          "ms": 13344.48,
+          "tools": 0,
+          "search_ms": 134.08,
+          "grading_ms": 14580.527,
+          "model_ms": 13151.21,
+          "prefetch_ms": 145.91,
+          "db_ms": 12.75,
+          "response_sha": "63d1a19268174bf2c76ee71cefaf58627ac96e1e428621556132751c18d4fe8f",
+          "delivery_sha": "48c2eb4c8e52c4ce0a421c31ac5c52878a142171e34160e96b64bd74549bb3c4",
+          "grader_sha": "e817acce88d492174bc955b2a38b728d03405384afe229e354ebd290c5b2f555",
+          "answer": "会。这版驱动的 HAL_EXTI_IRQHandler 先根据 hexti->Line 计算位掩码，读取 EXTI->PR 的对应位；如果该位为 1，就先向 PR 写入该掩码清除挂起位，然后检查 PendingCallback 是否为 NULL，非空才调用回调。因此没有注册回调时，只要回调指针为 NULL，仍会清除挂起位；如果对应挂起位为 0，则既不清除也不调用回调。\n\n手工查询和清除时，换成另一个合法的 Edge 不会改变读写的位：这版 HAL_EXTI_GetPending 和 HAL_EXTI_ClearPending 都只用 Edge 做参数合法性断言，实际位掩码由 hexti->Line 计算。前者读取 PR 对应位并返回 0 或 1，后者向 PR 写入该位掩码以清除挂起。",
+          "first": [
+            "HAL_EXTI_ClearPending",
+            "HAL_EXTI_GetPending",
+            "HAL_EXTI_IRQHandler",
+            "HAL_EXTI_SetConfigLine",
+            "HAL_EXTI_RegisterCallback"
+          ]
+        }
+      ],
+      "author_answer": "这版驱动的处理顺序是：**先检查该线的挂起位，再清除挂起位，最后在回调指针非空时调用回调**。因此，看到挂起并不保证一定调用回调；例如回调指针为 NULL 时，处理函数仍会清挂起，但不会调用回调。\n\n- `HAL_EXTI_IRQHandler` 用 `hexti->Line & EXTI_PIN_MASK` 算出线号对应的掩码，读取 `EXTI->PR`。若该位为 1，就向 `PR` 写入掩码清除该位，然后检查并调用 `hexti->PendingCallback`。回调执行时，原来的挂起位已被清除；如果之后又发生事件，挂起位也可能再次置位。\n- `HAL_EXTI_GetPending` 读取同一个 `PR` 位并右移，返回 0 或 1；它不清除挂起位，也不调用回调。\n- `HAL_EXTI_ClearPending` 向 `PR` 写入该线掩码以清除挂起位；它不调用回调。如果在 IRQ 处理函数检查之前手工清除了该位，处理函数检查时就可能不再调用回调。\n\n**两个手工接口的 `Edge` 参数不改变访问的位。**它只出现在参数断言中，实际掩码完全由 `hexti->Line` 决定；源码注释说明该参数为兼容其他系列保留，并列出 `EXTI_TRIGGER_RISING_FALLING`。因此，这两个接口不能通过 `Edge` 分别读取或清除上升沿和下降沿的挂起状态。触发沿配置是另一回事：配置函数分别设置 `RTSR` 和 `FTSR`。\n\n排查时可先确认传入 IRQ 处理函数的句柄对应正确的线、`PendingCallback` 已注册且非空，以及其他代码是否提前清除了该线的挂起位；再核对 IRQ 入口是否实际调用了该处理函数，以及中断屏蔽和 NVIC 配置。仅凭这份驱动无法确定现场的具体原因。另有一处文件开头的使用说明把“清除挂起”误写成 `HAL_EXTI_GetPending()`，应以 `HAL_EXTI_ClearPending()` 的实现为准。",
+      "author_evidence": [
+        "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_exti.c:76-78",
+        "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_exti.c:161-189",
+        "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_exti.c:206-215",
+        "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_exti.c:369-384",
+        "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_exti.c:434-508"
+      ],
+      "prior_searches": [],
+      "comparison": {
+        "status": "unchanged",
+        "credited": []
+      }
+    }
+  }
+}

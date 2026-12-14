@@ -1,0 +1,349 @@
+{
+  "code": "747228188135d4eaf5410bfb340a56fd2c36e35bdb26530799a5cdf7e2d291f5",
+  "stock": "20b5060ea866879786b0dd1bd29e77cdb15490c2e2a05090d6a5014a36346a2e",
+  "index": "7b122fce0c34136a45ed831c1fa9ead04ffc139e38e157db2d797662cebfd736",
+  "seed": "ab14ae2b7418ea5fa8e1",
+  "groups": {
+    "general": {
+      "actions": {
+        "trace": {
+          "ordered": [
+            "CEC_CFGR_OAR",
+            "CEC",
+            "CEC_CFGR_OAR_Msk",
+            "CEC_OWN_ADDRESS_NONE",
+            "HAL_CEC_STATE_READY",
+            "CEC_BASE",
+            "CEC_CFGR_OAR_Pos",
+            "APB1PERIPH_BASE",
+            "PERIPH_BASE"
+          ],
+          "selected": [
+            "APB1PERIPH_BASE",
+            "CEC",
+            "CEC_BASE",
+            "CEC_CFGR_OAR",
+            "CEC_CFGR_OAR_Msk",
+            "CEC_CFGR_OAR_Pos",
+            "CEC_OWN_ADDRESS_NONE",
+            "HAL_CEC_STATE_READY",
+            "PERIPH_BASE"
+          ],
+          "chars": 765,
+          "ms": 137.615,
+          "code": "trace0",
+          "shelf": "4f6e33d456e00e35807c6bce5415d4f00f94b670340e1fcb8a41f255eb60fdd7"
+        },
+        "control": {
+          "ordered": [
+            "CEC_CFGR_OAR",
+            "CEC",
+            "CEC_OWN_ADDRESS_NONE",
+            "HAL_CEC_STATE_READY",
+            "CEC_CFGR_OAR_Msk",
+            "CEC_BASE",
+            "CEC_CFGR_OAR_Pos",
+            "APB1PERIPH_BASE",
+            "PERIPH_BASE"
+          ],
+          "selected": [
+            "APB1PERIPH_BASE",
+            "CEC",
+            "CEC_BASE",
+            "CEC_CFGR_OAR",
+            "CEC_CFGR_OAR_Msk",
+            "CEC_CFGR_OAR_Pos",
+            "CEC_OWN_ADDRESS_NONE",
+            "HAL_CEC_STATE_READY",
+            "PERIPH_BASE"
+          ],
+          "chars": 765,
+          "ms": 118.657,
+          "code": "control0",
+          "shelf": "4f6e33d456e00e35807c6bce5415d4f00f94b670340e1fcb8a41f255eb60fdd7"
+        },
+        "parent": {
+          "ordered": [
+            "CEC_CFGR_OAR",
+            "CEC",
+            "CEC_CFGR_OAR_Msk",
+            "CEC_CFGR_OAR_Pos",
+            "CEC_BASE",
+            "IS_CEC_OWN_ADDRESS",
+            "CEC_OWN_ADDRESS_NONE",
+            "APB1PERIPH_BASE",
+            "__HAL_CEC_ENABLE",
+            "__HAL_CEC_DISABLE",
+            "HAL_CEC_ERROR_NONE",
+            "HAL_CEC_STATE_BUSY",
+            "HAL_CEC_STATE_READY",
+            "PERIPH_BASE",
+            "CEC_CR_CECEN",
+            "CEC_CR_CECEN_Msk",
+            "CEC_CR_CECEN_Pos",
+            "__HAL_UNLOCK",
+            "__HAL_LOCK",
+            "__HAL_CEC_CLEAR_OAR",
+            "__HAL_CEC_SET_OAR",
+            "__HAL_CEC_FIRST_BYTE_TX_SET",
+            "__HAL_CEC_LAST_BYTE_TX_SET",
+            "HAL_CEC_ERROR_TXUDR",
+            "HAL_CEC_ERROR_TXACKE",
+            "HAL_CEC_ERROR_ARBLST",
+            "HAL_CEC_ERROR_BRE",
+            "HAL_CEC_ERROR_RXOVR",
+            "HAL_CEC_ERROR_LBPE",
+            "HAL_CEC_ERROR_TXERR",
+            "HAL_CEC_ERROR_SBPE",
+            "HAL_CEC_ERROR_RXACKE",
+            "__HAL_CEC_GET_FLAG"
+          ],
+          "selected": [
+            "APB1PERIPH_BASE",
+            "CEC",
+            "CEC_BASE",
+            "CEC_CFGR_OAR",
+            "CEC_CFGR_OAR_Msk",
+            "CEC_CFGR_OAR_Pos",
+            "CEC_CR_CECEN",
+            "CEC_CR_CECEN_Msk",
+            "CEC_CR_CECEN_Pos",
+            "CEC_OWN_ADDRESS_NONE",
+            "HAL_CEC_ERROR_ARBLST",
+            "HAL_CEC_ERROR_BRE",
+            "HAL_CEC_ERROR_LBPE",
+            "HAL_CEC_ERROR_NONE",
+            "HAL_CEC_ERROR_RXACKE",
+            "HAL_CEC_ERROR_RXOVR",
+            "HAL_CEC_ERROR_SBPE",
+            "HAL_CEC_ERROR_TXACKE",
+            "HAL_CEC_ERROR_TXERR",
+            "HAL_CEC_ERROR_TXUDR",
+            "HAL_CEC_STATE_BUSY",
+            "HAL_CEC_STATE_READY",
+            "IS_CEC_OWN_ADDRESS",
+            "PERIPH_BASE",
+            "__HAL_CEC_CLEAR_OAR",
+            "__HAL_CEC_DISABLE",
+            "__HAL_CEC_ENABLE",
+            "__HAL_CEC_FIRST_BYTE_TX_SET",
+            "__HAL_CEC_GET_FLAG",
+            "__HAL_CEC_LAST_BYTE_TX_SET",
+            "__HAL_CEC_SET_OAR",
+            "__HAL_LOCK",
+            "__HAL_UNLOCK"
+          ],
+          "chars": 3946,
+          "ms": 338.373,
+          "code": "parent",
+          "shelf": "353130f4c94b25ee2ccf0fad1b2bc92cf15499bbb57126c05bee555a52306585"
+        },
+        "stock": {
+          "selected": [],
+          "chars": 0,
+          "shelf": "db5a8895f157c952bc6908c5cd48c9605cd239df0a52b830f2154c22315acc69"
+        },
+        "trim": {
+          "selected": [
+            "APB1PERIPH_BASE",
+            "CEC",
+            "CEC_BASE",
+            "CEC_CFGR_OAR",
+            "CEC_CFGR_OAR_Msk",
+            "CEC_CFGR_OAR_Pos",
+            "CEC_OWN_ADDRESS_NONE",
+            "IS_CEC_OWN_ADDRESS",
+            "__HAL_CEC_ENABLE"
+          ],
+          "chars": 701,
+          "limit": 765,
+          "shelf": "5afc47679597a344f0ed4b1ce9609259656c511f663baad68b91723a18d7a5e4"
+        }
+      },
+      "arms": {
+        "a4eb4fef4916d5": "4f6e33d456e00e35807c6bce5415d4f00f94b670340e1fcb8a41f255eb60fdd7",
+        "33bbc78f29ee46": "5afc47679597a344f0ed4b1ce9609259656c511f663baad68b91723a18d7a5e4",
+        "78254d8fca3e3f": "5afc47679597a344f0ed4b1ce9609259656c511f663baad68b91723a18d7a5e4",
+        "0c45c00085dfe7": "4f6e33d456e00e35807c6bce5415d4f00f94b670340e1fcb8a41f255eb60fdd7"
+      },
+      "reused": {
+        "93c429d7e0c40e": "353130f4c94b25ee2ccf0fad1b2bc92cf15499bbb57126c05bee555a52306585",
+        "871001c127dd90": "db5a8895f157c952bc6908c5cd48c9605cd239df0a52b830f2154c22315acc69",
+        "34d9dad5682ecd": "db5a8895f157c952bc6908c5cd48c9605cd239df0a52b830f2154c22315acc69",
+        "6f4bfd0aa380f9": "353130f4c94b25ee2ccf0fad1b2bc92cf15499bbb57126c05bee555a52306585"
+      }
+    },
+    "add": {
+      "actions": {
+        "trace": {
+          "ordered": [
+            "CEC_CFGR_OAR",
+            "CEC",
+            "CEC_CFGR_OAR_Msk",
+            "CEC_OWN_ADDRESS_NONE",
+            "HAL_CEC_STATE_READY",
+            "CEC_BASE",
+            "CEC_CFGR_OAR_Pos",
+            "APB1PERIPH_BASE",
+            "PERIPH_BASE"
+          ],
+          "selected": [
+            "APB1PERIPH_BASE",
+            "CEC",
+            "CEC_BASE",
+            "CEC_CFGR_OAR",
+            "CEC_CFGR_OAR_Msk",
+            "CEC_CFGR_OAR_Pos",
+            "CEC_OWN_ADDRESS_NONE",
+            "HAL_CEC_STATE_READY",
+            "PERIPH_BASE"
+          ],
+          "chars": 765,
+          "ms": 120.795,
+          "code": "trace0",
+          "shelf": "8a84c04223da6d79eed3d2a786492371f86584c9e561ce16c9b9f1501a6805cf"
+        },
+        "control": {
+          "ordered": [
+            "CEC_CFGR_OAR",
+            "CEC",
+            "CEC_OWN_ADDRESS_NONE",
+            "HAL_CEC_STATE_READY",
+            "CEC_CFGR_OAR_Msk",
+            "CEC_BASE",
+            "CEC_CFGR_OAR_Pos",
+            "APB1PERIPH_BASE",
+            "PERIPH_BASE"
+          ],
+          "selected": [
+            "APB1PERIPH_BASE",
+            "CEC",
+            "CEC_BASE",
+            "CEC_CFGR_OAR",
+            "CEC_CFGR_OAR_Msk",
+            "CEC_CFGR_OAR_Pos",
+            "CEC_OWN_ADDRESS_NONE",
+            "HAL_CEC_STATE_READY",
+            "PERIPH_BASE"
+          ],
+          "chars": 765,
+          "ms": 118.641,
+          "code": "control0",
+          "shelf": "8a84c04223da6d79eed3d2a786492371f86584c9e561ce16c9b9f1501a6805cf"
+        },
+        "parent": {
+          "ordered": [
+            "CEC_CFGR_OAR",
+            "CEC",
+            "CEC_CFGR_OAR_Msk",
+            "CEC_CFGR_OAR_Pos",
+            "CEC_BASE",
+            "IS_CEC_OWN_ADDRESS",
+            "CEC_OWN_ADDRESS_NONE",
+            "APB1PERIPH_BASE",
+            "__HAL_CEC_ENABLE",
+            "__HAL_CEC_DISABLE",
+            "HAL_CEC_ERROR_NONE",
+            "HAL_CEC_STATE_BUSY",
+            "HAL_CEC_STATE_READY",
+            "PERIPH_BASE",
+            "CEC_CR_CECEN",
+            "CEC_CR_CECEN_Msk",
+            "CEC_CR_CECEN_Pos",
+            "__HAL_UNLOCK",
+            "__HAL_LOCK",
+            "__HAL_CEC_CLEAR_OAR",
+            "__HAL_CEC_SET_OAR",
+            "__HAL_CEC_FIRST_BYTE_TX_SET",
+            "__HAL_CEC_LAST_BYTE_TX_SET",
+            "HAL_CEC_ERROR_TXUDR",
+            "HAL_CEC_ERROR_TXACKE",
+            "HAL_CEC_ERROR_ARBLST",
+            "HAL_CEC_ERROR_BRE",
+            "HAL_CEC_ERROR_RXOVR",
+            "HAL_CEC_ERROR_LBPE",
+            "HAL_CEC_ERROR_TXERR",
+            "HAL_CEC_ERROR_SBPE",
+            "HAL_CEC_ERROR_RXACKE",
+            "__HAL_CEC_GET_FLAG"
+          ],
+          "selected": [
+            "APB1PERIPH_BASE",
+            "CEC",
+            "CEC_BASE",
+            "CEC_CFGR_OAR",
+            "CEC_CFGR_OAR_Msk",
+            "CEC_CFGR_OAR_Pos",
+            "CEC_CR_CECEN",
+            "CEC_CR_CECEN_Msk",
+            "CEC_CR_CECEN_Pos",
+            "CEC_OWN_ADDRESS_NONE",
+            "HAL_CEC_ERROR_ARBLST",
+            "HAL_CEC_ERROR_BRE",
+            "HAL_CEC_ERROR_LBPE",
+            "HAL_CEC_ERROR_NONE",
+            "HAL_CEC_ERROR_RXACKE",
+            "HAL_CEC_ERROR_RXOVR",
+            "HAL_CEC_ERROR_SBPE",
+            "HAL_CEC_ERROR_TXACKE",
+            "HAL_CEC_ERROR_TXERR",
+            "HAL_CEC_ERROR_TXUDR",
+            "HAL_CEC_STATE_BUSY",
+            "HAL_CEC_STATE_READY",
+            "IS_CEC_OWN_ADDRESS",
+            "PERIPH_BASE",
+            "__HAL_CEC_CLEAR_OAR",
+            "__HAL_CEC_DISABLE",
+            "__HAL_CEC_ENABLE",
+            "__HAL_CEC_FIRST_BYTE_TX_SET",
+            "__HAL_CEC_GET_FLAG",
+            "__HAL_CEC_LAST_BYTE_TX_SET",
+            "__HAL_CEC_SET_OAR",
+            "__HAL_LOCK",
+            "__HAL_UNLOCK"
+          ],
+          "chars": 3946,
+          "ms": 325.224,
+          "code": "parent",
+          "shelf": "406073afdeb8a13562c9919d732f53d46ed6f60261a2beb03dcab50fd4852f8d"
+        },
+        "stock": {
+          "selected": [],
+          "chars": 0,
+          "shelf": "eb4d5233d51128395374ce9c472c01a3cda3ade935a84073a933dbe466042147"
+        },
+        "trim": {
+          "selected": [
+            "APB1PERIPH_BASE",
+            "CEC",
+            "CEC_BASE",
+            "CEC_CFGR_OAR",
+            "CEC_CFGR_OAR_Msk",
+            "CEC_CFGR_OAR_Pos",
+            "CEC_OWN_ADDRESS_NONE",
+            "IS_CEC_OWN_ADDRESS",
+            "__HAL_CEC_ENABLE"
+          ],
+          "chars": 701,
+          "limit": 765,
+          "shelf": "1f8d0a29463bc04a7c1eb2b9fc1055fe49d4d9ab6cfc641f24fbdab12a0c4bba"
+        }
+      },
+      "arms": {
+        "b54cd14c3223f0": "1f8d0a29463bc04a7c1eb2b9fc1055fe49d4d9ab6cfc641f24fbdab12a0c4bba",
+        "5e480c69ffefd3": "8a84c04223da6d79eed3d2a786492371f86584c9e561ce16c9b9f1501a6805cf",
+        "db856e2ab230a8": "8a84c04223da6d79eed3d2a786492371f86584c9e561ce16c9b9f1501a6805cf",
+        "13369181b24f87": "1f8d0a29463bc04a7c1eb2b9fc1055fe49d4d9ab6cfc641f24fbdab12a0c4bba"
+      },
+      "reused": {
+        "9477a07eeaec4c": "eb4d5233d51128395374ce9c472c01a3cda3ade935a84073a933dbe466042147",
+        "3a78044c946065": "406073afdeb8a13562c9919d732f53d46ed6f60261a2beb03dcab50fd4852f8d",
+        "c2c63f960648c9": "406073afdeb8a13562c9919d732f53d46ed6f60261a2beb03dcab50fd4852f8d",
+        "f520a7baa35eb1": "eb4d5233d51128395374ce9c472c01a3cda3ade935a84073a933dbe466042147"
+      }
+    }
+  },
+  "previous": "88d2dd45321fb028a054edfc61664d10493b69e57ef9dea0c41ef6986b6e5906",
+  "selection": "f74d89e5117b22e2240119f01998873e9c169decebe35cf60052c7726bde7fc4",
+  "oracle": "18d245bb33aa707cbe2d56e0ae7331546ffe73d4afde210bba67738687cef6f5"
+}

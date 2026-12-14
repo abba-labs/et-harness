@@ -1,0 +1,271 @@
+{
+  "pins": {
+    "scripts/auto_intake_trial/cycle_reader.py": "8848060fa4c8b7cf48f4529d0cb70c757c6d7a4ed63e4264e464a2e86b747e20",
+    "scripts/auto_intake_trial/discovery_readers.py": "61a0c971ae6f221ce91a5c34c9dfb50b4ed3b8cd38b14b4c8408f3ede8bef4db",
+    "scripts/auto_intake_trial/cycle_features.py": "5b3d1d8b5ecb7a10707f410885c539b5e168d68b03420ca6d75d330084b5cdc5",
+    "adapters/project/feedback_credit.py": "05ed6a18bfd86258bfa9e8dd11611615bba6cf473ed8f4891a74e3a48ee13651",
+    ".local/feedback-cycle/catalog.json": "7aa1d7685816dece7032e79b0249de77a50b52c44d770160931b00b1aa865e7c",
+    ".local/feedback-cycle/plan.json": "f28129a3f06e757240c3b34732252296d3efc4e8f5c0d3876b59a18990f2432e",
+    ".local/feedback-cycle/probe-one/results.json": "0733235d93208bef18131427c357e353511a2f0895f196a9f856d55877502392"
+  },
+  "cases": {
+    "usart": {
+      "jobs": {
+        "09dda830f8123cca": {
+          "shelf": "a07bc8752eeb70dfb4f02ba166f951a0bc6a9952462f47ba357f556623515d30",
+          "arms": [
+            "fixed_return",
+            "feedback"
+          ]
+        },
+        "94372081ce886613": {
+          "shelf": "f33fc395e1c58e2152d5fa25eb4a936bdf8b7df802541ac7e5b0931862eb912f",
+          "arms": [
+            "all_called"
+          ]
+        },
+        "17faa21ccb0341a5": {
+          "shelf": "fc4ccb1679d9941ee101c58762b89edb8064a7ada64abcd7275259adbb37ab96",
+          "arms": [
+            "unchanged"
+          ]
+        },
+        "194e0e4079045c27": {
+          "shelf": "fc4ccb1679d9941ee101c58762b89edb8064a7ada64abcd7275259adbb37ab96",
+          "arms": [
+            "unchanged"
+          ]
+        },
+        "e3edbe700a760097": {
+          "shelf": "f33fc395e1c58e2152d5fa25eb4a936bdf8b7df802541ac7e5b0931862eb912f",
+          "arms": [
+            "all_called"
+          ]
+        },
+        "687b73ce782e1cab": {
+          "shelf": "a07bc8752eeb70dfb4f02ba166f951a0bc6a9952462f47ba357f556623515d30",
+          "arms": [
+            "fixed_return",
+            "feedback"
+          ]
+        }
+      },
+      "base": {
+        "peripherals": {
+          "stm32f4.usart": "USART"
+        },
+        "project": "stm32f4.usart",
+        "source": "",
+        "code_pins": {
+          "stm32f4.usart/driver/stm32f4xx_hal_usart.c": "cf9b75ffe072264e0e55757633ecc37e97a1ae17cc13da7594892d3b91456980",
+          "stm32f4.usart/driver/stm32f4xx.h": "b6ec6184ed8efe67d5edd9402011ebfcc30b2d981c7f4eb69086113369bbe264",
+          "stm32f4.usart/driver/stm32f4xx_hal_def.h": "61c2562068aaf5959025c75f686a5a0017c95d46902bc7f5f49be15ba3122061",
+          "stm32f4.usart/driver/stm32f4xx_hal_usart.h": "17e425816a0f454a275e2b5a2f6a59e84f1e7cdc0ecb0956fc3576ab3af5bba1",
+          "stm32f4.usart/driver/core_cm4.h": "738dff259c25e68ed2529baf425315d8dae1af5dac6c11b66bfdef82e78e86c9"
+        }
+      },
+      "cost_ms": {
+        "unchanged": 0.344,
+        "all_called": 0.337,
+        "fixed_return": 0.325,
+        "feedback": 0.351
+      },
+      "author": "ca6d58be5d2d8fb329fef80096c0d7ea3d512063306e990cce5dddb4720d392d"
+    },
+    "smartcard": {
+      "jobs": {
+        "9d1f89e69ef348d5": {
+          "shelf": "d65fc63e4f59993920ceaf031986b84481548db3b32aff74e4514d68bb04468a",
+          "arms": [
+            "fixed_return",
+            "feedback"
+          ]
+        },
+        "c251254bad421442": {
+          "shelf": "b922d48baac28a82551bfd54fb996528521ed44273b9ef8591043c61b15a98b6",
+          "arms": [
+            "unchanged"
+          ]
+        },
+        "77d48249d66b3bbe": {
+          "shelf": "91cab61a8dc0f0f07b7ab0dd74bf18b26ded27744b396a683b4bfd06897c2f79",
+          "arms": [
+            "all_called"
+          ]
+        },
+        "7c83517d04578cbe": {
+          "shelf": "91cab61a8dc0f0f07b7ab0dd74bf18b26ded27744b396a683b4bfd06897c2f79",
+          "arms": [
+            "all_called"
+          ]
+        },
+        "14448d719f857548": {
+          "shelf": "b922d48baac28a82551bfd54fb996528521ed44273b9ef8591043c61b15a98b6",
+          "arms": [
+            "unchanged"
+          ]
+        },
+        "d0e1b2dd5c2d433e": {
+          "shelf": "d65fc63e4f59993920ceaf031986b84481548db3b32aff74e4514d68bb04468a",
+          "arms": [
+            "fixed_return",
+            "feedback"
+          ]
+        }
+      },
+      "base": {
+        "peripherals": {
+          "stm32f4.smartcard": "SMARTCARD"
+        },
+        "project": "stm32f4.smartcard",
+        "source": "",
+        "code_pins": {
+          "stm32f4.smartcard/driver/stm32f4xx_hal_smartcard.c": "407188aa7601c89a0292c7ed117d7945c87ac1bfe7422e1942730d776f7383ee",
+          "stm32f4.smartcard/driver/stm32f4xx.h": "b6ec6184ed8efe67d5edd9402011ebfcc30b2d981c7f4eb69086113369bbe264",
+          "stm32f4.smartcard/driver/stm32f4xx_hal_def.h": "61c2562068aaf5959025c75f686a5a0017c95d46902bc7f5f49be15ba3122061"
+        }
+      },
+      "cost_ms": {
+        "unchanged": 0.623,
+        "all_called": 0.638,
+        "fixed_return": 0.599,
+        "feedback": 0.724
+      },
+      "author": "4f32a29b4b8eae55bd981fd3fc4b44c7328d570312453551b86b8d5d3453d0ce"
+    },
+    "hcd": {
+      "jobs": {
+        "88ec073ff71e50fa": {
+          "shelf": "ea834571ada2542ba36e5947aaafacb6e48e9cf7b439b49c2aba511f29645467",
+          "arms": [
+            "all_called"
+          ]
+        },
+        "531a9d094cb4e25d": {
+          "shelf": "27a49c105c7ea40ed6770c5a1b9ad75c0f22165e826bf067e5cfcd7e41e66910",
+          "arms": [
+            "fixed_return",
+            "feedback"
+          ]
+        },
+        "e7db05e2b1a1835e": {
+          "shelf": "f54278bc80db7b2c5ffb23a5d7e0d3b947273e8d43161f7489afdeda890e34b8",
+          "arms": [
+            "unchanged"
+          ]
+        },
+        "99559c078f2b5354": {
+          "shelf": "f54278bc80db7b2c5ffb23a5d7e0d3b947273e8d43161f7489afdeda890e34b8",
+          "arms": [
+            "unchanged"
+          ]
+        },
+        "68fefe6dcd83be84": {
+          "shelf": "27a49c105c7ea40ed6770c5a1b9ad75c0f22165e826bf067e5cfcd7e41e66910",
+          "arms": [
+            "fixed_return",
+            "feedback"
+          ]
+        },
+        "5b9f90fb120fbba4": {
+          "shelf": "ea834571ada2542ba36e5947aaafacb6e48e9cf7b439b49c2aba511f29645467",
+          "arms": [
+            "all_called"
+          ]
+        }
+      },
+      "base": {
+        "peripherals": {
+          "stm32f4.hcd": "HCD"
+        },
+        "project": "stm32f4.hcd",
+        "source": "",
+        "code_pins": {
+          "stm32f4.hcd/driver/stm32f4xx_hal_hcd.c": "45e891547d8da530bc5eaaddc8e7f15f3dd74e044f7a9df546bacead68963203",
+          "stm32f4.hcd/driver/stm32f4xx_ll_usb.h": "5c000bd4f498fb957c6a16ca0d9d5a2a13fca2ae31d6ecb7fe18babc40402d4f",
+          "stm32f4.hcd/driver/stm32f407xx.h": "caa27bcf154eb9472464bb7d998a5242ae5b933cbd1b20deaff9e3d1b058b808",
+          "stm32f4.hcd/driver/stm32f4xx_hal_hcd.h": "e9071a2a74efe483ef056f99bbdf726bd8acac7784a583d56f11b6a348d16d46",
+          "stm32f4.hcd/driver/stm32f4xx_hal_def.h": "61c2562068aaf5959025c75f686a5a0017c95d46902bc7f5f49be15ba3122061"
+        }
+      },
+      "cost_ms": {
+        "unchanged": 0.678,
+        "all_called": 0.715,
+        "fixed_return": 0.696,
+        "feedback": 0.795
+      },
+      "author": "7ca71d26783a608e7ebbd627b9e2013755a18e0ce6f0b2aaa2b0dde8d88a9957"
+    },
+    "iwdg": {
+      "jobs": {
+        "27f2b758ce7eb643": {
+          "shelf": "beab7ecab77cb817227541520c677c6d8fb6e25f5eb7a1b5b5059767b8d447ee",
+          "arms": [
+            "all_called"
+          ]
+        },
+        "2db66ce1c57be519": {
+          "shelf": "fc734858fdea21772eb8490c796f5bfb29384d8e03d416bcf101a540bc997ca9",
+          "arms": [
+            "unchanged",
+            "fixed_return",
+            "feedback"
+          ]
+        },
+        "db7f0a07eecf6b09": {
+          "shelf": "fc734858fdea21772eb8490c796f5bfb29384d8e03d416bcf101a540bc997ca9",
+          "arms": [
+            "unchanged",
+            "fixed_return",
+            "feedback"
+          ]
+        },
+        "76fc3c248fe037a1": {
+          "shelf": "beab7ecab77cb817227541520c677c6d8fb6e25f5eb7a1b5b5059767b8d447ee",
+          "arms": [
+            "all_called"
+          ]
+        }
+      },
+      "base": {
+        "peripherals": {
+          "stm32f4.iwdg": "IWDG"
+        },
+        "project": "stm32f4.iwdg",
+        "source": "",
+        "code_pins": {
+          "stm32f4.iwdg/driver/stm32f4xx_hal_iwdg.c": "cf833cda66e6fc3521dd5d73584340f491da8c6e90aac2dc433d2485b6979b4a",
+          "stm32f4.iwdg/driver/stm32f4xx_hal_iwdg.h": "737303d56608ec998baf5261a3127af25ac0e0b428044ea0a0039ef85c8020ab",
+          "stm32f4.iwdg/driver/stm32f4xx.h": "b6ec6184ed8efe67d5edd9402011ebfcc30b2d981c7f4eb69086113369bbe264"
+        }
+      },
+      "cost_ms": {
+        "unchanged": 0.058,
+        "all_called": 0.047,
+        "fixed_return": 0.034,
+        "feedback": 0.04
+      },
+      "author": "c54407b069967407ac15992267b04153bca8e1f8c0f47062c3176613197b6b06"
+    }
+  },
+  "counterexample": {
+    "active": [
+      "__HAL_LOCK"
+    ],
+    "changed": [
+      2
+    ],
+    "memory": {
+      "bf3c6f5eef076de54e9a6778f705ecff3670872098d42ca4a2eb134e2056a842": {
+        "events": [
+          "58c70dd7d725ee4f4f7868b4f40f87064d0d65b0d7411a98bc1151140f834f45"
+        ],
+        "enabled": true
+      }
+    },
+    "source": "ca20d3e70d8b17e43248f089b9be76e4851fd064bc7d50e3775f4f29d4b81ae8",
+    "counterexample": "58c70dd7d725ee4f4f7868b4f40f87064d0d65b0d7411a98bc1151140f834f45",
+    "function_body": "274ec229523a1cace92fd4a03c8ffab04cd8c6d925cd79ebb1591f111dc34633"
+  },
+  "credit": "Evaluate evidence separately from answer and errors. Two independent improvements required. Scope and version mandatory. Freeze the history-based arm for all blind tests. Additionally replay decisions in chronological order; any major error or lost point on the proposed variant disables that variant. A tie cannot establish learning beyond the fixed baseline."
+}

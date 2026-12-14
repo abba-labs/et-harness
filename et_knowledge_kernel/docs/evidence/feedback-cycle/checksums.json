@@ -1,0 +1,17 @@
+{
+  ".local/feedback-cycle/manifest.json": "7709159387df5f35a1d9e114c6a8d9acfdd319ab6721ff5050486e17b9185595",
+  "adapters/project/feedback_ledger.py": "0e0ece6fec4c2c53355df5c04858b8126287fe9e85dcc0900db8955c9dd75ab4",
+  "adapters/project/feedback_credit.py": "05ed6a18bfd86258bfa9e8dd11611615bba6cf473ed8f4891a74e3a48ee13651",
+  "scripts/test-feedback-credit.py": "b6beb49dccbd6f501e3faffff88ecaa4370b7feb8bb655ccd10d85be416ba7b2",
+  "scripts/auto_intake_trial/cycle_audit.py": "d948bdc806a0c33749d188739494353908135a1ab237bca4fe18426ffc2cf88e",
+  "scripts/auto_intake_trial/cycle_author.py": "df8ba3578d36a3ce97e0c259e97b6c467078a79b763d702c7f68c309145e89df",
+  "scripts/auto_intake_trial/cycle_features.py": "5b3d1d8b5ecb7a10707f410885c539b5e168d68b03420ca6d75d330084b5cdc5",
+  "scripts/auto_intake_trial/cycle_host_probe.py": "1f6733e3b74f4d3cea4c1f18f6b7c2af1d035680baf80724c905d341e10f5070",
+  "scripts/auto_intake_trial/cycle_reader.py": "8848060fa4c8b7cf48f4529d0cb70c757c6d7a4ed63e4264e464a2e86b747e20",
+  "docs/evidence/feedback-cycle/assignment.json": "835dbe6520a36aa22d920f78f3e816a6ecab0a519c1fe2f5c7b73fd795e2220c",
+  "docs/evidence/feedback-cycle/assignment.sha256": "2a862a47fc5f9456c1e6b8c33458c2a44639f80cf2358d2e5e23899c284ce05b",
+  "docs/evidence/feedback-cycle/catalog.json": "7aa1d7685816dece7032e79b0249de77a50b52c44d770160931b00b1aa865e7c",
+  "docs/evidence/feedback-cycle/plan.json": "f28129a3f06e757240c3b34732252296d3efc4e8f5c0d3876b59a18990f2432e",
+  "docs/evidence/feedback-cycle/plan.sha256": "df64d98241a2460f74717e58b686d33f843f24eb4d1cde62a41ef74f1efea079",
+  "docs/evidence/feedback-cycle/results.json": "0e21d5bd89e38d45170e7f77230180f125c30720899ed29e6021e026f667eebf"
+}

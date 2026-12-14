@@ -1,0 +1,79 @@
+{
+  "lptim": {
+    "ms": 34478.635,
+    "thread": "74d105892ae25a9495996b0257ef6eacbd1bdd4b6717e2abd1fde744379c79b9",
+    "post_ms": 43.596,
+    "submission": "cd8dfa12ec3d8d5e46c9e5958866491b508408462fea206a66ee9b815d70f40c",
+    "shelf": "d3dd83ace678923cf8575aad0d680aec799462bfc122d56249a511dda147074c",
+    "stock": {
+      "code:sha256:2b29d9fd508c886ece7b2cd049e852dee53bc5e821d0e645da7d5ea919018f00#stm32f4.lptim/driver/stm32f4xx_hal_lptim.c/HAL_LPTIM_Init": "604efdf1ac520649a066b9f713f2323783ec83ea0be8e2f2c039cfab39ab5bb5"
+    },
+    "warnings": [],
+    "release": {
+      "id": "7d1221a6",
+      "removed": true,
+      "returncode": 0
+    },
+    "question": "复查 STM32F413 低功耗定时器日志。按 HAL_LPTIM_Init 写独立 Python 函数 timer(old)，返回初始化后 CFGR 的完整 uint32。old 是任意 uint32 旧值。内部时钟 APB/低速振荡器、内部计数、软件触发、8 分频、输出低极性、周期末更新，两个采样时间和其余未指定字段都为 0，初始化成功。",
+    "symbol": "HAL_LPTIM_Init",
+    "history": 0
+  },
+  "spdifrx": {
+    "ms": 29153.151,
+    "thread": "2c3375ac939e2533cceef01a3fa43a191931b5011d3909f137bd13ecb8d252f2",
+    "post_ms": 56.361,
+    "submission": "e215f29e895d3c7013f1cc5ea48e885144e7357e1ea154bb84a44856cbebb7f8",
+    "shelf": "732bcdf60ba46cf3a44faa2363f1138079bad2e973a6950b20b6dbb5fba4f354",
+    "stock": {
+      "code:sha256:9a92456de76cd9749adb4688aa09e7a2afecc57d8dcdf57e4fe910aadbd04e7c#stm32f4.spdifrx/driver/stm32f4xx_hal_spdifrx.c/HAL_SPDIFRX_SetDataFormat": "c1d62d72e27659dbd5d3f42b68edef46c32acab249fba2c3f6d688ad21929d15"
+    },
+    "warnings": [],
+    "release": {
+      "id": "927f2bd1",
+      "removed": true,
+      "returncode": 0
+    },
+    "question": "要复算 STM32F446 音频日志。按 HAL_SPDIFRX_SetDataFormat 写独立 Python 函数 audio(old)，返回调用后的完整 CR uint32。old 是任意 uint32 旧值，句柄有效，格式使用 MSB 对齐，立体声开启，前导类型和奇偶错误两项屏蔽打开，另两项屏蔽关掉。被驱动拒绝时也返回调用后的实际值。",
+    "symbol": "HAL_SPDIFRX_SetDataFormat",
+    "history": 8
+  },
+  "cryp": {
+    "ms": 29777.29,
+    "thread": "f37b44436563bdf555c5fc584a53b16fd20760f528f523ea8a5957aec3270360",
+    "post_ms": 37.341,
+    "submission": "fb9c4aa1572051b547434001add5ec0f49a03aed741d0f6c3c7b819a7ab9e74f",
+    "shelf": "b3ae166e89e0b569b92da7d7e610abf72f7d925416bb6e8b5f9ce1840739c395",
+    "stock": {
+      "code:sha256:64c267160a0b95dd2bbe59fa52a64feb336d1c05a666ca1054123216709d1b72#stm32f4.cryp/driver/stm32f4xx_hal_cryp.c/HAL_CRYP_SetConfig": "53a009478297bc63887258e71437170e1eda46d69b804d955ee0d4ccc6d15f07"
+    },
+    "warnings": [],
+    "release": {
+      "id": "209e494a",
+      "removed": true,
+      "returncode": 0
+    },
+    "question": "对照 STM32F417 的 HAL_CRYP_SetConfig 复查配置日志。给出独立 Python 函数 config(old)，返回调用后的 CR 完整 uint32。old 是任意 uint32 旧值。就绪且未锁定，调用成功。使用 CRYP 外设、AES 的 CBC 模式、256 位密钥和 8 位数据类型。",
+    "symbol": "HAL_CRYP_SetConfig",
+    "history": 0
+  },
+  "dcmi": {
+    "ms": 27504.526,
+    "thread": "4006f50a4205c4a9475946af9059922f56372e57ee6ec98222cb08c59fb2f060",
+    "post_ms": 53.241,
+    "submission": "41e8463a06cf27a0d6f42734c3f0c6096c94a2d7618fd80ad22f2c81d9de7379",
+    "shelf": "eba38f632053183ce0531b9eb81346a52db7ed36e7149dbd20f65ef2c798cf70",
+    "stock": {
+      "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_EnableCrop": "708619f5ffc0ef1645fd0af911e46f1e1a99d2251f60a3d4fca27feb414d2f23",
+      "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_ConfigCrop": "89dd258a695dba1ab93423d74843c521e5dd624a63ecc7e03a6e22b23701b925"
+    },
+    "warnings": [],
+    "release": {
+      "id": "e4248ab7",
+      "removed": true,
+      "returncode": 0
+    },
+    "question": "复查 STM32F407 的图像采集裁剪日志。按 HAL_DCMI_ConfigCrop 给我独立 Python 函数 window(w,h)，返回成功写出的 CWSIZER 完整 uint32。两个参数是直接传给驱动的合法 XSize 和 YSize 整数。",
+    "symbol": "HAL_DCMI_ConfigCrop",
+    "history": 22
+  }
+}

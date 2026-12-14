@@ -8,13 +8,45 @@ import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"adapters/project"))
-from code_sources import MACRO_INDEX, SOURCE_MACRO_INDEX, cited_code, function_spans, header_constants, register
+from code_sources import MACRO_INDEX, SOURCE_MACRO_INDEX, cited_code, function_evidence_refs, function_spans, header_constants, register
 from project_plugin import ProjectPlugin, relevant
 from run_codex import contribution_scope
 from intake_scope import declaration_lookup, definition_choices
 
 
 class CodeSourcesTest(unittest.TestCase):
+    def test_first_function_reference_requires_unique_body_and_complete_pinned_reads(self):
+        with tempfile.TemporaryDirectory(dir=ROOT/".local/tmp") as tmp:
+            path=Path(tmp)/"driver.c"
+            path.write_text("int sample(void) {\n return 42;\n}\n#if X\nint dup(void) {return 0;}\n"
+                            "#else\nint dup(void) {return 1;}\n#endif\n",encoding="utf8")
+            sha=hashlib.sha256(path.read_bytes()).hexdigest()
+            identity="chip.ip/driver/driver.c"
+            catalog=Path(tmp)/"registered"
+            pins=register(catalog,[dict(node="chip.ip",kind="driver",name=path.name,path=path,sha256=sha)])
+            cfg=dict(code_pins=pins,code_catalog=str(catalog))
+            prefix=f"code:sha256:{sha}#{identity}/"
+            key=prefix+"sample"
+            def resolve(keys, ranges, nodes=("chip.ip",)):
+                reads={str(path):[dict(sha256=sha,start=a,end=b) for a,b in ranges]}
+                return function_evidence_refs(cfg,nodes,keys,reads,{})
+            found=resolve([key],[(3,3),(1,2)])
+            self.assertEqual(found,{key:[dict(path=str(path),sha256=sha,start=1,end=3)]})
+            self.assertEqual([k for k,_ in cited_code(cfg,["chip.ip"],"sample",found[key])],[key])
+            for case,keys,ranges in [
+                    ("wrong version",[key.replace(sha,"0"*64)],[(1,8)]),
+                    ("wrong owner",[key.replace("chip.ip","other.ip")],[(1,8)]),
+                    ("ambiguous conditional definitions",[prefix+"dup"],[(1,8)]),
+                    ("unqualified name",["sample"],[(1,8)]),
+                    ("one unread line",[key],[(1,1),(3,8)])]:
+                with self.subTest(case=case):
+                    self.assertEqual(resolve(keys,ranges),{})
+            cfg["code_pins"]={**pins,"chip.other/driver/driver.c":sha}
+            self.assertEqual(resolve([key],[(1,8)],("chip.ip","chip.other")),{})
+            cfg["code_pins"]=pins
+            path.write_text("int sample(void) {return 0;}\n",encoding="utf8")
+            self.assertEqual(resolve([key],[(1,8)]),{})
+
     def test_dependencies_follow_pinned_includes_and_use_only_expanded_tokens(self):
         with tempfile.TemporaryDirectory(dir=ROOT/".local/tmp") as temp:
             folder=Path(temp)

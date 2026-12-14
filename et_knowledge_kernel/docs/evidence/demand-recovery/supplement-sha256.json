@@ -1,0 +1,11 @@
+{
+  "docs/evidence/demand-recovery/probes.json": "58c70dd7d725ee4f4f7868b4f40f87064d0d65b0d7411a98bc1151140f834f45",
+  "scripts/auto_intake_trial/span_candidate.py": "1d6a12935df8d2f7cdb799fe5f395382aa2ea33b3023e9b4e626a4222a8727ea",
+  "scripts/auto_intake_trial/span_controls.py": "c69937b05a6273864ecc18cd470bd98abcf57295dd32b4ef4bbd6660f02141a9",
+  "scripts/auto_intake_trial/demand_recovery.py": "d8457fae1462edd33a22b1e041bc42236172e3cc4bb276e7e45161a18016a79c",
+  "scripts/auto_intake_trial/demand_plan.py": "157deca38c06be19a2f0d97399ddd67a882bc4c33ad62a21628db2e4182214cc",
+  "scripts/auto_intake_trial/demand_run.py": "c0f19397881892ce5b4eb49c625b201fe7316f16fdb0d69f6ccdbe2934ef0c19",
+  "scripts/auto_intake_trial/check_demand.py": "32805fe09ad45e5fd3854f48b858d94e1574862c3182ff000d1a1cd950988afc",
+  "scripts/auto_intake_trial/audit_recovery.py": "fcf0df4b985d52a191c8b98d020878fce4aaede7e6bbc088fb43dde9f4314acf",
+  "scripts/auto_intake_trial/probe_recovery.py": "1072eb10bff8f1e187e052330a46ef7b8947da275da30b9c583a1ff08f544f65"
+}

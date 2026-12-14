@@ -1,0 +1,76 @@
+{
+  "source": {
+    "n": 2,
+    "pass_with_source": 2,
+    "results": {
+      "pass": 2
+    },
+    "withheld": {},
+    "seen": 2,
+    "cited": 2,
+    "median_ms": 15522.975,
+    "calls": 0,
+    "median_search_ms": 46.44,
+    "first": [
+      "ec785fc86096d837624400a6e94d1cf804fbf379f4326c85f9570ee271a6db23"
+    ],
+    "returned_bytes": 27392
+  },
+  "clean": {
+    "n": 3,
+    "pass_with_source": 3,
+    "results": {
+      "pass": 3
+    },
+    "withheld": {
+      "pass": 3
+    },
+    "seen": 3,
+    "cited": 3,
+    "median_ms": 19728.22,
+    "calls": 0,
+    "median_search_ms": 52.38,
+    "first": [
+      "981cd2e12af567614e783aa7270fe1d1725ed6d6e1bd125573a61782761df8fd"
+    ],
+    "returned_bytes": 35202
+  },
+  "prior": {
+    "n": 3,
+    "pass_with_source": 3,
+    "results": {
+      "pass": 3
+    },
+    "withheld": {
+      "pass": 3
+    },
+    "seen": 3,
+    "cited": 3,
+    "median_ms": 21000.76,
+    "calls": 6,
+    "median_search_ms": 48.51,
+    "first": [
+      "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    ],
+    "returned_bytes": 70404
+  },
+  "observed": {
+    "n": 3,
+    "pass_with_source": 3,
+    "results": {
+      "pass": 3
+    },
+    "withheld": {
+      "pass": 3
+    },
+    "seen": 3,
+    "cited": 3,
+    "median_ms": 21900.18,
+    "calls": 5,
+    "median_search_ms": 48.29,
+    "first": [
+      "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    ],
+    "returned_bytes": 58670
+  }
+}

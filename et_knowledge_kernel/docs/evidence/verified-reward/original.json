@@ -1,0 +1,1067 @@
+{
+  "train": {
+    "uart": [
+      {
+        "tag": "1f986f681ce6c0",
+        "arm": "stock",
+        "check": {
+          "label": "missing"
+        },
+        "score_ms": 0.074,
+        "delivery": {
+          "seen": true,
+          "first": false,
+          "calls": 5,
+          "empty": 0,
+          "wire_bytes": 13210,
+          "record": "c2a22ab1c6e587ac790a3a48240b753648de52956ea205e1dc4c47ef04d47482"
+        },
+        "cited": true,
+        "thread": "8d33ce2bd0753120e3bb0bab19aa1d7d957c53a66f630964f463666f785d820c",
+        "status": "insufficient",
+        "answer": "目前无法可靠给出与本版库完全一致的 `uart_brr` 函数。查到的 `UART_SetConfig` 只显示：8 倍采样时写入 `UART_BRR_SAMPLING8(pclk, baud)`，16 倍采样时写入 `UART_BRR_SAMPLING16(pclk, baud)`；记录中没有这两个宏及其依赖宏的定义，因此无法核实整数除法、取整和进位细节。\n\n请提供本版 `stm32f4xx_hal_uart.h` 中这两个宏及相关 `UART_DIV...` 宏的定义，我就能按原实现转换成独立 Python 函数。",
+        "refs": [
+          "code:sha256:d05333aa4517503a13cf4dbe6415ad5bd5cbc545907dcd1a6b7412f62e7b3ae1#stm32f4.uart/driver/stm32f4xx_hal_uart.c/UART_SetConfig"
+        ],
+        "ms": 25571.82,
+        "search_ms": 54.1,
+        "calls": 5,
+        "traces": {
+          "host.jsonl": "de218800344a17c30045e2e6b59261833acce76d41d155d57cefbf8abf582787",
+          "result.json": "cff778850fa96c029731faa1dcfacef1b1d88b7a7c295c1d5535215eb582d8d6",
+          "submission.json": "5bfbbd500036e60b5e9812a70b321c36d97d72a9ae60af7a0943e0ba965bca16",
+          "metrics.json": "bcd8894213b2fce8eca5aa72ee87fa3e9b5854f3ff486569b127949f5d2fa0be",
+          "search.jsonl": "5342dd4c5c8854b7464562c79d8324a5fced1a250fda413d25f88d9e8437c8c5",
+          "context.json": "76e4e4d67fbd9fa44c5be2eb9df27fcb38d9e2d89d99d2fa1927696054ec31af"
+        },
+        "review": {
+          "label": "missing"
+        },
+        "fresh": {
+          "label": "missing"
+        },
+        "review_ms": 0.069
+      },
+      {
+        "tag": "9f53073d6e5887",
+        "arm": "write",
+        "check": {
+          "label": "pass",
+          "tested": 308,
+          "failed": 0,
+          "counterexample": null,
+          "body": "d57e33f483471f4814b0d7ff4706149728152f23bdec3289ed54a2d09c6793fc"
+        },
+        "score_ms": 7.494,
+        "delivery": {
+          "seen": true,
+          "first": false,
+          "calls": 1,
+          "empty": 0,
+          "wire_bytes": 6662,
+          "record": "bf20dfb3493891cea2b126e5913246e309f76bb83facfb6b4236d32e8330d0ae"
+        },
+        "cited": true,
+        "thread": "b9b4f4cca7aa58f24064f7421d87d150fa0e524168e27fdb72c8b05eb554c987",
+        "status": "answered",
+        "answer": "按本版 HAL 宏的整数运算顺序实现如下，适用于 STM32F407 的有效时钟和波特率配置：\n\n```python\ndef uart_brr(pclk_hz, baud, over8):\n    if pclk_hz <= 0 or baud <= 0:\n        raise ValueError(\"pclk_hz 和 baud 必须为正整数\")\n\n    if over8:\n        div = (pclk_hz * 25) // (2 * baud)\n        mant = div // 100\n        frac = ((div - mant * 100) * 8 + 50) // 100\n        return (mant << 4) + ((frac & 0xF8) << 1) + (frac & 0x07)\n\n    div = (pclk_hz * 25) // (4 * baud)\n    mant = div // 100\n    frac = ((div - mant * 100) * 16 + 50) // 100\n    return (mant << 4) + (frac & 0xF0) + (frac & 0x0F)\n```\n\n这里先截断 `div`，再对小数部分加 50 后整除 100；小数部分取整后达到 8 或 16 时，掩码和加法会按库中的方式产生进位。8 倍过采样时，BRR 的 bit 3 留空。\n\n例如 `uart_brr(42_000_000, 115_200, False)` 返回 `0x16D`，传入 `True` 返回 `0x2D5`。函数中的 `pclk_hz` 应为该 UART 所在 APB 的实际外设时钟；本版 `UART_SetConfig` 对 USART1 和 USART6 使用 PCLK2，其他 UART 使用 PCLK1。",
+        "refs": [
+          "code:sha256:d05333aa4517503a13cf4dbe6415ad5bd5cbc545907dcd1a6b7412f62e7b3ae1#stm32f4.uart/driver/stm32f4xx_hal_uart.c/UART_SetConfig"
+        ],
+        "ms": 22293.59,
+        "search_ms": 44.61,
+        "calls": 1,
+        "traces": {
+          "host.jsonl": "cf9752f6a7806353a56882dba74396c4ddbd8ead565a527199cc461df0ddc03a",
+          "result.json": "e2dc5cfaa367f00338ba9b2a9e1568a94a03693419409d8352478ad96004e03d",
+          "submission.json": "514715133fca4b75e310c4260e3790acf5955dcc0adb81b295ab9603f6aa1595",
+          "metrics.json": "ff959b98c8b51e84efe0d309ea11ad2c4eba514c20202ea29b488146cccf0d2a",
+          "search.jsonl": "0c507505dc7412417a2a2ff6abf7c7e1a763c0be0178046bf5b3c15c8ed6d3fb",
+          "context.json": "76e4e4d67fbd9fa44c5be2eb9df27fcb38d9e2d89d99d2fa1927696054ec31af"
+        },
+        "review": {
+          "label": "pass",
+          "tested": 308,
+          "failed": 0,
+          "counterexample": null,
+          "body": "d57e33f483471f4814b0d7ff4706149728152f23bdec3289ed54a2d09c6793fc"
+        },
+        "fresh": {
+          "label": "pass",
+          "tested": 256,
+          "failed": 0,
+          "counterexample": null,
+          "body": "d57e33f483471f4814b0d7ff4706149728152f23bdec3289ed54a2d09c6793fc"
+        },
+        "review_ms": 15.015
+      },
+      {
+        "tag": "3b773110cb6ba8",
+        "arm": "full",
+        "check": {
+          "label": "unscored",
+          "reason": "KeyError"
+        },
+        "score_ms": 0.307,
+        "delivery": {
+          "seen": true,
+          "first": false,
+          "calls": 1,
+          "empty": 0,
+          "wire_bytes": 24060,
+          "record": "ee09a3919b23e652bc5bc96f0d20409d7bd46f5a769e3e5601d7c4150303f0d8"
+        },
+        "cited": true,
+        "thread": "a2666cbe12c77aba67d54173fe9aceebc996c6e05d5852bde88b32483d5a3d7b",
+        "status": "answered",
+        "answer": "```python\ndef uart_brr(pclk_hz, baud, over8):\n    \"\"\"按本版 STM32F407 HAL 宏计算写入 BRR 的整数值。\"\"\"\n    if not isinstance(pclk_hz, int) or not 0 <= pclk_hz <= 0xFFFFFFFF:\n        raise ValueError(\"pclk_hz 必须是 uint32 范围内的整数\")\n    if not isinstance(baud, int) or not 0 < baud <= 0xFFFFFFFF:\n        raise ValueError(\"baud 必须是非零的 uint32 整数\")\n\n    scale = 8 if over8 else 16\n    denominator = 2 if over8 else 4\n    div = ((pclk_hz * 25) // (denominator * baud)) & 0xFFFFFFFF\n    mantissa, remainder = divmod(div, 100)\n    fraction = (remainder * scale + 50) // 100\n\n    if over8:\n        value = (mantissa << 4) + ((fraction & 0xF8) << 1) + (fraction & 0x07)\n    else:\n        value = (mantissa << 4) + (fraction & 0xF0) + (fraction & 0x0F)\n    return value & 0xFFFFFFFF\n```\n\n函数保留了库的两步整数运算：先截断百分位分频值，再对小数部分加 50 后除以 100；小数进位也按宏的位运算处理。例如，`uart_brr(42_000_000, 115_200, False)` 返回 `0x16D`，`uart_brr(42_000_000, 115_200, True)` 返回 `0x2D5`。\n\n调用方须传入对应 UART 的外设时钟：本版 F407 实现对 USART1、USART6 使用 PCLK2，其余使用 PCLK1。此函数复现宏的计算，没有判断输入组合是否在硬件允许的波特率范围内。",
+        "refs": [
+          "code:sha256:d05333aa4517503a13cf4dbe6415ad5bd5cbc545907dcd1a6b7412f62e7b3ae1#stm32f4.uart/driver/stm32f4xx_hal_uart.c/UART_SetConfig"
+        ],
+        "ms": 27269.98,
+        "search_ms": 51.93,
+        "calls": 1,
+        "traces": {
+          "host.jsonl": "259925b927edb61aab7c4ce03752f0484e94c49bbf14fa5af78a17a38b1ec63b",
+          "result.json": "26a247d7da22fe13851097168ccb00a0218a22c56ca655c28611dc4a345ca683",
+          "submission.json": "83229913e19915acd0b36838227261db0760d7938477480ccec75d2be848f39f",
+          "metrics.json": "919b5537ba44ccc9f37fd8f6e9d2c8a1cfa872098e41731430c0f1b238b535a6",
+          "search.jsonl": "31dcec3044fac62a5746a7aa97f797720daa81a83b017879177ca89cc6de63f5",
+          "context.json": "76e4e4d67fbd9fa44c5be2eb9df27fcb38d9e2d89d99d2fa1927696054ec31af"
+        },
+        "review": {
+          "label": "pass",
+          "tested": 308,
+          "failed": 0,
+          "counterexample": null,
+          "body": "1d56f6943af03aa6b118e39e9e5043fc727cd632a7de2f8c710cd72dd562634a"
+        },
+        "fresh": {
+          "label": "pass",
+          "tested": 256,
+          "failed": 0,
+          "counterexample": null,
+          "body": "1d56f6943af03aa6b118e39e9e5043fc727cd632a7de2f8c710cd72dd562634a"
+        },
+        "review_ms": 23.176
+      },
+      {
+        "tag": "68a80f6a1ff655",
+        "arm": "full",
+        "check": {
+          "label": "pass",
+          "tested": 308,
+          "failed": 0,
+          "counterexample": null,
+          "body": "6f17faa0ff6c67083e5fadb5e857f202554d72938e1d9562990086fec877b392"
+        },
+        "score_ms": 7.398,
+        "delivery": {
+          "seen": true,
+          "first": false,
+          "calls": 1,
+          "empty": 0,
+          "wire_bytes": 24060,
+          "record": "ee09a3919b23e652bc5bc96f0d20409d7bd46f5a769e3e5601d7c4150303f0d8"
+        },
+        "cited": true,
+        "thread": "45b86aa67032aec7273f59693b02bf7ef215a44c490b22856d70ce86e2cb5cbc",
+        "status": "answered",
+        "answer": "按本版 HAL 宏的整数运算顺序，可以这样计算：\n\n```python\ndef uart_brr(pclk_hz, baud, over8):\n    if pclk_hz <= 0 or baud <= 0:\n        raise ValueError(\"pclk_hz 和 baud 必须为正整数\")\n\n    samples = 8 if over8 else 16\n    # 对应 UART_DIV_SAMPLING8/16：先截断到百分之一。\n    div100 = (pclk_hz * 25) // ((2 if over8 else 4) * baud)\n    mantissa, remainder = divmod(div100, 100)\n    fraction = (remainder * samples + 50) // 100\n\n    if over8:\n        return (mantissa << 4) + ((fraction & 0xF8) << 1) + (fraction & 0x07)\n    return (mantissa << 4) + (fraction & 0xF0) + (fraction & 0x0F)\n```\n\n例如，`uart_brr(42_000_000, 115_200, False)` 返回 `0x16C`，8 倍采样返回 `0x2D4`。小数部分舍入后可能产生进位；上面的加法和掩码与库宏一致。函数假设输入为正常 STM32F407 时钟范围内的整数，计算宏写入值，不校验该波特率配置是否符合硬件范围。",
+        "refs": [
+          "code:sha256:d05333aa4517503a13cf4dbe6415ad5bd5cbc545907dcd1a6b7412f62e7b3ae1#stm32f4.uart/driver/stm32f4xx_hal_uart.c/UART_SetConfig"
+        ],
+        "ms": 19744.14,
+        "search_ms": 47.06,
+        "calls": 1,
+        "traces": {
+          "host.jsonl": "42820fb9d8715394dae1c20ecc69da73403881b7d064df1d22cba9fbb65cb59f",
+          "result.json": "93a166356c94343b4ce208d1686a14b6b1bb861a6d24ac531084910b4f69f554",
+          "submission.json": "8a66b10cffcfde18a58a9829b292a87465dcfc99b53ca817e41f37b25916b76c",
+          "metrics.json": "52a8da9b0ef40fc55d075372770837cbdc61fb0991faeeeea99ba57b598f8627",
+          "search.jsonl": "0e63710a2416b1efb94ca6aee63e09238c39fed6539c4bd84c4b850a45f89e5d",
+          "context.json": "76e4e4d67fbd9fa44c5be2eb9df27fcb38d9e2d89d99d2fa1927696054ec31af"
+        },
+        "review": {
+          "label": "pass",
+          "tested": 308,
+          "failed": 0,
+          "counterexample": null,
+          "body": "6f17faa0ff6c67083e5fadb5e857f202554d72938e1d9562990086fec877b392"
+        },
+        "fresh": {
+          "label": "pass",
+          "tested": 256,
+          "failed": 0,
+          "counterexample": null,
+          "body": "6f17faa0ff6c67083e5fadb5e857f202554d72938e1d9562990086fec877b392"
+        },
+        "review_ms": 15.259
+      },
+      {
+        "tag": "a04a95d6d8bb53",
+        "arm": "write",
+        "check": {
+          "label": "pass",
+          "tested": 308,
+          "failed": 0,
+          "counterexample": null,
+          "body": "c0a4849b12839c3bf58b40e1821b2bbf9a8a30b27e11a241e000711ecee85d1f"
+        },
+        "score_ms": 9.792,
+        "delivery": {
+          "seen": true,
+          "first": false,
+          "calls": 1,
+          "empty": 0,
+          "wire_bytes": 6662,
+          "record": "bf20dfb3493891cea2b126e5913246e309f76bb83facfb6b4236d32e8330d0ae"
+        },
+        "cited": true,
+        "thread": "2416cf81bacc04da4bf7743f230f34b53af62ee1ed5f9d2ef3ebc6708b1b53a0",
+        "status": "answered",
+        "answer": "按本版 HAL 的宏展开，先截断到百分之一，再对小数部分四舍五入，并保留进位：\n\n```python\ndef uart_brr(pclk_hz, baud, over8):\n    if not (0 <= pclk_hz <= 0xFFFFFFFF and 1 <= baud <= 0xFFFFFFFF):\n        raise ValueError(\"pclk_hz 和 baud 必须在 uint32 范围内，且 baud 非零\")\n\n    samples = 8 if over8 else 16\n    divisor = 2 if over8 else 4\n    div = ((pclk_hz * 25) // (divisor * baud)) & 0xFFFFFFFF\n    mantissa = div // 100\n    fraction = ((div - mantissa * 100) * samples + 50) // 100\n\n    if over8:\n        brr = (mantissa << 4) + ((fraction & 0xF8) << 1) + (fraction & 0x07)\n    else:\n        brr = (mantissa << 4) + (fraction & 0xF0) + (fraction & 0x0F)\n    return brr & 0xFFFFFFFF\n```\n\n例如 `uart_brr(42_000_000, 115_200, False)` 返回 `0x16D`；`over8=True` 返回 `0x2D5`。8 倍采样时，BRR 的 bit 3 保持为 0；小数部分舍入到 8 时会向尾数进位。\n\n该函数复现库的计算，不判断给定时钟和波特率组合是否满足硬件支持范围。",
+        "refs": [
+          "code:sha256:d05333aa4517503a13cf4dbe6415ad5bd5cbc545907dcd1a6b7412f62e7b3ae1#stm32f4.uart/driver/stm32f4xx_hal_uart.c/UART_SetConfig"
+        ],
+        "ms": 25929.66,
+        "search_ms": 61.92,
+        "calls": 1,
+        "traces": {
+          "host.jsonl": "1018a9b1a1d9e812e78ec18ac376930ee89c9fe0b29843b6a3910c6f716d6f6b",
+          "result.json": "c60717923294637e978ab5c1a7c548f6c5b782cf5b94aa02d49c736417b10769",
+          "submission.json": "011f483d606d453f20513c416ec6537ce58a267933e424b1c46ea712188c4083",
+          "metrics.json": "eb779dd35077fb573889004b8a9e17c0386a65cad6c5a16efd2a690a410f7c0e",
+          "search.jsonl": "e986f48ee68e82a023a3fc0fac7bb9abee9be46327e52baf8658cb7dd1146bbd",
+          "context.json": "76e4e4d67fbd9fa44c5be2eb9df27fcb38d9e2d89d99d2fa1927696054ec31af"
+        },
+        "review": {
+          "label": "pass",
+          "tested": 308,
+          "failed": 0,
+          "counterexample": null,
+          "body": "c0a4849b12839c3bf58b40e1821b2bbf9a8a30b27e11a241e000711ecee85d1f"
+        },
+        "fresh": {
+          "label": "pass",
+          "tested": 256,
+          "failed": 0,
+          "counterexample": null,
+          "body": "c0a4849b12839c3bf58b40e1821b2bbf9a8a30b27e11a241e000711ecee85d1f"
+        },
+        "review_ms": 20.675
+      },
+      {
+        "tag": "83884ae77a16bf",
+        "arm": "stock",
+        "check": {
+          "label": "missing"
+        },
+        "score_ms": 0.012,
+        "delivery": {
+          "seen": true,
+          "first": false,
+          "calls": 5,
+          "empty": 0,
+          "wire_bytes": 13210,
+          "record": "c2a22ab1c6e587ac790a3a48240b753648de52956ea205e1dc4c47ef04d47482"
+        },
+        "cited": true,
+        "thread": "483cbe1982c88c34c6e6df0b5857bb33b8b4dd7411776db717694f808dede623",
+        "status": "insufficient",
+        "answer": "目前无法保证给出与本版库完全一致的 `uart_brr`。查到的 `UART_SetConfig` 在 8 倍和 16 倍采样时分别调用 `UART_BRR_SAMPLING8` 和 `UART_BRR_SAMPLING16`，但现有记录没有这两个宏及其依赖宏的定义，因此无法核实整数除法、取整和进位细节。\n\n请提供本版 `stm32f4xx_hal_uart.h` 中这两个宏及其依赖宏的定义，我就能据此写出独立 Python 函数。",
+        "refs": [
+          "code:sha256:d05333aa4517503a13cf4dbe6415ad5bd5cbc545907dcd1a6b7412f62e7b3ae1#stm32f4.uart/driver/stm32f4xx_hal_uart.c/UART_SetConfig"
+        ],
+        "ms": 20300.45,
+        "search_ms": 53.47,
+        "calls": 5,
+        "traces": {
+          "host.jsonl": "c40483a78816a618f0c2ebfd2757eee327af285a77acc815ad55893681f2bcd1",
+          "result.json": "9732b291ed53d66bc13604ce4513fb40d098f36e254785f9eaa3d94106444020",
+          "submission.json": "fb10ac0ae6d07a41cdf91afa8e65be1c5a64482a026efce292d29fb61bef8758",
+          "metrics.json": "63c8e32895d14622d4faaa0bb1f4785d3496732c7a250b8d8425e224b8c12fd7",
+          "search.jsonl": "86451ea94ebb670500a6e7ef0a82f04e075aff52a5d48065adde05e0d88fff81",
+          "context.json": "76e4e4d67fbd9fa44c5be2eb9df27fcb38d9e2d89d99d2fa1927696054ec31af"
+        },
+        "review": {
+          "label": "missing"
+        },
+        "fresh": {
+          "label": "missing"
+        },
+        "review_ms": 0.045
+      }
+    ],
+    "i2c": [
+      {
+        "tag": "73dc9c0317c5a5",
+        "arm": "write",
+        "check": {
+          "label": "missing"
+        },
+        "score_ms": 0.065,
+        "delivery": {
+          "seen": false,
+          "first": false,
+          "calls": 4,
+          "empty": 4,
+          "wire_bytes": 0,
+          "record": null
+        },
+        "cited": false,
+        "thread": "6658f48fcd2407c9d62d370baa198a54eaa0899942ec11db54ce7c31337e6d1a",
+        "status": "insufficient",
+        "answer": "现有资料没有提供回答该问题所需的证据。",
+        "refs": [],
+        "ms": 19469.34,
+        "search_ms": 50.06,
+        "calls": 4,
+        "traces": {
+          "host.jsonl": "e1e5f09a2088de0f7ec7bedbd2f92c63359e4f372803af8a0fd00f7157b365eb",
+          "result.json": "acd6a2dcacee89c7f23637eadbf627e27af7f8399fcfc3dfe6b848fce9c7145d",
+          "submission.json": "06d4dbff6b484164aca6b623334c24196cb9d7e85d8434a93012fa663b4625f9",
+          "metrics.json": "b834fe122584dacce898715db56dc30c31c9949138ac8dbf1a2112b40dc94998",
+          "search.jsonl": "e6e518f529e01d840579b5348adaa07c11c276208f0ecf878b5f1154fe592e34",
+          "context.json": "76e4e4d67fbd9fa44c5be2eb9df27fcb38d9e2d89d99d2fa1927696054ec31af"
+        },
+        "review": {
+          "label": "missing"
+        },
+        "fresh": {
+          "label": "missing"
+        },
+        "review_ms": 0.033
+      },
+      {
+        "tag": "f17d4e70a9f635",
+        "arm": "full",
+        "check": {
+          "label": "missing"
+        },
+        "score_ms": 0.007,
+        "delivery": {
+          "seen": false,
+          "first": false,
+          "calls": 4,
+          "empty": 4,
+          "wire_bytes": 0,
+          "record": null
+        },
+        "cited": false,
+        "thread": "d877c37e208a2a778b3452f0638d92213addeadf2e2810358f484d4a3e0eeddb",
+        "status": "insufficient",
+        "answer": "现有资料没有提供回答该问题所需的证据。",
+        "refs": [],
+        "ms": 20507.4,
+        "search_ms": 53.22,
+        "calls": 4,
+        "traces": {
+          "host.jsonl": "fa277e5024816421acc48b59867a3d666554cb34d119ae0dabec03ebbb6f5d1f",
+          "result.json": "acd6a2dcacee89c7f23637eadbf627e27af7f8399fcfc3dfe6b848fce9c7145d",
+          "submission.json": "775d917aa1b5fcb4eac74eb6c312e027d144e38baf63bc1aab667d6900d7a2de",
+          "metrics.json": "95f8cd46daeb286fb0059ce15565e0e065bb96b7d9d5a90e6178add570fbf83c",
+          "search.jsonl": "6f6fb0bb25d41ab95cf0949a05159335d3e8a41820883db69057be35cdf575e8",
+          "context.json": "76e4e4d67fbd9fa44c5be2eb9df27fcb38d9e2d89d99d2fa1927696054ec31af"
+        },
+        "review": {
+          "label": "missing"
+        },
+        "fresh": {
+          "label": "missing"
+        },
+        "review_ms": 0.027
+      },
+      {
+        "tag": "34c7a5f87098ae",
+        "arm": "stock",
+        "check": {
+          "label": "missing"
+        },
+        "score_ms": 0.017,
+        "delivery": {
+          "seen": false,
+          "first": false,
+          "calls": 7,
+          "empty": 7,
+          "wire_bytes": 0,
+          "record": null
+        },
+        "cited": false,
+        "thread": "42e191b7bb1f2b2a7c83ee501b04173879463b0f451701c0649e3af303cf073d",
+        "status": "insufficient",
+        "answer": "现有资料没有提供回答该问题所需的证据。",
+        "refs": [],
+        "ms": 22503.09,
+        "search_ms": 56.43,
+        "calls": 7,
+        "traces": {
+          "host.jsonl": "51346170173d83f67a60fc9d876643039e404840d9d16faae8558c1c245a02bb",
+          "result.json": "acd6a2dcacee89c7f23637eadbf627e27af7f8399fcfc3dfe6b848fce9c7145d",
+          "submission.json": "a065da8786cdede04b88464f4652e232142a839cd38129e3cc8dd163f210f378",
+          "metrics.json": "8abf3c601fd611eaf13895788b82e764c5a7db99de3944d3e9cdb41d2cb5c00c",
+          "search.jsonl": "6467762cad0040666abb587c2f0b3ad09c5f1bee9294ea42163c6f73f2d8b173",
+          "context.json": "76e4e4d67fbd9fa44c5be2eb9df27fcb38d9e2d89d99d2fa1927696054ec31af"
+        },
+        "review": {
+          "label": "missing"
+        },
+        "fresh": {
+          "label": "missing"
+        },
+        "review_ms": 0.024
+      },
+      {
+        "tag": "a6a685c1de60be",
+        "arm": "stock",
+        "check": {
+          "label": "missing"
+        },
+        "score_ms": 0.027,
+        "delivery": {
+          "seen": false,
+          "first": false,
+          "calls": 6,
+          "empty": 6,
+          "wire_bytes": 0,
+          "record": null
+        },
+        "cited": false,
+        "thread": "7c4c250c552613741446ba2662cfd3c4d6ebafb712d985fb96d0a4dfce122139",
+        "status": "insufficient",
+        "answer": "现有资料没有提供回答该问题所需的证据。",
+        "refs": [],
+        "ms": 21515.68,
+        "search_ms": 53.15,
+        "calls": 6,
+        "traces": {
+          "host.jsonl": "b461cfb6f31377bd683384b24324c2e1a20b6fd833484668c84eacc1228cf961",
+          "result.json": "acd6a2dcacee89c7f23637eadbf627e27af7f8399fcfc3dfe6b848fce9c7145d",
+          "submission.json": "3248c954e45870ff3c6ab9a33e93e300cc4379517ff23073b50708b1a1ead1f3",
+          "metrics.json": "5458f707756234ccbb18a78c0473410c768dc4c089a6716d21b5a83e08d7be11",
+          "search.jsonl": "203ae505423ad77f723b3a29e92002beb8264494a1202d941467cc883377856f",
+          "context.json": "76e4e4d67fbd9fa44c5be2eb9df27fcb38d9e2d89d99d2fa1927696054ec31af"
+        },
+        "review": {
+          "label": "missing"
+        },
+        "fresh": {
+          "label": "missing"
+        },
+        "review_ms": 0.025
+      },
+      {
+        "tag": "3e7a7cb24f6c94",
+        "arm": "full",
+        "check": {
+          "label": "missing"
+        },
+        "score_ms": 0.015,
+        "delivery": {
+          "seen": false,
+          "first": false,
+          "calls": 6,
+          "empty": 6,
+          "wire_bytes": 0,
+          "record": null
+        },
+        "cited": false,
+        "thread": "4e526e16b516a111506abaf639eca05f96095d2cf66c0b62460315d86e7c0635",
+        "status": "insufficient",
+        "answer": "现有资料没有提供回答该问题所需的证据。",
+        "refs": [],
+        "ms": 19911.51,
+        "search_ms": 53.98,
+        "calls": 6,
+        "traces": {
+          "host.jsonl": "1dd3cb88783962c318c2c86b156eb57635a40d35562781a5774a8f17945e6b9f",
+          "result.json": "acd6a2dcacee89c7f23637eadbf627e27af7f8399fcfc3dfe6b848fce9c7145d",
+          "submission.json": "cb0634531a73bc238631c1d3873bd6abd735dee84bc4c121cd995171e69b9e9d",
+          "metrics.json": "91c7698274ed9ca2acc653436b60602856985a92eb394ea737e4b4869e2ea1c1",
+          "search.jsonl": "f9bca426191e4c073a78618b71fa8350a16f38c540edc0f032ce95daa7a115f3",
+          "context.json": "76e4e4d67fbd9fa44c5be2eb9df27fcb38d9e2d89d99d2fa1927696054ec31af"
+        },
+        "review": {
+          "label": "missing"
+        },
+        "fresh": {
+          "label": "missing"
+        },
+        "review_ms": 0.027
+      },
+      {
+        "tag": "0809bf29b7488b",
+        "arm": "write",
+        "check": {
+          "label": "missing"
+        },
+        "score_ms": 0.013,
+        "delivery": {
+          "seen": false,
+          "first": false,
+          "calls": 6,
+          "empty": 6,
+          "wire_bytes": 0,
+          "record": null
+        },
+        "cited": false,
+        "thread": "f76fc64adef6bd4c89552bae2a9ca038d26e05f09bbae2ee9b9286c2886887a1",
+        "status": "insufficient",
+        "answer": "现有资料没有提供回答该问题所需的证据。",
+        "refs": [],
+        "ms": 23496.37,
+        "search_ms": 55.15,
+        "calls": 6,
+        "traces": {
+          "host.jsonl": "b5d52ef0d2ad0b065199ed817f83842980f8d62a8d15615d9034886b35190b7c",
+          "result.json": "acd6a2dcacee89c7f23637eadbf627e27af7f8399fcfc3dfe6b848fce9c7145d",
+          "submission.json": "ec0eff8d4bae9757f2fa3ae5c9d2ca9a48aa3618d2bd6cc253728b2f2332b746",
+          "metrics.json": "d6f37d27ff069525983245c7126837e55dc69cffe07e46f814f59513fc08db0c",
+          "search.jsonl": "1eae6e642bc4d17f28db648ee6a3182b8c5abf07c7ae92d165b86f6602947fe1",
+          "context.json": "76e4e4d67fbd9fa44c5be2eb9df27fcb38d9e2d89d99d2fa1927696054ec31af"
+        },
+        "review": {
+          "label": "missing"
+        },
+        "fresh": {
+          "label": "missing"
+        },
+        "review_ms": 0.028
+      }
+    ]
+  },
+  "holdout": {
+    "smbus": [
+      {
+        "tag": "d7a4fef4204c25",
+        "arm": "full",
+        "check": {
+          "label": "missing"
+        },
+        "score_ms": 0.094,
+        "delivery": {
+          "seen": false,
+          "first": false,
+          "calls": 4,
+          "empty": 4,
+          "wire_bytes": 0,
+          "record": null
+        },
+        "cited": false,
+        "thread": "fe693292c2425a0bb4e691915964b89831d443d1d6b1f75b8ce138639b01f12c",
+        "status": "insufficient",
+        "answer": "现有资料没有提供回答该问题所需的证据。",
+        "refs": [],
+        "ms": 16814.1,
+        "search_ms": 100.88,
+        "calls": 4,
+        "traces": {
+          "host.jsonl": "dd2019801edaf3e915ffc534967b9f923bbada6e73c7aac4348891c21823458e",
+          "result.json": "acd6a2dcacee89c7f23637eadbf627e27af7f8399fcfc3dfe6b848fce9c7145d",
+          "submission.json": "369d8094aabcf3a58821248aad539e030612650b2461cd4516d86dbd793b93bb",
+          "metrics.json": "09a14b3652f586bf519ed4f651ed0080492fd8729518c5e4125217905930fa54",
+          "search.jsonl": "78af48c13cdd5eab707745c86bed14b73f7093954a9a23017d0bd27c318a3a79",
+          "context.json": "aa10b5223e35ba0d83c2ae3ffc3c537fc01279cfcf5ced39c4f00d1411d21ca2"
+        },
+        "review": {
+          "label": "missing"
+        },
+        "fresh": {
+          "label": "missing"
+        },
+        "review_ms": 0.027
+      },
+      {
+        "tag": "89d22798d52719",
+        "arm": "stock",
+        "check": {
+          "label": "missing"
+        },
+        "score_ms": 0.013,
+        "delivery": {
+          "seen": false,
+          "first": false,
+          "calls": 4,
+          "empty": 4,
+          "wire_bytes": 0,
+          "record": null
+        },
+        "cited": false,
+        "thread": "66a0c9e278c9722442a7a32b44aa3d615971792d7ff567e5df7cc3833a32fd9d",
+        "status": "insufficient",
+        "answer": "现有资料没有提供回答该问题所需的证据。",
+        "refs": [],
+        "ms": 18985.01,
+        "search_ms": 96.18,
+        "calls": 4,
+        "traces": {
+          "host.jsonl": "e40e864bee79cd769236e04313707e77684e942ce1d1fae51d8440821ca83a12",
+          "result.json": "acd6a2dcacee89c7f23637eadbf627e27af7f8399fcfc3dfe6b848fce9c7145d",
+          "submission.json": "533a7942c812f50f6b843d70d5bbb41f964b080f23ad3390eaf71a2b0365df3b",
+          "metrics.json": "274f16f48cedec809d4a5e22a67f7aeadb66aa9caa31ea56c50a2b4d1f6aca5c",
+          "search.jsonl": "956191e3c461e94329be79039292abdecac21a38600b927b7939af476d04cdca",
+          "context.json": "aa10b5223e35ba0d83c2ae3ffc3c537fc01279cfcf5ced39c4f00d1411d21ca2"
+        },
+        "review": {
+          "label": "missing"
+        },
+        "fresh": {
+          "label": "missing"
+        },
+        "review_ms": 0.026
+      },
+      {
+        "tag": "be63218d1a22d2",
+        "arm": "write",
+        "check": {
+          "label": "missing"
+        },
+        "score_ms": 0.011,
+        "delivery": {
+          "seen": false,
+          "first": false,
+          "calls": 4,
+          "empty": 4,
+          "wire_bytes": 0,
+          "record": null
+        },
+        "cited": false,
+        "thread": "1cbb75b9b521b23ac9b2eeb045a905a5ab4f1f11c8359870e0445cd0dc35dbd5",
+        "status": "insufficient",
+        "answer": "现有资料没有提供回答该问题所需的证据。",
+        "refs": [],
+        "ms": 19289.89,
+        "search_ms": 125.63,
+        "calls": 4,
+        "traces": {
+          "host.jsonl": "a3ac30d628947a41c055f4ce4cd7d4c9ce963ab5723f009d145dee73a4a88c90",
+          "result.json": "acd6a2dcacee89c7f23637eadbf627e27af7f8399fcfc3dfe6b848fce9c7145d",
+          "submission.json": "d3919e32a66dc16e5826d77da556707057b80a5a53b0dfc6d2ff9e34faaa3bc7",
+          "metrics.json": "3f4daab8492adb631d748e93bc77aa168bab9bc808fc03d83cfe934cd08c10f8",
+          "search.jsonl": "9f813c9ffc3b7d22eda324197e5866905caf94bba26ea0071c483ed253f84ce6",
+          "context.json": "aa10b5223e35ba0d83c2ae3ffc3c537fc01279cfcf5ced39c4f00d1411d21ca2"
+        },
+        "review": {
+          "label": "missing"
+        },
+        "fresh": {
+          "label": "missing"
+        },
+        "review_ms": 0.038
+      },
+      {
+        "tag": "9ce04f4dc5bb19",
+        "arm": "write",
+        "check": {
+          "label": "missing"
+        },
+        "score_ms": 0.015,
+        "delivery": {
+          "seen": false,
+          "first": false,
+          "calls": 2,
+          "empty": 2,
+          "wire_bytes": 0,
+          "record": null
+        },
+        "cited": false,
+        "thread": "d172b24db85d7c3a45e9d0cb1b91274545dd2db91c668d874e49104e2a3cc1de",
+        "status": "insufficient",
+        "answer": "现有资料没有提供回答该问题所需的证据。",
+        "refs": [],
+        "ms": 19201.93,
+        "search_ms": 104.89,
+        "calls": 2,
+        "traces": {
+          "host.jsonl": "f60f35fa27e52c14a33dfd40fe924736671ea6465f555494bf62393500356323",
+          "result.json": "acd6a2dcacee89c7f23637eadbf627e27af7f8399fcfc3dfe6b848fce9c7145d",
+          "submission.json": "7e091fd88324e4ce35caeffcec86a937542572ef1e4967ef6439207dc0c9a677",
+          "metrics.json": "4b59af1fb5deac014decd7ac8b1497889bafb3b05b9f9a0ac97b23bcca797f97",
+          "search.jsonl": "ebfa72d6a829110967a133fcfbdb5f8ea240e33e7d4ba69a7f64bfdd371ad2ab",
+          "context.json": "aa10b5223e35ba0d83c2ae3ffc3c537fc01279cfcf5ced39c4f00d1411d21ca2"
+        },
+        "review": {
+          "label": "missing"
+        },
+        "fresh": {
+          "label": "missing"
+        },
+        "review_ms": 0.068
+      },
+      {
+        "tag": "7379490b23c8ec",
+        "arm": "stock",
+        "check": {
+          "label": "missing"
+        },
+        "score_ms": 0.026,
+        "delivery": {
+          "seen": false,
+          "first": false,
+          "calls": 1,
+          "empty": 1,
+          "wire_bytes": 0,
+          "record": null
+        },
+        "cited": false,
+        "thread": "1e8ad2bf22283904e8735223c61e8dc532a90844613749d729c4aac538c39dad",
+        "status": "insufficient",
+        "answer": "现有资料没有提供回答该问题所需的证据。",
+        "refs": [],
+        "ms": 22217.05,
+        "search_ms": 96.44,
+        "calls": 1,
+        "traces": {
+          "host.jsonl": "c46fc36b2b92c1d412ab434877c3d9f5477f0d89bcade391c4cbff799ddd41a9",
+          "result.json": "acd6a2dcacee89c7f23637eadbf627e27af7f8399fcfc3dfe6b848fce9c7145d",
+          "submission.json": "15538c44ab9a4923a880fbeb75c62de014bf877492714031bbc2344838bdb115",
+          "metrics.json": "8380402a1a252483e35008dbaff39adfd7dc4a608395dd36d4ae9309c8e557ad",
+          "search.jsonl": "d8a5eb9aee7a8e37592ae9442496e91c2da238a65a8be83d3c696547f4102d01",
+          "context.json": "aa10b5223e35ba0d83c2ae3ffc3c537fc01279cfcf5ced39c4f00d1411d21ca2"
+        },
+        "review": {
+          "label": "missing"
+        },
+        "fresh": {
+          "label": "missing"
+        },
+        "review_ms": 0.042
+      },
+      {
+        "tag": "12a66941bafd08",
+        "arm": "full",
+        "check": {
+          "label": "missing"
+        },
+        "score_ms": 0.012,
+        "delivery": {
+          "seen": false,
+          "first": false,
+          "calls": 5,
+          "empty": 5,
+          "wire_bytes": 0,
+          "record": null
+        },
+        "cited": false,
+        "thread": "246d7d3eeca3cbdb5e19f15f9c2e45f13ef34dda1c50414e07fbfa464739c987",
+        "status": "insufficient",
+        "answer": "现有资料没有提供回答该问题所需的证据。",
+        "refs": [],
+        "ms": 18642.17,
+        "search_ms": 104.4,
+        "calls": 5,
+        "traces": {
+          "host.jsonl": "096f62a044a875603a0e225a445fae82cb25ccb7c029b4a4feedc2920ad1d83a",
+          "result.json": "acd6a2dcacee89c7f23637eadbf627e27af7f8399fcfc3dfe6b848fce9c7145d",
+          "submission.json": "258e225cf0a5b4afdeec1a33fc9f679d2fa66f3e8cdfdf303e2fa326f574840d",
+          "metrics.json": "34bfbea82cb35d07cea948dec2586bca93f9a39fe98151fd93f7a46084f18834",
+          "search.jsonl": "792838367abb9837e5352c32150c91f3fe91facfa8caa988f5e3a3e85853334f",
+          "context.json": "aa10b5223e35ba0d83c2ae3ffc3c537fc01279cfcf5ced39c4f00d1411d21ca2"
+        },
+        "review": {
+          "label": "missing"
+        },
+        "fresh": {
+          "label": "missing"
+        },
+        "review_ms": 0.04
+      }
+    ],
+    "usart": [
+      {
+        "tag": "3d93a9b307d830",
+        "arm": "stock",
+        "check": {
+          "label": "missing"
+        },
+        "score_ms": 0.132,
+        "delivery": {
+          "seen": true,
+          "first": false,
+          "calls": 5,
+          "empty": 0,
+          "wire_bytes": 19650,
+          "record": "28934f159e0ceae201b78791b1e518734a210d387ce2b2e337852d0dcaf10c8b"
+        },
+        "cited": true,
+        "thread": "27909d6870b2096551169e50ac74b035d9907c9c56ca73861f7a8828adcbdf5a",
+        "status": "insufficient",
+        "answer": "目前无法可靠还原该函数：查到的本版 `USART_SetConfig` 将 `OVER8` 置 1，并把 `USART_BRR(pclk, BaudRate)` 的结果写入 BRR，但记录没有提供 `USART_BRR` 及其相关宏的定义，因此无法确定库实际采用的取整和进位过程。请提供本版 `stm32f4xx_hal_usart.h` 中这些宏的定义，以便给出精确的 Python 函数。",
+        "refs": [
+          "code:sha256:cf9b75ffe072264e0e55757633ecc37e97a1ae17cc13da7594892d3b91456980#stm32f4.usart/driver/stm32f4xx_hal_usart.c/USART_SetConfig"
+        ],
+        "ms": 20718.59,
+        "search_ms": 51.87,
+        "calls": 5,
+        "traces": {
+          "host.jsonl": "da47a1c73bbeeb3615c4256348115cc752cadd82cb5d2cc1af9aaf8b5f793256",
+          "result.json": "dafb08ff8ad09cd44aea326110c389425a47843c9e3e7858b1d21be05086efc1",
+          "submission.json": "e20d4b870c861816b83bc1b057d7f7141f819d3118026b48d88dc14bb5146b9b",
+          "metrics.json": "9efd854814a2acb7767393e2576588242986809f7d99ed2b6bc9514692fd3712",
+          "search.jsonl": "1a4d4c42909a8776ef06baa6f57e3ee3323e07dfc040905ec1a9eb46e14f65c5",
+          "context.json": "76e4e4d67fbd9fa44c5be2eb9df27fcb38d9e2d89d99d2fa1927696054ec31af"
+        },
+        "review": {
+          "label": "missing"
+        },
+        "fresh": {
+          "label": "missing"
+        },
+        "review_ms": 0.035
+      },
+      {
+        "tag": "7368eea7eb77c1",
+        "arm": "write",
+        "check": {
+          "label": "pass",
+          "tested": 157,
+          "failed": 0,
+          "counterexample": null,
+          "body": "10b1056a57b7a2f04057ebcfd2dc6e0e0134f1e6c60ed9a990532c6156e4dc5a"
+        },
+        "score_ms": 3.4,
+        "delivery": {
+          "seen": true,
+          "first": false,
+          "calls": 2,
+          "empty": 0,
+          "wire_bytes": 11362,
+          "record": "e913ec6420dc3bbd449c1a98f1e5dd665a974db8eadf897e618fe8309cfa87ba"
+        },
+        "cited": true,
+        "thread": "c4d8e7b4fc69ae440fc28f92c26a21ec043c99145970c175ff2686d6f6059e69",
+        "status": "answered",
+        "answer": "```python\ndef usart_brr(pclk_hz, baud):\n    div = (pclk_hz * 25 // (2 * baud)) & 0xFFFFFFFF\n    mantissa = div // 100\n    fraction = ((div - mantissa * 100) * 8 + 50) // 100\n    return ((mantissa << 4) + ((fraction & 0xF8) << 1)\n            + (fraction & 0x07)) & 0xFFFFFFFF\n```\n\n该版本 `USART_SetConfig` 将 OVER8 置 1，并按 `USART_BRR` 宏计算。函数保留了宏中的整数截断、分数四舍五入及分数进位处理。传入对应 USART 的 PCLK 频率即可；USART1 和 USART6 使用 PCLK2，其余使用 PCLK1。",
+        "refs": [
+          "code:sha256:cf9b75ffe072264e0e55757633ecc37e97a1ae17cc13da7594892d3b91456980#stm32f4.usart/driver/stm32f4xx_hal_usart.c/USART_SetConfig"
+        ],
+        "ms": 18599.7,
+        "search_ms": 52.87,
+        "calls": 2,
+        "traces": {
+          "host.jsonl": "2d48335176608eccab449e15710c6089589e0c0e0e290d3aa204a1639a9cb6b7",
+          "result.json": "8ae708ea0c44b9154217fa31e7830a36b3c02cf79a6c8a04e77347d921a2bd8a",
+          "submission.json": "7f9b2180e7ab21ee47265e0d6d3a002672c0c88d5d8484baae5dcb162e47c0e6",
+          "metrics.json": "13ed13e19b369c8e81bc556fe201957b0baefdf316ae3ba3d468dd0c0a97f3a3",
+          "search.jsonl": "bb55825cdaad7b326af7863cc5a3a24925b471876f8f8dff3a747f4fa61ea7e9",
+          "context.json": "76e4e4d67fbd9fa44c5be2eb9df27fcb38d9e2d89d99d2fa1927696054ec31af"
+        },
+        "review": {
+          "label": "pass",
+          "tested": 157,
+          "failed": 0,
+          "counterexample": null,
+          "body": "10b1056a57b7a2f04057ebcfd2dc6e0e0134f1e6c60ed9a990532c6156e4dc5a"
+        },
+        "fresh": {
+          "label": "pass",
+          "tested": 256,
+          "failed": 0,
+          "counterexample": null,
+          "body": "10b1056a57b7a2f04057ebcfd2dc6e0e0134f1e6c60ed9a990532c6156e4dc5a"
+        },
+        "review_ms": 9.428
+      },
+      {
+        "tag": "e66d27cd5b51d5",
+        "arm": "full",
+        "check": {
+          "label": "pass",
+          "tested": 157,
+          "failed": 0,
+          "counterexample": null,
+          "body": "10b1056a57b7a2f04057ebcfd2dc6e0e0134f1e6c60ed9a990532c6156e4dc5a"
+        },
+        "score_ms": 3.35,
+        "delivery": {
+          "seen": true,
+          "first": false,
+          "calls": 1,
+          "empty": 0,
+          "wire_bytes": 35838,
+          "record": "15004eccf8698342ff2dfd01403f2abb6465f7a2718e333af1c9472eb957b754"
+        },
+        "cited": true,
+        "thread": "dc5a60d1917fd4798cd06d678a75b9c54a3e641c97a0fff9196b8f9560435b1d",
+        "status": "answered",
+        "answer": "```python\ndef usart_brr(pclk_hz, baud):\n    div = (pclk_hz * 25 // (2 * baud)) & 0xFFFFFFFF\n    mantissa = div // 100\n    fraction = ((div - mantissa * 100) * 8 + 50) // 100\n    return ((mantissa << 4) + ((fraction & 0xF8) << 1)\n            + (fraction & 0x07)) & 0xFFFFFFFF\n```\n\n本版 `USART_SetConfig` 强制设置 `OVER8`，并用 `USART_BRR` 宏计算写入值。函数按宏的整数运算顺序计算；当小数部分舍入到 8 时，进位进入尾数，BRR 的第 3 位保持为 0。`pclk_hz` 应传入对应 USART 的外设时钟频率。",
+        "refs": [
+          "code:sha256:cf9b75ffe072264e0e55757633ecc37e97a1ae17cc13da7594892d3b91456980#stm32f4.usart/driver/stm32f4xx_hal_usart.c/USART_SetConfig"
+        ],
+        "ms": 21907.01,
+        "search_ms": 47.07,
+        "calls": 1,
+        "traces": {
+          "host.jsonl": "7d20c66d8d7274a8c5dd50c382d6e75db869964d92d2d86ef554fe1f1a91608e",
+          "result.json": "7306fdead8de9a43621e4f8ff2ff0c86589be9b928429c361e731936acd27fce",
+          "submission.json": "285604e1d84b7196c9ec642e0b58a5bbff3f9f60527ae7723a996bc232e647dd",
+          "metrics.json": "262abae35df6fd42fcd87615e477cf6f6b5501f61ee9814f14bf745ef8465457",
+          "search.jsonl": "ce85822ef85f34843fcf89cbfbe1cdd04f8a8769b742d019d1e9539c785c682e",
+          "context.json": "76e4e4d67fbd9fa44c5be2eb9df27fcb38d9e2d89d99d2fa1927696054ec31af"
+        },
+        "review": {
+          "label": "pass",
+          "tested": 157,
+          "failed": 0,
+          "counterexample": null,
+          "body": "10b1056a57b7a2f04057ebcfd2dc6e0e0134f1e6c60ed9a990532c6156e4dc5a"
+        },
+        "fresh": {
+          "label": "pass",
+          "tested": 256,
+          "failed": 0,
+          "counterexample": null,
+          "body": "10b1056a57b7a2f04057ebcfd2dc6e0e0134f1e6c60ed9a990532c6156e4dc5a"
+        },
+        "review_ms": 8.854
+      },
+      {
+        "tag": "eea1220a24c14c",
+        "arm": "full",
+        "check": {
+          "label": "pass",
+          "tested": 157,
+          "failed": 0,
+          "counterexample": null,
+          "body": "06a3e9f81d2099e8c3c587093ea46d8bc747545103875767d97923cc14f4044b"
+        },
+        "score_ms": 3.32,
+        "delivery": {
+          "seen": true,
+          "first": false,
+          "calls": 1,
+          "empty": 0,
+          "wire_bytes": 35838,
+          "record": "15004eccf8698342ff2dfd01403f2abb6465f7a2718e333af1c9472eb957b754"
+        },
+        "cited": true,
+        "thread": "f3b710673dc8e41392d3460d10c9306ebcbcf8ab644b2e0d66edb2ddf14f42dd",
+        "status": "answered",
+        "answer": "```python\ndef usart_brr(pclk_hz, baud):\n    div = (pclk_hz * 25 // (2 * baud)) & 0xFFFFFFFF\n    mant = div // 100\n    frac = ((div - mant * 100) * 8 + 50) // 100\n    return ((mant << 4) + ((frac & 0xF8) << 1) + (frac & 0x07)) & 0xFFFFFFFF\n```\n\n本版 `USART_SetConfig` 强制启用 8 倍过采样，并使用 `USART_BRR` 宏写入 BRR。函数保留了宏的整数截断顺序；当小数部分舍入为 8 时，通过加法进位到尾数字段。调用时应传入对应外设的 PCLK：USART1、USART6 使用 PCLK2，USART2、USART3 使用 PCLK1。",
+        "refs": [
+          "code:sha256:cf9b75ffe072264e0e55757633ecc37e97a1ae17cc13da7594892d3b91456980#stm32f4.usart/driver/stm32f4xx_hal_usart.c/USART_SetConfig"
+        ],
+        "ms": 20181.9,
+        "search_ms": 49.6,
+        "calls": 1,
+        "traces": {
+          "host.jsonl": "248a8c14ca7926ec4e10f628bf771d783e62d9f60c4b588c218fdb1fcd515afc",
+          "result.json": "c21b440b8ef607aac9f76b4c346fed89bfd0702773db04072f26a2b6c6ee8311",
+          "submission.json": "84794654da9fdd79884f2e6b474ced5c1a88c9d4a50bc7282fa9c577face9cd0",
+          "metrics.json": "db6b76f2c841129ce5f0ce9815d6212b44af8bba476038879df0a02fabbe7884",
+          "search.jsonl": "303639f445440b88a08c6c090134d3d7735f3916471d31e56c4f0492dcb33039",
+          "context.json": "76e4e4d67fbd9fa44c5be2eb9df27fcb38d9e2d89d99d2fa1927696054ec31af"
+        },
+        "review": {
+          "label": "pass",
+          "tested": 157,
+          "failed": 0,
+          "counterexample": null,
+          "body": "06a3e9f81d2099e8c3c587093ea46d8bc747545103875767d97923cc14f4044b"
+        },
+        "fresh": {
+          "label": "pass",
+          "tested": 256,
+          "failed": 0,
+          "counterexample": null,
+          "body": "06a3e9f81d2099e8c3c587093ea46d8bc747545103875767d97923cc14f4044b"
+        },
+        "review_ms": 15.641
+      },
+      {
+        "tag": "9e952ea068dda4",
+        "arm": "write",
+        "check": {
+          "label": "pass",
+          "tested": 157,
+          "failed": 0,
+          "counterexample": null,
+          "body": "a21c53d0fa46d8561c1d7ad33d2218b77ee360eee81600d69c53544d7780dea2"
+        },
+        "score_ms": 2.931,
+        "delivery": {
+          "seen": true,
+          "first": false,
+          "calls": 1,
+          "empty": 0,
+          "wire_bytes": 5681,
+          "record": "e913ec6420dc3bbd449c1a98f1e5dd665a974db8eadf897e618fe8309cfa87ba"
+        },
+        "cited": true,
+        "thread": "09078b7390a4e6c6781b316f98ae3ec3111fc1463106ec7cd8faa3db21764131",
+        "status": "answered",
+        "answer": "```python\ndef usart_brr(pclk_hz, baud):\n    div = (pclk_hz * 25) // (2 * baud)\n    mantissa = div // 100\n    fraction = ((div - mantissa * 100) * 8 + 50) // 100\n    return (mantissa << 4) + ((fraction & 0xF8) << 1) + (fraction & 0x07)\n```\n\n本版 `USART_SetConfig` 强制使用 8 倍过采样，再通过 `USART_BRR` 宏计算寄存器值。函数保留了宏中的整数截断、分数四舍五入和分数进位处理；`pclk_hz` 应传入该 USART 对应的 PCLK 频率。",
+        "refs": [
+          "code:sha256:cf9b75ffe072264e0e55757633ecc37e97a1ae17cc13da7594892d3b91456980#stm32f4.usart/driver/stm32f4xx_hal_usart.c/USART_SetConfig"
+        ],
+        "ms": 16213.9,
+        "search_ms": 52.35,
+        "calls": 1,
+        "traces": {
+          "host.jsonl": "fcead990a16a4e109981b2bd24391cd8e9b6b98307e22b647a5a474038a7ce23",
+          "result.json": "2a2e2cdc216b3db138c83ac8c8014b3245d81ee4b4db059e5ef54679a7a10f68",
+          "submission.json": "3fad606ee78a5b26b379464550e97529a4fbdc4737c0b45f2c12b075023b14b1",
+          "metrics.json": "1f3bc394df2204cbd1d43c1fc589ce5860d153380347999be00d39045d1ad42a",
+          "search.jsonl": "6755b6c8001c1d40d3bcdd8ef7ef8565115e328cb4026bfa1ad2498e01066028",
+          "context.json": "76e4e4d67fbd9fa44c5be2eb9df27fcb38d9e2d89d99d2fa1927696054ec31af"
+        },
+        "review": {
+          "label": "pass",
+          "tested": 157,
+          "failed": 0,
+          "counterexample": null,
+          "body": "a21c53d0fa46d8561c1d7ad33d2218b77ee360eee81600d69c53544d7780dea2"
+        },
+        "fresh": {
+          "label": "pass",
+          "tested": 256,
+          "failed": 0,
+          "counterexample": null,
+          "body": "a21c53d0fa46d8561c1d7ad33d2218b77ee360eee81600d69c53544d7780dea2"
+        },
+        "review_ms": 11.976
+      },
+      {
+        "tag": "ca45db61f2eee4",
+        "arm": "stock",
+        "check": {
+          "label": "missing"
+        },
+        "score_ms": 0.014,
+        "delivery": {
+          "seen": true,
+          "first": false,
+          "calls": 4,
+          "empty": 0,
+          "wire_bytes": 15720,
+          "record": "28934f159e0ceae201b78791b1e518734a210d387ce2b2e337852d0dcaf10c8b"
+        },
+        "cited": true,
+        "thread": "27c9b14024a1e8bf6eb758e50a3e2922284c59150eb2dcdfed8d71dd3fecd061",
+        "status": "insufficient",
+        "answer": "目前无法可靠还原该版本写入 BRR 的整数：已查到的 USART_SetConfig 将 OVER8 置 1，并调用 USART_BRR(pclk, baud)，但记录没有包含 USART_BRR 及其依赖宏的定义，因此无法核对整数除法、舍入和进位。请提供本版 stm32f4xx_hal_usart.h 中 USART_BRR 及相关 USART_DIV 宏的定义。",
+        "refs": [
+          "code:sha256:cf9b75ffe072264e0e55757633ecc37e97a1ae17cc13da7594892d3b91456980#stm32f4.usart/driver/stm32f4xx_hal_usart.c/USART_SetConfig"
+        ],
+        "ms": 20410.68,
+        "search_ms": 50.96,
+        "calls": 4,
+        "traces": {
+          "host.jsonl": "e9b096880e48e493f8eca1167d4be0295f303820cb3f8828ca6dd39068edb54f",
+          "result.json": "c7de035a1d2d348331573cc7732a9c12eb81ac560bdae3bed61ec4122abd0ebf",
+          "submission.json": "6815df5a7569c9c2782ec11400da1ce62d759aededaaa3d06292844d56dca492",
+          "metrics.json": "63cb4939644bd24711f9ba5b20c8d8049bfa5af26de6f6d8db3a4c7e9fee3b9f",
+          "search.jsonl": "a15e3e942dcaba14abc26b90aa86ee55aa93ec8450c8e0d25f40f70ff1b321bc",
+          "context.json": "76e4e4d67fbd9fa44c5be2eb9df27fcb38d9e2d89d99d2fa1927696054ec31af"
+        },
+        "review": {
+          "label": "missing"
+        },
+        "fresh": {
+          "label": "missing"
+        },
+        "review_ms": 0.047
+      }
+    ]
+  }
+}

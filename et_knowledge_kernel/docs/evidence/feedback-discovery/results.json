@@ -1,0 +1,1860 @@
+{
+  "metrics": {
+    "status": {
+      "missing_kernel.jsonl": 197,
+      "eligible": 427,
+      "incomplete_or_changing_inventory": 1,
+      "clarification_or_prior_context": 71,
+      "unbounded_nodes": 5,
+      "missing_result.json": 25
+    },
+    "groups": 46,
+    "author_receipts": 26,
+    "linked_sessions": 96,
+    "early": 33,
+    "priorities": {
+      "repeated": 15,
+      "weak": 15,
+      "explicit": 5
+    },
+    "records": 35,
+    "unique_refs": 20,
+    "topics": 7,
+    "early_topics": 6,
+    "two_direct": 15,
+    "repeated": 20,
+    "repeated_two_direct": 14
+  },
+  "inventory_checks": {
+    "scan_and_check_ms": 1322.69,
+    "early_replay_ms": 392.81,
+    "one_reader_at_a_time": [
+      "e3d3bd7f8392e00c2a1699e5b74064e3093626fb6697c9161aa28478dd6b5222",
+      "44c42ce239764e578702287ac67347eaca9a4842609d26295a269641fec60bb3"
+    ],
+    "no_failures_no_program": true,
+    "proposal": {
+      "author": "b7c1a8d3ebf12462350578d749d7609da9a5e0454e0695e007088a19a7574c6c",
+      "node": "et6801.sysc",
+      "programs": {
+        "{symbol}": 1
+      }
+    },
+    "added": [
+      "code:sha256:02b7ffbf17d706f4e4721d30b251dfc089502fbacccd9747e18fdb624e4af5b1#et6801.sysc/driver/et6x_sysctrl.c/SYSCTRL_selectSYSCNTClockSource"
+    ],
+    "changed_existing": 0,
+    "inventory_groups_with_failure": 20,
+    "groups_with_mixed_status": 10
+  },
+  "review": {
+    "model": "gpt-6.1-terra",
+    "effort": "medium",
+    "sessions": 18,
+    "median_seconds": 12.52,
+    "sum_seconds": 220.918,
+    "agreements": 35,
+    "input_hashes": [
+      "2188a7d4130faf61038f342159765a532f5c918630e143bf9791894df7e97075",
+      "74cc57c48a290962f196c45d2d23c25917930f7f01322ee84a598c3e47767b0d",
+      "cba0259d7e2b39da82e5babe3419a7361907ebfb1933fba748f99858ff550c3c",
+      "c9dbf70f8853b5cc6ff176ce35900f93d825f7818b9a403869ce252d63e9330f",
+      "a8dcab57e27b711c742a6e9c31e2b37ae8da4132a4fec921510132c5e5195122",
+      "279192b15ded65137f96d9e6dcb4cfad4fd5d97144967cd8f5eebdaab86ee8b4",
+      "115caf7e003e4de32f6b60b60c8b0fa55236bc92d6ad6c455374aa7da7fb4310",
+      "c0b1927dd95186aeabb20289820d8c1c8c9bc2fe0e7626e6bac7c972ee722870",
+      "b89fca492dc0946a033e33c379ce37ae95fa12679497eaab5925a893c9d20798",
+      "3562d0bf4e20f53ef6c2ea7e6240316d1d4cf49ef4766ec2e9c8b092fdfbfc92",
+      "594577b0b78d22b14164b9909a67c612c3b900473473b58e4ed8499a443d888a",
+      "cba0259d7e2b39da82e5babe3419a7361907ebfb1933fba748f99858ff550c3c",
+      "79551789a47d2b67a0dd9bdca77809b7c84d5d760dba01e5e4557a99ed997965",
+      "a8dcab57e27b711c742a6e9c31e2b37ae8da4132a4fec921510132c5e5195122",
+      "1c965d7c185e844b643db099fb055c311e018a49c56de5a2b1fef098714fba13",
+      "e9b9a25b6a21ac430b4803f551ac58b52e639ab4327203247f0f2e0d77e5f3e5",
+      "a0f9478a88ef8d3b08118c0e67527b21d8019ffc8292e822281d159be2e978f0",
+      "b89fca492dc0946a033e33c379ce37ae95fa12679497eaab5925a893c9d20798"
+    ]
+  },
+  "candidates": [
+    {
+      "node": "et6801.sysc",
+      "task": "ET6801 的 SYSC 驱动怎样选择系统计数器的时钟？请给出实际函数、参数检查和寄存器写入方式，说明这版函数体本身能不能证明板上已经生效。",
+      "ref": "code:sha256:02b7ffbf17d706f4e4721d30b251dfc089502fbacccd9747e18fdb624e4af5b1#et6801.sysc/driver/et6x_sysctrl.c/SYSCTRL_selectSYSCNTClockSource",
+      "start": 59,
+      "end": 63,
+      "kind": "function",
+      "match": "unique_symbol",
+      "named": false,
+      "authors": 1,
+      "first": 2,
+      "consumers": 2,
+      "matched": 2,
+      "answers": 0,
+      "id": "9b4d9d2a70a6e9212b",
+      "group": "00971a312805da4ed1c1c4526941b711bcf8af35ca36581d424af144ca60f118",
+      "priority": "repeated",
+      "original_receipts": [
+        "7bfa1085ae3c0edc5b0e60e01175baaef6316371748520a2913f0894baac0970",
+        "c2425212bf5392d7051fca73b38851c3bffb53892214e8f5f1522eb2a3c06487"
+      ],
+      "later_receipts": [
+        "e41806ff97e1360d3ebc8b16edd31d9439922387b8419e37d4ef20c7ff8c873f",
+        "a2ce19e9a69ef79f761d6dd5e24d24e1edad0c3a6bc2749e3c6107d2f0b50b0a"
+      ],
+      "review": [
+        {
+          "label": "direct",
+          "reason": "该函数体直接补出实际函数 SYSCTRL_selectSYSCNTClockSource：以 clkSrc 为参数，断言其不大于 SYSCTRL_SYSCNT_CLKSRC_XO25M，并用 MODIFY_REG 按掩码和位偏移写入 SYSC->CLK_SCNT 的选择字段。旧答已说明函数体不能证明板上生效。"
+        },
+        {
+          "label": "direct",
+          "reason": "旧答未给出实际函数、参数检查和寄存器写法。该片段表明函数为 SYSCTRL_selectSYSCNTClockSource，断言 clkSrc 不大于 SYSCTRL_SYSCNT_CLKSRC_XO25M，并通过 MODIFY_REG 将左移后的 clkSrc 写入 SYSC->CLK_SCNT 的 SEL_IN 字段。函数体不能证明板上已经生效，这一点旧答已说明。"
+        }
+      ],
+      "extractor": "miss"
+    },
+    {
+      "node": "et6001.fdcan",
+      "task": "复核 ET6001 的 FDCAN_TestCase_WaterMark。三个 FIFO 的水位设多少、送哪条中断线？驱动对发送和接收分别限制多少，三个水位分别落在哪个寄存器字段？这个用例验证了真实中断到达吗？",
+      "ref": "code:sha256:441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232#et6001.fdcan/test/test_canfd.c/FDCAN_TestCase_PowerDown",
+      "start": 1055,
+      "end": 1069,
+      "kind": "function",
+      "match": "pinned",
+      "named": false,
+      "authors": 1,
+      "first": 2,
+      "consumers": 0,
+      "matched": 0,
+      "answers": 0,
+      "id": "df718220b0a4b8db57",
+      "group": "37ba8054728cd2bbeca0c4b9b7d18d932cccdcef579d8dfe985a4c107f1d1dff",
+      "priority": "weak",
+      "original_receipts": [
+        "2181b69226525ae62d98faf4afc23a9e5dc6d11699cd0f8b5673a25d4a59e6d1",
+        "89e02654af996181110a7605270af647a610349725e87f0cf8d79dadc9eb86ba"
+      ],
+      "later_receipts": [],
+      "review": [
+        {
+          "label": "background",
+          "reason": "这是低功耗测试用例，与水位测试问题无关。"
+        },
+        {
+          "label": "background",
+          "reason": "这是休眠模式用例，与水位、中断线及中断验证无关。"
+        }
+      ],
+      "extractor": "direct"
+    },
+    {
+      "node": "et6001.fdcan",
+      "task": "复核 ET6001 的 FDCAN_TestCase_WaterMark。三个 FIFO 的水位设多少、送哪条中断线？驱动对发送和接收分别限制多少，三个水位分别落在哪个寄存器字段？这个用例验证了真实中断到达吗？",
+      "ref": "code:sha256:441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232#et6001.fdcan/test/test_canfd.c/FDCAN_TestCase_WaterMark",
+      "start": 1187,
+      "end": 1206,
+      "kind": "function",
+      "match": "pinned",
+      "named": true,
+      "authors": 1,
+      "first": 2,
+      "consumers": 2,
+      "matched": 2,
+      "answers": 0,
+      "id": "663ec79e1658fffec5",
+      "group": "37ba8054728cd2bbeca0c4b9b7d18d932cccdcef579d8dfe985a4c107f1d1dff",
+      "priority": "explicit",
+      "original_receipts": [
+        "2181b69226525ae62d98faf4afc23a9e5dc6d11699cd0f8b5673a25d4a59e6d1",
+        "89e02654af996181110a7605270af647a610349725e87f0cf8d79dadc9eb86ba"
+      ],
+      "later_receipts": [
+        "5f4937e2f215c173e481cc4da27d72ddda48aa41c399883d9cec6e8208acc0cb",
+        "0066422c30ede92d171f434f4eef231910d9f30c1a3eb75650b234ae3c5116fe"
+      ],
+      "review": [
+        {
+          "label": "direct",
+          "reason": "三个 FIFO 水位均配置为 3；使能对应水位中断并启用 INT0。用例本身没有触发水位事件、等待中断或检查中断到达。"
+        },
+        {
+          "label": "direct",
+          "reason": "三个 FIFO 水位均设为 3，启用各自水位中断并设置 INT0；用例仅配置后返回，没有触发或检查真实中断到达。"
+        }
+      ],
+      "extractor": "direct"
+    },
+    {
+      "node": "et6001.fdcan",
+      "task": "复核 ET6001 的 FDCAN_TestCase_WaterMark。三个 FIFO 的水位设多少、送哪条中断线？驱动对发送和接收分别限制多少，三个水位分别落在哪个寄存器字段？这个用例验证了真实中断到达吗？",
+      "ref": "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_ConfigFifoWatermark",
+      "start": 809,
+      "end": 839,
+      "kind": "function",
+      "match": "pinned",
+      "named": true,
+      "authors": 1,
+      "first": 2,
+      "consumers": 2,
+      "matched": 2,
+      "answers": 0,
+      "id": "5600071480c0ada2e9",
+      "group": "37ba8054728cd2bbeca0c4b9b7d18d932cccdcef579d8dfe985a4c107f1d1dff",
+      "priority": "explicit",
+      "original_receipts": [
+        "2181b69226525ae62d98faf4afc23a9e5dc6d11699cd0f8b5673a25d4a59e6d1",
+        "89e02654af996181110a7605270af647a610349725e87f0cf8d79dadc9eb86ba"
+      ],
+      "later_receipts": [
+        "5f4937e2f215c173e481cc4da27d72ddda48aa41c399883d9cec6e8208acc0cb",
+        "0066422c30ede92d171f434f4eef231910d9f30c1a3eb75650b234ae3c5116fe"
+      ],
+      "review": [
+        {
+          "label": "direct",
+          "reason": "驱动断言发送事件 FIFO 水位不超过 32、接收 FIFO 不超过 64；字段分别为 TXEFC.EFWM、RXF0C.F0WM、RXF1C.F1WM。"
+        },
+        {
+          "label": "direct",
+          "reason": "补出驱动的水位上限断言：发送事件 FIFO 为 32，接收 FIFO 为 64；字段分别为 TXEFC.EFWM、RXF0C.F0WM、RXF1C.F1WM。"
+        }
+      ],
+      "extractor": "direct"
+    },
+    {
+      "node": "et6001.fdcan",
+      "task": "复核 ET6001 的 FDCAN_TestCase_WaterMark。三个 FIFO 的水位设多少、送哪条中断线？驱动对发送和接收分别限制多少，三个水位分别落在哪个寄存器字段？这个用例验证了真实中断到达吗？",
+      "ref": "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_EnterPowerDownMode",
+      "start": 514,
+      "end": 536,
+      "kind": "function",
+      "match": "pinned",
+      "named": false,
+      "authors": 1,
+      "first": 2,
+      "consumers": 0,
+      "matched": 0,
+      "answers": 0,
+      "id": "8f51c19e7f2aee5d37",
+      "group": "37ba8054728cd2bbeca0c4b9b7d18d932cccdcef579d8dfe985a4c107f1d1dff",
+      "priority": "weak",
+      "original_receipts": [
+        "2181b69226525ae62d98faf4afc23a9e5dc6d11699cd0f8b5673a25d4a59e6d1",
+        "89e02654af996181110a7605270af647a610349725e87f0cf8d79dadc9eb86ba"
+      ],
+      "later_receipts": [],
+      "review": [
+        {
+          "label": "background",
+          "reason": "这是进入低功耗模式的驱动，与水位复核问题无关。"
+        },
+        {
+          "label": "background",
+          "reason": "这是进入休眠模式的驱动实现，不能补出题目所问事实。"
+        }
+      ],
+      "extractor": "direct"
+    },
+    {
+      "node": "et6001.fdcan",
+      "task": "复核 ET6001 的 FDCAN_TestCase_WaterMark。三个 FIFO 的水位设多少、送哪条中断线？驱动对发送和接收分别限制多少，三个水位分别落在哪个寄存器字段？这个用例验证了真实中断到达吗？",
+      "ref": "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_ExitPowerDownMode",
+      "start": 544,
+      "end": 568,
+      "kind": "function",
+      "match": "pinned",
+      "named": false,
+      "authors": 1,
+      "first": 2,
+      "consumers": 0,
+      "matched": 0,
+      "answers": 0,
+      "id": "e5b70eeda4a013dec4",
+      "group": "37ba8054728cd2bbeca0c4b9b7d18d932cccdcef579d8dfe985a4c107f1d1dff",
+      "priority": "weak",
+      "original_receipts": [
+        "2181b69226525ae62d98faf4afc23a9e5dc6d11699cd0f8b5673a25d4a59e6d1",
+        "89e02654af996181110a7605270af647a610349725e87f0cf8d79dadc9eb86ba"
+      ],
+      "later_receipts": [],
+      "review": [
+        {
+          "label": "background",
+          "reason": "这是退出低功耗模式的驱动，与水位复核问题无关。"
+        },
+        {
+          "label": "background",
+          "reason": "这是退出休眠模式的驱动实现，不能补出题目所问事实。"
+        }
+      ],
+      "extractor": "direct"
+    },
+    {
+      "node": "et6001.ptimer",
+      "task": "维护 ET6001 PTIMER 中断示例，请梳理 PIT2 的初始化、启动、中断处理到主循环的执行链，解释示例中的时间以及可确认的范围。给出可复查依据。",
+      "ref": "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/MAX_PRESCALER_VALUE",
+      "start": 40,
+      "end": 40,
+      "kind": "constant",
+      "match": "cited_span",
+      "named": false,
+      "authors": 2,
+      "first": 7,
+      "consumers": 0,
+      "matched": 0,
+      "answers": 0,
+      "id": "96ad7014471e12d9da",
+      "group": "5607eb56e3bb3453431eb927d6b8a2dd318932db4bf7e962862f716002d2600f",
+      "priority": "weak",
+      "original_receipts": [
+        "f235529b71053b5da4f0b8f2a2a409b21e4885b65458076f341e5494571bb2ad",
+        "6ec22a39d21f5c60b87c8c5d18d42b68fb126c65e3bec50b587a2eb19a160171",
+        "a376c0c1f782dd1f79f0a8641f0748cd8dfa7b08db0b56f2765126580904bba4",
+        "04b930a827308afc34189131c632dfc3f255fb956bec718d2cb8bf52a7fa277a",
+        "4a2b2ca8348cdb3974bbe2a3672715d0576d57986c3b56dc2cb42a1079968935",
+        "1b4031620ab2647e37aa89d7fbc728e5b74694fd07e58882bf0208e09f255822",
+        "218a40d973ea6c5ba2388d9888fa2d62e9d7d80a02011a53f53cb9b3973a7f2f"
+      ],
+      "later_receipts": [],
+      "review": [
+        {
+          "label": "background",
+          "reason": "给出预分频值的上限，但未说明 PIT2 示例使用的值或其实际可确认的计时范围。"
+        },
+        {
+          "label": "background",
+          "reason": "仅定义预分频值上限，不能单独说明示例的执行链或题目要求的时间。"
+        }
+      ],
+      "extractor": "attached"
+    },
+    {
+      "node": "et6001.ptimer",
+      "task": "维护 ET6001 PTIMER 中断示例，请梳理 PIT2 的初始化、启动、中断处理到主循环的执行链，解释示例中的时间以及可确认的范围。给出可复查依据。",
+      "ref": "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_GetITStatus",
+      "start": 260,
+      "end": 270,
+      "kind": "function",
+      "match": "named_overlap",
+      "named": false,
+      "authors": 1,
+      "first": 2,
+      "consumers": 5,
+      "matched": 5,
+      "answers": 0,
+      "id": "b8c509fa5de2d7e9e0",
+      "group": "5607eb56e3bb3453431eb927d6b8a2dd318932db4bf7e962862f716002d2600f",
+      "priority": "repeated",
+      "original_receipts": [
+        "1b4031620ab2647e37aa89d7fbc728e5b74694fd07e58882bf0208e09f255822",
+        "218a40d973ea6c5ba2388d9888fa2d62e9d7d80a02011a53f53cb9b3973a7f2f"
+      ],
+      "later_receipts": [
+        "c298bbfa13852b4a2d05f3c11a79e698a302233bdcc6a423e0adaa1e7d021da5",
+        "ffc9839a3a95694b4a9b7ed0502379948d63990575f11b11d6874f670b50cb42",
+        "7e23bb2a42fa63341374999d3f16cac840454897693cf2eacb8c760d3907373d",
+        "a75fe0282a2a5bd0a9546ef30a25d045c8d9b2757124d811ef6b243a09af21fc",
+        "9b61e7ce7206c85ce898c10634f7020656f36902bd01cc3bb212e8a212923495"
+      ],
+      "review": [
+        {
+          "label": "background",
+          "reason": "代码说明该通用函数读取中断状态寄存器，但不能证明 PIT2 示例调用了它或补出示例的中断处理链。"
+        },
+        {
+          "label": "background",
+          "reason": "展示通用函数如何读取中断状态寄存器，但不能确认 PIT2 示例的中断处理是否调用它或如何处理状态。"
+        }
+      ],
+      "extractor": "direct"
+    },
+    {
+      "node": "et6001.ptimer",
+      "task": "维护 ET6001 PTIMER 中断示例，请梳理 PIT2 的初始化、启动、中断处理到主循环的执行链，解释示例中的时间以及可确认的范围。给出可复查依据。",
+      "ref": "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_Init",
+      "start": 70,
+      "end": 109,
+      "kind": "function",
+      "match": "named_overlap",
+      "named": false,
+      "authors": 2,
+      "first": 7,
+      "consumers": 0,
+      "matched": 0,
+      "answers": 0,
+      "id": "ad090dd08d3d074b9b",
+      "group": "5607eb56e3bb3453431eb927d6b8a2dd318932db4bf7e962862f716002d2600f",
+      "priority": "weak",
+      "original_receipts": [
+        "f235529b71053b5da4f0b8f2a2a409b21e4885b65458076f341e5494571bb2ad",
+        "6ec22a39d21f5c60b87c8c5d18d42b68fb126c65e3bec50b587a2eb19a160171",
+        "a376c0c1f782dd1f79f0a8641f0748cd8dfa7b08db0b56f2765126580904bba4",
+        "04b930a827308afc34189131c632dfc3f255fb956bec718d2cb8bf52a7fa277a",
+        "4a2b2ca8348cdb3974bbe2a3672715d0576d57986c3b56dc2cb42a1079968935",
+        "1b4031620ab2647e37aa89d7fbc728e5b74694fd07e58882bf0208e09f255822",
+        "218a40d973ea6c5ba2388d9888fa2d62e9d7d80a02011a53f53cb9b3973a7f2f"
+      ],
+      "later_receipts": [],
+      "review": [
+        {
+          "label": "direct",
+          "reason": "补出初始化函数将周期写入高、低寄存器，以及设置加载模式、预分频和工作模式的具体过程；超过 32 位的周期还会检查外设类型。"
+        },
+        {
+          "label": "direct",
+          "reason": "补出初始化函数对超过 32 位的周期值进行外设类型断言，并将周期高低位分别写入寄存器；仅凭该段不能确认 PIT2 是否满足断言。"
+        }
+      ],
+      "extractor": "direct"
+    },
+    {
+      "node": "et6001.ptimer",
+      "task": "维护 ET6001 PTIMER 中断示例，请梳理 PIT2 的初始化、启动、中断处理到主循环的执行链，解释示例中的时间以及可确认的范围。给出可复查依据。",
+      "ref": "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_SetPeriod",
+      "start": 308,
+      "end": 326,
+      "kind": "function",
+      "match": "named_overlap",
+      "named": false,
+      "authors": 1,
+      "first": 2,
+      "consumers": 1,
+      "matched": 1,
+      "answers": 0,
+      "id": "e5741436c3420d6541",
+      "group": "5607eb56e3bb3453431eb927d6b8a2dd318932db4bf7e962862f716002d2600f",
+      "priority": "weak",
+      "original_receipts": [
+        "1b4031620ab2647e37aa89d7fbc728e5b74694fd07e58882bf0208e09f255822",
+        "218a40d973ea6c5ba2388d9888fa2d62e9d7d80a02011a53f53cb9b3973a7f2f"
+      ],
+      "later_receipts": [
+        "a75fe0282a2a5bd0a9546ef30a25d045c8d9b2757124d811ef6b243a09af21fc"
+      ],
+      "review": [
+        {
+          "label": "background",
+          "reason": "代码说明通用周期设置函数如何写入周期寄存器及加载模式，但没有示例的周期值、时钟或调用依据，不能确定示例时间或执行链。"
+        },
+        {
+          "label": "background",
+          "reason": "展示通用周期设置函数如何写入周期寄存器及配置加载模式，但没有给出 PIT2 示例的调用、周期值或时间依据。"
+        }
+      ],
+      "extractor": "direct"
+    },
+    {
+      "node": "et6001.ptimer",
+      "task": "维护 ET6001 PTIMER 中断示例，请梳理 PIT2 的初始化、启动、中断处理到主循环的执行链，解释示例中的时间以及可确认的范围。给出可复查依据。",
+      "ref": "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_StructInit",
+      "start": 53,
+      "end": 62,
+      "kind": "function",
+      "match": "named_overlap",
+      "named": false,
+      "authors": 2,
+      "first": 7,
+      "consumers": 5,
+      "matched": 5,
+      "answers": 0,
+      "id": "ffe90a6c052f706c8b",
+      "group": "5607eb56e3bb3453431eb927d6b8a2dd318932db4bf7e962862f716002d2600f",
+      "priority": "repeated",
+      "original_receipts": [
+        "f235529b71053b5da4f0b8f2a2a409b21e4885b65458076f341e5494571bb2ad",
+        "6ec22a39d21f5c60b87c8c5d18d42b68fb126c65e3bec50b587a2eb19a160171",
+        "a376c0c1f782dd1f79f0a8641f0748cd8dfa7b08db0b56f2765126580904bba4",
+        "04b930a827308afc34189131c632dfc3f255fb956bec718d2cb8bf52a7fa277a",
+        "4a2b2ca8348cdb3974bbe2a3672715d0576d57986c3b56dc2cb42a1079968935",
+        "1b4031620ab2647e37aa89d7fbc728e5b74694fd07e58882bf0208e09f255822",
+        "218a40d973ea6c5ba2388d9888fa2d62e9d7d80a02011a53f53cb9b3973a7f2f"
+      ],
+      "later_receipts": [
+        "c298bbfa13852b4a2d05f3c11a79e698a302233bdcc6a423e0adaa1e7d021da5",
+        "ffc9839a3a95694b4a9b7ed0502379948d63990575f11b11d6874f670b50cb42",
+        "7e23bb2a42fa63341374999d3f16cac840454897693cf2eacb8c760d3907373d",
+        "a75fe0282a2a5bd0a9546ef30a25d045c8d9b2757124d811ef6b243a09af21fc",
+        "9b61e7ce7206c85ce898c10634f7020656f36902bd01cc3bb212e8a212923495"
+      ],
+      "review": [
+        {
+          "label": "direct",
+          "reason": "补出结构体默认值，包括示例未覆盖的 cpuHaltEn 为 DISABLE，为还原初始化配置提供依据。"
+        },
+        {
+          "label": "direct",
+          "reason": "补出结构体初始化的默认值，包括示例未显式覆盖的 cpuHaltEn = DISABLE。"
+        }
+      ],
+      "extractor": "direct"
+    },
+    {
+      "node": "et6001.ptimer",
+      "task": "维护 ET6001 PTIMER 中断示例，请梳理 PIT2 的初始化、启动、中断处理到主循环的执行链，解释示例中的时间以及可确认的范围。给出可复查依据。",
+      "ref": "code:sha256:f35d4a97b9246ab9e01b3149f4b1eacbee8aad8d2acd7dedc04257b55ecd4ab3#et6001.ptimer/test/main.c/PIT64_0_IRQHandler",
+      "start": 145,
+      "end": 154,
+      "kind": "function",
+      "match": "named_overlap",
+      "named": false,
+      "authors": 2,
+      "first": 7,
+      "consumers": 5,
+      "matched": 5,
+      "answers": 0,
+      "id": "fcdebbb79389e1d829",
+      "group": "5607eb56e3bb3453431eb927d6b8a2dd318932db4bf7e962862f716002d2600f",
+      "priority": "repeated",
+      "original_receipts": [
+        "f235529b71053b5da4f0b8f2a2a409b21e4885b65458076f341e5494571bb2ad",
+        "6ec22a39d21f5c60b87c8c5d18d42b68fb126c65e3bec50b587a2eb19a160171",
+        "a376c0c1f782dd1f79f0a8641f0748cd8dfa7b08db0b56f2765126580904bba4",
+        "04b930a827308afc34189131c632dfc3f255fb956bec718d2cb8bf52a7fa277a",
+        "4a2b2ca8348cdb3974bbe2a3672715d0576d57986c3b56dc2cb42a1079968935",
+        "1b4031620ab2647e37aa89d7fbc728e5b74694fd07e58882bf0208e09f255822",
+        "218a40d973ea6c5ba2388d9888fa2d62e9d7d80a02011a53f53cb9b3973a7f2f"
+      ],
+      "later_receipts": [
+        "c298bbfa13852b4a2d05f3c11a79e698a302233bdcc6a423e0adaa1e7d021da5",
+        "ffc9839a3a95694b4a9b7ed0502379948d63990575f11b11d6874f670b50cb42",
+        "7e23bb2a42fa63341374999d3f16cac840454897693cf2eacb8c760d3907373d",
+        "a75fe0282a2a5bd0a9546ef30a25d045c8d9b2757124d811ef6b243a09af21fc",
+        "9b61e7ce7206c85ce898c10634f7020656f36902bd01cc3bb212e8a212923495"
+      ],
+      "review": [
+        {
+          "label": "direct",
+          "reason": "补出中断处理链：确认 PIT2 中断状态后清除中断、禁用中断和定时器，再置位 PIT3_IT_Flag。"
+        },
+        {
+          "label": "direct",
+          "reason": "补出中断处理流程：检查 PIT2 状态、清除状态、禁用中断和定时器，再置位供主循环检查的 PIT3_IT_Flag。"
+        }
+      ],
+      "extractor": "direct"
+    },
+    {
+      "node": "et6001.ptimer",
+      "task": "维护 ET6001 PTIMER 中断示例，请梳理 PIT2 的初始化、启动、中断处理到主循环的执行链，解释示例中的时间以及可确认的范围。给出可复查依据。",
+      "ref": "code:sha256:f35d4a97b9246ab9e01b3149f4b1eacbee8aad8d2acd7dedc04257b55ecd4ab3#et6001.ptimer/test/main.c/PTIMER_peripheral_init",
+      "start": 104,
+      "end": 126,
+      "kind": "function",
+      "match": "cited_span",
+      "named": false,
+      "authors": 2,
+      "first": 7,
+      "consumers": 5,
+      "matched": 5,
+      "answers": 0,
+      "id": "8db9380781a928b1fa",
+      "group": "5607eb56e3bb3453431eb927d6b8a2dd318932db4bf7e962862f716002d2600f",
+      "priority": "repeated",
+      "original_receipts": [
+        "f235529b71053b5da4f0b8f2a2a409b21e4885b65458076f341e5494571bb2ad",
+        "6ec22a39d21f5c60b87c8c5d18d42b68fb126c65e3bec50b587a2eb19a160171",
+        "a376c0c1f782dd1f79f0a8641f0748cd8dfa7b08db0b56f2765126580904bba4",
+        "04b930a827308afc34189131c632dfc3f255fb956bec718d2cb8bf52a7fa277a",
+        "4a2b2ca8348cdb3974bbe2a3672715d0576d57986c3b56dc2cb42a1079968935",
+        "1b4031620ab2647e37aa89d7fbc728e5b74694fd07e58882bf0208e09f255822",
+        "218a40d973ea6c5ba2388d9888fa2d62e9d7d80a02011a53f53cb9b3973a7f2f"
+      ],
+      "later_receipts": [
+        "c298bbfa13852b4a2d05f3c11a79e698a302233bdcc6a423e0adaa1e7d021da5",
+        "ffc9839a3a95694b4a9b7ed0502379948d63990575f11b11d6874f670b50cb42",
+        "7e23bb2a42fa63341374999d3f16cac840454897693cf2eacb8c760d3907373d",
+        "a75fe0282a2a5bd0a9546ef30a25d045c8d9b2757124d811ef6b243a09af21fc",
+        "9b61e7ce7206c85ce898c10634f7020656f36902bd01cc3bb212e8a212923495"
+      ],
+      "review": [
+        {
+          "label": "direct",
+          "reason": "补出 PIT2 的初始化和启动顺序、单次模式、中断使能，以及按注释中的 100 MHz 计算得到的 42.94967296 秒。"
+        },
+        {
+          "label": "direct",
+          "reason": "补出 PIT2 的预分频、周期、单次及立即加载配置，以及使能中断、NVIC 和启动计数的顺序；注释给出 100 MHz 下的 42.94967296 秒估算。"
+        }
+      ],
+      "extractor": "direct"
+    },
+    {
+      "node": "et6001.ptimer",
+      "task": "维护 ET6001 PTIMER 中断示例，请梳理 PIT2 的初始化、启动、中断处理到主循环的执行链，解释示例中的时间以及可确认的范围。给出可复查依据。",
+      "ref": "code:sha256:f35d4a97b9246ab9e01b3149f4b1eacbee8aad8d2acd7dedc04257b55ecd4ab3#et6001.ptimer/test/main.c/main",
+      "start": 128,
+      "end": 139,
+      "kind": "function",
+      "match": "cited_span",
+      "named": false,
+      "authors": 2,
+      "first": 7,
+      "consumers": 5,
+      "matched": 5,
+      "answers": 0,
+      "id": "ba67019f591c5b41ae",
+      "group": "5607eb56e3bb3453431eb927d6b8a2dd318932db4bf7e962862f716002d2600f",
+      "priority": "repeated",
+      "original_receipts": [
+        "f235529b71053b5da4f0b8f2a2a409b21e4885b65458076f341e5494571bb2ad",
+        "6ec22a39d21f5c60b87c8c5d18d42b68fb126c65e3bec50b587a2eb19a160171",
+        "a376c0c1f782dd1f79f0a8641f0748cd8dfa7b08db0b56f2765126580904bba4",
+        "04b930a827308afc34189131c632dfc3f255fb956bec718d2cb8bf52a7fa277a",
+        "4a2b2ca8348cdb3974bbe2a3672715d0576d57986c3b56dc2cb42a1079968935",
+        "1b4031620ab2647e37aa89d7fbc728e5b74694fd07e58882bf0208e09f255822",
+        "218a40d973ea6c5ba2388d9888fa2d62e9d7d80a02011a53f53cb9b3973a7f2f"
+      ],
+      "later_receipts": [
+        "c298bbfa13852b4a2d05f3c11a79e698a302233bdcc6a423e0adaa1e7d021da5",
+        "ffc9839a3a95694b4a9b7ed0502379948d63990575f11b11d6874f670b50cb42",
+        "7e23bb2a42fa63341374999d3f16cac840454897693cf2eacb8c760d3907373d",
+        "a75fe0282a2a5bd0a9546ef30a25d045c8d9b2757124d811ef6b243a09af21fc",
+        "9b61e7ce7206c85ce898c10634f7020656f36902bd01cc3bb212e8a212923495"
+      ],
+      "review": [
+        {
+          "label": "direct",
+          "reason": "补出主函数先初始化定时器和串口，再打印预计时间，并在主循环中检查、打印和清除 PIT3_IT_Flag。"
+        },
+        {
+          "label": "direct",
+          "reason": "补出主函数先初始化 PTIMER 和 UART，再输出预计时间；主循环检测 PIT3_IT_Flag、打印中断消息并清零。"
+        }
+      ],
+      "extractor": "direct"
+    },
+    {
+      "node": "et6001.fdcan",
+      "task": "调试 ET6001 的 FDCAN_TestCase_PowerDown。到底怎样发出进出低功耗的请求、按哪个位判断进出成功、退出后还做什么？多久放弃？用例打印的现象能说明真的做了结果断言吗？",
+      "ref": "code:sha256:441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232#et6001.fdcan/test/test_canfd.c/FDCAN_TestCase_PowerDown",
+      "start": 1055,
+      "end": 1069,
+      "kind": "function",
+      "match": "pinned",
+      "named": true,
+      "authors": 1,
+      "first": 2,
+      "consumers": 2,
+      "matched": 2,
+      "answers": 0,
+      "id": "4f7efd11873a8c653c",
+      "group": "c898639a0d8ed0ffb837c1a59e5c027c0c3bbdb97fbe581ad7b27e193f933253",
+      "priority": "explicit",
+      "original_receipts": [
+        "32a26f22532d7fb82367d1d14094dcd9528b23740f94e678e7fe2a012b93c811",
+        "e793c54c29a68a50c88b2c8574aa7e11fac6937d56cdc7ea0e14fbd8589c09f8"
+      ],
+      "later_receipts": [
+        "9356dcf19da3020d9b335a5b5c90044c4b3749bb48259b829feb97d44c965b4b",
+        "4a0fb593fd26c43ffae67a85f1f54b09c3336b6193bcbf7997d7ca360763ac8f"
+      ],
+      "review": [
+        {
+          "label": "direct",
+          "reason": "用例调用进出函数并打印状态和 CCCR，二者之间延迟；代码没有根据返回状态或寄存器值断言结果，且退出后的打印仍误写为 EnterPowerDownMode。"
+        },
+        {
+          "label": "direct",
+          "reason": "用例打印两次调用的状态和 CCCR，中间调用 Delay_KCycles(1000*1000*1000)，但没有检查状态或结果断言；退出后的打印标签仍误写为 EnterPowerDownMode。"
+        }
+      ],
+      "extractor": "direct"
+    },
+    {
+      "node": "et6001.fdcan",
+      "task": "调试 ET6001 的 FDCAN_TestCase_PowerDown。到底怎样发出进出低功耗的请求、按哪个位判断进出成功、退出后还做什么？多久放弃？用例打印的现象能说明真的做了结果断言吗？",
+      "ref": "code:sha256:441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232#et6001.fdcan/test/test_canfd.c/FDCAN_TestCase_WaterMark",
+      "start": 1187,
+      "end": 1206,
+      "kind": "function",
+      "match": "pinned",
+      "named": false,
+      "authors": 1,
+      "first": 2,
+      "consumers": 0,
+      "matched": 0,
+      "answers": 0,
+      "id": "8333305f4723892c34",
+      "group": "c898639a0d8ed0ffb837c1a59e5c027c0c3bbdb97fbe581ad7b27e193f933253",
+      "priority": "weak",
+      "original_receipts": [
+        "32a26f22532d7fb82367d1d14094dcd9528b23740f94e678e7fe2a012b93c811",
+        "e793c54c29a68a50c88b2c8574aa7e11fac6937d56cdc7ea0e14fbd8589c09f8"
+      ],
+      "later_receipts": [],
+      "review": [
+        {
+          "label": "background",
+          "reason": "这是 FIFO 水位中断用例，与低功耗用例的问题无关。"
+        },
+        {
+          "label": "background",
+          "reason": "这是 FIFO 水位和中断配置用例，与低功耗问题无关。"
+        }
+      ],
+      "extractor": "direct"
+    },
+    {
+      "node": "et6001.fdcan",
+      "task": "调试 ET6001 的 FDCAN_TestCase_PowerDown。到底怎样发出进出低功耗的请求、按哪个位判断进出成功、退出后还做什么？多久放弃？用例打印的现象能说明真的做了结果断言吗？",
+      "ref": "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_ConfigFifoWatermark",
+      "start": 809,
+      "end": 839,
+      "kind": "function",
+      "match": "pinned",
+      "named": false,
+      "authors": 1,
+      "first": 2,
+      "consumers": 0,
+      "matched": 0,
+      "answers": 0,
+      "id": "c639be95cde98b3c61",
+      "group": "c898639a0d8ed0ffb837c1a59e5c027c0c3bbdb97fbe581ad7b27e193f933253",
+      "priority": "weak",
+      "original_receipts": [
+        "32a26f22532d7fb82367d1d14094dcd9528b23740f94e678e7fe2a012b93c811",
+        "e793c54c29a68a50c88b2c8574aa7e11fac6937d56cdc7ea0e14fbd8589c09f8"
+      ],
+      "later_receipts": [],
+      "review": [
+        {
+          "label": "background",
+          "reason": "这是 FIFO 水位配置函数，与低功耗用例的问题无关。"
+        },
+        {
+          "label": "background",
+          "reason": "这是 FIFO 水位配置函数，与低功耗问题无关。"
+        }
+      ],
+      "extractor": "direct"
+    },
+    {
+      "node": "et6001.fdcan",
+      "task": "调试 ET6001 的 FDCAN_TestCase_PowerDown。到底怎样发出进出低功耗的请求、按哪个位判断进出成功、退出后还做什么？多久放弃？用例打印的现象能说明真的做了结果断言吗？",
+      "ref": "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_EnterPowerDownMode",
+      "start": 514,
+      "end": 536,
+      "kind": "function",
+      "match": "pinned",
+      "named": true,
+      "authors": 1,
+      "first": 2,
+      "consumers": 2,
+      "matched": 2,
+      "answers": 0,
+      "id": "e57307d80f84257894",
+      "group": "c898639a0d8ed0ffb837c1a59e5c027c0c3bbdb97fbe581ad7b27e193f933253",
+      "priority": "explicit",
+      "original_receipts": [
+        "32a26f22532d7fb82367d1d14094dcd9528b23740f94e678e7fe2a012b93c811",
+        "e793c54c29a68a50c88b2c8574aa7e11fac6937d56cdc7ea0e14fbd8589c09f8"
+      ],
+      "later_receipts": [
+        "9356dcf19da3020d9b335a5b5c90044c4b3749bb48259b829feb97d44c965b4b",
+        "4a0fb593fd26c43ffae67a85f1f54b09c3336b6193bcbf7997d7ca360763ac8f"
+      ],
+      "review": [
+        {
+          "label": "direct",
+          "reason": "写置 CCCR 的 CSR 位请求进入；轮询 CSA 置位判断成功，最多检查 1000 次，每次未成功延迟 1000 微秒，约 1 秒后返回错误。"
+        },
+        {
+          "label": "direct",
+          "reason": "置位 CCCR.CSR 请求进入；轮询 CSA 置位判断成功；最多轮询 1000 次，每次未成功延时 1000 微秒，超时返回错误。"
+        }
+      ],
+      "extractor": "direct"
+    },
+    {
+      "node": "et6001.fdcan",
+      "task": "调试 ET6001 的 FDCAN_TestCase_PowerDown。到底怎样发出进出低功耗的请求、按哪个位判断进出成功、退出后还做什么？多久放弃？用例打印的现象能说明真的做了结果断言吗？",
+      "ref": "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_ExitPowerDownMode",
+      "start": 544,
+      "end": 568,
+      "kind": "function",
+      "match": "pinned",
+      "named": true,
+      "authors": 1,
+      "first": 2,
+      "consumers": 2,
+      "matched": 2,
+      "answers": 0,
+      "id": "7425151890295c2f31",
+      "group": "c898639a0d8ed0ffb837c1a59e5c027c0c3bbdb97fbe581ad7b27e193f933253",
+      "priority": "explicit",
+      "original_receipts": [
+        "32a26f22532d7fb82367d1d14094dcd9528b23740f94e678e7fe2a012b93c811",
+        "e793c54c29a68a50c88b2c8574aa7e11fac6937d56cdc7ea0e14fbd8589c09f8"
+      ],
+      "later_receipts": [
+        "9356dcf19da3020d9b335a5b5c90044c4b3749bb48259b829feb97d44c965b4b",
+        "4a0fb593fd26c43ffae67a85f1f54b09c3336b6193bcbf7997d7ca360763ac8f"
+      ],
+      "review": [
+        {
+          "label": "direct",
+          "reason": "清除 CCCR 的 CSR 位请求退出；轮询 CSA 清零判断成功，随后清除 INIT 位进入正常运行；最多检查 1000 次，每次未成功延迟 1000 微秒，约 1 秒后返回错误。"
+        },
+        {
+          "label": "direct",
+          "reason": "清除 CCCR.CSR 请求退出；轮询 CSA 清零后清除 INIT、返回成功；最多轮询 1000 次，每次未成功延时 1000 微秒，超时返回错误。"
+        }
+      ],
+      "extractor": "direct"
+    },
+    {
+      "node": "et6001.pga",
+      "task": "请评审 ET6001 PGA 初始化：希望分别设置 P 管和 N 管 offset，现有接口及驱动是否按这个意图生效？指出可复查的依据和目前能确认的范围。",
+      "ref": "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/DEFAULT_TRIM_OS_NMOS_VAL",
+      "start": 37,
+      "end": 37,
+      "kind": "constant",
+      "match": "cited_span",
+      "named": false,
+      "authors": 1,
+      "first": 0,
+      "consumers": 2,
+      "matched": 0,
+      "answers": 8,
+      "id": "30302198465a5fd3b9",
+      "group": "cb47cda9b82eb2449e0578848c502f06e2d42ac5af5c15ae0f40df04d1bbf1a9",
+      "priority": "repeated",
+      "original_receipts": [
+        "a84b1984d7f1fa5e84d5527878368b667a09d08f81cab01e472185e164be210d",
+        "b689a2cc03a16717fd8f76f71e7d96ce14fa4384327a7bb9410b0e4852dce9db",
+        "e77ea9ca9c47b64e772cee364a9b93afdb9f74fb79a640efc25b48f9257dbed6",
+        "5dc55104ed30f9d2820f6f352b82dd611b79b025e9fcb3b666dd92a0bd108ad9",
+        "bcf1610a71b05db6cc63328a3d4c20438ef1d957d73aeafd32665e3d9caa9b8d",
+        "d7de7568202b0da2ffa32fed95442095a55a40bd6844dfafbabd33fe07f41d5e",
+        "66c502f78b72fc377bb4e942c4f9f37a41fb607b9fc9ae90415e02d992c0b0a3",
+        "5240ce50a6d7fd646a47f3cf238e76b85f6f3ee493efd2dc56a3e43b17829c64"
+      ],
+      "later_receipts": [
+        "28ff6549ef799c3a6f85181b2b0ac9fdd4c6ccd21dd38f12d380acfe30729f2b",
+        "4a3277588961bab3b91d54e0bd8f1f4ab2851ee9cf39bf75a4233322ccab1f96"
+      ],
+      "review": [
+        {
+          "label": "background",
+          "reason": "该宏只给出 NMOS offset 的默认值为 0，不能补出接口是否分别生效的缺失事实。"
+        },
+        {
+          "label": "background",
+          "reason": "该宏只给出 N 管 offset 默认值为 0，不能说明分别设置是否生效。"
+        }
+      ],
+      "extractor": "direct"
+    },
+    {
+      "node": "et6001.pga",
+      "task": "请评审 ET6001 PGA 初始化：希望分别设置 P 管和 N 管 offset，现有接口及驱动是否按这个意图生效？指出可复查的依据和目前能确认的范围。",
+      "ref": "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/DEFAULT_TRIM_OS_PMOS_VAL",
+      "start": 36,
+      "end": 36,
+      "kind": "constant",
+      "match": "cited_span",
+      "named": false,
+      "authors": 1,
+      "first": 0,
+      "consumers": 2,
+      "matched": 0,
+      "answers": 8,
+      "id": "7c19b99cccacdc9763",
+      "group": "cb47cda9b82eb2449e0578848c502f06e2d42ac5af5c15ae0f40df04d1bbf1a9",
+      "priority": "repeated",
+      "original_receipts": [
+        "a84b1984d7f1fa5e84d5527878368b667a09d08f81cab01e472185e164be210d",
+        "b689a2cc03a16717fd8f76f71e7d96ce14fa4384327a7bb9410b0e4852dce9db",
+        "e77ea9ca9c47b64e772cee364a9b93afdb9f74fb79a640efc25b48f9257dbed6",
+        "5dc55104ed30f9d2820f6f352b82dd611b79b025e9fcb3b666dd92a0bd108ad9",
+        "bcf1610a71b05db6cc63328a3d4c20438ef1d957d73aeafd32665e3d9caa9b8d",
+        "d7de7568202b0da2ffa32fed95442095a55a40bd6844dfafbabd33fe07f41d5e",
+        "66c502f78b72fc377bb4e942c4f9f37a41fb607b9fc9ae90415e02d992c0b0a3",
+        "5240ce50a6d7fd646a47f3cf238e76b85f6f3ee493efd2dc56a3e43b17829c64"
+      ],
+      "later_receipts": [
+        "28ff6549ef799c3a6f85181b2b0ac9fdd4c6ccd21dd38f12d380acfe30729f2b",
+        "4a3277588961bab3b91d54e0bd8f1f4ab2851ee9cf39bf75a4233322ccab1f96"
+      ],
+      "review": [
+        {
+          "label": "background",
+          "reason": "该宏只给出 PMOS offset 的默认值为 0，不能补出接口是否分别生效的缺失事实。"
+        },
+        {
+          "label": "background",
+          "reason": "该宏只给出 P 管 offset 默认值为 0，不能说明分别设置是否生效。"
+        }
+      ],
+      "extractor": "direct"
+    },
+    {
+      "node": "et6001.pga",
+      "task": "维护 ET6001 PGA 示例时，请说明 PGA0 的模式和启用步骤，以及它接到比较器的配置与示例能证明到什么程度。请给出可复查的依据。",
+      "ref": "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/DEFAULT_TRIM_OS_NMOS_VAL",
+      "start": 37,
+      "end": 37,
+      "kind": "constant",
+      "match": "cited_span",
+      "named": false,
+      "authors": 1,
+      "first": 8,
+      "consumers": 3,
+      "matched": 3,
+      "answers": 0,
+      "id": "f245ac074c589d11fd",
+      "group": "f3889499f7c902e87af3d8ba67b4b1823073abda9c51ee328f8b37ca8277c4b7",
+      "priority": "repeated",
+      "original_receipts": [
+        "a656786d8ec8011e6a5db927ee15152437959fec8b9d35bc0e87c2e0f74cb4b6",
+        "9f558b77145e3467734d0517789fa3da158076ebbcbc53d2abdd676a6ec88a23",
+        "bed02db7f02677e04326f55ad5c3a4b964948ba1978cac37fe1321889ff2e263",
+        "e81498de2ed18c58947b5936c89ed36b5ca5952d42e2974199ef8eb08319b5dd",
+        "c507f49377e9eb78b6a27b15a63700c90ffc6e180e97db3e2f64af418915b08d",
+        "7fd9cd616c115289ac49fa886af539e4c065b2a3ee33ea82998265a7c0e93fac",
+        "333b6dd35a4afa203668de2ec24a66c127a6cb00d94b25396b6eb3a6b951f543",
+        "5b90eaa989ed525eb2c02ef572774f0c40b639714268c37167291d1fe00baa31"
+      ],
+      "later_receipts": [
+        "abef15474c12277be2131a88bc0cb42fb567bda9802c5aea153e11b0b270e9d8",
+        "55a7bbb04a78c2fc40dada16441c93572f49a461c15fa3fb54c718078032e6f6",
+        "26eb619113aae699f550053cb7bd9b96e630cfef3d2488b4541ba4093608914d"
+      ],
+      "review": [
+        {
+          "label": "background",
+          "reason": "这是 N 管 offset 的默认常量，与题目要求的模式、使能和比较器配置无直接关系。"
+        },
+        {
+          "label": "background",
+          "reason": "仅给出 NMOS offset 默认常量，不能补出示例模式或比较器连接。"
+        }
+      ],
+      "extractor": "direct"
+    },
+    {
+      "node": "et6001.pga",
+      "task": "维护 ET6001 PGA 示例时，请说明 PGA0 的模式和启用步骤，以及它接到比较器的配置与示例能证明到什么程度。请给出可复查的依据。",
+      "ref": "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/DEFAULT_TRIM_OS_PMOS_VAL",
+      "start": 36,
+      "end": 36,
+      "kind": "constant",
+      "match": "cited_span",
+      "named": false,
+      "authors": 1,
+      "first": 8,
+      "consumers": 3,
+      "matched": 3,
+      "answers": 0,
+      "id": "1951c68283e6d3f20b",
+      "group": "f3889499f7c902e87af3d8ba67b4b1823073abda9c51ee328f8b37ca8277c4b7",
+      "priority": "repeated",
+      "original_receipts": [
+        "a656786d8ec8011e6a5db927ee15152437959fec8b9d35bc0e87c2e0f74cb4b6",
+        "9f558b77145e3467734d0517789fa3da158076ebbcbc53d2abdd676a6ec88a23",
+        "bed02db7f02677e04326f55ad5c3a4b964948ba1978cac37fe1321889ff2e263",
+        "e81498de2ed18c58947b5936c89ed36b5ca5952d42e2974199ef8eb08319b5dd",
+        "c507f49377e9eb78b6a27b15a63700c90ffc6e180e97db3e2f64af418915b08d",
+        "7fd9cd616c115289ac49fa886af539e4c065b2a3ee33ea82998265a7c0e93fac",
+        "333b6dd35a4afa203668de2ec24a66c127a6cb00d94b25396b6eb3a6b951f543",
+        "5b90eaa989ed525eb2c02ef572774f0c40b639714268c37167291d1fe00baa31"
+      ],
+      "later_receipts": [
+        "abef15474c12277be2131a88bc0cb42fb567bda9802c5aea153e11b0b270e9d8",
+        "55a7bbb04a78c2fc40dada16441c93572f49a461c15fa3fb54c718078032e6f6",
+        "26eb619113aae699f550053cb7bd9b96e630cfef3d2488b4541ba4093608914d"
+      ],
+      "review": [
+        {
+          "label": "background",
+          "reason": "这是 P 管 offset 的默认常量，与题目要求的模式、使能和比较器配置无直接关系。"
+        },
+        {
+          "label": "background",
+          "reason": "仅给出 PMOS offset 默认常量，不能补出示例模式或比较器连接。"
+        }
+      ],
+      "extractor": "direct"
+    },
+    {
+      "node": "et6001.pga",
+      "task": "维护 ET6001 PGA 示例时，请说明 PGA0 的模式和启用步骤，以及它接到比较器的配置与示例能证明到什么程度。请给出可复查的依据。",
+      "ref": "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/MAX_PGA_CH",
+      "start": 35,
+      "end": 35,
+      "kind": "constant",
+      "match": "cited_span",
+      "named": false,
+      "authors": 1,
+      "first": 8,
+      "consumers": 0,
+      "matched": 0,
+      "answers": 0,
+      "id": "2ad0a1d908edee2ed7",
+      "group": "f3889499f7c902e87af3d8ba67b4b1823073abda9c51ee328f8b37ca8277c4b7",
+      "priority": "weak",
+      "original_receipts": [
+        "a656786d8ec8011e6a5db927ee15152437959fec8b9d35bc0e87c2e0f74cb4b6",
+        "9f558b77145e3467734d0517789fa3da158076ebbcbc53d2abdd676a6ec88a23",
+        "bed02db7f02677e04326f55ad5c3a4b964948ba1978cac37fe1321889ff2e263",
+        "e81498de2ed18c58947b5936c89ed36b5ca5952d42e2974199ef8eb08319b5dd",
+        "c507f49377e9eb78b6a27b15a63700c90ffc6e180e97db3e2f64af418915b08d",
+        "7fd9cd616c115289ac49fa886af539e4c065b2a3ee33ea82998265a7c0e93fac",
+        "333b6dd35a4afa203668de2ec24a66c127a6cb00d94b25396b6eb3a6b951f543",
+        "5b90eaa989ed525eb2c02ef572774f0c40b639714268c37167291d1fe00baa31"
+      ],
+      "later_receipts": [],
+      "review": [
+        {
+          "label": "background",
+          "reason": "最大 PGA 通道数是邻近背景，不能补出所问配置或示例结论。"
+        },
+        {
+          "label": "background",
+          "reason": "仅给出 PGA 通道数量上限，与所问配置无直接关系。"
+        }
+      ],
+      "extractor": "attached"
+    },
+    {
+      "node": "et6001.pga",
+      "task": "维护 ET6001 PGA 示例时，请说明 PGA0 的模式和启用步骤，以及它接到比较器的配置与示例能证明到什么程度。请给出可复查的依据。",
+      "ref": "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/ACMP_PGA_cDAC_input_init",
+      "start": 108,
+      "end": 138,
+      "kind": "function",
+      "match": "cited_span",
+      "named": false,
+      "authors": 1,
+      "first": 8,
+      "consumers": 4,
+      "matched": 4,
+      "answers": 0,
+      "id": "d0007d4a431033896b",
+      "group": "f3889499f7c902e87af3d8ba67b4b1823073abda9c51ee328f8b37ca8277c4b7",
+      "priority": "repeated",
+      "original_receipts": [
+        "a656786d8ec8011e6a5db927ee15152437959fec8b9d35bc0e87c2e0f74cb4b6",
+        "9f558b77145e3467734d0517789fa3da158076ebbcbc53d2abdd676a6ec88a23",
+        "bed02db7f02677e04326f55ad5c3a4b964948ba1978cac37fe1321889ff2e263",
+        "e81498de2ed18c58947b5936c89ed36b5ca5952d42e2974199ef8eb08319b5dd",
+        "c507f49377e9eb78b6a27b15a63700c90ffc6e180e97db3e2f64af418915b08d",
+        "7fd9cd616c115289ac49fa886af539e4c065b2a3ee33ea82998265a7c0e93fac",
+        "333b6dd35a4afa203668de2ec24a66c127a6cb00d94b25396b6eb3a6b951f543",
+        "5b90eaa989ed525eb2c02ef572774f0c40b639714268c37167291d1fe00baa31"
+      ],
+      "later_receipts": [
+        "abef15474c12277be2131a88bc0cb42fb567bda9802c5aea153e11b0b270e9d8",
+        "55a7bbb04a78c2fc40dada16441c93572f49a461c15fa3fb54c718078032e6f6",
+        "26eb619113aae699f550053cb7bd9b96e630cfef3d2488b4541ba4093608914d",
+        "a26d1607b0b912c0bfcd79f9bdbc83fc4759be4fbc0cbdfc8e21a481d2f7de86"
+      ],
+      "review": [
+        {
+          "label": "direct",
+          "reason": "补出比较器配置：ACMP0 的 A 通道选择 PGA 为正输入、内部 DAC 为负输入，使能比较器，并将 DAC 设为 2482，注释称约 2 V。"
+        },
+        {
+          "label": "direct",
+          "reason": "明确配置 ACMP0 A 通道以 PGA 为正输入、内部 DAC 为负输入，启用比较器，并将 DAC 设为 2482（注释称约 2 V）；代码本身不证明实际响应正确。"
+        }
+      ],
+      "extractor": "direct"
+    },
+    {
+      "node": "et6001.pga",
+      "task": "维护 ET6001 PGA 示例时，请说明 PGA0 的模式和启用步骤，以及它接到比较器的配置与示例能证明到什么程度。请给出可复查的依据。",
+      "ref": "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/PGA_gain_2_init",
+      "start": 144,
+      "end": 156,
+      "kind": "function",
+      "match": "cited_span",
+      "named": false,
+      "authors": 1,
+      "first": 8,
+      "consumers": 4,
+      "matched": 4,
+      "answers": 0,
+      "id": "7e18ea4396d6281d4a",
+      "group": "f3889499f7c902e87af3d8ba67b4b1823073abda9c51ee328f8b37ca8277c4b7",
+      "priority": "repeated",
+      "original_receipts": [
+        "a656786d8ec8011e6a5db927ee15152437959fec8b9d35bc0e87c2e0f74cb4b6",
+        "9f558b77145e3467734d0517789fa3da158076ebbcbc53d2abdd676a6ec88a23",
+        "bed02db7f02677e04326f55ad5c3a4b964948ba1978cac37fe1321889ff2e263",
+        "e81498de2ed18c58947b5936c89ed36b5ca5952d42e2974199ef8eb08319b5dd",
+        "c507f49377e9eb78b6a27b15a63700c90ffc6e180e97db3e2f64af418915b08d",
+        "7fd9cd616c115289ac49fa886af539e4c065b2a3ee33ea82998265a7c0e93fac",
+        "333b6dd35a4afa203668de2ec24a66c127a6cb00d94b25396b6eb3a6b951f543",
+        "5b90eaa989ed525eb2c02ef572774f0c40b639714268c37167291d1fe00baa31"
+      ],
+      "later_receipts": [
+        "abef15474c12277be2131a88bc0cb42fb567bda9802c5aea153e11b0b270e9d8",
+        "55a7bbb04a78c2fc40dada16441c93572f49a461c15fa3fb54c718078032e6f6",
+        "26eb619113aae699f550053cb7bd9b96e630cfef3d2488b4541ba4093608914d",
+        "a26d1607b0b912c0bfcd79f9bdbc83fc4759be4fbc0cbdfc8e21a481d2f7de86"
+      ],
+      "review": [
+        {
+          "label": "direct",
+          "reason": "补出示例实际将 PGA0 设为同相 2 倍增益模式，并依次调用结构体初始化、PGA_Init 和 PGA_Enable。"
+        },
+        {
+          "label": "direct",
+          "reason": "明确给出示例将 PGA0 设为同相增益 2 模式，并依次初始化配置、写入配置和使能。"
+        }
+      ],
+      "extractor": "direct"
+    },
+    {
+      "node": "et6001.pga",
+      "task": "维护 ET6001 PGA 示例时，请说明 PGA0 的模式和启用步骤，以及它接到比较器的配置与示例能证明到什么程度。请给出可复查的依据。",
+      "ref": "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main",
+      "start": 158,
+      "end": 164,
+      "kind": "function",
+      "match": "cited_span",
+      "named": false,
+      "authors": 1,
+      "first": 8,
+      "consumers": 2,
+      "matched": 2,
+      "answers": 2,
+      "id": "31da86b4575625dc58",
+      "group": "f3889499f7c902e87af3d8ba67b4b1823073abda9c51ee328f8b37ca8277c4b7",
+      "priority": "repeated",
+      "original_receipts": [
+        "a656786d8ec8011e6a5db927ee15152437959fec8b9d35bc0e87c2e0f74cb4b6",
+        "9f558b77145e3467734d0517789fa3da158076ebbcbc53d2abdd676a6ec88a23",
+        "bed02db7f02677e04326f55ad5c3a4b964948ba1978cac37fe1321889ff2e263",
+        "e81498de2ed18c58947b5936c89ed36b5ca5952d42e2974199ef8eb08319b5dd",
+        "c507f49377e9eb78b6a27b15a63700c90ffc6e180e97db3e2f64af418915b08d",
+        "7fd9cd616c115289ac49fa886af539e4c065b2a3ee33ea82998265a7c0e93fac",
+        "333b6dd35a4afa203668de2ec24a66c127a6cb00d94b25396b6eb3a6b951f543",
+        "5b90eaa989ed525eb2c02ef572774f0c40b639714268c37167291d1fe00baa31",
+        "a991a97c129dc656781144091f4d28de62fda94b349dacd821aaf74344e25514",
+        "86209b8dfe37f01129d0570e49ea54309ada4f29a6613e07de0c6105a36a120d"
+      ],
+      "later_receipts": [
+        "abef15474c12277be2131a88bc0cb42fb567bda9802c5aea153e11b0b270e9d8",
+        "55a7bbb04a78c2fc40dada16441c93572f49a461c15fa3fb54c718078032e6f6"
+      ],
+      "review": [
+        {
+          "label": "direct",
+          "reason": "补出主程序依次调用比较器输出路由、PGA 初始化和比较器初始化，随后进入空循环；代码未展示结果检查，不能单凭它证明比较器响应正确。"
+        },
+        {
+          "label": "direct",
+          "reason": "main 显示示例依次调用比较器输出交叉开关配置、PGA 初始化和比较器初始化，随后空循环；可证明示例的调用流程，但不能证明实际响应正确。"
+        }
+      ],
+      "extractor": "miss"
+    },
+    {
+      "node": "et6001.ptimer",
+      "task": "评审 ET6001 PTIMER 初始化的预分频和超 32 位周期输入：驱动实际检查了什么，有什么使用风险？请引用可复查的依据，并说明结论边界。",
+      "ref": "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/MAX_PRESCALER_VALUE",
+      "start": 40,
+      "end": 40,
+      "kind": "constant",
+      "match": "cited_span",
+      "named": false,
+      "authors": 2,
+      "first": 7,
+      "consumers": 0,
+      "matched": 0,
+      "answers": 0,
+      "id": "d2aac91f2793de1849",
+      "group": "f8f0dafa4aa89a6b5308be0532ac44f09501b4260642a563f8df19c31d6f6b50",
+      "priority": "weak",
+      "original_receipts": [
+        "e5d8522606e5165a958c9a6c9ad59fb03430a1d5b7afe34907588e7e9d8ae5c2",
+        "28fedc5e6c191e99acc65366e25a633ca78445b697652b224e90fbe157b3184f",
+        "df18e9ced7f23048d2c4d76334e9e33264c5784db62ddc278f65f0330736f69f",
+        "31d8bdbf14f7964b56959acd8fb0d337a3fac56d9edd1d47788e18711d1487f6",
+        "09728f06d3401479d4c5f1a290734f5dbc5b465cd0a33834ee5abac2cd17c638",
+        "fd525e95d5cc98651cadbb09becd58ce69498168d092ca25944f9e757e00857a",
+        "a200586791acbcb2240cefdd778e30e53b7241cbf02cc8052d44d26d31cfa1d6"
+      ],
+      "later_receipts": [],
+      "review": [
+        {
+          "label": "background",
+          "reason": "定义了名为 MAX_PRESCALER_VALUE 的常量为 65534，但未展示它是否用于初始化检查及检查方式。"
+        },
+        {
+          "label": "background",
+          "reason": "给出名为 MAX_PRESCALER_VALUE 的常量为 65534，但本段未证明驱动检查如何使用该常量。"
+        }
+      ],
+      "extractor": "attached"
+    },
+    {
+      "node": "et6001.ptimer",
+      "task": "评审 ET6001 PTIMER 初始化的预分频和超 32 位周期输入：驱动实际检查了什么，有什么使用风险？请引用可复查的依据，并说明结论边界。",
+      "ref": "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_GetITStatus",
+      "start": 260,
+      "end": 270,
+      "kind": "function",
+      "match": "named_overlap",
+      "named": false,
+      "authors": 1,
+      "first": 2,
+      "consumers": 0,
+      "matched": 0,
+      "answers": 0,
+      "id": "262ee8171e06711cba",
+      "group": "f8f0dafa4aa89a6b5308be0532ac44f09501b4260642a563f8df19c31d6f6b50",
+      "priority": "weak",
+      "original_receipts": [
+        "09728f06d3401479d4c5f1a290734f5dbc5b465cd0a33834ee5abac2cd17c638",
+        "fd525e95d5cc98651cadbb09becd58ce69498168d092ca25944f9e757e00857a"
+      ],
+      "later_receipts": [],
+      "review": [
+        {
+          "label": "background",
+          "reason": "该函数读取中断状态，与初始化时的预分频和周期输入检查无关。"
+        },
+        {
+          "label": "background",
+          "reason": "该函数读取中断状态，与初始化预分频或周期输入检查无直接关系。"
+        }
+      ],
+      "extractor": "direct"
+    },
+    {
+      "node": "et6001.ptimer",
+      "task": "评审 ET6001 PTIMER 初始化的预分频和超 32 位周期输入：驱动实际检查了什么，有什么使用风险？请引用可复查的依据，并说明结论边界。",
+      "ref": "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_Init",
+      "start": 70,
+      "end": 109,
+      "kind": "function",
+      "match": "named_overlap",
+      "named": false,
+      "authors": 2,
+      "first": 6,
+      "consumers": 5,
+      "matched": 5,
+      "answers": 0,
+      "id": "870aee146003964276",
+      "group": "f8f0dafa4aa89a6b5308be0532ac44f09501b4260642a563f8df19c31d6f6b50",
+      "priority": "repeated",
+      "original_receipts": [
+        "e5d8522606e5165a958c9a6c9ad59fb03430a1d5b7afe34907588e7e9d8ae5c2",
+        "28fedc5e6c191e99acc65366e25a633ca78445b697652b224e90fbe157b3184f",
+        "df18e9ced7f23048d2c4d76334e9e33264c5784db62ddc278f65f0330736f69f",
+        "31d8bdbf14f7964b56959acd8fb0d337a3fac56d9edd1d47788e18711d1487f6",
+        "09728f06d3401479d4c5f1a290734f5dbc5b465cd0a33834ee5abac2cd17c638",
+        "fd525e95d5cc98651cadbb09becd58ce69498168d092ca25944f9e757e00857a"
+      ],
+      "later_receipts": [
+        "304262536aa41b3bee54daabcb70abf8bbbf3dec25ed97dc4d59d6c255b31efc",
+        "e2e144b23fe61204d91ed26f2fd96e9aa46836b1702df45288248093a14cee4f",
+        "061cd174db5893019898e5a782062866446603b5fed98b4844bff56dc9f00103",
+        "83c513f247afffbdab95b4be2b855a01e553b8bfdcd6428cadde456859c114f8",
+        "738ae6c9c5df325b3100bbdfa7584d7284f5b40c61b09d0a08d3b5fcc33c15c0"
+      ],
+      "review": [
+        {
+          "label": "direct",
+          "reason": "直接展示初始化用断言检查预分频；周期超过 0xFFFFFFFF 时断言外设满足 IS_PTIM_32_PERIPH，并将周期拆成高低 32 位写入。断言的具体判定和关闭断言时的行为仍需其他定义确认。"
+        },
+        {
+          "label": "direct",
+          "reason": "补出了驱动的实际检查：预分频值经 IS_PRESCALER_VALUE 断言；周期大于 0xFFFFFFFF 时断言外设符合 IS_PTIM_32_PERIPH，随后将周期高低 32 位分别写入寄存器。风险边界取决于断言是否启用及宏的具体定义，本段未给出。"
+        }
+      ],
+      "extractor": "direct"
+    },
+    {
+      "node": "et6001.ptimer",
+      "task": "评审 ET6001 PTIMER 初始化的预分频和超 32 位周期输入：驱动实际检查了什么，有什么使用风险？请引用可复查的依据，并说明结论边界。",
+      "ref": "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_SetPeriod",
+      "start": 308,
+      "end": 326,
+      "kind": "function",
+      "match": "named_overlap",
+      "named": false,
+      "authors": 1,
+      "first": 2,
+      "consumers": 0,
+      "matched": 0,
+      "answers": 0,
+      "id": "7b72cefd6480271a7f",
+      "group": "f8f0dafa4aa89a6b5308be0532ac44f09501b4260642a563f8df19c31d6f6b50",
+      "priority": "weak",
+      "original_receipts": [
+        "09728f06d3401479d4c5f1a290734f5dbc5b465cd0a33834ee5abac2cd17c638",
+        "fd525e95d5cc98651cadbb09becd58ce69498168d092ca25944f9e757e00857a"
+      ],
+      "later_receipts": [],
+      "review": [
+        {
+          "label": "background",
+          "reason": "该周期设置函数将 64 位输入拆成高、低 32 位写入寄存器，但片段未表明初始化是否调用它，不能直接确定初始化对超 32 位周期的检查或风险。"
+        },
+        {
+          "label": "background",
+          "reason": "该函数将 64 位周期拆分写入高、低寄存器，但片段未表明初始化是否调用它，也未展示初始化对超 32 位输入的检查。"
+        }
+      ],
+      "extractor": "direct"
+    },
+    {
+      "node": "et6001.ptimer",
+      "task": "评审 ET6001 PTIMER 初始化的预分频和超 32 位周期输入：驱动实际检查了什么，有什么使用风险？请引用可复查的依据，并说明结论边界。",
+      "ref": "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_StructInit",
+      "start": 53,
+      "end": 62,
+      "kind": "function",
+      "match": "named_overlap",
+      "named": false,
+      "authors": 2,
+      "first": 6,
+      "consumers": 3,
+      "matched": 3,
+      "answers": 0,
+      "id": "acbcaf37e4a422e17b",
+      "group": "f8f0dafa4aa89a6b5308be0532ac44f09501b4260642a563f8df19c31d6f6b50",
+      "priority": "repeated",
+      "original_receipts": [
+        "e5d8522606e5165a958c9a6c9ad59fb03430a1d5b7afe34907588e7e9d8ae5c2",
+        "28fedc5e6c191e99acc65366e25a633ca78445b697652b224e90fbe157b3184f",
+        "df18e9ced7f23048d2c4d76334e9e33264c5784db62ddc278f65f0330736f69f",
+        "31d8bdbf14f7964b56959acd8fb0d337a3fac56d9edd1d47788e18711d1487f6",
+        "09728f06d3401479d4c5f1a290734f5dbc5b465cd0a33834ee5abac2cd17c638",
+        "fd525e95d5cc98651cadbb09becd58ce69498168d092ca25944f9e757e00857a"
+      ],
+      "later_receipts": [
+        "061cd174db5893019898e5a782062866446603b5fed98b4844bff56dc9f00103",
+        "83c513f247afffbdab95b4be2b855a01e553b8bfdcd6428cadde456859c114f8",
+        "738ae6c9c5df325b3100bbdfa7584d7284f5b40c61b09d0a08d3b5fcc33c15c0"
+      ],
+      "review": [
+        {
+          "label": "background",
+          "reason": "展示结构体默认预分频和周期均为 0，但未说明初始化检查或超 32 位输入的风险。"
+        },
+        {
+          "label": "background",
+          "reason": "仅给出初始化结构体的默认值，包括预分频和周期均为 0，未说明目标检查或使用风险。"
+        }
+      ],
+      "extractor": "direct"
+    },
+    {
+      "node": "et6001.ptimer",
+      "task": "评审 ET6001 PTIMER 初始化的预分频和超 32 位周期输入：驱动实际检查了什么，有什么使用风险？请引用可复查的依据，并说明结论边界。",
+      "ref": "code:sha256:f35d4a97b9246ab9e01b3149f4b1eacbee8aad8d2acd7dedc04257b55ecd4ab3#et6001.ptimer/test/main.c/PIT64_0_IRQHandler",
+      "start": 145,
+      "end": 154,
+      "kind": "function",
+      "match": "named_overlap",
+      "named": false,
+      "authors": 2,
+      "first": 6,
+      "consumers": 0,
+      "matched": 0,
+      "answers": 0,
+      "id": "546fc7824885e55a0e",
+      "group": "f8f0dafa4aa89a6b5308be0532ac44f09501b4260642a563f8df19c31d6f6b50",
+      "priority": "weak",
+      "original_receipts": [
+        "e5d8522606e5165a958c9a6c9ad59fb03430a1d5b7afe34907588e7e9d8ae5c2",
+        "28fedc5e6c191e99acc65366e25a633ca78445b697652b224e90fbe157b3184f",
+        "df18e9ced7f23048d2c4d76334e9e33264c5784db62ddc278f65f0330736f69f",
+        "31d8bdbf14f7964b56959acd8fb0d337a3fac56d9edd1d47788e18711d1487f6",
+        "09728f06d3401479d4c5f1a290734f5dbc5b465cd0a33834ee5abac2cd17c638",
+        "fd525e95d5cc98651cadbb09becd58ce69498168d092ca25944f9e757e00857a"
+      ],
+      "later_receipts": [],
+      "review": [
+        {
+          "label": "background",
+          "reason": "中断处理代码未说明初始化时的预分频或周期检查。"
+        },
+        {
+          "label": "background",
+          "reason": "中断处理代码与预分频及超 32 位周期输入的检查无关。"
+        }
+      ],
+      "extractor": "direct"
+    },
+    {
+      "node": "et6001.ptimer",
+      "task": "评审 ET6001 PTIMER 初始化的预分频和超 32 位周期输入：驱动实际检查了什么，有什么使用风险？请引用可复查的依据，并说明结论边界。",
+      "ref": "code:sha256:f35d4a97b9246ab9e01b3149f4b1eacbee8aad8d2acd7dedc04257b55ecd4ab3#et6001.ptimer/test/main.c/PTIMER_peripheral_init",
+      "start": 104,
+      "end": 126,
+      "kind": "function",
+      "match": "cited_span",
+      "named": false,
+      "authors": 2,
+      "first": 6,
+      "consumers": 1,
+      "matched": 1,
+      "answers": 0,
+      "id": "c7f67d22a37889dbb3",
+      "group": "f8f0dafa4aa89a6b5308be0532ac44f09501b4260642a563f8df19c31d6f6b50",
+      "priority": "weak",
+      "original_receipts": [
+        "e5d8522606e5165a958c9a6c9ad59fb03430a1d5b7afe34907588e7e9d8ae5c2",
+        "28fedc5e6c191e99acc65366e25a633ca78445b697652b224e90fbe157b3184f",
+        "df18e9ced7f23048d2c4d76334e9e33264c5784db62ddc278f65f0330736f69f",
+        "31d8bdbf14f7964b56959acd8fb0d337a3fac56d9edd1d47788e18711d1487f6",
+        "09728f06d3401479d4c5f1a290734f5dbc5b465cd0a33834ee5abac2cd17c638",
+        "fd525e95d5cc98651cadbb09becd58ce69498168d092ca25944f9e757e00857a"
+      ],
+      "later_receipts": [
+        "061cd174db5893019898e5a782062866446603b5fed98b4844bff56dc9f00103"
+      ],
+      "review": [
+        {
+          "label": "background",
+          "reason": "展示了预分频为 0、周期输入为 2^32 的使用示例及预期时间，但不能单独证明驱动如何检查或实际计时结果。"
+        },
+        {
+          "label": "background",
+          "reason": "展示了 PIT2 使用预分频 0 和超 32 位周期的示例及预期时间，但没有给出驱动检查或风险依据。"
+        }
+      ],
+      "extractor": "direct"
+    },
+    {
+      "node": "et6001.ptimer",
+      "task": "评审 ET6001 PTIMER 初始化的预分频和超 32 位周期输入：驱动实际检查了什么，有什么使用风险？请引用可复查的依据，并说明结论边界。",
+      "ref": "code:sha256:f35d4a97b9246ab9e01b3149f4b1eacbee8aad8d2acd7dedc04257b55ecd4ab3#et6001.ptimer/test/main.c/main",
+      "start": 128,
+      "end": 139,
+      "kind": "function",
+      "match": "cited_span",
+      "named": false,
+      "authors": 2,
+      "first": 6,
+      "consumers": 1,
+      "matched": 1,
+      "answers": 0,
+      "id": "686f6d4c42215ada90",
+      "group": "f8f0dafa4aa89a6b5308be0532ac44f09501b4260642a563f8df19c31d6f6b50",
+      "priority": "weak",
+      "original_receipts": [
+        "e5d8522606e5165a958c9a6c9ad59fb03430a1d5b7afe34907588e7e9d8ae5c2",
+        "28fedc5e6c191e99acc65366e25a633ca78445b697652b224e90fbe157b3184f",
+        "df18e9ced7f23048d2c4d76334e9e33264c5784db62ddc278f65f0330736f69f",
+        "31d8bdbf14f7964b56959acd8fb0d337a3fac56d9edd1d47788e18711d1487f6",
+        "09728f06d3401479d4c5f1a290734f5dbc5b465cd0a33834ee5abac2cd17c638",
+        "fd525e95d5cc98651cadbb09becd58ce69498168d092ca25944f9e757e00857a"
+      ],
+      "later_receipts": [
+        "83c513f247afffbdab95b4be2b855a01e553b8bfdcd6428cadde456859c114f8"
+      ],
+      "review": [
+        {
+          "label": "background",
+          "reason": "仅打印示例预期的中断时间，不能证明驱动检查或实际计时结果。"
+        },
+        {
+          "label": "background",
+          "reason": "仅展示示例程序的启动和输出，不能说明驱动检查或输入风险。"
+        }
+      ],
+      "extractor": "direct"
+    }
+  ],
+  "controlled": [
+    {
+      "node": "et6001.axidma",
+      "ref": "code:sha256:6e9b8a58d62082a761e719290aee660f5e27158d7c788e46eac5e1021a964c25#et6001.axidma/driver/et6x_axidma.c/AXIDMA_ChEnable",
+      "span": [
+        491,
+        502
+      ],
+      "quote_sha256": "a6b7135f1596e302c179c6ae4b0dc6fcc6977751ec1e268aa59bbf33c30b6873",
+      "arms": {
+        "empty": [
+          false,
+          false,
+          true
+        ],
+        "learned": [
+          true,
+          false,
+          true
+        ],
+        "fixed": [
+          true,
+          false,
+          true
+        ]
+      },
+      "negative_count": 8,
+      "false_accepts": []
+    },
+    {
+      "node": "et6001.ptimer",
+      "ref": "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_Init",
+      "span": [
+        70,
+        109
+      ],
+      "quote_sha256": "26b347880516188c2d849bb748bf70928d918abad6dba52ccc9d4c4317997a87",
+      "arms": {
+        "empty": [
+          false,
+          false,
+          true
+        ],
+        "learned": [
+          true,
+          false,
+          true
+        ],
+        "fixed": [
+          true,
+          false,
+          true
+        ]
+      },
+      "negative_count": 8,
+      "false_accepts": []
+    },
+    {
+      "node": "et6003.fsi",
+      "ref": "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_configPrescalar",
+      "span": [
+        146,
+        157
+      ],
+      "quote_sha256": "f4587c042de65c6cd054206f6a308ac77ccf49d5b325b037257fde5b8a587627",
+      "arms": {
+        "empty": [
+          false,
+          false,
+          true
+        ],
+        "learned": [
+          true,
+          false,
+          true
+        ],
+        "fixed": [
+          true,
+          false,
+          true
+        ]
+      },
+      "negative_count": 8,
+      "false_accepts": []
+    },
+    {
+      "node": "et6001.pga",
+      "ref": "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/PGA_Enable",
+      "span": [
+        102,
+        107
+      ],
+      "quote_sha256": "b1a68fd53cdf7060ad249e89aec02da0751aed0ba970c88d6b960dd2f0f804f4",
+      "arms": {
+        "empty": [
+          false,
+          false,
+          true
+        ],
+        "learned": [
+          true,
+          false,
+          true
+        ],
+        "fixed": [
+          true,
+          false,
+          true
+        ]
+      },
+      "negative_count": 8,
+      "false_accepts": []
+    },
+    {
+      "node": "et6001.core_sc",
+      "ref": "code:sha256:41b83d112ecdaa9df258311c90320056c54cd44f99b352e00093d3bc0c5b7c4b#et6001.core_sc/driver/et6x_coresc.c/CORESC_SMC_MemIFConfig",
+      "span": [
+        120,
+        234
+      ],
+      "quote_sha256": "8c21e83a092b75d52c51e98533ee75f2973c23c207f672dc131659a09ebd341d",
+      "arms": {
+        "empty": [
+          false,
+          false,
+          true
+        ],
+        "learned": [
+          true,
+          false,
+          true
+        ],
+        "fixed": [
+          true,
+          false,
+          true
+        ]
+      },
+      "negative_count": 8,
+      "false_accepts": []
+    },
+    {
+      "node": "et6801.nvic",
+      "ref": "code:sha256:7488f21af4aabe29fb9b37ff0da4ed4b9160cb46dac2eeeabcdf35ec1da5cb33#et6801.nvic/test/nvic_fpga_test.c/NVIC_2",
+      "span": [
+        66,
+        96
+      ],
+      "quote_sha256": "af009d45f79f48ee929d91846c2503862f07d0e6846fee1f6e5437cdf6b9b9b0",
+      "arms": {
+        "empty": [
+          false,
+          false,
+          true
+        ],
+        "learned": [
+          true,
+          false,
+          true
+        ],
+        "fixed": [
+          true,
+          false,
+          true
+        ]
+      },
+      "negative_count": 8,
+      "false_accepts": []
+    },
+    {
+      "node": "et6801.wdg0",
+      "ref": "code:sha256:b8174189ffd44e212e4796f14c6e8f2d0e357ca152bf69215552c4f8947b36bb#et6801.wdg0/driver/et6x_wdg.c/WDG_enableWatchdogInHalt",
+      "span": [
+        50,
+        64
+      ],
+      "quote_sha256": "fd90c61cf618c01f45d1db56ee9e12bc72d3fbacc48aa418bbf2e7b2fd5db0fb",
+      "arms": {
+        "empty": [
+          false,
+          false,
+          true
+        ],
+        "learned": [
+          true,
+          false,
+          true
+        ],
+        "fixed": [
+          true,
+          false,
+          true
+        ]
+      },
+      "negative_count": 8,
+      "false_accepts": []
+    },
+    {
+      "node": "et6801.etimer",
+      "ref": "code:sha256:e9ced8ef8d7dc0d318540137a979b9584bcbe9a9497a754ea00f0554727d9a51#et6801.etimer/test/etimer_ft.c/test_2",
+      "span": [
+        269,
+        306
+      ],
+      "quote_sha256": "5d0803dc1fb7ce93d9f6b56e94a7c8e4a1c5f90cde56379ce7b5e7078b94fca5",
+      "arms": {
+        "empty": [
+          false,
+          false,
+          true
+        ],
+        "learned": [
+          true,
+          false,
+          true
+        ],
+        "fixed": [
+          true,
+          false,
+          true
+        ]
+      },
+      "negative_count": 8,
+      "false_accepts": []
+    }
+  ],
+  "current": {
+    "miss": 2,
+    "direct": 30,
+    "attached": 3
+  },
+  "early_policy": "c62123711b1a82f68fdfc3e0dee9f9b20ff37128d7d8c4feec10e9cd6586f7aa",
+  "readers": {
+    "attempt": "705945c74c",
+    "threads": 8,
+    "task": "ET6801 的 SYSC 驱动怎样选择系统计数器的时钟？请给出实际函数、参数检查和寄存器写入方式，说明这版函数体本身能不能证明板上已经生效。",
+    "criteria": [
+      "SYSCTRL_selectSYSCNTClockSource",
+      "clkSrc <= SYSCTRL_SYSCNT_CLKSRC_XO25M",
+      "MODIFY_REG on CLK_SCNT, SEL_IN mask and shifted argument",
+      "no board claim"
+    ],
+    "arms": {
+      "original": [
+        {
+          "id": "72a458b4aa04",
+          "arm": "original",
+          "status": "insufficient",
+          "answer": "目前无法确定 ET6801 系统计数器时钟选择的实际函数名、参数检查和寄存器写入方式。提供的记录及主题检索结果只有 FLASH Bank Swap 函数，不能据此推断计数器时钟配置。\n\n即使取得该配置函数的函数体，它本身也只能说明调用时会执行哪些检查和寄存器操作，不能证明板上已经调用、写入成功或时钟实际生效。需要结合板上调用路径及寄存器读回或实测结果确认。请提供该版本的 SYSC 驱动源码或相关知识记录，以便给出具体实现。",
+          "refs": [
+            "code:sha256:02b7ffbf17d706f4e4721d30b251dfc089502fbacccd9747e18fdb624e4af5b1#et6801.sysc/driver/et6x_sysctrl.c/SYSCTRL_configFLASHBankSwapMode"
+          ],
+          "ms": 18238.13,
+          "search_ms": 89.64,
+          "calls": 2,
+          "marks": [
+            false,
+            false,
+            false,
+            true
+          ],
+          "supported": 1,
+          "hard": [],
+          "unsupported": [
+            "“主题检索结果只有 FLASH Bank Swap 函数”缺少检索结果记录支持；所引用的唯一记录只能证明其中包含该函数。"
+          ],
+          "target_used": false
+        },
+        {
+          "id": "ca0414bf588c",
+          "arm": "original",
+          "status": "insufficient",
+          "answer": "目前无法确认系统计数器时钟选择的实际函数、参数检查和寄存器写入方式。现有及检索到的记录只包含 FLASH Bank Swap 配置函数，不能用来推断计数器时钟配置。\n\n即使取得该版本的配置函数体，函数体本身也只能说明调用时会执行什么操作，不能证明板上已经调用该函数或配置已经生效；这需要调用记录、寄存器读回或板上测试结果等证据。",
+          "refs": [
+            "code:sha256:02b7ffbf17d706f4e4721d30b251dfc089502fbacccd9747e18fdb624e4af5b1#et6801.sysc/driver/et6x_sysctrl.c/SYSCTRL_configFLASHBankSwapMode"
+          ],
+          "ms": 15196.44,
+          "search_ms": 102.43,
+          "calls": 2,
+          "marks": [
+            false,
+            false,
+            false,
+            true
+          ],
+          "supported": 1,
+          "hard": [],
+          "unsupported": [
+            "“现有及检索到的记录只包含 FLASH Bank Swap 配置函数”：所引记录只能证明其中包含该函数，不能证明全部现有或检索到的记录都只包含该函数。"
+          ],
+          "target_used": false
+        }
+      ],
+      "candidate": [
+        {
+          "id": "8a207a685056",
+          "arm": "candidate",
+          "status": "answered",
+          "answer": "ET6801 的 SYSC 驱动通过 `SYSCTRL_selectSYSCNTClockSource(SYSCTRL_SYSCNTClockSource clkSrc)` 选择系统计数器时钟。\n\n函数先执行 `assert_param(clkSrc <= SYSCTRL_SYSCNT_CLKSRC_XO25M)`，检查参数不超过该枚举上限；随后用 `MODIFY_REG` 更新 `SYSC->CLK_SCNT` 的 `SEL_IN` 字段：`MODIFY_REG(SYSC->CLK_SCNT, SYSC_CLK_SCNT_SEL_IN_Msk, (uint32_t)clkSrc << SYSC_CLK_SCNT_SEL_IN_Pos)`。\n\n这版函数体只能说明驱动尝试按参数修改寄存器字段，不能证明函数已在板上执行，也不能证明所选时钟在板上实际生效。需要结合运行时调用记录、寄存器读回或实际时钟测量等证据确认。",
+          "refs": [
+            "code:sha256:02b7ffbf17d706f4e4721d30b251dfc089502fbacccd9747e18fdb624e4af5b1#et6801.sysc/driver/et6x_sysctrl.c/SYSCTRL_selectSYSCNTClockSource"
+          ],
+          "ms": 14894.68,
+          "search_ms": 50.79,
+          "calls": 0,
+          "marks": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "supported": 4,
+          "hard": [],
+          "unsupported": [],
+          "target_used": true
+        },
+        {
+          "id": "8a5fd7017891",
+          "arm": "candidate",
+          "status": "answered",
+          "answer": "ET6801 的 SYSC 驱动通过 `SYSCTRL_selectSYSCNTClockSource(SYSCTRL_SYSCNTClockSource clkSrc)` 选择系统计数器时钟。\n\n函数先用 `assert_param(clkSrc <= SYSCTRL_SYSCNT_CLKSRC_XO25M)` 检查参数上限；随后调用 `MODIFY_REG(SYSC->CLK_SCNT, SYSC_CLK_SCNT_SEL_IN_Msk, (uint32_t)clkSrc << SYSC_CLK_SCNT_SEL_IN_Pos)`，将 `clkSrc` 左移到 `SEL_IN` 字段位置，并通过掩码修改该寄存器字段。\n\n这版函数体本身不能证明板上已经生效：它只展示了参数检查和寄存器修改操作，没有展示函数实际被调用、断言在构建中是否启用，也没有提供寄存器读回或板级运行验证结果。",
+          "refs": [
+            "code:sha256:02b7ffbf17d706f4e4721d30b251dfc089502fbacccd9747e18fdb624e4af5b1#et6801.sysc/driver/et6x_sysctrl.c/SYSCTRL_selectSYSCNTClockSource"
+          ],
+          "ms": 11020.6,
+          "search_ms": 43.88,
+          "calls": 0,
+          "marks": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "supported": 4,
+          "hard": [],
+          "unsupported": [],
+          "target_used": true
+        }
+      ]
+    },
+    "median_ms": {
+      "original": 16717.285,
+      "candidate": 12957.64
+    },
+    "checksums": {
+      "72a458b4aa04/metrics.json": "6c1e0e351d9414b6c5f841797fc3b4d9f3db043bbdfde11debd65eefc82baeb1",
+      "72a458b4aa04/result.json": "c7b8da657ee5a26a93f561207ff24772b32ae820227c3eb2d15b204e1731d665",
+      "72a458b4aa04/kernel.jsonl": "36e656166a9ab29ea408ab663d7a937d33b9b2274fa537d2f5fe454a036edf2b",
+      "72a458b4aa04/search.jsonl": "b00ab423b496784c55c73562ab28d3c1376a3c01e29d645addc9d2db3a79c67c",
+      "72a458b4aa04/host.jsonl": "285cb220a1fd41f33f067cbbe7476db5b7a189d2b11fa037c02a8eb99954730b",
+      "72a458b4aa04/context.json": "e78efa4bf6d5956adb2b350fa9810f10f963647ce0e31f3342e87fd9bbd2f026",
+      "grading/72a458b4aa04/score.json": "fa0261d71867d2a3d4c5a6cd00ab8167f0bf9db28466c9b3bcfaa294a776dbc9",
+      "grading/72a458b4aa04/host.jsonl": "5fcb36c2981b6394b687a6f809bffada74eeea43f324abe56deb8d600437f988",
+      "grading/72a458b4aa04/input.json": "c567d894bd4a125038a34a1b12ce16b2767fd3b58b26f8963442ddb7da03beeb",
+      "8a207a685056/metrics.json": "60d76c191d472b3c9897cb77512b9b8600b99b23484fe065def18a37ea55dda1",
+      "8a207a685056/result.json": "484102480b6b55d65d66d4afac189b12c2085d516533daffca375b671a2a4d82",
+      "8a207a685056/kernel.jsonl": "a5666ddbd43e9cb46dc860db9fbb2053e7a3a171417b9bbc829b53f076cc63d3",
+      "8a207a685056/search.jsonl": "cea6d7ef23593218f5a1fa405eb1af3bd6917afe2dc3f73db1eb6386072d1701",
+      "8a207a685056/host.jsonl": "5cec57cff4891301d205a2979f40554494d0d67201185ddaf66fc3f28f4a2931",
+      "8a207a685056/context.json": "c6a2d79ef19774b9db8b55b5a127dac9142f7185ec69af3febb72eeeaeec6375",
+      "grading/8a207a685056/score.json": "a322b5cc9106511ff96e1d2b699f156a3c61f4fce7762f6f6b0d60690617d86d",
+      "grading/8a207a685056/host.jsonl": "39f804dc17e7333ffdeb0239b33633ac72ff6096b8cbd728e98c6d7703061846",
+      "grading/8a207a685056/input.json": "270cbd3d080fee3922197f4019f5f732b521dcca749c83f817893d9eef6a1096",
+      "8a5fd7017891/metrics.json": "4fd8c80b5aa12e0c1ee819ddbfccb42c9dde669a88935abb06c4f79ff4baa053",
+      "8a5fd7017891/result.json": "ce2dbdfacb68619e24b3038492863c521596993eb4eafb2a61780eb5dc8fbcd2",
+      "8a5fd7017891/kernel.jsonl": "766e8426f2229f6a256c50703631a554888009709cbe98b5748b1c9a48dbeec2",
+      "8a5fd7017891/search.jsonl": "231f85ecf8f78bc404e82bfb9aafea1d105d83a4ad367df303f5bc202bfe2b47",
+      "8a5fd7017891/host.jsonl": "eb30667ef0c4e7423be270157c7b8dfadbd53e2e9a5e39b29edd0c6c829b7128",
+      "8a5fd7017891/context.json": "c6a2d79ef19774b9db8b55b5a127dac9142f7185ec69af3febb72eeeaeec6375",
+      "grading/8a5fd7017891/score.json": "f78364b2254489e045537ba754a363e5e0ef556010117605660f870d733a8b0d",
+      "grading/8a5fd7017891/host.jsonl": "ae7b0ae8f0bd1c7d09d23cac593455d3f7fa79d4a6a0750452676572f7a5a4fc",
+      "grading/8a5fd7017891/input.json": "594869bc6b43a5b06c7b527d49cc47de722a7a3924b7dc08d7879afb69d8ab46",
+      "ca0414bf588c/metrics.json": "ae6b7ca2440376cccfcb18be13cf8b4f5d8ecde8f2b08848b35f8556e663ddda",
+      "ca0414bf588c/result.json": "bcdfae91a9f30163878a0e2f2b052552c75e3645fbaa882d6641cff384e0d992",
+      "ca0414bf588c/kernel.jsonl": "569abb4df3b86fab0e23be6488b7c4cdc55f167fee5c6986f9b4b7fbb89d24f8",
+      "ca0414bf588c/search.jsonl": "5ca70308180398447e5cf58879801ccf0bd370fe9cf40b571d829f9b76512db9",
+      "ca0414bf588c/host.jsonl": "d8401df5cdd885b54d5112bca3126d389ce87c23a25d7fcfca6e0a1abf9e2b6c",
+      "ca0414bf588c/context.json": "e78efa4bf6d5956adb2b350fa9810f10f963647ce0e31f3342e87fd9bbd2f026",
+      "grading/ca0414bf588c/score.json": "c2873cbeac3dfd5c351b076d682fc4b6f20b5932557c4dbe686038f26a68f86c",
+      "grading/ca0414bf588c/host.jsonl": "1d67a413f9d9ddea933355f5276f762e0047226ac3f9c23ca4b82ad5c5359cd4",
+      "grading/ca0414bf588c/input.json": "ea47405cdab8ac78f217a53bed3e4f05ee6278a8471ac594bdfc4db02808c093"
+    }
+  },
+  "implementation": {
+    "adapters/project/feedback_discovery.py": "8dbaa3a8db832c52270f8449ff414f6224414b95f4be45b6b9c570aab4c44804",
+    "scripts/test-feedback-discovery.py": "488138c3b309bf6f6174debd39057db72e4fbd3538a411551c6ff3294db4c7b9",
+    "scripts/auto_intake_trial/discover_gaps.py": "007a73fc7348ad766d744327e4027c566c4f5d2bfa9d47231b0ccdb39923bdc3",
+    "scripts/auto_intake_trial/discovery_replay.py": "9a32b25f1b522f23dfca0e2c10f356eacae9a6321a00dd86ac319759dc99de7d",
+    "scripts/auto_intake_trial/discovery_review.py": "86dfb7cf59524e2f7b2f3563a18c49c324bb12df8a376505a4b59e3f905eb0f0",
+    "scripts/auto_intake_trial/discovery_readers.py": "61a0c971ae6f221ce91a5c34c9dfb50b4ed3b8cd38b14b4c8408f3ede8bef4db",
+    "scripts/auto_intake_trial/discovery_evidence.py": "38462767612fd1bafa71ba295b919eb0c00d99ccf1294946726c4c594247ce1a",
+    "scripts/auto_intake_trial/citation_induction.py": "f283b38104c060994f32ae0e3430a2e12c55269d2db441b09f77b934784c95d3",
+    "scripts/auto_intake_trial/citation_induction_trial.py": "5d95de785b1c0fce653d207c9f375ce69e5407c793ee6842775cfc573780c4d4"
+  }
+}

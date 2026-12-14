@@ -1,0 +1,671 @@
+{
+  "summary": {
+    "raw": {
+      "stock": {
+        "supported": 0,
+        "labels": [
+          "missing",
+          "missing"
+        ],
+        "cited": 2,
+        "seen": 2,
+        "ms": 22857.04,
+        "search_ms": 106.98,
+        "calls": 9,
+        "delivered_bytes": 36276,
+        "definitions": 0,
+        "chars": 0,
+        "timing": null
+      },
+      "previous_write": {
+        "supported": 0,
+        "labels": [
+          "missing",
+          "missing"
+        ],
+        "cited": 2,
+        "seen": 2,
+        "ms": 22857.04,
+        "search_ms": 106.98,
+        "calls": 9,
+        "delivered_bytes": 36276,
+        "definitions": 0,
+        "chars": 0,
+        "timing": null
+      },
+      "all_direct": {
+        "supported": 2,
+        "labels": [
+          "pass",
+          "pass"
+        ],
+        "cited": 2,
+        "seen": 2,
+        "ms": 18901.65,
+        "search_ms": 47.58,
+        "calls": 0,
+        "delivered_bytes": 43132,
+        "definitions": 39,
+        "chars": 3950,
+        "timing": null
+      },
+      "trace": {
+        "supported": 1,
+        "labels": [
+          "pass",
+          "unscored"
+        ],
+        "cited": 2,
+        "seen": 2,
+        "ms": 16916.06,
+        "search_ms": 52.12,
+        "calls": 0,
+        "delivered_bytes": 44618,
+        "definitions": 42,
+        "chars": 3972,
+        "timing": 545.474
+      },
+      "masked": {
+        "supported": 1,
+        "labels": [
+          "unscored",
+          "pass"
+        ],
+        "cited": 2,
+        "seen": 2,
+        "ms": 18612.07,
+        "search_ms": 49.61,
+        "calls": 0,
+        "delivered_bytes": 41858,
+        "definitions": 37,
+        "chars": 3953,
+        "timing": 134.333
+      },
+      "zero": {
+        "supported": 1,
+        "labels": [
+          "pass",
+          "unscored"
+        ],
+        "cited": 2,
+        "seen": 2,
+        "ms": 18582.08,
+        "search_ms": 47.33,
+        "calls": 0,
+        "delivered_bytes": 42756,
+        "definitions": 37,
+        "chars": 3992,
+        "timing": 410.121
+      },
+      "trace_without_history": {
+        "supported": 1,
+        "labels": [
+          "pass",
+          "unscored"
+        ],
+        "cited": 2,
+        "seen": 2,
+        "ms": 16916.06,
+        "search_ms": 52.12,
+        "calls": 0,
+        "delivered_bytes": 44618,
+        "definitions": 42,
+        "chars": 3972,
+        "timing": 461.845
+      }
+    },
+    "known": {
+      "stock": {
+        "supported": 2,
+        "labels": [
+          "pass",
+          "pass"
+        ],
+        "cited": 2,
+        "seen": 2,
+        "ms": 11533.94,
+        "search_ms": 49.88,
+        "calls": 0,
+        "delivered_bytes": 12740,
+        "definitions": 0,
+        "chars": 0,
+        "timing": null
+      },
+      "previous_write": {
+        "supported": 2,
+        "labels": [
+          "pass",
+          "pass"
+        ],
+        "cited": 2,
+        "seen": 2,
+        "ms": 11533.94,
+        "search_ms": 49.88,
+        "calls": 0,
+        "delivered_bytes": 12740,
+        "definitions": 0,
+        "chars": 0,
+        "timing": null
+      },
+      "all_direct": {
+        "supported": 2,
+        "labels": [
+          "pass",
+          "pass"
+        ],
+        "cited": 2,
+        "seen": 2,
+        "ms": 11253.74,
+        "search_ms": 45.84,
+        "calls": 0,
+        "delivered_bytes": 43132,
+        "definitions": 39,
+        "chars": 3950,
+        "timing": null
+      },
+      "trace": {
+        "supported": 2,
+        "labels": [
+          "pass",
+          "pass"
+        ],
+        "cited": 2,
+        "seen": 2,
+        "ms": 10576.42,
+        "search_ms": 46.41,
+        "calls": 0,
+        "delivered_bytes": 44618,
+        "definitions": 42,
+        "chars": 3972,
+        "timing": 460.891
+      },
+      "masked": {
+        "supported": 2,
+        "labels": [
+          "pass",
+          "pass"
+        ],
+        "cited": 2,
+        "seen": 2,
+        "ms": 11563.47,
+        "search_ms": 50.26,
+        "calls": 0,
+        "delivered_bytes": 41858,
+        "definitions": 37,
+        "chars": 3953,
+        "timing": 125.882
+      },
+      "zero": {
+        "supported": 2,
+        "labels": [
+          "pass",
+          "pass"
+        ],
+        "cited": 2,
+        "seen": 2,
+        "ms": 11326.35,
+        "search_ms": 48.74,
+        "calls": 0,
+        "delivered_bytes": 31538,
+        "definitions": 18,
+        "chars": 3988,
+        "timing": 328.908
+      },
+      "trace_without_history": {
+        "supported": 2,
+        "labels": [
+          "pass",
+          "pass"
+        ],
+        "cited": 2,
+        "seen": 2,
+        "ms": 10576.42,
+        "search_ms": 46.41,
+        "calls": 0,
+        "delivered_bytes": 44618,
+        "definitions": 42,
+        "chars": 3972,
+        "timing": 452.465
+      }
+    }
+  },
+  "rankings": {
+    "raw": {
+      "trace": {
+        "ordered": [
+          "CARD_SDHC_SDXC",
+          "CARD_SDSC",
+          "BLOCKSIZE",
+          "__HAL_SD_CLEAR_FLAG",
+          "HAL_SD_ERROR_UNSUPPORTED_FEATURE",
+          "SDIO_STATIC_FLAGS",
+          "SDIO_FLAG_SDIOIT",
+          "SDIO_FLAG_DATAEND",
+          "SDIO_FLAG_RXOVERR",
+          "SDIO_FLAG_CMDREND",
+          "SDIO_FLAG_DBCKEND",
+          "SDIO_FLAG_CMDSENT",
+          "SDIO_FLAG_CTIMEOUT",
+          "SDIO_FLAG_DTIMEOUT",
+          "SDIO_FLAG_TXUNDERR",
+          "SDIO_FLAG_DCRCFAIL",
+          "SDIO_FLAG_CCRCFAIL",
+          "__SDIO_CLEAR_FLAG",
+          "SDMMC_ERROR_UNSUPPORTED_FEATURE",
+          "SDIO_STA_SDIOIT",
+          "SDIO",
+          "SDIO_BASE",
+          "APB2PERIPH_BASE",
+          "SDIO_STA_SDIOIT_Msk",
+          "SDIO_STA_SDIOIT_Pos",
+          "PERIPH_BASE",
+          "SDIO_STA_DCRCFAIL",
+          "SDIO_STA_CMDREND",
+          "SDIO_STA_DBCKEND",
+          "SDIO_STA_CCRCFAIL",
+          "CRC",
+          "CRC_BASE",
+          "AHB1PERIPH_BASE",
+          "SDIO_STA_DCRCFAIL_Msk",
+          "SDIO_STA_DCRCFAIL_Pos",
+          "SDIO_STA_CMDREND_Msk",
+          "SDIO_STA_CMDREND_Pos",
+          "SDIO_STA_CCRCFAIL_Msk",
+          "SDIO_STA_CCRCFAIL_Pos",
+          "SDIO_STA_DBCKEND_Msk",
+          "SDIO_STA_DBCKEND_Pos",
+          "HAL_SD_CARD_TRANSFER"
+        ],
+        "card_type_positions": {
+          "CARD_SDSC": 2,
+          "CARD_SDHC_SDXC": 1
+        }
+      },
+      "masked": {
+        "ordered": [
+          "CARD_SDHC_SDXC",
+          "CARD_SDSC",
+          "__HAL_SD_CLEAR_FLAG",
+          "HAL_SD_ERROR_UNSUPPORTED_FEATURE",
+          "SDIO_STATIC_FLAGS",
+          "SDIO_FLAG_SDIOIT",
+          "SDIO_FLAG_DATAEND",
+          "SDIO_FLAG_RXOVERR",
+          "SDIO_FLAG_CMDREND",
+          "SDIO_FLAG_DBCKEND",
+          "SDIO_FLAG_CMDSENT",
+          "SDIO_FLAG_CTIMEOUT",
+          "SDIO_FLAG_DTIMEOUT",
+          "SDIO_FLAG_TXUNDERR",
+          "SDIO_FLAG_DCRCFAIL",
+          "SDIO_FLAG_CCRCFAIL",
+          "__SDIO_CLEAR_FLAG",
+          "SDMMC_ERROR_UNSUPPORTED_FEATURE",
+          "SDIO_STA_SDIOIT",
+          "SDIO_STA_DCRCFAIL",
+          "SDIO_STA_TXUNDERR",
+          "SDIO_STA_CMDREND",
+          "SDIO_STA_RXOVERR",
+          "SDIO_STA_DBCKEND",
+          "SDIO_STA_CCRCFAIL",
+          "SDIO_STA_CTIMEOUT",
+          "SDIO_STA_DATAEND",
+          "SDIO_STA_CMDSENT",
+          "SDIO_STA_DTIMEOUT",
+          "CRC",
+          "SDIO",
+          "SDIO_STA_CTIMEOUT_Msk",
+          "SDIO_STA_DCRCFAIL_Msk",
+          "SDIO_STA_TXUNDERR_Msk",
+          "SDIO_STA_DATAEND_Msk",
+          "SDIO_STA_SDIOIT_Msk",
+          "SDIO_STA_CMDREND_Msk"
+        ],
+        "card_type_positions": {
+          "CARD_SDSC": 2,
+          "CARD_SDHC_SDXC": 1
+        }
+      },
+      "zero": {
+        "ordered": [
+          "HAL_SD_ERROR_CID_CSD_OVERWRITE",
+          "SDMMC_CMD_SD_APP_SET_CLR_CARD_DETECT",
+          "CARD_SDHC_SDXC",
+          "HAL_SD_ERROR_BLOCK_LEN_ERR",
+          "HAL_SD_ERROR_CARD_ECC_FAILED",
+          "HAL_SD_ERROR_CARD_ECC_DISABLED",
+          "HAL_SD_CARD_ERROR",
+          "HAL_SD_CARD_READY",
+          "HAL_SD_CARD_TRANSFER",
+          "HAL_SD_CARD_IDENTIFICATION",
+          "HAL_SD_CARD_STANDBY",
+          "HAL_SD_CARD_PROGRAMMING",
+          "HAL_SD_CARD_SENDING",
+          "HAL_SD_CARD_DISCONNECTED",
+          "HAL_SD_CARD_RECEIVING",
+          "CARD_SDSC",
+          "SD_CONTEXT_READ_MULTIPLE_BLOCK",
+          "__HAL_SD_GET_FLAG",
+          "SDMMC_CMD_HS_SEND_EXT_CSD",
+          "SD_InitTypeDef",
+          "STM32F4xx_HAL_SD_H",
+          "SD_CONTEXT_WRITE_MULTIPLE_BLOCK",
+          "SD_TypeDef",
+          "HAL_SD_ERROR_STREAM_READ_UNDERRUN",
+          "__HAL_SD_GET_IT",
+          "HAL_SD_ERROR_STREAM_WRITE_OVERRUN",
+          "SDMMC_CMD_SEND_CSD",
+          "HAL_SD_ERROR_ILLEGAL_CMD",
+          "HAL_SD_ERROR_CC_ERR",
+          "SDMMC_CMD_SD_ERASE_GRP_START",
+          "CARD_V1_X",
+          "CARD_SECURED",
+          "CARD_V2_X",
+          "SD_CONTEXT_READ_SINGLE_BLOCK",
+          "SD_CONTEXT_WRITE_SINGLE_BLOCK",
+          "SDMMC_CMD_SD_APP_SEND_NUM_WRITE_BLOCKS",
+          "__STM32F4xx_HAL_DEF"
+        ],
+        "card_type_positions": {
+          "CARD_SDSC": 16,
+          "CARD_SDHC_SDXC": 3
+        }
+      },
+      "trace_without_history": {
+        "ordered": [
+          "CARD_SDHC_SDXC",
+          "CARD_SDSC",
+          "BLOCKSIZE",
+          "__HAL_SD_CLEAR_FLAG",
+          "HAL_SD_ERROR_UNSUPPORTED_FEATURE",
+          "SDIO_STATIC_FLAGS",
+          "SDIO_FLAG_SDIOIT",
+          "SDIO_FLAG_DATAEND",
+          "SDIO_FLAG_RXOVERR",
+          "SDIO_FLAG_CMDREND",
+          "SDIO_FLAG_DBCKEND",
+          "SDIO_FLAG_CMDSENT",
+          "SDIO_FLAG_CTIMEOUT",
+          "SDIO_FLAG_DTIMEOUT",
+          "SDIO_FLAG_TXUNDERR",
+          "SDIO_FLAG_DCRCFAIL",
+          "SDIO_FLAG_CCRCFAIL",
+          "__SDIO_CLEAR_FLAG",
+          "SDMMC_ERROR_UNSUPPORTED_FEATURE",
+          "SDIO_STA_SDIOIT",
+          "SDIO",
+          "SDIO_BASE",
+          "APB2PERIPH_BASE",
+          "SDIO_STA_SDIOIT_Msk",
+          "SDIO_STA_SDIOIT_Pos",
+          "PERIPH_BASE",
+          "SDIO_STA_DCRCFAIL",
+          "SDIO_STA_CMDREND",
+          "SDIO_STA_DBCKEND",
+          "SDIO_STA_CCRCFAIL",
+          "CRC",
+          "CRC_BASE",
+          "AHB1PERIPH_BASE",
+          "SDIO_STA_DCRCFAIL_Msk",
+          "SDIO_STA_DCRCFAIL_Pos",
+          "SDIO_STA_CMDREND_Msk",
+          "SDIO_STA_CMDREND_Pos",
+          "SDIO_STA_CCRCFAIL_Msk",
+          "SDIO_STA_CCRCFAIL_Pos",
+          "SDIO_STA_DBCKEND_Msk",
+          "SDIO_STA_DBCKEND_Pos",
+          "HAL_SD_CARD_TRANSFER"
+        ],
+        "card_type_positions": {
+          "CARD_SDSC": 2,
+          "CARD_SDHC_SDXC": 1
+        }
+      }
+    },
+    "known": {
+      "trace": {
+        "ordered": [
+          "BLOCKSIZE",
+          "CARD_SDHC_SDXC",
+          "CARD_SDSC",
+          "__HAL_SD_CLEAR_FLAG",
+          "HAL_SD_ERROR_UNSUPPORTED_FEATURE",
+          "SDIO_STATIC_FLAGS",
+          "SDIO_FLAG_SDIOIT",
+          "SDIO_FLAG_DATAEND",
+          "SDIO_FLAG_RXOVERR",
+          "SDIO_FLAG_CMDREND",
+          "SDIO_FLAG_DBCKEND",
+          "SDIO_FLAG_CMDSENT",
+          "SDIO_FLAG_CTIMEOUT",
+          "SDIO_FLAG_DTIMEOUT",
+          "SDIO_FLAG_TXUNDERR",
+          "SDIO_FLAG_DCRCFAIL",
+          "SDIO_FLAG_CCRCFAIL",
+          "__SDIO_CLEAR_FLAG",
+          "SDMMC_ERROR_UNSUPPORTED_FEATURE",
+          "SDIO_STA_SDIOIT",
+          "SDIO",
+          "SDIO_BASE",
+          "APB2PERIPH_BASE",
+          "SDIO_STA_SDIOIT_Msk",
+          "SDIO_STA_SDIOIT_Pos",
+          "PERIPH_BASE",
+          "SDIO_STA_DCRCFAIL",
+          "SDIO_STA_CMDREND",
+          "SDIO_STA_DBCKEND",
+          "SDIO_STA_CCRCFAIL",
+          "CRC",
+          "CRC_BASE",
+          "AHB1PERIPH_BASE",
+          "SDIO_STA_DCRCFAIL_Msk",
+          "SDIO_STA_DCRCFAIL_Pos",
+          "SDIO_STA_CMDREND_Msk",
+          "SDIO_STA_CMDREND_Pos",
+          "SDIO_STA_CCRCFAIL_Msk",
+          "SDIO_STA_CCRCFAIL_Pos",
+          "SDIO_STA_DBCKEND_Msk",
+          "SDIO_STA_DBCKEND_Pos",
+          "HAL_SD_CARD_TRANSFER"
+        ],
+        "card_type_positions": {
+          "CARD_SDSC": 3,
+          "CARD_SDHC_SDXC": 2
+        }
+      },
+      "masked": {
+        "ordered": [
+          "CARD_SDHC_SDXC",
+          "CARD_SDSC",
+          "__HAL_SD_CLEAR_FLAG",
+          "HAL_SD_ERROR_UNSUPPORTED_FEATURE",
+          "SDIO_STATIC_FLAGS",
+          "SDIO_FLAG_SDIOIT",
+          "SDIO_FLAG_DATAEND",
+          "SDIO_FLAG_RXOVERR",
+          "SDIO_FLAG_CMDREND",
+          "SDIO_FLAG_DBCKEND",
+          "SDIO_FLAG_CMDSENT",
+          "SDIO_FLAG_CTIMEOUT",
+          "SDIO_FLAG_DTIMEOUT",
+          "SDIO_FLAG_TXUNDERR",
+          "SDIO_FLAG_DCRCFAIL",
+          "SDIO_FLAG_CCRCFAIL",
+          "__SDIO_CLEAR_FLAG",
+          "SDMMC_ERROR_UNSUPPORTED_FEATURE",
+          "SDIO_STA_SDIOIT",
+          "SDIO_STA_DCRCFAIL",
+          "SDIO_STA_TXUNDERR",
+          "SDIO_STA_CMDREND",
+          "SDIO_STA_RXOVERR",
+          "SDIO_STA_DBCKEND",
+          "SDIO_STA_CCRCFAIL",
+          "SDIO_STA_CTIMEOUT",
+          "SDIO_STA_DATAEND",
+          "SDIO_STA_CMDSENT",
+          "SDIO_STA_DTIMEOUT",
+          "CRC",
+          "SDIO",
+          "SDIO_STA_CTIMEOUT_Msk",
+          "SDIO_STA_DCRCFAIL_Msk",
+          "SDIO_STA_TXUNDERR_Msk",
+          "SDIO_STA_DATAEND_Msk",
+          "SDIO_STA_SDIOIT_Msk",
+          "SDIO_STA_CMDREND_Msk"
+        ],
+        "card_type_positions": {
+          "CARD_SDSC": 2,
+          "CARD_SDHC_SDXC": 1
+        }
+      },
+      "zero": {
+        "ordered": [
+          "CARD_SDHC_SDXC",
+          "HAL_SD_ERROR_CID_CSD_OVERWRITE",
+          "__HAL_DMA_GET_DME_FLAG_INDEX",
+          "HAL_SD_ERROR_BLOCK_LEN_ERR",
+          "SDMMC_CMD_HS_SEND_EXT_CSD",
+          "STM32F4xx_HAL_SD_H",
+          "__HAL_SD_GET_FLAG",
+          "HAL_SD_ERROR_CARD_ECC_FAILED",
+          "__HAL_SD_GET_IT",
+          "HAL_SD_ERROR_CARD_ECC_DISABLED",
+          "HAL_SD_CARD_ERROR",
+          "HAL_SD_CARD_READY",
+          "__HAL_DMA_GET_TE_FLAG_INDEX",
+          "HAL_SD_CARD_TRANSFER",
+          "HAL_SD_CARD_IDENTIFICATION",
+          "HAL_SD_CARD_STANDBY",
+          "HAL_SD_CARD_PROGRAMMING",
+          "ETH_MACCR_CSD_Pos"
+        ],
+        "card_type_positions": {
+          "CARD_SDSC": null,
+          "CARD_SDHC_SDXC": 1
+        }
+      },
+      "trace_without_history": {
+        "ordered": [
+          "BLOCKSIZE",
+          "CARD_SDHC_SDXC",
+          "CARD_SDSC",
+          "__HAL_SD_CLEAR_FLAG",
+          "HAL_SD_ERROR_UNSUPPORTED_FEATURE",
+          "SDIO_STATIC_FLAGS",
+          "SDIO_FLAG_SDIOIT",
+          "SDIO_FLAG_DATAEND",
+          "SDIO_FLAG_RXOVERR",
+          "SDIO_FLAG_CMDREND",
+          "SDIO_FLAG_DBCKEND",
+          "SDIO_FLAG_CMDSENT",
+          "SDIO_FLAG_CTIMEOUT",
+          "SDIO_FLAG_DTIMEOUT",
+          "SDIO_FLAG_TXUNDERR",
+          "SDIO_FLAG_DCRCFAIL",
+          "SDIO_FLAG_CCRCFAIL",
+          "__SDIO_CLEAR_FLAG",
+          "SDMMC_ERROR_UNSUPPORTED_FEATURE",
+          "SDIO_STA_SDIOIT",
+          "SDIO",
+          "SDIO_BASE",
+          "APB2PERIPH_BASE",
+          "SDIO_STA_SDIOIT_Msk",
+          "SDIO_STA_SDIOIT_Pos",
+          "PERIPH_BASE",
+          "SDIO_STA_DCRCFAIL",
+          "SDIO_STA_CMDREND",
+          "SDIO_STA_DBCKEND",
+          "SDIO_STA_CCRCFAIL",
+          "CRC",
+          "CRC_BASE",
+          "AHB1PERIPH_BASE",
+          "SDIO_STA_DCRCFAIL_Msk",
+          "SDIO_STA_DCRCFAIL_Pos",
+          "SDIO_STA_CMDREND_Msk",
+          "SDIO_STA_CMDREND_Pos",
+          "SDIO_STA_CCRCFAIL_Msk",
+          "SDIO_STA_CCRCFAIL_Pos",
+          "SDIO_STA_DBCKEND_Msk",
+          "SDIO_STA_DBCKEND_Pos",
+          "HAL_SD_CARD_TRANSFER"
+        ],
+        "card_type_positions": {
+          "CARD_SDSC": 3,
+          "CARD_SDHC_SDXC": 2
+        }
+      }
+    }
+  },
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "threads": 24,
+  "agent_answers": 20,
+  "author": {
+    "ms": 45030.636,
+    "thread": "8af8b9b188bf8c9590b3a0c7ae7401174c24876cde04c136208f6406b4a3a0d6",
+    "post_ms": 333.493,
+    "submission": "2d6f54d33ac66bd26d5895511647e4e0413b6cd43d6a29875761ccb04e436580",
+    "shelf": "9e9d7d599c59d2dd469e7a4e0a769db342df34eeadb737bdec3e816a327b3bae",
+    "stock": {
+      "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/SD_InitCard": "c9de6aa7950b52389ec98d81403bc38fb9d52a388cc4b7ae45f6240f2312aef8",
+      "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/HAL_SD_ReadBlocks": "5744ff30824c720e47c7482078bab5f46e3e79e80627335408e076c31036d1b1",
+      "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/SD_PowerON": "2220ff21670a84afe40b9058702fb5b2cd31d40ca296e800f114b82c486aa0ea",
+      "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/HAL_SD_GetCardCSD": "2173839fc06b583b0cdd122fbcf279c9a1aa20f4da686e5117b6affb8db0ea46"
+    },
+    "warnings": [],
+    "release": {
+      "id": "0b4d54a0",
+      "removed": true,
+      "returncode": 0
+    }
+  },
+  "initial_failure": {
+    "runtime": "quickjs-ng 0.18.0.2",
+    "timeout_seconds": 10,
+    "error": "InternalError: interrupted at select (<input>:106:23)",
+    "runner": "fb0093f5ed788a5746d5d9c1ff4d1f1d6aa4365b455af0e69dafdd2d4e3b3d56",
+    "source": "87830a07207724367b471ed5eded5627a6df3c9dca6ef22c6d6e5f7b5109b9da",
+    "question": "raw",
+    "index": 14005,
+    "assignment": false
+  },
+  "controls": {
+    "swap_card_type": 455,
+    "drop_upper_bits": 222,
+    "no_uint32_wrap": 1,
+    "drop_multiplier": 228
+  },
+  "programs": {
+    "masked": {
+      "ms": 36328.411,
+      "thread": "3030dfb898c8d684cb25880f153602488b9bf1683805d3f9aa7f27768ef384c1",
+      "input": "602894ebe70aa8a49daad0acf31714163e1595bd6c2c0c0d5812068928797851",
+      "program": "8cff29a355ac5ec6bd0968a707e70212e405a6325d75040962c3cff7d0e4cca6",
+      "host": "dce2fbaf24ef59a9389162811680204a8ed0762e760653034aa3baccf44d9120"
+    },
+    "trace": {
+      "ms": 48030.379,
+      "thread": "c556df6a890c810c596b44a3f41fad627f60d1f2793b8ebd5dc18928252135f7",
+      "input": "2a1b0b56824bcf173633563db2ed25a97083f6e3cd808af3527d24ac57254cc8",
+      "program": "87830a07207724367b471ed5eded5627a6df3c9dca6ef22c6d6e5f7b5109b9da",
+      "host": "1a8478eaf69deb60ef003361f349b0f050b65369031f8c846597605203317b1c"
+    },
+    "zero": {
+      "ms": 35033.918,
+      "thread": "ee92d0def7376c12589350853f9c8e16a52902636fc284c8110e7bd0961a252a",
+      "input": "baf517b24f2aaadd22a121e7234dbcbaf3622779156f244dc63b15fbf93701af",
+      "program": "72b11d36aec397bbc2cc7b9122c524d6542a63011af0cb769039f2f4385847c1",
+      "host": "9f197b8faf263b81a5a46af4ddeb9e6835e6b4ba0e3ba62792632aba33dd94fa"
+    }
+  },
+  "live_changes": false,
+  "original_history": "b60934980ce4764e4b5f9c34e2200fee0d4591876d365691e8cf0e68406baed5",
+  "input_count": 8,
+  "index": {
+    "ms": 5565.852199997607,
+    "defs": "596f8ab75050b232402bc6e73e3e045b8c020d3b78ef1bd57f8d5304e5c773d9",
+    "count": 14005,
+    "probe": "44e4d84e1c4a6a4b15a536f316ac7ca27d29c239043583b2ba2bf22e96a32efa"
+  },
+  "ms": 192370.208
+}

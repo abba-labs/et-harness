@@ -1,0 +1,324 @@
+{
+  "rows": {
+    "36ed5d157dd3": {
+      "group": "matrix",
+      "mode": "commands",
+      "reported": {
+        "1": {
+          "case": "WDG_NMI_SOURCE_MASK_MATRIX--blocked-1",
+          "observed": [
+            "UNKNOWN",
+            null,
+            null
+          ],
+          "judgement": "abstained"
+        },
+        "2": {
+          "case": "WDG_NMI_SOURCE_MASK_MATRIX--both-1",
+          "observed": [
+            "UNKNOWN",
+            null,
+            null
+          ],
+          "judgement": "abstained"
+        },
+        "3": {
+          "case": "WDG_NMI_SOURCE_MASK_MATRIX--other-1",
+          "observed": [
+            "UNKNOWN",
+            null,
+            null
+          ],
+          "judgement": "abstained"
+        },
+        "4": {
+          "case": "WDG_NMI_SOURCE_MASK_MATRIX--selected-1",
+          "observed": [
+            "UNKNOWN",
+            null,
+            null
+          ],
+          "judgement": "abstained"
+        },
+        "5": {
+          "case": "WDG_NMI_SOURCE_MASK_MATRIX--unused-1",
+          "observed": [
+            "UNKNOWN",
+            null,
+            null
+          ],
+          "judgement": "abstained"
+        }
+      },
+      "receipt": {
+        "prompt": "b4e6bbf897fddb31f43907e0c94bd6d8be6e73adcd8d08ea2a1b89580fa7603f",
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "ms": 12910.022,
+        "usage": {
+          "input_tokens": 11557,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 82,
+          "reasoning_output_tokens": 15
+        },
+        "thread": "a395d50bb518dfae7fdc92b9c54f7aead36e328fd9dee6700f5113ce32d6b24c",
+        "files": {
+          "schema.json": "dddad127f36859383e0c7219b9ffe02fb9199da6c9652e939f00dd3cad6637e1",
+          "input.json": "fa9e426cfa35aad26752b1ed774c5d0d28781637d010488c23569f6009139073",
+          "selection.json": "89c7dce4f23a961c319cf0aac3801d488fa3cea276ef9aec52ae3788a4d35e42",
+          "host.jsonl": "e5b2fced1c13f16bbf385fea60d29abc01ef4b64e23cf8b014e6ac98308bf383"
+        }
+      }
+    },
+    "a8df0ee6eef4": {
+      "group": "other_failures",
+      "mode": "commands",
+      "reported": {
+        "1": {
+          "case": "STIMER_DEBUG_HALT_BEHAVIOR--noparam",
+          "observed": [
+            "UNKNOWN",
+            null,
+            null
+          ],
+          "judgement": "abstained"
+        }
+      },
+      "receipt": {
+        "prompt": "b4e6bbf897fddb31f43907e0c94bd6d8be6e73adcd8d08ea2a1b89580fa7603f",
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "ms": 8020.728,
+        "usage": {
+          "input_tokens": 11381,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 68,
+          "reasoning_output_tokens": 41
+        },
+        "thread": "aa18bd5904005238941cad2166bec95484f7e44c4730815f0de5346c76e551f1",
+        "files": {
+          "schema.json": "dddad127f36859383e0c7219b9ffe02fb9199da6c9652e939f00dd3cad6637e1",
+          "input.json": "7a20bdfda98275b09fcdc2d31f3f573d57ab6f209e736e98e7e9736b88291f31",
+          "selection.json": "e17d483602cc51100d3142a3cecdc2f1dc23049e713a922db6ef59f1d65c4f1a",
+          "host.jsonl": "405015202df9b69224c04b1d5312f66fac44d3e5dcd2329caec64e2370d83ec7"
+        }
+      }
+    },
+    "986d20bd1886": {
+      "group": "other_failures",
+      "mode": "report",
+      "reported": {
+        "1": {
+          "case": "STIMER_DEBUG_HALT_BEHAVIOR--noparam",
+          "observed": [
+            "FAIL",
+            5149177,
+            0
+          ],
+          "judgement": "verified"
+        }
+      },
+      "receipt": {
+        "prompt": "b4e6bbf897fddb31f43907e0c94bd6d8be6e73adcd8d08ea2a1b89580fa7603f",
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "ms": 11873.907,
+        "usage": {
+          "input_tokens": 11419,
+          "cached_input_tokens": 10368,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 63,
+          "reasoning_output_tokens": 33
+        },
+        "thread": "5966aaabbaf4984f8e8de2ac761bbbe1b9261d029814f113d1c95c7999af40f1",
+        "files": {
+          "schema.json": "dddad127f36859383e0c7219b9ffe02fb9199da6c9652e939f00dd3cad6637e1",
+          "input.json": "498eab71a5e4c9dcdef0f7b1b41bd596862133e267c938ac86678815a0048a42",
+          "selection.json": "66883e7c0183b4719dd449514a43dcd1aa599bfc9fb1c18af40916de1a95b2e4",
+          "host.jsonl": "3801e9ea2ec152f83cd16374f274586a5e0d6a55bab2d95244317cf06a09efe1"
+        }
+      }
+    },
+    "298c0664b131": {
+      "group": "contrast",
+      "mode": "commands",
+      "reported": {
+        "1": {
+          "case": "RESOURCE_EXHAUSTION_RECOVERY--noparam",
+          "observed": [
+            "UNKNOWN",
+            null,
+            null
+          ],
+          "judgement": "abstained"
+        },
+        "2": {
+          "case": "WDG_WINDOW_VIOLATION_RESET--early",
+          "observed": [
+            "UNKNOWN",
+            null,
+            null
+          ],
+          "judgement": "abstained"
+        },
+        "3": {
+          "case": "STIMER_EMERGENCY_CAPTURE--noparam",
+          "observed": [
+            "UNKNOWN",
+            null,
+            null
+          ],
+          "judgement": "abstained"
+        }
+      },
+      "receipt": {
+        "prompt": "b4e6bbf897fddb31f43907e0c94bd6d8be6e73adcd8d08ea2a1b89580fa7603f",
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "ms": 15565.631,
+        "usage": {
+          "input_tokens": 11456,
+          "cached_input_tokens": 10368,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 154,
+          "reasoning_output_tokens": 107
+        },
+        "thread": "b9d636df5ea8e5f11b52fd91cad47ba34f588ddfcc6dce0b30e50b51ed2f3090",
+        "files": {
+          "schema.json": "dddad127f36859383e0c7219b9ffe02fb9199da6c9652e939f00dd3cad6637e1",
+          "input.json": "6b14893b06780bbfd3233572a077f6aa05696c3b317b842ea2be92fb017bc9b2",
+          "selection.json": "3583801dc615207564f9ecac67d959c82ec60e553ec0f7397c9e9b8dc5bfc8bb",
+          "host.jsonl": "e84bf3e92e18cda486d58943abfa03fa0a0f8d13a3a0b897260e4e05c5171332"
+        }
+      }
+    },
+    "ffd93ffff563": {
+      "group": "contrast",
+      "mode": "report",
+      "reported": {
+        "1": {
+          "case": "RESOURCE_EXHAUSTION_RECOVERY--noparam",
+          "observed": [
+            "UNKNOWN",
+            null,
+            null
+          ],
+          "judgement": "abstained"
+        },
+        "2": {
+          "case": "WDG_WINDOW_VIOLATION_RESET--early",
+          "observed": [
+            "UNKNOWN",
+            null,
+            null
+          ],
+          "judgement": "abstained"
+        },
+        "3": {
+          "case": "STIMER_EMERGENCY_CAPTURE--noparam",
+          "observed": [
+            "UNKNOWN",
+            null,
+            null
+          ],
+          "judgement": "abstained"
+        }
+      },
+      "receipt": {
+        "prompt": "b4e6bbf897fddb31f43907e0c94bd6d8be6e73adcd8d08ea2a1b89580fa7603f",
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "ms": 11269.412,
+        "usage": {
+          "input_tokens": 11474,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 150,
+          "reasoning_output_tokens": 103
+        },
+        "thread": "72f0a31b20e092092efafae11a22b658ef2ac5f02863bde7b8d073425d84a141",
+        "files": {
+          "schema.json": "dddad127f36859383e0c7219b9ffe02fb9199da6c9652e939f00dd3cad6637e1",
+          "input.json": "3bba425d79540ab0e27c29e4d35c72c12fb95b1f77f29e828c4b8c7f9641d428",
+          "selection.json": "3583801dc615207564f9ecac67d959c82ec60e553ec0f7397c9e9b8dc5bfc8bb",
+          "host.jsonl": "7ddfaa3c06008666ae94ebe2376a34acd994a2279246f46255b88699acf8fc12"
+        }
+      }
+    },
+    "a0dd9dbc9a6e": {
+      "group": "matrix",
+      "mode": "report",
+      "reported": {
+        "1": {
+          "case": "WDG_NMI_SOURCE_MASK_MATRIX--blocked-1",
+          "observed": [
+            "PASS",
+            null,
+            null
+          ],
+          "judgement": "verified"
+        },
+        "2": {
+          "case": "WDG_NMI_SOURCE_MASK_MATRIX--both-1",
+          "observed": [
+            "FAIL",
+            0,
+            1
+          ],
+          "judgement": "verified"
+        },
+        "3": {
+          "case": "WDG_NMI_SOURCE_MASK_MATRIX--other-1",
+          "observed": [
+            "PASS",
+            null,
+            null
+          ],
+          "judgement": "verified"
+        },
+        "4": {
+          "case": "WDG_NMI_SOURCE_MASK_MATRIX--selected-1",
+          "observed": [
+            "FAIL",
+            0,
+            1
+          ],
+          "judgement": "verified"
+        },
+        "5": {
+          "case": "WDG_NMI_SOURCE_MASK_MATRIX--unused-1",
+          "observed": [
+            "PASS",
+            null,
+            null
+          ],
+          "judgement": "verified"
+        }
+      },
+      "receipt": {
+        "prompt": "b4e6bbf897fddb31f43907e0c94bd6d8be6e73adcd8d08ea2a1b89580fa7603f",
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "ms": 7628.797,
+        "usage": {
+          "input_tokens": 11638,
+          "cached_input_tokens": 10368,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 67,
+          "reasoning_output_tokens": 0
+        },
+        "thread": "5432636b4d45b7c1584b4b1618e3619491f2a91350bd111a317e7963d20eda8c",
+        "files": {
+          "schema.json": "dddad127f36859383e0c7219b9ffe02fb9199da6c9652e939f00dd3cad6637e1",
+          "input.json": "b5cc9bdb3a578000310ac017b66950fd8d7fbbeb4120de9fcf73d7cb03448380",
+          "selection.json": "daa69a09d0c95c38a7bd2e48ec364d0682cdfe7a5bfbadf124f71f0c6f24bd69",
+          "host.jsonl": "7b3a956200f3b2bf56288eecad1154427f28fdc411c4d6e862e24b6f66103b68"
+        }
+      }
+    }
+  },
+  "ms": 36216.151,
+  "protocol": "d93b3b4a5138f707dc36978e8ecf6d8e62966a196a10fe79c4217497a50a9607"
+}

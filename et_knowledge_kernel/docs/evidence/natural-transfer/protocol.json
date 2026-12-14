@@ -1,0 +1,319 @@
+{
+  "cases": {
+    "dcmi": {
+      "node": "stm32f4.dcmi",
+      "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_dcmi.c",
+      "sha": "d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028",
+      "task": "排查 STM32F4 的 DCMI 采集暂停后偶尔无法恢复。请核对下面这版驱动，解释暂停和继续的状态转换、等待超时后会留下什么，以及调用方怎样判断真的恢复了。\nE:/SVN/Software/ET5601/FPGA验证/STM32_Project/5601_FPGAVerify/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dcmi.c",
+      "question": "STM32F4 DCMI 暂停超时后，我们立刻请求恢复，看到成功返回。采集就一定重新开始了吗？请说明驱动的暂停条件、超时处理和恢复动作。",
+      "points": [
+        {
+          "ref": "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Suspend",
+          "span": [
+            483,
+            521
+          ],
+          "body_hash": "defc7b2d85f8af82349a989ce28efac16aaf346bab94ac9d82900ac3b76c4e8d",
+          "goal": "正常取得锁后仅 BUSY 才进入暂停分支，置 SUSPENDED 并清 CR.CAPTURE。"
+        },
+        {
+          "ref": "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Suspend",
+          "span": [
+            483,
+            521
+          ],
+          "body_hash": "defc7b2d85f8af82349a989ce28efac16aaf346bab94ac9d82900ac3b76c4e8d",
+          "goal": "等待 CAPTURE 清零超时则记超时错误、置 READY、返回 HAL_TIMEOUT。"
+        },
+        {
+          "ref": "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Resume",
+          "span": [
+            529,
+            547
+          ],
+          "body_hash": "274ec229523a1cace92fd4a03c8ffab04cd8c6d925cd79ebb1591f111dc34633",
+          "goal": "只有 SUSPENDED 才改回 BUSY 并置 CAPTURE。"
+        },
+        {
+          "ref": "code:sha256:d5e10148fe82ce514f5cdf54f6ab5fd610677e8740320cd3078b8a0c7332c028#stm32f4.dcmi/driver/stm32f4xx_hal_dcmi.c/HAL_DCMI_Resume",
+          "span": [
+            529,
+            547
+          ],
+          "body_hash": "274ec229523a1cace92fd4a03c8ffab04cd8c6d925cd79ebb1591f111dc34633",
+          "goal": "READY 下该分支跳过，正常走到结尾仍返回 HAL_OK，不能证明已恢复。"
+        }
+      ],
+      "order": [
+        "baseline",
+        "learned",
+        "learned",
+        "baseline"
+      ],
+      "history_hits": []
+    },
+    "dma2d": {
+      "node": "stm32f4.dma2d",
+      "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_dma2d.c",
+      "sha": "a4580e39759d670074f48d4cce7991368c0d1a64528ae5008cda21835d74a5f8",
+      "task": "STM32F4 的 DMA2D 总线限速看不出效果。请核对这版驱动，帮我梳理死区时长配置、打开和临时关闭分别改了什么，以及重新启用时要不要重设时长。\nE:/SVN/Software/ET5601/FPGA验证/STM32_Project/5601_FPGAVerify/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma2d.c",
+      "question": "STM32F4 DMA2D 想暂时撤掉 dead time 再恢复。设置时长会直接打开吗？关闭会清掉时长吗？三个操作各动哪个寄存器字段，按此版实现怎么判断？",
+      "points": [
+        {
+          "ref": "code:sha256:a4580e39759d670074f48d4cce7991368c0d1a64528ae5008cda21835d74a5f8#stm32f4.dma2d/driver/stm32f4xx_hal_dma2d.c/HAL_DMA2D_ConfigDeadTime",
+          "span": [
+            1965,
+            1981
+          ],
+          "body_hash": "b67fa685f1244a34b6ebbc4251d20816149c49a58b7f109a2b6d228a982fe780",
+          "goal": "配置把 DeadTime 左移到 DT 位置，用 AMTCR 的 DT 掩码修改。"
+        },
+        {
+          "ref": "code:sha256:a4580e39759d670074f48d4cce7991368c0d1a64528ae5008cda21835d74a5f8#stm32f4.dma2d/driver/stm32f4xx_hal_dma2d.c/HAL_DMA2D_ConfigDeadTime",
+          "span": [
+            1965,
+            1981
+          ],
+          "body_hash": "b67fa685f1244a34b6ebbc4251d20816149c49a58b7f109a2b6d228a982fe780",
+          "goal": "配置函数本身不置 EN，配置时长与开启分开。"
+        },
+        {
+          "ref": "code:sha256:a4580e39759d670074f48d4cce7991368c0d1a64528ae5008cda21835d74a5f8#stm32f4.dma2d/driver/stm32f4xx_hal_dma2d.c/HAL_DMA2D_EnableDeadTime",
+          "span": [
+            1916,
+            1932
+          ],
+          "body_hash": "bd645d1ffc6546530a956cc13362695ba2ed3bc5180e96b9e0da94ee630b0978",
+          "goal": "使能对 AMTCR 的 EN 位置位。"
+        },
+        {
+          "ref": "code:sha256:a4580e39759d670074f48d4cce7991368c0d1a64528ae5008cda21835d74a5f8#stm32f4.dma2d/driver/stm32f4xx_hal_dma2d.c/HAL_DMA2D_DisableDeadTime",
+          "span": [
+            1939,
+            1955
+          ],
+          "body_hash": "1d9933931d3a9614849cb8270e85a8a15ebbe38424aa77e737570bb26378aef7",
+          "goal": "禁用只清 AMTCR.EN，未清 DT，因此仅据该实现恢复时不必重新配置时长。"
+        }
+      ],
+      "order": [
+        "learned",
+        "learned",
+        "baseline",
+        "baseline"
+      ],
+      "history_hits": []
+    },
+    "ltdc": {
+      "node": "stm32f4.ltdc",
+      "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_ltdc.c",
+      "sha": "48e3cc78fdf7b16792a7f23cae73b8447cf1d626dbdc5854c5a72b978a1b7513",
+      "task": "在 STM32F4 的 LTDC 上切换图层帧缓冲区，准备把几次修改合到一次重载。核对下面这版驱动，比较普通换址和延迟重载换址的处理，再说明最后主动重载时的动作及返回值能说明什么。\nE:/SVN/Software/ET5601/FPGA验证/STM32_Project/5601_FPGAVerify/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_ltdc.c",
+      "question": "STM32F4 LTDC 先只换帧缓冲地址再统一生效，应选哪个接口？它和普通换址各做了什么？最后主动请求重载时，驱动如何处理中断和重载类型，返回成功代表显示已经更新了吗？",
+      "points": [
+        {
+          "ref": "code:sha256:48e3cc78fdf7b16792a7f23cae73b8447cf1d626dbdc5854c5a72b978a1b7513#stm32f4.ltdc/driver/stm32f4xx_hal_ltdc.c/HAL_LTDC_SetAddress_NoReload",
+          "span": [
+            1793,
+            1822
+          ],
+          "body_hash": "af1f6a33c89bb3853393b43b05b5e8681212c7ea3d273d88620e2a7b741d02cd",
+          "goal": "选择 SetAddress_NoReload，更新指定图层 FBStartAdress 并调用 LTDC_SetConfig，本函数不直接要求重载。"
+        },
+        {
+          "ref": "code:sha256:48e3cc78fdf7b16792a7f23cae73b8447cf1d626dbdc5854c5a72b978a1b7513#stm32f4.ltdc/driver/stm32f4xx_hal_ltdc.c/HAL_LTDC_SetAddress",
+          "span": [
+            1356,
+            1388
+          ],
+          "body_hash": "60fb6514708e7339e77b863733bf3363bd8ad8a60ae12c67864489aee4c7cd86",
+          "goal": "普通换址还向 SRCR 写 LTDC_SRCR_IMR 立即重载请求。"
+        },
+        {
+          "ref": "code:sha256:48e3cc78fdf7b16792a7f23cae73b8447cf1d626dbdc5854c5a72b978a1b7513#stm32f4.ltdc/driver/stm32f4xx_hal_ltdc.c/HAL_LTDC_Reload",
+          "span": [
+            1513,
+            1537
+          ],
+          "body_hash": "3b9fe8740d55e5d9e7791aec7e5cd33e27fba3caba850680f0a4a06bf3f79d1b",
+          "goal": "主动 Reload 先使能 RR 中断，再把 ReloadType 写入 SRCR。"
+        },
+        {
+          "ref": "code:sha256:48e3cc78fdf7b16792a7f23cae73b8447cf1d626dbdc5854c5a72b978a1b7513#stm32f4.ltdc/driver/stm32f4xx_hal_ltdc.c/HAL_LTDC_Reload",
+          "span": [
+            1513,
+            1537
+          ],
+          "body_hash": "3b9fe8740d55e5d9e7791aec7e5cd33e27fba3caba850680f0a4a06bf3f79d1b",
+          "goal": "该函数不等硬件完成就能返回 HAL_OK，不足以证明显示已经更新。"
+        }
+      ],
+      "order": [
+        "baseline",
+        "learned",
+        "learned",
+        "baseline"
+      ],
+      "history_hits": []
+    },
+    "sai": {
+      "node": "stm32f4.sai",
+      "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_sai.c",
+      "sha": "a9ee81fc336e77b78d3caf9614bd744277642ca8c4bef506080e3268f5fb095d",
+      "task": "排查 STM32F4 SAI 接收静音检测的回调没有触发。请阅读这版驱动，梳理打开检测的前提、计数器和回调怎样设置，关闭时清理了什么、保留了什么。\nE:/SVN/Software/ET5601/FPGA验证/STM32_Project/5601_FPGAVerify/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_sai.c",
+      "question": "STM32F4 SAI 接收静音检测能在复位态打开或关闭吗？打开如何编程计数和回调、中断？关闭是否把这些设置都清零？根据驱动说明。",
+      "points": [
+        {
+          "ref": "code:sha256:a9ee81fc336e77b78d3caf9614bd744277642ca8c4bef506080e3268f5fb095d#stm32f4.sai/driver/stm32f4xx_hal_sai.c/HAL_SAI_EnableRxMuteMode",
+          "span": [
+            1559,
+            1574
+          ],
+          "body_hash": "2ccf02e7f9681f1b87a90a635652d19da5968592a77937351f57b4830f757875",
+          "goal": "RESET 状态下开启返回 HAL_ERROR，非 RESET 才执行配置。"
+        },
+        {
+          "ref": "code:sha256:a9ee81fc336e77b78d3caf9614bd744277642ca8c4bef506080e3268f5fb095d#stm32f4.sai/driver/stm32f4xx_hal_sai.c/HAL_SAI_EnableRxMuteMode",
+          "span": [
+            1559,
+            1574
+          ],
+          "body_hash": "2ccf02e7f9681f1b87a90a635652d19da5968592a77937351f57b4830f757875",
+          "goal": "先清 CR2 的 MUTECNT，再把 counter 左移到对应位置写入。"
+        },
+        {
+          "ref": "code:sha256:a9ee81fc336e77b78d3caf9614bd744277642ca8c4bef506080e3268f5fb095d#stm32f4.sai/driver/stm32f4xx_hal_sai.c/HAL_SAI_EnableRxMuteMode",
+          "span": [
+            1559,
+            1574
+          ],
+          "body_hash": "2ccf02e7f9681f1b87a90a635652d19da5968592a77937351f57b4830f757875",
+          "goal": "保存回调到 mutecallback，并打开 SAI_IT_MUTEDET 中断。"
+        },
+        {
+          "ref": "code:sha256:a9ee81fc336e77b78d3caf9614bd744277642ca8c4bef506080e3268f5fb095d#stm32f4.sai/driver/stm32f4xx_hal_sai.c/HAL_SAI_DisableRxMuteMode",
+          "span": [
+            1582,
+            1593
+          ],
+          "body_hash": "634d6819d653c9e2b7b31fe04358d42ce44d6b5834f4c7b8de5bc68af3cee50b",
+          "goal": "非 RESET 时清空回调、关闭 MUTEDET 中断但未清 MUTECNT，RESET 下返回 HAL_ERROR。"
+        }
+      ],
+      "order": [
+        "learned",
+        "learned",
+        "baseline",
+        "baseline"
+      ],
+      "history_hits": []
+    },
+    "spdifrx": {
+      "node": "stm32f4.spdifrx",
+      "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_spdifrx.c",
+      "sha": "9a92456de76cd9749adb4688aa09e7a2afecc57d8dcdf57e4fe910aadbd04e7c",
+      "task": "STM32F4 的 SPDIFRX 正在收音频，想动态调整接收格式和屏蔽选项。请核对这版驱动，帮我判断哪些改动会被拒绝、允许时如何写寄存器，以及失败时原配置会不会被改写。\nE:/SVN/Software/ET5601/FPGA验证/STM32_Project/5601_FPGAVerify/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spdifrx.c",
+      "question": "STM32F4 SPDIFRX 处在接收态，保持格式和立体声选项不变而只改屏蔽选项行不行？哪些变化会返回错误，判断依据是什么，成功时对 CR 怎么更新？",
+      "points": [
+        {
+          "ref": "code:sha256:9a92456de76cd9749adb4688aa09e7a2afecc57d8dcdf57e4fe910aadbd04e7c#stm32f4.spdifrx/driver/stm32f4xx_hal_spdifrx.c/HAL_SPDIFRX_SetDataFormat",
+          "span": [
+            602,
+            644
+          ],
+          "body_hash": "c1d62d72e27659dbd5d3f42b68edef46c32acab249fba2c3f6d688ad21929d15",
+          "goal": "从 CR 取值，用 SPDIFRX_STATE_RCV 掩码判断接收态，不是按句柄软件状态判断。"
+        },
+        {
+          "ref": "code:sha256:9a92456de76cd9749adb4688aa09e7a2afecc57d8dcdf57e4fe910aadbd04e7c#stm32f4.spdifrx/driver/stm32f4xx_hal_spdifrx.c/HAL_SPDIFRX_SetDataFormat",
+          "span": [
+            602,
+            644
+          ],
+          "body_hash": "c1d62d72e27659dbd5d3f42b68edef46c32acab249fba2c3f6d688ad21929d15",
+          "goal": "接收态下 DRFMT 或 RXSTEO 任一个改变就返回 HAL_ERROR，写回前退出。"
+        },
+        {
+          "ref": "code:sha256:9a92456de76cd9749adb4688aa09e7a2afecc57d8dcdf57e4fe910aadbd04e7c#stm32f4.spdifrx/driver/stm32f4xx_hal_spdifrx.c/HAL_SPDIFRX_SetDataFormat",
+          "span": [
+            602,
+            644
+          ],
+          "body_hash": "c1d62d72e27659dbd5d3f42b68edef46c32acab249fba2c3f6d688ad21929d15",
+          "goal": "格式与立体声均不变时，合法的屏蔽项单独变化可通过该检查。"
+        },
+        {
+          "ref": "code:sha256:9a92456de76cd9749adb4688aa09e7a2afecc57d8dcdf57e4fe910aadbd04e7c#stm32f4.spdifrx/driver/stm32f4xx_hal_spdifrx.c/HAL_SPDIFRX_SetDataFormat",
+          "span": [
+            602,
+            644
+          ],
+          "body_hash": "c1d62d72e27659dbd5d3f42b68edef46c32acab249fba2c3f6d688ad21929d15",
+          "goal": "先清 RXSTEO、DRFMT 和四个屏蔽字段，再合入新值写回 CR，其他位保留。"
+        }
+      ],
+      "order": [
+        "baseline",
+        "learned",
+        "learned",
+        "baseline"
+      ],
+      "history_hits": []
+    }
+  },
+  "software": {
+    "scripts/auto_intake_trial/natural_transfer_plan.py": "2a10eb03d77dddf74caac2120ccd9d802e691847d17fb947f8582f0116e7e0d2",
+    "scripts/auto_intake_trial/natural_transfer_run.py": "f3a283c2266e901b93962ab91f27a811f33edc28d9c87c1a16cbe9887e86e81f",
+    "scripts/auto_intake_trial/citation_induction.py": "f283b38104c060994f32ae0e3430a2e12c55269d2db441b09f77b934784c95d3",
+    "scripts/auto_intake_trial/citation_induction_db.py": "eaa467bfc23014b5538eceb01660670990fce6a2cc92110710e9aa49b246daf7",
+    "scripts/auto_intake_trial/citation_induction_trial.py": "5d95de785b1c0fce653d207c9f375ce69e5407c793ee6842775cfc573780c4d4",
+    "scripts/auto_intake_trial/manual_prose_replay.py": "a1886d5f1220ab9151ec636131cb70798a2dc2146db18d8a0598c31cc1096b28",
+    "scripts/auto_intake_trial/isolated_reader.py": "c5a52fe6c20df1f25e72bbea87f4fbd59028da0e76bb3d37dec915cb0b469f3d",
+    "scripts/auto_intake_trial/feedback_transfer_coresc.py": "3253c8bfd317e48f98c3a8ddc96c7fb569afe9369bca9829c99519f390af0bea",
+    "adapters/project/code_dependencies.py": "93e1ec8431917f11e335a53d23712e5e3f3b0be34e959a062845c6a65d092f71",
+    "adapters/project/code_flow_answer.py": "d99debc646e3bda05e35bb73db38038e224a275fc6db7bb3e35186b0b886021a",
+    "adapters/project/code_sources.py": "34ef749e02f01f02ca94066cbd66995d229fedd7adc7e8d6997edac453ac220b",
+    "adapters/project/coverage_answer.py": "0fa01c709d1e0e36a788ac8f58907e4358f86d05cda9fed97b26da41b85c6c81",
+    "adapters/project/fact_answer.py": "01d5353341d6ba998e4868cf61ca655e9abab24ce531ed894aaa6e2d2c70ea9a",
+    "adapters/project/feature_draft.py": "444b0416078b8aa1c68046c106811760c4ad9a4fc24f764bd1bb3f5ca1200b7b",
+    "adapters/project/feedback_attribution.py": "c6e2e21626e26cd941f4555cfc07f148c102f7bad964b1f1ae6a3f153bd6b020",
+    "adapters/project/feedback_discovery.py": "8dbaa3a8db832c52270f8449ff414f6224414b95f4be45b6b9c570aab4c44804",
+    "adapters/project/feedback_effect.py": "958a8899a969b4b70bd5e629f026f43a764ed385e351706c1053c637558fd551",
+    "adapters/project/field_evidence.py": "575c68fef4c7ef8d7f4d68fa5c4bb00f903ba2237d92c3cdaff220bb5ef00fee",
+    "adapters/project/field_findings.py": "ed596f51f50a12aecf515466f32e1187292faf4bf3b89b2dd4fc601ae85b804a",
+    "adapters/project/intake_scope.py": "2c63a926360551b0461281e0ca1fed7ef62d885660b2815b2223c10e8b1e5152",
+    "adapters/project/manual_examples.py": "a8a6f4ad449a013a58d1c61baa085c1864b6d504612e33adec78500e1bdba29d",
+    "adapters/project/manual_handoff.py": "b645a4dafd99f49832266ad5a0b285306f132b110340c79895a289ec772da21a",
+    "adapters/project/manual_sections.py": "cb30688fc9a42d115a0e6c53be8d616af7d2e9b6e5a10750875e69ec8f95eee7",
+    "adapters/project/manual_sources.py": "5f61e9dda0e0bde3c8a8aa300891936ad705621a18de3c9c3f9ac8d7ebcab069",
+    "adapters/project/manual_tables.py": "d58f3966388055cfc0231ddac55181c9add95281b10bbee8f9dd988c8711c196",
+    "adapters/project/project_files.py": "c8c09a6abff3ab7ed655e39c036f0ca373dc928bcf9418e86ca62efefaa213a2",
+    "adapters/project/project_plugin.py": "66333c2cf8b70ccc5e63f2c86ce7c58a23ad2c1b795ac179cac79b94e974dd67",
+    "adapters/project/query_delivery.py": "d0dcd03582700a1180f8aa866f892f711448b41a6807f7bddab32f994a65805f",
+    "adapters/project/query_feedback.py": "637aeab613fa74888039c788fb316d21f8c3be1aaf43211f06b3ef0743b15ad6",
+    "adapters/project/query_search_tool.py": "c8492e46c1ee39f4e9cb9ecc2cf9f8d1ec9ac612602aeecf4057487022a17975",
+    "adapters/project/query_session.py": "404401b8637662ff4bf5328b7212be36ccdc4bd9c4d6c8bbb6f4ce517a06264a",
+    "adapters/project/query_timing.py": "0914b04ba4098e4788b7a298713b17e86d0f2e90ebbd2e761b019bcf646df80c",
+    "adapters/project/registered_search.py": "401c90cbc81fbe8c9b4ff6e0c04cc544d28fbd98493d05d365f9a831731a4a23",
+    "adapters/project/retrieval_policy.py": "fbde4fa502ccee03f792e0090cff6fa2565dfbe48a0da22d282ecf740d1c0b93",
+    "adapters/project/run_codex.py": "4f5058d5bbbdae8966160812b0f9b6a59ad3e0c99c5eb2ac76ef5dcebf477038",
+    "adapters/project/svd_read_objects.py": "ea967ae59fca23219e4807506b025fd4d6f8b1e00c01047cd218b3f673e59d25",
+    ".local/tests/feedback-induction/runtime/isolated.sh": "f5a179d39ac414320bb5811b0fcf0e560f046cab2d821e6fc6d5f0c65b005002",
+    ".local/tests/feedback-induction/runtime/target/debug/kernel-cli": "47f26e92bf32e99a87344dd2a6fc0d3f911fde34020dcc3bdb4660f29a5d9452",
+    ".local/tests/feedback-induction/runtime/dist/usr/lib/postgresql/14/bin/postgres": "f47940772cf5cad7dcc6f2d941d43fe0d1f245b49a35ea863da5c1870561ca72"
+  },
+  "policy": "b623df246396a9aa4ab23f6fdfca0abf98e3bcce3201fbd62b45a04897c5e15a",
+  "previous_freeze": "c62123711b1a82f68fdfc3e0dee9f9b20ff37128d7d8c4feec10e9cd6586f7aa",
+  "programs": {
+    "{symbol}": 1
+  },
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "history_count": 4559,
+  "history": "0eb174d4393b36ed68a5a86d3eaa36dd460788a3fb62c26da5a4de03ff822206",
+  "author_count": 1,
+  "readers_per_arm": 2,
+  "decision": "A gain requires a new authenticated citation, both new readers answering a previously missed item, no lost baseline point or new hard error. Same stock cannot earn credit.",
+  "exclusions": "No content-based retries, substitutions, human edits or formal updates. Preserve every failure.",
+  "scoring": "Independent anonymous single-reader grading. Each point also requires that reader to cite the exact frozen source and original text. Report raw and checked totals separately."
+}

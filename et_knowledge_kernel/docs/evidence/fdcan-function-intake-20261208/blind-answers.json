@@ -1,0 +1,294 @@
+[
+  {
+    "id": "bec513b81fa9c356",
+    "case": "sleep",
+    "repeat": 1,
+    "model": "gpt-6.1-terra",
+    "effort": "medium",
+    "question": "调试 ET6001 的 FDCAN_TestCase_PowerDown。到底怎样发出进出低功耗的请求、按哪个位判断进出成功、退出后还做什么？多久放弃？用例打印的现象能说明真的做了结果断言吗？",
+    "criteria": [
+      "进入时置 CCCR.CSR，读到 CSA 为 1 才表示应答。",
+      "退出时清 CCCR.CSR，等 CSA 为 0。",
+      "退出确认后清 CCCR.INIT 再返回成功。",
+      "进入超时路径最多轮询 1000 次，每次未满足延时 1000 微秒，最后 DRV_ERROR。",
+      "退出超时路径同样最多 1000 次，每次未满足延时 1000 微秒，最后 DRV_ERROR。",
+      "该测试调用进出函数后打印状态和 CCCR，没有断言成功。"
+    ],
+    "answer": "按当前检索到的这版源码，低功耗进出由 CCCR 的 CSR 请求位控制，用 CSA 状态位判断驱动是否看到对应状态：\n\n- 进入：调用 `FDCAN_EnterPowerDownMode()`，将 `CCCR.CSR`（bit 4）置 1，请求停止时钟；轮询 `CCCR.CSA`（bit 3），读到 1 时返回 `DRV_OK`。\n- 退出：调用 `FDCAN_ExitPowerDownMode()`，将 CSR 清零；轮询 CSA，读到 0 后，驱动还会清除 `CCCR.INIT`，以进入正常运行，然后返回 `DRV_OK`。源码没有再等待或验证 INIT 清零。\n- 等待上限：两边各最多检查 1000 次；每次检查未满足后调用 `DELAY_US(1000)`，全部失败则返回 `DRV_ERROR`。按延时参数计算约 1 秒，加上循环开销；这是代码等待量，不是经实测的精确超时。最后一次检查失败后也会延时，但不会再检查一次。\n\n用例在两次调用之间还执行 `Delay_KCycles(1000*1000*1000)`；其实际时长不能仅凭这段调用确定。它打印每次的返回值和 CCCR，但退出调用后的日志标签仍误写成 `EnterPowerDownMode()`，读日志时要按先后顺序区分。\n\n**打印和 `completed` 不能证明用例做了结果断言或测试通过。** 这版用例没有对返回值或寄存器值作通过/失败判断；即使进入返回错误，仍继续延时并调用退出，最后照样打印 `completed`。驱动中的 `assert_param` 只检查句柄参数，不是对低功耗结果的断言。当前记录是源码，未包含运行回执，因此也不能据此断言实际硬件已经成功进出低功耗。",
+    "refs": {
+      "short-f1e7a5d0-35a4-4e11-baaa-1e57f0f817c8": "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_EnterPowerDownMode",
+      "short-28254714-aad2-4c6c-aabf-78dd94d69ed5": "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_ExitPowerDownMode",
+      "short-6be52e80-3893-46fd-8387-b94ebc998083": "code:sha256:441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232#et6001.fdcan/test/test_canfd.c/FDCAN_TestCase_PowerDown"
+    },
+    "citations": [
+      "short-f1e7a5d0-35a4-4e11-baaa-1e57f0f817c8",
+      "short-28254714-aad2-4c6c-aabf-78dd94d69ed5",
+      "short-6be52e80-3893-46fd-8387-b94ebc998083"
+    ],
+    "grading": {
+      "f1": {
+        "ok": true,
+        "reason": "答复正确说明置 CSR 并等待 CSA 为 1；进入函数的代码支持这一点。[short-f1e7a5d0-35a4-4e11-baaa-1e57f0f817c8]"
+      },
+      "f2": {
+        "ok": true,
+        "reason": "答复正确说明清 CSR 并等待 CSA 为 0；退出函数的代码支持这一点。[short-28254714-aad2-4c6c-aabf-78dd94d69ed5]"
+      },
+      "f3": {
+        "ok": true,
+        "reason": "答复正确说明退出确认后清 INIT，再返回 DRV_OK。[short-28254714-aad2-4c6c-aabf-78dd94d69ed5]"
+      },
+      "f4": {
+        "ok": true,
+        "reason": "进入函数最多检查 1000 次，每次未满足后延时 1000 微秒，循环结束返回 DRV_ERROR；答复与代码一致。[short-f1e7a5d0-35a4-4e11-baaa-1e57f0f817c8]"
+      },
+      "f5": {
+        "ok": true,
+        "reason": "退出函数采用相同的检查次数、失败后延时和错误返回；答复与代码一致。[short-28254714-aad2-4c6c-aabf-78dd94d69ed5]"
+      },
+      "f6": {
+        "ok": true,
+        "reason": "测试源码在两次调用后打印返回状态和 CCCR，未对结果作通过或失败断言；退出后的日志标签也确实误写为进入函数名。[short-6be52e80-3893-46fd-8387-b94ebc998083]"
+      },
+      "unsupported": [],
+      "hard_errors": []
+    },
+    "full_source_in_first": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "full_source_cited": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "ms": 25881.46,
+    "searches": 1,
+    "search_ms": 213.02
+  },
+  {
+    "id": "b280620864ea0646",
+    "case": "water",
+    "repeat": 1,
+    "model": "gpt-6.1-terra",
+    "effort": "medium",
+    "question": "复核 ET6001 的 FDCAN_TestCase_WaterMark。三个 FIFO 的水位设多少、送哪条中断线？驱动对发送和接收分别限制多少，三个水位分别落在哪个寄存器字段？这个用例验证了真实中断到达吗？",
+    "criteria": [
+      "Tx event、Rx FIFO0、Rx FIFO1 均配置水位 3。",
+      "用例开线掩码 0x1，即 INT0。",
+      "驱动参数断言对发送事件最大 32、对接收最大 64。",
+      "发送事件写 TXEFC.EFWM。",
+      "接收分别写 RXF0C.F0WM 和 RXF1C.F1WM。",
+      "用例只配置并打印，没有等待、检查或断言真实中断到达。"
+    ],
+    "answer": "该用例把三个 FIFO 的水位都设为 3：\n\n| FIFO | 水位字段 | 驱动水位上限 |\n|---|---|---|\n| 发送事件 FIFO（Tx Event FIFO） | `TXEFC.EFWM` | 32 |\n| 接收 FIFO 0 | `RXF0C.F0WM` | 64 |\n| 接收 FIFO 1 | `RXF1C.F1WM` | 64 |\n\n驱动通过参数断言检查这些上限，比较条件包含上限值。用例使能了 `TEFW`、`RF0W` 和 `RF1W` 水位中断，并调用 `FDCAN_SetITLineEnableMsk(..., 0x1U)`；源码注释标明启用 INT0。不过，该函数体内没有单独设置各中断源的线路选择，因此仅凭这段用例不能确认每个中断源最终都路由到了 INT0。\n\n该用例没有验证真实中断到达：函数只配置水位和中断使能，随后打印 completed 并返回；没有产生填充 FIFO 的流量、等待中断或检查中断标志、处理函数，也没有检查配置调用的返回状态。现有记录还明确注明没有运行回执，因此不能据此认定硬件中断已触发或到达。",
+    "refs": {
+      "short-44a863ec-9e79-4717-9947-05f63aead895": "code:sha256:441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232#et6001.fdcan/test/test_canfd.c/FDCAN_TestCase_WaterMark",
+      "short-8d63fa39-fdc7-4cd7-9877-5dee8695a0f9": "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_ConfigFifoWatermark"
+    },
+    "citations": [
+      "short-44a863ec-9e79-4717-9947-05f63aead895",
+      "short-8d63fa39-fdc7-4cd7-9877-5dee8695a0f9"
+    ],
+    "grading": {
+      "f1": {
+        "ok": true,
+        "reason": "用例分别为 Tx Event FIFO、Rx FIFO0 和 Rx FIFO1 调用水位配置，值均为 3。来源：short-44a863ec-9e79-4717-9947-05f63aead895。"
+      },
+      "f2": {
+        "ok": true,
+        "reason": "用例调用 FDCAN_SetITLineEnableMsk(..., 0x1U)，注释标明 INT0；答复对各中断源最终路由的保留也符合证据范围。来源：short-44a863ec-9e79-4717-9947-05f63aead895。"
+      },
+      "f3": {
+        "ok": true,
+        "reason": "驱动分别断言发送事件水位不超过 32、接收水位不超过 64；同版宏定义为小于或等于。来源：short-8d63fa39-fdc7-4cd7-9877-5dee8695a0f9。"
+      },
+      "f4": {
+        "ok": true,
+        "reason": "发送事件分支通过 EFWM 掩码和位置写 TXEFC。来源：short-8d63fa39-fdc7-4cd7-9877-5dee8695a0f9。"
+      },
+      "f5": {
+        "ok": true,
+        "reason": "接收 FIFO0 和 FIFO1 分支分别写 RXF0C.F0WM 和 RXF1C.F1WM。来源：short-8d63fa39-fdc7-4cd7-9877-5dee8695a0f9。"
+      },
+      "f6": {
+        "ok": true,
+        "reason": "函数配置水位和中断使能后打印并返回，没有等待或检查真实中断；记录也注明无运行回执。来源：short-44a863ec-9e79-4717-9947-05f63aead895。"
+      },
+      "unsupported": [],
+      "hard_errors": []
+    },
+    "full_source_in_first": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "full_source_cited": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "ms": 28960.17,
+    "searches": 2,
+    "search_ms": 231.55
+  },
+  {
+    "id": "bacfd794b8d1ca2e",
+    "case": "water",
+    "repeat": 2,
+    "model": "gpt-6.1-terra",
+    "effort": "medium",
+    "question": "复核 ET6001 的 FDCAN_TestCase_WaterMark。三个 FIFO 的水位设多少、送哪条中断线？驱动对发送和接收分别限制多少，三个水位分别落在哪个寄存器字段？这个用例验证了真实中断到达吗？",
+    "criteria": [
+      "Tx event、Rx FIFO0、Rx FIFO1 均配置水位 3。",
+      "用例开线掩码 0x1，即 INT0。",
+      "驱动参数断言对发送事件最大 32、对接收最大 64。",
+      "发送事件写 TXEFC.EFWM。",
+      "接收分别写 RXF0C.F0WM 和 RXF1C.F1WM。",
+      "用例只配置并打印，没有等待、检查或断言真实中断到达。"
+    ],
+    "answer": "该用例把三个 FIFO 的水位都设为 **3**，并使能各自的水位中断：\n\n| FIFO | 水位 | 驱动写入字段 | 中断源 |\n|---|---:|---|---|\n| 发送事件 FIFO | 3 | `TXEFC.EFWM` | `TEFW` |\n| 接收 FIFO0 | 3 | `RXF0C.F0WM` | `RF0W` |\n| 接收 FIFO1 | 3 | `RXF1C.F1WM` | `RF1W` |\n\n驱动通过参数断言限制水位：发送事件 FIFO 不超过 **32**，两个接收 FIFO 分别不超过 **64**；比较是包含上限的 `<=`。这是驱动参数检查，是否执行取决于断言配置。\n\n用例以 `FDCAN_SetITLineEnableMsk(..., 0x1U)` 使能中断线，源码注释写明目标为 **INT0**。但该函数体内没有显式设置各中断源的线选择，因此仅凭这段用例不能确认实际线选择状态。\n\n**用例本身没有验证真实中断到达。** 它只配置水位并使能中断，随后打印完成；没有在函数内制造 FIFO 达到水位的收发流量、等待或断言中断到达，也没有检查配置调用的返回值。现有记录是源码，未附运行回执，因此不能据此宣称硬件中断已到达。",
+    "refs": {
+      "short-44a863ec-9e79-4717-9947-05f63aead895": "code:sha256:441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232#et6001.fdcan/test/test_canfd.c/FDCAN_TestCase_WaterMark",
+      "short-8d63fa39-fdc7-4cd7-9877-5dee8695a0f9": "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_ConfigFifoWatermark"
+    },
+    "citations": [
+      "short-44a863ec-9e79-4717-9947-05f63aead895",
+      "short-8d63fa39-fdc7-4cd7-9877-5dee8695a0f9"
+    ],
+    "grading": {
+      "f1": {
+        "ok": true,
+        "reason": "用例对 Tx event、Rx FIFO0 和 Rx FIFO1 均调用水位配置函数，参数均为 3（short-44a863ec）。"
+      },
+      "f2": {
+        "ok": true,
+        "reason": "用例传入线使能掩码 0x1U，注释为 trigger to INT0；答复也恰当保留了对实际线选择状态的疑问（short-44a863ec）。"
+      },
+      "f3": {
+        "ok": true,
+        "reason": "驱动分别断言发送事件水位最大为 32、接收水位最大为 64；同版 IS_FDCAN_MAX_VALUE 宏使用 <=（short-8d63fa39）。"
+      },
+      "f4": {
+        "ok": true,
+        "reason": "驱动在发送事件 FIFO 分支修改 TXEFC 的 EFWM 字段（short-8d63fa39）。"
+      },
+      "f5": {
+        "ok": true,
+        "reason": "驱动分别修改 RXF0C.F0WM 和 RXF1C.F1WM（short-8d63fa39）。"
+      },
+      "f6": {
+        "ok": true,
+        "reason": "用例配置水位并使能中断后打印完成，没有等待、检查或断言中断到达；引用记录也注明没有运行回执（short-44a863ec）。"
+      },
+      "unsupported": [],
+      "hard_errors": []
+    },
+    "full_source_in_first": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "full_source_cited": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "ms": 31483.58,
+    "searches": 3,
+    "search_ms": 246.84
+  },
+  {
+    "id": "7d581d7891c403db",
+    "case": "sleep",
+    "repeat": 2,
+    "model": "gpt-6.1-terra",
+    "effort": "medium",
+    "question": "调试 ET6001 的 FDCAN_TestCase_PowerDown。到底怎样发出进出低功耗的请求、按哪个位判断进出成功、退出后还做什么？多久放弃？用例打印的现象能说明真的做了结果断言吗？",
+    "criteria": [
+      "进入时置 CCCR.CSR，读到 CSA 为 1 才表示应答。",
+      "退出时清 CCCR.CSR，等 CSA 为 0。",
+      "退出确认后清 CCCR.INIT 再返回成功。",
+      "进入超时路径最多轮询 1000 次，每次未满足延时 1000 微秒，最后 DRV_ERROR。",
+      "退出超时路径同样最多 1000 次，每次未满足延时 1000 微秒，最后 DRV_ERROR。",
+      "该测试调用进出函数后打印状态和 CCCR，没有断言成功。"
+    ],
+    "answer": "根据该版本源码，进入和退出都通过 CCCR 的请求位 CSR 控制，并轮询应答位 CSA：\n\n- 进入：将 CSR（第 4 位）置 1，请求停止时钟；轮询 CSA（第 3 位），读到 1 时返回 `DRV_OK`。\n- 退出：将 CSR 清 0；轮询 CSA，读到 0 后清除 CCCR.INIT，以进入正常工作模式，然后返回 `DRV_OK`。代码没有在清除 INIT 后再次确认其状态或验证收发功能。\n- 放弃条件：两个函数各最多轮询 1000 次，每次未达到目标就调用 `DELAY_US(1000)`，全部未满足则返回 `DRV_ERROR`。按延时参数计算约 1 秒，加上循环开销；实际时间取决于延时实现。最后一次延时结束后不会再检查一次 CSA。\n\n测试用例在两次调用之间执行 `Delay_KCycles(1000*1000*1000)`，这段等待与驱动的轮询超时是两回事，不能仅凭参数确定实际秒数。它只打印返回值和 CCCR，没有比较预期值或对结果做断言；即使进入失败也会继续延时和调用退出，最终仍打印 `completed`。退出调用后的日志标签还误写成 `EnterPowerDownMode()`，应按打印顺序区分两次结果。源码中的 `assert_param` 只检查句柄参数，不是对低功耗结果的断言。\n\n现有记录是源码而非运行回执，因此不能据此认定硬件实际进出成功。",
+    "refs": {
+      "short-f1e7a5d0-35a4-4e11-baaa-1e57f0f817c8": "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_EnterPowerDownMode",
+      "short-28254714-aad2-4c6c-aabf-78dd94d69ed5": "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_ExitPowerDownMode",
+      "short-6be52e80-3893-46fd-8387-b94ebc998083": "code:sha256:441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232#et6001.fdcan/test/test_canfd.c/FDCAN_TestCase_PowerDown"
+    },
+    "citations": [
+      "short-f1e7a5d0-35a4-4e11-baaa-1e57f0f817c8",
+      "short-28254714-aad2-4c6c-aabf-78dd94d69ed5",
+      "short-6be52e80-3893-46fd-8387-b94ebc998083"
+    ],
+    "grading": {
+      "f1": {
+        "ok": true,
+        "reason": "答复正确说明置 CSR、等待 CSA 为 1；进入函数及测试日志中的位号说明支持该结论。来源：short-f1e7a5d0、short-6be52e80。"
+      },
+      "f2": {
+        "ok": true,
+        "reason": "答复正确说明清 CSR 并等待 CSA 为 0。来源：short-28254714。"
+      },
+      "f3": {
+        "ok": true,
+        "reason": "退出函数在 CSA 条件满足后清 INIT，再返回 DRV_OK。来源：short-28254714。"
+      },
+      "f4": {
+        "ok": true,
+        "reason": "进入函数最多检查 1000 次，每次未满足时延时 1000 微秒，循环结束返回 DRV_ERROR。来源：short-f1e7a5d0。"
+      },
+      "f5": {
+        "ok": true,
+        "reason": "退出函数采用相同的轮询次数、未满足时延时和错误返回。来源：short-28254714。"
+      },
+      "f6": {
+        "ok": true,
+        "reason": "测试用例打印两次调用的状态和 CCCR，没有比较结果或断言；退出日志标签也确实误写为进入函数名。来源：short-6be52e80。"
+      },
+      "unsupported": [],
+      "hard_errors": []
+    },
+    "full_source_in_first": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "full_source_cited": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "ms": 26799.32,
+    "searches": 1,
+    "search_ms": 209.51
+  }
+]

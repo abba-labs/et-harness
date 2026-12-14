@@ -1,0 +1,1116 @@
+{
+  "lptim": {
+    "memory0": {
+      "chosen": [
+        "LPTIM_CFGR_CKSEL",
+        "LPTIM_CFGR_TRIGEN",
+        "LPTIM_CFGR_PRELOAD",
+        "LPTIM_CFGR_WAVPOL",
+        "LPTIM_CFGR_PRESC",
+        "LPTIM_CFGR_COUNTMODE",
+        "LPTIM_CLOCKSOURCE_APBCLOCK_LPOSC",
+        "LPTIM_CLOCKSOURCE_ULPTIM",
+        "LPTIM_COUNTERSOURCE_INTERNAL",
+        "LPTIM_COUNTERSOURCE_EXTERNAL",
+        "LPTIM_TRIGSOURCE_SOFTWARE",
+        "LPTIM_PRESCALER_DIV8",
+        "LPTIM_OUTPUTPOLARITY_LOW",
+        "LPTIM_UPDATE_ENDOFPERIOD",
+        "LPTIM_CLOCKSAMPLETIME_DIRECTTRANSITION",
+        "LPTIM_TRIGSAMPLETIME_DIRECTTRANSITION"
+      ],
+      "selected": [
+        "LPTIM_CFGR_CKSEL",
+        "LPTIM_CFGR_CKSEL_Msk",
+        "LPTIM_CFGR_CKSEL_Pos",
+        "LPTIM_CFGR_COUNTMODE",
+        "LPTIM_CFGR_COUNTMODE_Msk",
+        "LPTIM_CFGR_COUNTMODE_Pos",
+        "LPTIM_CFGR_PRELOAD",
+        "LPTIM_CFGR_PRELOAD_Msk",
+        "LPTIM_CFGR_PRELOAD_Pos",
+        "LPTIM_CFGR_PRESC",
+        "LPTIM_CFGR_PRESC_0",
+        "LPTIM_CFGR_PRESC_1",
+        "LPTIM_CFGR_PRESC_Msk",
+        "LPTIM_CFGR_PRESC_Pos",
+        "LPTIM_CFGR_TRIGEN",
+        "LPTIM_CFGR_TRIGEN_Msk",
+        "LPTIM_CFGR_TRIGEN_Pos",
+        "LPTIM_CFGR_WAVPOL",
+        "LPTIM_CFGR_WAVPOL_Msk",
+        "LPTIM_CFGR_WAVPOL_Pos",
+        "LPTIM_CLOCKSAMPLETIME_DIRECTTRANSITION",
+        "LPTIM_CLOCKSOURCE_APBCLOCK_LPOSC",
+        "LPTIM_CLOCKSOURCE_ULPTIM",
+        "LPTIM_COUNTERSOURCE_EXTERNAL",
+        "LPTIM_COUNTERSOURCE_INTERNAL",
+        "LPTIM_OUTPUTPOLARITY_LOW",
+        "LPTIM_PRESCALER_DIV8",
+        "LPTIM_TRIGSAMPLETIME_DIRECTTRANSITION",
+        "LPTIM_TRIGSOURCE_SOFTWARE",
+        "LPTIM_UPDATE_ENDOFPERIOD"
+      ],
+      "skipped": {},
+      "ms": 0.321,
+      "receipt": "efd0585be36db6cdb7c3595a970853e86c805dc7d9de1485447ede34014de47a",
+      "tag": "9c17b53f4471",
+      "run": {
+        "prompt": "74383dccda54b577fd81fa62d7f341157124159c54bd078e7652ed78f977be6f",
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "ms": 11619.566,
+        "usage": {
+          "input_tokens": 15545,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 164,
+          "reasoning_output_tokens": 0
+        },
+        "thread": "56ec2be2c9c26c575f19658d65b95601e8280f79173945df6090b4a449aad266",
+        "files": {
+          "schema.json": "690a1d4d6ea3600ff7a0bdf899a711f0e778fbf64ea9ec06fb7ab7f6fdec7932",
+          "input.json": "1feaac95b353e3419cc6f8e98be75c53e53bb18b1dd4d6e4cba1d83999864809",
+          "selection.json": "dc5abaf1a43292be5e144abfeab14bf615ce4e00d924b1fa99ce5a90ba11e600",
+          "host.jsonl": "425e7cc07506250e1aadbe90fa358c465d10c5aa52c2695d548c730653c3ca48"
+        }
+      }
+    },
+    "empty0": {
+      "chosen": [
+        "LPTIM_PRESCALER_DIV8",
+        "LPTIM_OUTPUTPOLARITY_LOW",
+        "LPTIM_UPDATE_ENDOFPERIOD",
+        "LPTIM_CLOCKSOURCE_APBCLOCK_LPOSC",
+        "LPTIM_COUNTERSOURCE_INTERNAL",
+        "LPTIM_TRIGSOURCE_SOFTWARE",
+        "LPTIM_CLOCKSOURCE_ULPTIM",
+        "LPTIM_COUNTERSOURCE_EXTERNAL",
+        "LPTIM_CFGR_CKSEL",
+        "LPTIM_CFGR_TRIGEN",
+        "LPTIM_CFGR_PRELOAD",
+        "LPTIM_CFGR_WAVPOL",
+        "LPTIM_CFGR_PRESC",
+        "LPTIM_CFGR_COUNTMODE"
+      ],
+      "selected": [
+        "LPTIM_CFGR_CKSEL",
+        "LPTIM_CFGR_CKSEL_Msk",
+        "LPTIM_CFGR_CKSEL_Pos",
+        "LPTIM_CFGR_COUNTMODE",
+        "LPTIM_CFGR_COUNTMODE_Msk",
+        "LPTIM_CFGR_COUNTMODE_Pos",
+        "LPTIM_CFGR_PRELOAD",
+        "LPTIM_CFGR_PRELOAD_Msk",
+        "LPTIM_CFGR_PRELOAD_Pos",
+        "LPTIM_CFGR_PRESC",
+        "LPTIM_CFGR_PRESC_0",
+        "LPTIM_CFGR_PRESC_1",
+        "LPTIM_CFGR_PRESC_Msk",
+        "LPTIM_CFGR_PRESC_Pos",
+        "LPTIM_CFGR_TRIGEN",
+        "LPTIM_CFGR_TRIGEN_Msk",
+        "LPTIM_CFGR_TRIGEN_Pos",
+        "LPTIM_CFGR_WAVPOL",
+        "LPTIM_CFGR_WAVPOL_Msk",
+        "LPTIM_CFGR_WAVPOL_Pos",
+        "LPTIM_CLOCKSOURCE_APBCLOCK_LPOSC",
+        "LPTIM_CLOCKSOURCE_ULPTIM",
+        "LPTIM_COUNTERSOURCE_EXTERNAL",
+        "LPTIM_COUNTERSOURCE_INTERNAL",
+        "LPTIM_OUTPUTPOLARITY_LOW",
+        "LPTIM_PRESCALER_DIV8",
+        "LPTIM_TRIGSOURCE_SOFTWARE",
+        "LPTIM_UPDATE_ENDOFPERIOD"
+      ],
+      "skipped": {},
+      "ms": 0.202,
+      "receipt": "e8c12c748a5e250c1c4be7555fbfefb1da019e385410d548503bd7496880767c",
+      "tag": "b9baab8ad2eb",
+      "run": {
+        "prompt": "74383dccda54b577fd81fa62d7f341157124159c54bd078e7652ed78f977be6f",
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "ms": 11678.278,
+        "usage": {
+          "input_tokens": 15438,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 191,
+          "reasoning_output_tokens": 50
+        },
+        "thread": "a04805425c153178db1119df4c9ce6d75888cfc359ddd48eea2f3a9575f455b9",
+        "files": {
+          "schema.json": "690a1d4d6ea3600ff7a0bdf899a711f0e778fbf64ea9ec06fb7ab7f6fdec7932",
+          "input.json": "fb68fb2ab28cfb4d019b26a1c1a8b9e1ce01b96f3567bf511ff1a5be21f59393",
+          "selection.json": "c9c1ecedc3c6fba5b111f58172a9aa79a88906645719e581660dd99591d141c8",
+          "host.jsonl": "8f76305637fe9ce4ad3152152df39eac888a767c6255ae03e29592d849f6a44f"
+        }
+      }
+    },
+    "memory1": {
+      "chosen": [
+        "LPTIM_CLOCKSOURCE_APBCLOCK_LPOSC",
+        "LPTIM_CLOCKSOURCE_ULPTIM",
+        "LPTIM_COUNTERSOURCE_INTERNAL",
+        "LPTIM_COUNTERSOURCE_EXTERNAL",
+        "LPTIM_TRIGSOURCE_SOFTWARE",
+        "LPTIM_PRESCALER_DIV8",
+        "LPTIM_OUTPUTPOLARITY_LOW",
+        "LPTIM_UPDATE_ENDOFPERIOD",
+        "LPTIM_CFGR_CKSEL",
+        "LPTIM_CFGR_TRIGEN",
+        "LPTIM_CFGR_PRELOAD",
+        "LPTIM_CFGR_WAVPOL",
+        "LPTIM_CFGR_PRESC",
+        "LPTIM_CFGR_COUNTMODE"
+      ],
+      "selected": [
+        "LPTIM_CFGR_CKSEL",
+        "LPTIM_CFGR_CKSEL_Msk",
+        "LPTIM_CFGR_CKSEL_Pos",
+        "LPTIM_CFGR_COUNTMODE",
+        "LPTIM_CFGR_COUNTMODE_Msk",
+        "LPTIM_CFGR_COUNTMODE_Pos",
+        "LPTIM_CFGR_PRELOAD",
+        "LPTIM_CFGR_PRELOAD_Msk",
+        "LPTIM_CFGR_PRELOAD_Pos",
+        "LPTIM_CFGR_PRESC",
+        "LPTIM_CFGR_PRESC_0",
+        "LPTIM_CFGR_PRESC_1",
+        "LPTIM_CFGR_PRESC_Msk",
+        "LPTIM_CFGR_PRESC_Pos",
+        "LPTIM_CFGR_TRIGEN",
+        "LPTIM_CFGR_TRIGEN_Msk",
+        "LPTIM_CFGR_TRIGEN_Pos",
+        "LPTIM_CFGR_WAVPOL",
+        "LPTIM_CFGR_WAVPOL_Msk",
+        "LPTIM_CFGR_WAVPOL_Pos",
+        "LPTIM_CLOCKSOURCE_APBCLOCK_LPOSC",
+        "LPTIM_CLOCKSOURCE_ULPTIM",
+        "LPTIM_COUNTERSOURCE_EXTERNAL",
+        "LPTIM_COUNTERSOURCE_INTERNAL",
+        "LPTIM_OUTPUTPOLARITY_LOW",
+        "LPTIM_PRESCALER_DIV8",
+        "LPTIM_TRIGSOURCE_SOFTWARE",
+        "LPTIM_UPDATE_ENDOFPERIOD"
+      ],
+      "skipped": {},
+      "ms": 0.19,
+      "receipt": "51ea70941ec3e10e7ad7f9c5c3d442489fb396872d861b119be0ac4fad9a8646",
+      "tag": "5123c0acfe56",
+      "run": {
+        "prompt": "74383dccda54b577fd81fa62d7f341157124159c54bd078e7652ed78f977be6f",
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "ms": 12027.165,
+        "usage": {
+          "input_tokens": 15543,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 139,
+          "reasoning_output_tokens": 0
+        },
+        "thread": "7a86c43acfb8b65bf6e642eaff58f3a25c63263db0aa0515c788743eaeb0b238",
+        "files": {
+          "schema.json": "690a1d4d6ea3600ff7a0bdf899a711f0e778fbf64ea9ec06fb7ab7f6fdec7932",
+          "input.json": "1feaac95b353e3419cc6f8e98be75c53e53bb18b1dd4d6e4cba1d83999864809",
+          "selection.json": "3bf5f528dfd119abea48b9bd458caa903d4b1000c7c2cd121327a329e2a38729",
+          "host.jsonl": "8111287ad46e721f0c77511f49742b00d045be3428e09c5a1ac3ccb2f0ff0bb3"
+        }
+      }
+    },
+    "empty1": {
+      "chosen": [
+        "LPTIM_PRESCALER_DIV8",
+        "LPTIM_OUTPUTPOLARITY_LOW",
+        "LPTIM_UPDATE_ENDOFPERIOD",
+        "LPTIM_CLOCKSOURCE_APBCLOCK_LPOSC",
+        "LPTIM_CLOCKSOURCE_ULPTIM",
+        "LPTIM_COUNTERSOURCE_INTERNAL",
+        "LPTIM_COUNTERSOURCE_EXTERNAL",
+        "LPTIM_TRIGSOURCE_SOFTWARE",
+        "LPTIM_CFGR_CKSEL",
+        "LPTIM_CFGR_TRIGEN",
+        "LPTIM_CFGR_PRELOAD",
+        "LPTIM_CFGR_WAVPOL",
+        "LPTIM_CFGR_PRESC",
+        "LPTIM_CFGR_COUNTMODE"
+      ],
+      "selected": [
+        "LPTIM_CFGR_CKSEL",
+        "LPTIM_CFGR_CKSEL_Msk",
+        "LPTIM_CFGR_CKSEL_Pos",
+        "LPTIM_CFGR_COUNTMODE",
+        "LPTIM_CFGR_COUNTMODE_Msk",
+        "LPTIM_CFGR_COUNTMODE_Pos",
+        "LPTIM_CFGR_PRELOAD",
+        "LPTIM_CFGR_PRELOAD_Msk",
+        "LPTIM_CFGR_PRELOAD_Pos",
+        "LPTIM_CFGR_PRESC",
+        "LPTIM_CFGR_PRESC_0",
+        "LPTIM_CFGR_PRESC_1",
+        "LPTIM_CFGR_PRESC_Msk",
+        "LPTIM_CFGR_PRESC_Pos",
+        "LPTIM_CFGR_TRIGEN",
+        "LPTIM_CFGR_TRIGEN_Msk",
+        "LPTIM_CFGR_TRIGEN_Pos",
+        "LPTIM_CFGR_WAVPOL",
+        "LPTIM_CFGR_WAVPOL_Msk",
+        "LPTIM_CFGR_WAVPOL_Pos",
+        "LPTIM_CLOCKSOURCE_APBCLOCK_LPOSC",
+        "LPTIM_CLOCKSOURCE_ULPTIM",
+        "LPTIM_COUNTERSOURCE_EXTERNAL",
+        "LPTIM_COUNTERSOURCE_INTERNAL",
+        "LPTIM_OUTPUTPOLARITY_LOW",
+        "LPTIM_PRESCALER_DIV8",
+        "LPTIM_TRIGSOURCE_SOFTWARE",
+        "LPTIM_UPDATE_ENDOFPERIOD"
+      ],
+      "skipped": {},
+      "ms": 0.304,
+      "receipt": "8083ff277bbb113040c0339501db63bb952806dd3f83290bf647298c9e9a60c2",
+      "tag": "92f09174188b",
+      "run": {
+        "prompt": "74383dccda54b577fd81fa62d7f341157124159c54bd078e7652ed78f977be6f",
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "ms": 15556.933,
+        "usage": {
+          "input_tokens": 15436,
+          "cached_input_tokens": 10368,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 172,
+          "reasoning_output_tokens": 31
+        },
+        "thread": "4a1cd5a1507e7e0bbaf70d4678bafcd3a58694128a94bc0bc681c26cae954987",
+        "files": {
+          "schema.json": "690a1d4d6ea3600ff7a0bdf899a711f0e778fbf64ea9ec06fb7ab7f6fdec7932",
+          "input.json": "fb68fb2ab28cfb4d019b26a1c1a8b9e1ce01b96f3567bf511ff1a5be21f59393",
+          "selection.json": "13ae291fe8b5c1e799378099fa42c77da818ecbcd5e0d2d7e2eb7b4024a21d6d",
+          "host.jsonl": "99581e2d4a480af56ac608b0c70bc619c2038cc03529795506c01b33c4adba5c"
+        }
+      }
+    },
+    "fresh": {
+      "run": {
+        "prompt": "74383dccda54b577fd81fa62d7f341157124159c54bd078e7652ed78f977be6f",
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "ms": 10248.556,
+        "usage": {
+          "input_tokens": 15454,
+          "cached_input_tokens": 10368,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 125,
+          "reasoning_output_tokens": 36
+        },
+        "thread": "c7a64d7f43f7125c9c89545ee8d3032a747ef2108f3ede12d8282915b3062013",
+        "files": {
+          "schema.json": "690a1d4d6ea3600ff7a0bdf899a711f0e778fbf64ea9ec06fb7ab7f6fdec7932",
+          "input.json": "29fcc413669ff395677441060146bce2941e97968e812dfa383def42d134aad7",
+          "selection.json": "871be19d0b0d5d31a18ebf5b1dda5f994bedcc5d5f013fa1b24713b9b5da44c6",
+          "host.jsonl": "567da7120ce9690aa4e2019187dcb6a824c304986ab83d9de34a8fc6fbf6a339"
+        }
+      },
+      "selected": [
+        "LPTIM_CFGR_CKSEL",
+        "LPTIM_CFGR_CKSEL_Msk",
+        "LPTIM_CFGR_CKSEL_Pos",
+        "LPTIM_CFGR_COUNTMODE",
+        "LPTIM_CFGR_COUNTMODE_Msk",
+        "LPTIM_CFGR_COUNTMODE_Pos",
+        "LPTIM_CFGR_PRELOAD",
+        "LPTIM_CFGR_PRELOAD_Msk",
+        "LPTIM_CFGR_PRELOAD_Pos",
+        "LPTIM_CFGR_PRESC_0",
+        "LPTIM_CFGR_PRESC_1",
+        "LPTIM_CFGR_PRESC_Pos",
+        "LPTIM_CFGR_WAVPOL",
+        "LPTIM_CFGR_WAVPOL_Msk",
+        "LPTIM_CFGR_WAVPOL_Pos",
+        "LPTIM_CLOCKSOURCE_APBCLOCK_LPOSC",
+        "LPTIM_CLOCKSOURCE_ULPTIM",
+        "LPTIM_COUNTERSOURCE_EXTERNAL",
+        "LPTIM_COUNTERSOURCE_INTERNAL",
+        "LPTIM_OUTPUTPOLARITY_LOW",
+        "LPTIM_PRESCALER_DIV8",
+        "LPTIM_TRIGSOURCE_SOFTWARE",
+        "LPTIM_UPDATE_ENDOFPERIOD"
+      ]
+    }
+  },
+  "cryp": {
+    "memory1": {
+      "chosen": [
+        "MODIFY_REG",
+        "CRYP_CR_DATATYPE",
+        "CRYP_CR_KEYSIZE",
+        "CRYP_CR_ALGOMODE",
+        "CRYP_DATATYPE_8B",
+        "CRYP_KEYSIZE_256B",
+        "CRYP_AES_CBC"
+      ],
+      "selected": [
+        "CRYP_AES_CBC",
+        "CRYP_CR_ALGOMODE",
+        "CRYP_CR_ALGOMODE_AES_CBC",
+        "CRYP_CR_ALGOMODE_AES_CBC_Msk",
+        "CRYP_CR_ALGOMODE_AES_CBC_Pos",
+        "CRYP_CR_ALGOMODE_Msk",
+        "CRYP_CR_ALGOMODE_Pos",
+        "CRYP_CR_DATATYPE",
+        "CRYP_CR_DATATYPE_1",
+        "CRYP_CR_DATATYPE_Msk",
+        "CRYP_CR_DATATYPE_Pos",
+        "CRYP_CR_KEYSIZE",
+        "CRYP_CR_KEYSIZE_1",
+        "CRYP_CR_KEYSIZE_Msk",
+        "CRYP_CR_KEYSIZE_Pos",
+        "CRYP_DATATYPE_8B",
+        "CRYP_KEYSIZE_256B",
+        "MODIFY_REG",
+        "READ_REG",
+        "WRITE_REG"
+      ],
+      "skipped": {},
+      "ms": 0.124,
+      "receipt": "639ea2622a73bd536c4e0aceb3fdf0abc9552f4d1b8ad9a90bc2dc3d9fc52c56",
+      "tag": "1481abfdfc88",
+      "run": {
+        "prompt": "74383dccda54b577fd81fa62d7f341157124159c54bd078e7652ed78f977be6f",
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "ms": 12849.067,
+        "usage": {
+          "input_tokens": 13531,
+          "cached_input_tokens": 10368,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 79,
+          "reasoning_output_tokens": 17
+        },
+        "thread": "66cdb799c83e5fbb7d57e560f4df5fd24f10d9df501c1b7e02a73e8cb8aa9b1f",
+        "files": {
+          "schema.json": "690a1d4d6ea3600ff7a0bdf899a711f0e778fbf64ea9ec06fb7ab7f6fdec7932",
+          "input.json": "c584d082b970dd6608ac567358c858cec13d06663b93dab461135cfc7be23266",
+          "selection.json": "5f719d079e7559bd3b3eb29f7e17e6198f7ba211a188b2b8b84cf5834ea57733",
+          "host.jsonl": "9088b02c7ccc138348c277dc562c4b206a81a9c898d9c103f6f9dcfa98598bc8"
+        }
+      }
+    },
+    "empty1": {
+      "chosen": [
+        "CRYP_AES_CBC",
+        "CRYP_KEYSIZE_256B",
+        "CRYP_DATATYPE_8B",
+        "CRYP_CR_DATATYPE",
+        "CRYP_CR_KEYSIZE",
+        "CRYP_CR_ALGOMODE",
+        "MODIFY_REG"
+      ],
+      "selected": [
+        "CRYP_AES_CBC",
+        "CRYP_CR_ALGOMODE",
+        "CRYP_CR_ALGOMODE_AES_CBC",
+        "CRYP_CR_ALGOMODE_AES_CBC_Msk",
+        "CRYP_CR_ALGOMODE_AES_CBC_Pos",
+        "CRYP_CR_ALGOMODE_Msk",
+        "CRYP_CR_ALGOMODE_Pos",
+        "CRYP_CR_DATATYPE",
+        "CRYP_CR_DATATYPE_1",
+        "CRYP_CR_DATATYPE_Msk",
+        "CRYP_CR_DATATYPE_Pos",
+        "CRYP_CR_KEYSIZE",
+        "CRYP_CR_KEYSIZE_1",
+        "CRYP_CR_KEYSIZE_Msk",
+        "CRYP_CR_KEYSIZE_Pos",
+        "CRYP_DATATYPE_8B",
+        "CRYP_KEYSIZE_256B",
+        "MODIFY_REG",
+        "READ_REG",
+        "WRITE_REG"
+      ],
+      "skipped": {},
+      "ms": 0.145,
+      "receipt": "8d069d7230326322298973d8a7916668d051187ea63be95f38cf9f7d9ea29f0f",
+      "tag": "d132590db67b",
+      "run": {
+        "prompt": "74383dccda54b577fd81fa62d7f341157124159c54bd078e7652ed78f977be6f",
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "ms": 8269.065,
+        "usage": {
+          "input_tokens": 13422,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 60,
+          "reasoning_output_tokens": 0
+        },
+        "thread": "fbf6cd2f7117e5b8fee91ff6be0e05b87b1a47f28b487a01823b46110861eef3",
+        "files": {
+          "schema.json": "690a1d4d6ea3600ff7a0bdf899a711f0e778fbf64ea9ec06fb7ab7f6fdec7932",
+          "input.json": "3f7de20fe5aefc393606d9304b96d882f790f3d12f0f7bc120918dcd3acaf19a",
+          "selection.json": "0b9daa9e292750a57ea8a65adca70809a7139a9d99b146307505631de3bf4812",
+          "host.jsonl": "1a4be7972ca1f278c70b08cfed00a99adc607d8751df8432f4db2886a8c9ce4c"
+        }
+      }
+    },
+    "memory0": {
+      "chosen": [
+        "MODIFY_REG",
+        "CRYP_CR_DATATYPE",
+        "CRYP_CR_KEYSIZE",
+        "CRYP_CR_ALGOMODE",
+        "CRYP_DATATYPE_8B",
+        "CRYP_KEYSIZE_256B",
+        "CRYP_AES_CBC"
+      ],
+      "selected": [
+        "CRYP_AES_CBC",
+        "CRYP_CR_ALGOMODE",
+        "CRYP_CR_ALGOMODE_AES_CBC",
+        "CRYP_CR_ALGOMODE_AES_CBC_Msk",
+        "CRYP_CR_ALGOMODE_AES_CBC_Pos",
+        "CRYP_CR_ALGOMODE_Msk",
+        "CRYP_CR_ALGOMODE_Pos",
+        "CRYP_CR_DATATYPE",
+        "CRYP_CR_DATATYPE_1",
+        "CRYP_CR_DATATYPE_Msk",
+        "CRYP_CR_DATATYPE_Pos",
+        "CRYP_CR_KEYSIZE",
+        "CRYP_CR_KEYSIZE_1",
+        "CRYP_CR_KEYSIZE_Msk",
+        "CRYP_CR_KEYSIZE_Pos",
+        "CRYP_DATATYPE_8B",
+        "CRYP_KEYSIZE_256B",
+        "MODIFY_REG",
+        "READ_REG",
+        "WRITE_REG"
+      ],
+      "skipped": {},
+      "ms": 0.121,
+      "receipt": "2476f29c822cdf16d4a04c5bcc91e3c04f9ea5a9c0adee6409dbb057148e5a5d",
+      "tag": "cfde2130c7b0",
+      "run": {
+        "prompt": "74383dccda54b577fd81fa62d7f341157124159c54bd078e7652ed78f977be6f",
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "ms": 10855.715,
+        "usage": {
+          "input_tokens": 13533,
+          "cached_input_tokens": 10368,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 60,
+          "reasoning_output_tokens": 0
+        },
+        "thread": "8e59d6f50e0e428078eae119417d5e2ff664bdf5051be6023aeb0e066d794074",
+        "files": {
+          "schema.json": "690a1d4d6ea3600ff7a0bdf899a711f0e778fbf64ea9ec06fb7ab7f6fdec7932",
+          "input.json": "c584d082b970dd6608ac567358c858cec13d06663b93dab461135cfc7be23266",
+          "selection.json": "5f719d079e7559bd3b3eb29f7e17e6198f7ba211a188b2b8b84cf5834ea57733",
+          "host.jsonl": "1df09ebe1b4b3ae82053ac40add573d8594999f592fd53b191c0e5788196e07f"
+        }
+      }
+    },
+    "empty0": {
+      "chosen": [
+        "MODIFY_REG",
+        "CRYP_CR_DATATYPE",
+        "CRYP_CR_KEYSIZE",
+        "CRYP_CR_ALGOMODE",
+        "CRYP_DATATYPE_8B",
+        "CRYP_KEYSIZE_256B",
+        "CRYP_AES_CBC"
+      ],
+      "selected": [
+        "CRYP_AES_CBC",
+        "CRYP_CR_ALGOMODE",
+        "CRYP_CR_ALGOMODE_AES_CBC",
+        "CRYP_CR_ALGOMODE_AES_CBC_Msk",
+        "CRYP_CR_ALGOMODE_AES_CBC_Pos",
+        "CRYP_CR_ALGOMODE_Msk",
+        "CRYP_CR_ALGOMODE_Pos",
+        "CRYP_CR_DATATYPE",
+        "CRYP_CR_DATATYPE_1",
+        "CRYP_CR_DATATYPE_Msk",
+        "CRYP_CR_DATATYPE_Pos",
+        "CRYP_CR_KEYSIZE",
+        "CRYP_CR_KEYSIZE_1",
+        "CRYP_CR_KEYSIZE_Msk",
+        "CRYP_CR_KEYSIZE_Pos",
+        "CRYP_DATATYPE_8B",
+        "CRYP_KEYSIZE_256B",
+        "MODIFY_REG",
+        "READ_REG",
+        "WRITE_REG"
+      ],
+      "skipped": {},
+      "ms": 0.092,
+      "receipt": "87ed0e8cac6b4443f262bd5acd930ade5d73ef39f792c30151ab05a80574f17a",
+      "tag": "67f0a26ea965",
+      "run": {
+        "prompt": "74383dccda54b577fd81fa62d7f341157124159c54bd078e7652ed78f977be6f",
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "ms": 11209.86,
+        "usage": {
+          "input_tokens": 13426,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 76,
+          "reasoning_output_tokens": 14
+        },
+        "thread": "2ea1996cd48f50a3b02cb4f3e1850cc9e99308dfcace34ccc0a1176309018b32",
+        "files": {
+          "schema.json": "690a1d4d6ea3600ff7a0bdf899a711f0e778fbf64ea9ec06fb7ab7f6fdec7932",
+          "input.json": "3f7de20fe5aefc393606d9304b96d882f790f3d12f0f7bc120918dcd3acaf19a",
+          "selection.json": "5f719d079e7559bd3b3eb29f7e17e6198f7ba211a188b2b8b84cf5834ea57733",
+          "host.jsonl": "a4efc21ced18a55760d68c1be62d141a20c8101d83e12b354a16280f647f7493"
+        }
+      }
+    },
+    "fresh": {
+      "run": {
+        "prompt": "74383dccda54b577fd81fa62d7f341157124159c54bd078e7652ed78f977be6f",
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "ms": 8349.087,
+        "usage": {
+          "input_tokens": 13435,
+          "cached_input_tokens": 10368,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 60,
+          "reasoning_output_tokens": 0
+        },
+        "thread": "14fb357f35e2a01db92ed7d2a33900f27c4e68a4dbdcdfd430897d79080d477e",
+        "files": {
+          "schema.json": "690a1d4d6ea3600ff7a0bdf899a711f0e778fbf64ea9ec06fb7ab7f6fdec7932",
+          "input.json": "5fda7ffdd657b0de482e0aeff41db05bef5528741f31c289652a0dd2abc3d849",
+          "selection.json": "5f719d079e7559bd3b3eb29f7e17e6198f7ba211a188b2b8b84cf5834ea57733",
+          "host.jsonl": "621e10ed95086ff8507878860ef878c0b12a6b1c6f898cd0a8803c8beb9c2c3b"
+        }
+      },
+      "selected": [
+        "CRYP_AES_CBC",
+        "CRYP_CR_ALGOMODE",
+        "CRYP_CR_ALGOMODE_AES_CBC",
+        "CRYP_CR_ALGOMODE_AES_CBC_Msk",
+        "CRYP_CR_ALGOMODE_AES_CBC_Pos",
+        "CRYP_CR_ALGOMODE_Msk",
+        "CRYP_CR_ALGOMODE_Pos",
+        "CRYP_CR_DATATYPE",
+        "CRYP_CR_DATATYPE_1",
+        "CRYP_CR_DATATYPE_Msk",
+        "CRYP_CR_DATATYPE_Pos",
+        "CRYP_CR_KEYSIZE",
+        "CRYP_CR_KEYSIZE_1",
+        "CRYP_CR_KEYSIZE_Msk",
+        "CRYP_CR_KEYSIZE_Pos",
+        "CRYP_DATATYPE_8B",
+        "CRYP_KEYSIZE_256B",
+        "MODIFY_REG",
+        "READ_REG",
+        "WRITE_REG"
+      ]
+    }
+  },
+  "spdifrx": {
+    "empty0": {
+      "chosen": [
+        "SPDIFRX_STATE_RCV",
+        "SPDIFRX_DATAFORMAT_MSB",
+        "SPDIFRX_STEREOMODE_ENABLE",
+        "SPDIFRX_PREAMBLETYPEMASK_ON",
+        "SPDIFRX_PARITYERRORMASK_ON",
+        "SPDIFRX_CHANNELSTATUS_OFF",
+        "SPDIFRX_VALIDITYMASK_OFF",
+        "SPDIFRX_CR_RXSTEO",
+        "SPDIFRX_CR_DRFMT",
+        "SPDIFRX_CR_PMSK",
+        "SPDIFRX_CR_VMSK",
+        "SPDIFRX_CR_CUMSK",
+        "SPDIFRX_CR_PTMSK"
+      ],
+      "selected": [
+        "SPDIFRX_CHANNELSTATUS_OFF",
+        "SPDIFRX_CR_CUMSK",
+        "SPDIFRX_CR_CUMSK_Msk",
+        "SPDIFRX_CR_CUMSK_Pos",
+        "SPDIFRX_CR_DRFMT",
+        "SPDIFRX_CR_DRFMT_Msk",
+        "SPDIFRX_CR_DRFMT_Pos",
+        "SPDIFRX_CR_PMSK",
+        "SPDIFRX_CR_PMSK_Msk",
+        "SPDIFRX_CR_PMSK_Pos",
+        "SPDIFRX_CR_PTMSK",
+        "SPDIFRX_CR_PTMSK_Msk",
+        "SPDIFRX_CR_PTMSK_Pos",
+        "SPDIFRX_CR_RXSTEO",
+        "SPDIFRX_CR_RXSTEO_Msk",
+        "SPDIFRX_CR_RXSTEO_Pos",
+        "SPDIFRX_CR_SPDIFEN",
+        "SPDIFRX_CR_SPDIFEN_Msk",
+        "SPDIFRX_CR_SPDIFEN_Pos",
+        "SPDIFRX_CR_VMSK",
+        "SPDIFRX_CR_VMSK_Msk",
+        "SPDIFRX_CR_VMSK_Pos",
+        "SPDIFRX_DATAFORMAT_MSB",
+        "SPDIFRX_PARITYERRORMASK_ON",
+        "SPDIFRX_PREAMBLETYPEMASK_ON",
+        "SPDIFRX_STATE_RCV",
+        "SPDIFRX_STEREOMODE_ENABLE",
+        "SPDIFRX_VALIDITYMASK_OFF"
+      ],
+      "skipped": {},
+      "ms": 0.173,
+      "receipt": "0f3d432b726fdb1c1050d44152a3cc14099376b0249c40987dc9e3293a10f5f4",
+      "tag": "5d4d939fc3cb",
+      "run": {
+        "prompt": "74383dccda54b577fd81fa62d7f341157124159c54bd078e7652ed78f977be6f",
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "ms": 14309.024,
+        "usage": {
+          "input_tokens": 14049,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 160,
+          "reasoning_output_tokens": 38
+        },
+        "thread": "63a78b2100a3f93c154c4a881507a97ca60d99dd8e16b0a203f9f4474c7b44ed",
+        "files": {
+          "schema.json": "690a1d4d6ea3600ff7a0bdf899a711f0e778fbf64ea9ec06fb7ab7f6fdec7932",
+          "input.json": "d9948243c56e53ebda4ca27aeb456689b84f242c129f4821c94504c2a45d3895",
+          "selection.json": "f992e9b0725a309da7744c5975b719b72f08c87bd882c8fbedcc4233a451805f",
+          "host.jsonl": "c2c56762a24fbf40eb7e99b6b9fdb9bf5b74ffa935ca1e755f3460c8fd444713"
+        }
+      }
+    },
+    "memory0": {
+      "chosen": [
+        "SPDIFRX_STATE_RCV",
+        "SPDIFRX_DATAFORMAT_MSB",
+        "SPDIFRX_STEREOMODE_ENABLE",
+        "SPDIFRX_PREAMBLETYPEMASK_ON",
+        "SPDIFRX_PARITYERRORMASK_ON",
+        "SPDIFRX_CHANNELSTATUS_OFF",
+        "SPDIFRX_VALIDITYMASK_OFF",
+        "SPDIFRX_CR_RXSTEO",
+        "SPDIFRX_CR_DRFMT",
+        "SPDIFRX_CR_PMSK",
+        "SPDIFRX_CR_VMSK",
+        "SPDIFRX_CR_CUMSK",
+        "SPDIFRX_CR_PTMSK"
+      ],
+      "selected": [
+        "SPDIFRX_CHANNELSTATUS_OFF",
+        "SPDIFRX_CR_CUMSK",
+        "SPDIFRX_CR_CUMSK_Msk",
+        "SPDIFRX_CR_CUMSK_Pos",
+        "SPDIFRX_CR_DRFMT",
+        "SPDIFRX_CR_DRFMT_Msk",
+        "SPDIFRX_CR_DRFMT_Pos",
+        "SPDIFRX_CR_PMSK",
+        "SPDIFRX_CR_PMSK_Msk",
+        "SPDIFRX_CR_PMSK_Pos",
+        "SPDIFRX_CR_PTMSK",
+        "SPDIFRX_CR_PTMSK_Msk",
+        "SPDIFRX_CR_PTMSK_Pos",
+        "SPDIFRX_CR_RXSTEO",
+        "SPDIFRX_CR_RXSTEO_Msk",
+        "SPDIFRX_CR_RXSTEO_Pos",
+        "SPDIFRX_CR_SPDIFEN",
+        "SPDIFRX_CR_SPDIFEN_Msk",
+        "SPDIFRX_CR_SPDIFEN_Pos",
+        "SPDIFRX_CR_VMSK",
+        "SPDIFRX_CR_VMSK_Msk",
+        "SPDIFRX_CR_VMSK_Pos",
+        "SPDIFRX_DATAFORMAT_MSB",
+        "SPDIFRX_PARITYERRORMASK_ON",
+        "SPDIFRX_PREAMBLETYPEMASK_ON",
+        "SPDIFRX_STATE_RCV",
+        "SPDIFRX_STEREOMODE_ENABLE",
+        "SPDIFRX_VALIDITYMASK_OFF"
+      ],
+      "skipped": {},
+      "ms": 0.223,
+      "receipt": "a26ff2bede8c9bfacf4adc3820e95a44522223b2927a14ebbc1be10cb7af5a69",
+      "tag": "442fd409fa54",
+      "run": {
+        "prompt": "74383dccda54b577fd81fa62d7f341157124159c54bd078e7652ed78f977be6f",
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "ms": 10223.52,
+        "usage": {
+          "input_tokens": 14148,
+          "cached_input_tokens": 10368,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 151,
+          "reasoning_output_tokens": 29
+        },
+        "thread": "847e810baa69667db06137fcf5fc3777d151ce5ded14082db7c36bb175cf5a7d",
+        "files": {
+          "schema.json": "690a1d4d6ea3600ff7a0bdf899a711f0e778fbf64ea9ec06fb7ab7f6fdec7932",
+          "input.json": "188f5fe73e5a7e67a17e1e7b199ad149bca456213e586c10db805419f658be0a",
+          "selection.json": "f992e9b0725a309da7744c5975b719b72f08c87bd882c8fbedcc4233a451805f",
+          "host.jsonl": "b03d7abe7a0f3d6ee339b3027f5ebc69741c57447cf2dd75bc48e68ab936531b"
+        }
+      }
+    },
+    "empty1": {
+      "chosen": [
+        "SPDIFRX_STATE_RCV",
+        "SPDIFRX_DATAFORMAT_MSB",
+        "SPDIFRX_STEREOMODE_ENABLE",
+        "SPDIFRX_PREAMBLETYPEMASK_ON",
+        "SPDIFRX_PARITYERRORMASK_ON",
+        "SPDIFRX_CHANNELSTATUS_OFF",
+        "SPDIFRX_VALIDITYMASK_OFF",
+        "SPDIFRX_CR_DRFMT",
+        "SPDIFRX_CR_RXSTEO",
+        "SPDIFRX_CR_PMSK",
+        "SPDIFRX_CR_PTMSK",
+        "SPDIFRX_CR_CUMSK",
+        "SPDIFRX_CR_VMSK"
+      ],
+      "selected": [
+        "SPDIFRX_CHANNELSTATUS_OFF",
+        "SPDIFRX_CR_CUMSK",
+        "SPDIFRX_CR_CUMSK_Msk",
+        "SPDIFRX_CR_CUMSK_Pos",
+        "SPDIFRX_CR_DRFMT",
+        "SPDIFRX_CR_DRFMT_Msk",
+        "SPDIFRX_CR_DRFMT_Pos",
+        "SPDIFRX_CR_PMSK",
+        "SPDIFRX_CR_PMSK_Msk",
+        "SPDIFRX_CR_PMSK_Pos",
+        "SPDIFRX_CR_PTMSK",
+        "SPDIFRX_CR_PTMSK_Msk",
+        "SPDIFRX_CR_PTMSK_Pos",
+        "SPDIFRX_CR_RXSTEO",
+        "SPDIFRX_CR_RXSTEO_Msk",
+        "SPDIFRX_CR_RXSTEO_Pos",
+        "SPDIFRX_CR_SPDIFEN",
+        "SPDIFRX_CR_SPDIFEN_Msk",
+        "SPDIFRX_CR_SPDIFEN_Pos",
+        "SPDIFRX_CR_VMSK",
+        "SPDIFRX_CR_VMSK_Msk",
+        "SPDIFRX_CR_VMSK_Pos",
+        "SPDIFRX_DATAFORMAT_MSB",
+        "SPDIFRX_PARITYERRORMASK_ON",
+        "SPDIFRX_PREAMBLETYPEMASK_ON",
+        "SPDIFRX_STATE_RCV",
+        "SPDIFRX_STEREOMODE_ENABLE",
+        "SPDIFRX_VALIDITYMASK_OFF"
+      ],
+      "skipped": {},
+      "ms": 0.165,
+      "receipt": "302bbdec3e51d51bc3a0d7e4f1e96641db8df4f5d9c54fd1160d3ef47e0c2846",
+      "tag": "b46435148f40",
+      "run": {
+        "prompt": "74383dccda54b577fd81fa62d7f341157124159c54bd078e7652ed78f977be6f",
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "ms": 11522.882,
+        "usage": {
+          "input_tokens": 14043,
+          "cached_input_tokens": 10368,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 170,
+          "reasoning_output_tokens": 48
+        },
+        "thread": "a9509e43791988755df91c958458e2286b87300b0edd904191992cfe81eb8e8d",
+        "files": {
+          "schema.json": "690a1d4d6ea3600ff7a0bdf899a711f0e778fbf64ea9ec06fb7ab7f6fdec7932",
+          "input.json": "d9948243c56e53ebda4ca27aeb456689b84f242c129f4821c94504c2a45d3895",
+          "selection.json": "f2127fa29a0668de9e754f7e78240bde712d92c604b8d809d15eef9b0c44a161",
+          "host.jsonl": "5c646a4de5055fa392fc12d3fcdd9f329722a419f4dc1351d6a6dffa007bc481"
+        }
+      }
+    },
+    "memory1": {
+      "chosen": [
+        "SPDIFRX_STATE_RCV",
+        "SPDIFRX_DATAFORMAT_MSB",
+        "SPDIFRX_STEREOMODE_ENABLE",
+        "SPDIFRX_PREAMBLETYPEMASK_ON",
+        "SPDIFRX_PARITYERRORMASK_ON",
+        "SPDIFRX_CHANNELSTATUS_OFF",
+        "SPDIFRX_VALIDITYMASK_OFF",
+        "SPDIFRX_CR_RXSTEO",
+        "SPDIFRX_CR_DRFMT",
+        "SPDIFRX_CR_PMSK",
+        "SPDIFRX_CR_VMSK",
+        "SPDIFRX_CR_CUMSK",
+        "SPDIFRX_CR_PTMSK"
+      ],
+      "selected": [
+        "SPDIFRX_CHANNELSTATUS_OFF",
+        "SPDIFRX_CR_CUMSK",
+        "SPDIFRX_CR_CUMSK_Msk",
+        "SPDIFRX_CR_CUMSK_Pos",
+        "SPDIFRX_CR_DRFMT",
+        "SPDIFRX_CR_DRFMT_Msk",
+        "SPDIFRX_CR_DRFMT_Pos",
+        "SPDIFRX_CR_PMSK",
+        "SPDIFRX_CR_PMSK_Msk",
+        "SPDIFRX_CR_PMSK_Pos",
+        "SPDIFRX_CR_PTMSK",
+        "SPDIFRX_CR_PTMSK_Msk",
+        "SPDIFRX_CR_PTMSK_Pos",
+        "SPDIFRX_CR_RXSTEO",
+        "SPDIFRX_CR_RXSTEO_Msk",
+        "SPDIFRX_CR_RXSTEO_Pos",
+        "SPDIFRX_CR_SPDIFEN",
+        "SPDIFRX_CR_SPDIFEN_Msk",
+        "SPDIFRX_CR_SPDIFEN_Pos",
+        "SPDIFRX_CR_VMSK",
+        "SPDIFRX_CR_VMSK_Msk",
+        "SPDIFRX_CR_VMSK_Pos",
+        "SPDIFRX_DATAFORMAT_MSB",
+        "SPDIFRX_PARITYERRORMASK_ON",
+        "SPDIFRX_PREAMBLETYPEMASK_ON",
+        "SPDIFRX_STATE_RCV",
+        "SPDIFRX_STEREOMODE_ENABLE",
+        "SPDIFRX_VALIDITYMASK_OFF"
+      ],
+      "skipped": {},
+      "ms": 0.204,
+      "receipt": "6b55b250ed2bce572a566514ebe55c251ade2b6c7c92a658517677b28020b7b9",
+      "tag": "0709d5ce4f46",
+      "run": {
+        "prompt": "74383dccda54b577fd81fa62d7f341157124159c54bd078e7652ed78f977be6f",
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "ms": 9471.433,
+        "usage": {
+          "input_tokens": 14154,
+          "cached_input_tokens": 10368,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 120,
+          "reasoning_output_tokens": 0
+        },
+        "thread": "4e51eda571b03f7ab9d71196e82a18bb55423a2ddaa26a9d0ec21deea112759d",
+        "files": {
+          "schema.json": "690a1d4d6ea3600ff7a0bdf899a711f0e778fbf64ea9ec06fb7ab7f6fdec7932",
+          "input.json": "188f5fe73e5a7e67a17e1e7b199ad149bca456213e586c10db805419f658be0a",
+          "selection.json": "f992e9b0725a309da7744c5975b719b72f08c87bd882c8fbedcc4233a451805f",
+          "host.jsonl": "99f9e6c24e576a3e97f97d932fd669551a3bfccdceb1531127b7bc76c82916a8"
+        }
+      }
+    },
+    "fresh": {
+      "run": {
+        "prompt": "74383dccda54b577fd81fa62d7f341157124159c54bd078e7652ed78f977be6f",
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "ms": 11007.055,
+        "usage": {
+          "input_tokens": 14058,
+          "cached_input_tokens": 10368,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 78,
+          "reasoning_output_tokens": 22
+        },
+        "thread": "1573b8874d81b73f4d0846083e39db2d806819922e353c6408dffc19d2262d55",
+        "files": {
+          "schema.json": "690a1d4d6ea3600ff7a0bdf899a711f0e778fbf64ea9ec06fb7ab7f6fdec7932",
+          "input.json": "023658fe366eb25b076b6e1527f0e36fee492a2e475d7ac98e7695d351f6c55c",
+          "selection.json": "eefed6f60730b4fa1a30833f4894a890a4f185391b4f684aa2c00eb38fc3418d",
+          "host.jsonl": "d5a01d28b04ed7ee79abb72424d4741b5ea5a314ae0a01814f3a251c6d647cc5"
+        }
+      },
+      "selected": [
+        "SPDIFRX_CR_DRFMT",
+        "SPDIFRX_CR_DRFMT_Msk",
+        "SPDIFRX_CR_DRFMT_Pos",
+        "SPDIFRX_CR_RXSTEO",
+        "SPDIFRX_CR_RXSTEO_Msk",
+        "SPDIFRX_CR_RXSTEO_Pos",
+        "SPDIFRX_CR_SPDIFEN",
+        "SPDIFRX_CR_SPDIFEN_Msk",
+        "SPDIFRX_CR_SPDIFEN_Pos",
+        "SPDIFRX_DATAFORMAT_MSB",
+        "SPDIFRX_STATE_RCV",
+        "SPDIFRX_STEREOMODE_ENABLE"
+      ]
+    }
+  },
+  "dcmi": {
+    "empty1": {
+      "chosen": [
+        "DCMI_POSITION_CWSIZE_VLINE",
+        "IS_DCMI_WINDOW_COORDINATE",
+        "DCMI_WINDOW_COORDINATE",
+        "DCMI_CWSIZE_VLINE_Pos",
+        "DCMI_CWSIZE_CAPCNT_Msk",
+        "DCMI_CWSIZE_VLINE_Msk"
+      ],
+      "selected": [
+        "DCMI_CWSIZE_CAPCNT_Msk",
+        "DCMI_CWSIZE_CAPCNT_Pos",
+        "DCMI_CWSIZE_VLINE_Msk",
+        "DCMI_CWSIZE_VLINE_Pos",
+        "DCMI_POSITION_CWSIZE_VLINE",
+        "DCMI_WINDOW_COORDINATE",
+        "IS_DCMI_WINDOW_COORDINATE"
+      ],
+      "skipped": {},
+      "ms": 0.08,
+      "receipt": "817eb37d90a19f5a6b4e829d42d9a4a6aa654b3a52821a85f17eddf1cbaf9ccd",
+      "tag": "b67efe7351ed",
+      "run": {
+        "prompt": "74383dccda54b577fd81fa62d7f341157124159c54bd078e7652ed78f977be6f",
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "ms": 8971.012,
+        "usage": {
+          "input_tokens": 13792,
+          "cached_input_tokens": 10368,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 66,
+          "reasoning_output_tokens": 0
+        },
+        "thread": "4eb1a274c732a26a46c4ed32865c374a329d8827cf0446e22042fbe1d3c630ed",
+        "files": {
+          "schema.json": "690a1d4d6ea3600ff7a0bdf899a711f0e778fbf64ea9ec06fb7ab7f6fdec7932",
+          "input.json": "243b65ef789676b03ca7ad301122dc96ddce878b1257449004a14b75c6e4addf",
+          "selection.json": "5fe7eec1a067b72e73e53262e1b41f2ae1cca9374059dce683c78a853d6775cc",
+          "host.jsonl": "7dc63bf9b85d67fb97e7c951a2b92ea59b2f04fdc72ccf6322e46066a64e26b9"
+        }
+      }
+    },
+    "empty0": {
+      "chosen": [
+        "DCMI_POSITION_CWSIZE_VLINE",
+        "IS_DCMI_WINDOW_COORDINATE",
+        "DCMI_WINDOW_COORDINATE",
+        "DCMI_CWSIZE_CAPCNT",
+        "DCMI_CWSIZE_VLINE"
+      ],
+      "selected": [
+        "DCMI_CWSIZE_CAPCNT",
+        "DCMI_CWSIZE_CAPCNT_Msk",
+        "DCMI_CWSIZE_CAPCNT_Pos",
+        "DCMI_CWSIZE_VLINE",
+        "DCMI_CWSIZE_VLINE_Msk",
+        "DCMI_CWSIZE_VLINE_Pos",
+        "DCMI_POSITION_CWSIZE_VLINE",
+        "DCMI_WINDOW_COORDINATE",
+        "IS_DCMI_WINDOW_COORDINATE"
+      ],
+      "skipped": {},
+      "ms": 0.06,
+      "receipt": "5eb2f4b73e2f4d0978a0df1a4aee6a354ba07100b743aafb3f8bb4ad2bc4323c",
+      "tag": "533331117a3d",
+      "run": {
+        "prompt": "74383dccda54b577fd81fa62d7f341157124159c54bd078e7652ed78f977be6f",
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "ms": 9960.505,
+        "usage": {
+          "input_tokens": 13794,
+          "cached_input_tokens": 10368,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 129,
+          "reasoning_output_tokens": 72
+        },
+        "thread": "8db01655ab85ad5f272b870f0034352fe0fd37642a41b7d54a7ea4621db7355e",
+        "files": {
+          "schema.json": "690a1d4d6ea3600ff7a0bdf899a711f0e778fbf64ea9ec06fb7ab7f6fdec7932",
+          "input.json": "243b65ef789676b03ca7ad301122dc96ddce878b1257449004a14b75c6e4addf",
+          "selection.json": "3d8767b0543f2f9c7860186c3b7f42098f264d20db5994efca2f70641be38317",
+          "host.jsonl": "839e7588408962a55e03b45a5ac76ba3076dda52b8d51959d8578b3e051dbc2b"
+        }
+      }
+    },
+    "memory1": {
+      "chosen": [
+        "DCMI_POSITION_CWSIZE_VLINE",
+        "IS_DCMI_WINDOW_COORDINATE",
+        "DCMI_WINDOW_COORDINATE",
+        "DCMI_CWSIZE_CAPCNT",
+        "DCMI_CWSIZE_VLINE"
+      ],
+      "selected": [
+        "DCMI_CWSIZE_CAPCNT",
+        "DCMI_CWSIZE_CAPCNT_Msk",
+        "DCMI_CWSIZE_CAPCNT_Pos",
+        "DCMI_CWSIZE_VLINE",
+        "DCMI_CWSIZE_VLINE_Msk",
+        "DCMI_CWSIZE_VLINE_Pos",
+        "DCMI_POSITION_CWSIZE_VLINE",
+        "DCMI_WINDOW_COORDINATE",
+        "IS_DCMI_WINDOW_COORDINATE"
+      ],
+      "skipped": {},
+      "ms": 0.095,
+      "receipt": "501e09e630c7d8d549bc66934e2d7af446c450f9d6efdb7d6af34d44370a04a6",
+      "tag": "2b66226a4e8f",
+      "run": {
+        "prompt": "74383dccda54b577fd81fa62d7f341157124159c54bd078e7652ed78f977be6f",
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "ms": 9985.901,
+        "usage": {
+          "input_tokens": 13905,
+          "cached_input_tokens": 10368,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 76,
+          "reasoning_output_tokens": 19
+        },
+        "thread": "9d8a92fc190984dd932110a0a9709b67ac9307558de3e3b38270454e8b39727b",
+        "files": {
+          "schema.json": "690a1d4d6ea3600ff7a0bdf899a711f0e778fbf64ea9ec06fb7ab7f6fdec7932",
+          "input.json": "adae98b9506ad3d6defe6db390819bddeef5bcf864f404f680f4ba79713048a6",
+          "selection.json": "3d8767b0543f2f9c7860186c3b7f42098f264d20db5994efca2f70641be38317",
+          "host.jsonl": "61176f49a46423cc68765cfcf24637ce91c97a07fe87322585214f53a9b55685"
+        }
+      }
+    },
+    "memory0": {
+      "chosen": [
+        "DCMI_POSITION_CWSIZE_VLINE",
+        "IS_DCMI_WINDOW_COORDINATE",
+        "DCMI_WINDOW_COORDINATE",
+        "DCMI_CWSIZE_CAPCNT",
+        "DCMI_CWSIZE_VLINE"
+      ],
+      "selected": [
+        "DCMI_CWSIZE_CAPCNT",
+        "DCMI_CWSIZE_CAPCNT_Msk",
+        "DCMI_CWSIZE_CAPCNT_Pos",
+        "DCMI_CWSIZE_VLINE",
+        "DCMI_CWSIZE_VLINE_Msk",
+        "DCMI_CWSIZE_VLINE_Pos",
+        "DCMI_POSITION_CWSIZE_VLINE",
+        "DCMI_WINDOW_COORDINATE",
+        "IS_DCMI_WINDOW_COORDINATE"
+      ],
+      "skipped": {},
+      "ms": 0.058,
+      "receipt": "1bb2ed6026ebe1d7d68848df1dc33d622f239512b5420b2f132b4b6816e97d13",
+      "tag": "5bd24c080f73",
+      "run": {
+        "prompt": "74383dccda54b577fd81fa62d7f341157124159c54bd078e7652ed78f977be6f",
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "ms": 16399.61,
+        "usage": {
+          "input_tokens": 13901,
+          "cached_input_tokens": 10368,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 91,
+          "reasoning_output_tokens": 34
+        },
+        "thread": "ba6b7c9d5feefeaad8fcc7cde63dffb1c793c4240756abc72121c4e31e9945f3",
+        "files": {
+          "schema.json": "690a1d4d6ea3600ff7a0bdf899a711f0e778fbf64ea9ec06fb7ab7f6fdec7932",
+          "input.json": "adae98b9506ad3d6defe6db390819bddeef5bcf864f404f680f4ba79713048a6",
+          "selection.json": "3d8767b0543f2f9c7860186c3b7f42098f264d20db5994efca2f70641be38317",
+          "host.jsonl": "71258a5cebbfde1b267e2facac444926ec2195f2485413efd2fa57c751bb0f71"
+        }
+      }
+    }
+  }
+}

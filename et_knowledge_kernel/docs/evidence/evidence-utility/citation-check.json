@@ -1,0 +1,51 @@
+{
+  "receipts": {
+    "7cf97104c7df65": [
+      "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/HAL_SD_GetCardCSD",
+      "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/SD_PowerON"
+    ],
+    "2f019d2983a1ca": [
+      "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/HAL_SD_GetCardCSD",
+      "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/SD_PowerON"
+    ]
+  },
+  "checks": {
+    "pair0-control": [
+      "SD_PowerON"
+    ],
+    "pair0-feedback": [
+      "SD_InitCard",
+      "HAL_SD_GetCardCSD"
+    ],
+    "pair1-control": [
+      "SD_PowerON"
+    ],
+    "pair1-feedback": [
+      "SD_InitCard",
+      "HAL_SD_GetCardCSD"
+    ],
+    "pair2-control": [
+      "SD_PowerON"
+    ],
+    "pair2-feedback": [
+      "SD_PowerON"
+    ],
+    "pair3-control": [
+      "SD_InitCard",
+      "HAL_SD_GetCardCSD"
+    ],
+    "pair3-feedback": [
+      "SD_PowerON"
+    ],
+    "pair4-control": [
+      "SD_InitCard",
+      "HAL_SD_GetCardCSD"
+    ],
+    "pair4-feedback": [
+      "SD_InitCard",
+      "HAL_SD_GetCardCSD"
+    ]
+  },
+  "history_sha": "9a2daf79e5d77ce4857a39ad8b8d5b34e718cab537da31ab89b9c78670020d9c",
+  "evidence_sha": "dfd5f03d20e363d534a1e821ed25ff7146039745581e65d7705bd313b5866613"
+}

@@ -1,0 +1,263 @@
+{
+  "lptim": {
+    "used": [
+      "LPTIM_CFGR_CKSEL",
+      "LPTIM_CFGR_CKSEL_Msk",
+      "LPTIM_CFGR_CKSEL_Pos",
+      "LPTIM_CFGR_COUNTMODE",
+      "LPTIM_CFGR_COUNTMODE_Msk",
+      "LPTIM_CFGR_COUNTMODE_Pos",
+      "LPTIM_CFGR_PRELOAD",
+      "LPTIM_CFGR_PRELOAD_Msk",
+      "LPTIM_CFGR_PRELOAD_Pos",
+      "LPTIM_CFGR_PRESC",
+      "LPTIM_CFGR_PRESC_0",
+      "LPTIM_CFGR_PRESC_1",
+      "LPTIM_CFGR_PRESC_Msk",
+      "LPTIM_CFGR_PRESC_Pos",
+      "LPTIM_CFGR_TRIGEN",
+      "LPTIM_CFGR_TRIGEN_Msk",
+      "LPTIM_CFGR_TRIGEN_Pos",
+      "LPTIM_CFGR_WAVPOL",
+      "LPTIM_CFGR_WAVPOL_Msk",
+      "LPTIM_CFGR_WAVPOL_Pos",
+      "LPTIM_CLOCKSOURCE_APBCLOCK_LPOSC",
+      "LPTIM_CLOCKSOURCE_ULPTIM",
+      "LPTIM_COUNTERSOURCE_EXTERNAL",
+      "LPTIM_COUNTERSOURCE_INTERNAL",
+      "LPTIM_OUTPUTPOLARITY_LOW",
+      "LPTIM_PRESCALER_DIV8",
+      "LPTIM_TRIGSOURCE_SOFTWARE",
+      "LPTIM_UPDATE_ENDOFPERIOD"
+    ],
+    "added": [],
+    "changed": [
+      "LPTIM_CFGR_CKSEL",
+      "LPTIM_CFGR_CKSEL_Msk",
+      "LPTIM_CFGR_CKSEL_Pos",
+      "LPTIM_CFGR_COUNTMODE",
+      "LPTIM_CFGR_COUNTMODE_Msk",
+      "LPTIM_CFGR_COUNTMODE_Pos",
+      "LPTIM_CFGR_PRELOAD",
+      "LPTIM_CFGR_PRELOAD_Msk",
+      "LPTIM_CFGR_PRELOAD_Pos",
+      "LPTIM_CFGR_PRESC",
+      "LPTIM_CFGR_PRESC_0",
+      "LPTIM_CFGR_PRESC_1",
+      "LPTIM_CFGR_PRESC_Msk",
+      "LPTIM_CFGR_PRESC_Pos",
+      "LPTIM_CFGR_TRIGEN",
+      "LPTIM_CFGR_TRIGEN_Msk",
+      "LPTIM_CFGR_TRIGEN_Pos",
+      "LPTIM_CFGR_WAVPOL",
+      "LPTIM_CFGR_WAVPOL_Msk",
+      "LPTIM_CFGR_WAVPOL_Pos",
+      "LPTIM_CLOCKSOURCE_APBCLOCK_LPOSC",
+      "LPTIM_CLOCKSOURCE_ULPTIM",
+      "LPTIM_COUNTERSOURCE_EXTERNAL",
+      "LPTIM_COUNTERSOURCE_INTERNAL",
+      "LPTIM_OUTPUTPOLARITY_LOW",
+      "LPTIM_PRESCALER_DIV8",
+      "LPTIM_UPDATE_ENDOFPERIOD"
+    ],
+    "unchanged": [
+      "LPTIM_TRIGSOURCE_SOFTWARE"
+    ],
+    "probes": 35840,
+    "cases": 640,
+    "inputs": 512,
+    "timing_ms": {
+      "reference": 6224.333,
+      "index": 982.806,
+      "trace": 6443.249,
+      "influence": 5825.101,
+      "next": 1167.86
+    },
+    "proofs": {
+      "coverage": "b61314803533b47b60a6de9e36e72dd0552d4f31b6f5da9185843244c09bd987",
+      "oracle": "9260ed9fdf263caf6ce2a8a1d34873c8aaef3147ee91b8aa0d1ede54283fb195",
+      "influence": "710615d299fcfa426c940cd7758db20f7ea7d59e37ae02e43926c30b3025d06d"
+    },
+    "new_check": "4517586958ae052889237380ae75cdfcceb7d5df679992ed3f4d9ddb5cdd8464"
+  },
+  "spdifrx": {
+    "used": [
+      "SPDIFRX_CR_CUMSK",
+      "SPDIFRX_CR_CUMSK_Msk",
+      "SPDIFRX_CR_CUMSK_Pos",
+      "SPDIFRX_CR_DRFMT",
+      "SPDIFRX_CR_DRFMT_Msk",
+      "SPDIFRX_CR_DRFMT_Pos",
+      "SPDIFRX_CR_PMSK",
+      "SPDIFRX_CR_PMSK_Msk",
+      "SPDIFRX_CR_PMSK_Pos",
+      "SPDIFRX_CR_PTMSK",
+      "SPDIFRX_CR_PTMSK_Msk",
+      "SPDIFRX_CR_PTMSK_Pos",
+      "SPDIFRX_CR_RXSTEO",
+      "SPDIFRX_CR_RXSTEO_Msk",
+      "SPDIFRX_CR_RXSTEO_Pos",
+      "SPDIFRX_CR_SPDIFEN",
+      "SPDIFRX_CR_SPDIFEN_Msk",
+      "SPDIFRX_CR_SPDIFEN_Pos",
+      "SPDIFRX_CR_VMSK",
+      "SPDIFRX_CR_VMSK_Msk",
+      "SPDIFRX_CR_VMSK_Pos",
+      "SPDIFRX_DATAFORMAT_MSB",
+      "SPDIFRX_PARITYERRORMASK_ON",
+      "SPDIFRX_PREAMBLETYPEMASK_ON",
+      "SPDIFRX_STATE_RCV",
+      "SPDIFRX_STEREOMODE_ENABLE"
+    ],
+    "added": [],
+    "changed": [
+      "SPDIFRX_CR_CUMSK",
+      "SPDIFRX_CR_CUMSK_Msk",
+      "SPDIFRX_CR_CUMSK_Pos",
+      "SPDIFRX_CR_DRFMT",
+      "SPDIFRX_CR_DRFMT_Msk",
+      "SPDIFRX_CR_DRFMT_Pos",
+      "SPDIFRX_CR_PMSK",
+      "SPDIFRX_CR_PMSK_Msk",
+      "SPDIFRX_CR_PMSK_Pos",
+      "SPDIFRX_CR_PTMSK",
+      "SPDIFRX_CR_PTMSK_Msk",
+      "SPDIFRX_CR_PTMSK_Pos",
+      "SPDIFRX_CR_RXSTEO",
+      "SPDIFRX_CR_RXSTEO_Msk",
+      "SPDIFRX_CR_RXSTEO_Pos",
+      "SPDIFRX_CR_SPDIFEN",
+      "SPDIFRX_CR_SPDIFEN_Msk",
+      "SPDIFRX_CR_SPDIFEN_Pos",
+      "SPDIFRX_CR_VMSK",
+      "SPDIFRX_CR_VMSK_Msk",
+      "SPDIFRX_CR_VMSK_Pos",
+      "SPDIFRX_DATAFORMAT_MSB",
+      "SPDIFRX_PARITYERRORMASK_ON",
+      "SPDIFRX_PREAMBLETYPEMASK_ON",
+      "SPDIFRX_STATE_RCV",
+      "SPDIFRX_STEREOMODE_ENABLE"
+    ],
+    "unchanged": [],
+    "probes": 33280,
+    "cases": 640,
+    "inputs": 512,
+    "timing_ms": {
+      "reference": 1950.379,
+      "index": 935.886,
+      "trace": 1997.226,
+      "influence": 1525.014,
+      "next": 1168.679
+    },
+    "proofs": {
+      "coverage": "1f4d6fa10954104a1c47c6c01a366b53fb1c82e2fcad423a06a3e28e6b41260b",
+      "oracle": "9e7e0744d96a945fc78178c347ca4284f04f3ac61740d3aa6deef083a80ca84e",
+      "influence": "c220b5e19ce186edd4791ee80422a5b05f2444ddf3070adced408e714309c5b7"
+    },
+    "new_check": "28291ad3f9b6c3013fe8d50cc5a0fcb8283406b8cf5cfcaf47a4822e512dd140"
+  },
+  "cryp": {
+    "used": [
+      "CRYP_AES_CBC",
+      "CRYP_CR_ALGOMODE",
+      "CRYP_CR_ALGOMODE_AES_CBC",
+      "CRYP_CR_ALGOMODE_AES_CBC_Msk",
+      "CRYP_CR_ALGOMODE_AES_CBC_Pos",
+      "CRYP_CR_ALGOMODE_Msk",
+      "CRYP_CR_ALGOMODE_Pos",
+      "CRYP_CR_DATATYPE",
+      "CRYP_CR_DATATYPE_1",
+      "CRYP_CR_DATATYPE_Msk",
+      "CRYP_CR_DATATYPE_Pos",
+      "CRYP_CR_KEYSIZE",
+      "CRYP_CR_KEYSIZE_1",
+      "CRYP_CR_KEYSIZE_Msk",
+      "CRYP_CR_KEYSIZE_Pos",
+      "CRYP_DATATYPE_8B",
+      "CRYP_KEYSIZE_256B",
+      "HAL_CRYP_ERROR_NONE"
+    ],
+    "added": [
+      "CRYP_AES_CBC",
+      "CRYP_AES_CTR",
+      "CRYP_AES_ECB",
+      "CRYP_DATATYPE_16B",
+      "CRYP_DATATYPE_1B",
+      "CRYP_DATATYPE_32B",
+      "CRYP_DATATYPE_8B",
+      "CRYP_KEYSIZE_128B",
+      "CRYP_KEYSIZE_256B"
+    ],
+    "changed": [
+      "CRYP_AES_CBC",
+      "CRYP_CR_ALGOMODE",
+      "CRYP_CR_ALGOMODE_AES_CBC",
+      "CRYP_CR_ALGOMODE_AES_CBC_Msk",
+      "CRYP_CR_ALGOMODE_AES_CBC_Pos",
+      "CRYP_CR_ALGOMODE_Msk",
+      "CRYP_CR_ALGOMODE_Pos",
+      "CRYP_CR_DATATYPE",
+      "CRYP_CR_DATATYPE_1",
+      "CRYP_CR_DATATYPE_Msk",
+      "CRYP_CR_DATATYPE_Pos",
+      "CRYP_CR_KEYSIZE",
+      "CRYP_CR_KEYSIZE_1",
+      "CRYP_CR_KEYSIZE_Msk",
+      "CRYP_CR_KEYSIZE_Pos",
+      "CRYP_DATATYPE_8B",
+      "CRYP_KEYSIZE_256B"
+    ],
+    "unchanged": [
+      "HAL_CRYP_ERROR_NONE"
+    ],
+    "probes": 23040,
+    "cases": 640,
+    "inputs": 512,
+    "timing_ms": {
+      "reference": 5133.897,
+      "index": 980.205,
+      "trace": 2003.818,
+      "influence": 1321.159,
+      "next": 1090.593
+    },
+    "proofs": {
+      "coverage": "2c62e823ee8aeaed3c2d5f151079a88a44c2077bf695dda4d9b3256130b202af",
+      "oracle": "40bddd095e7785eea954ff626b33972f89b91a61b6a8d306ab4c13003a1ec0db",
+      "influence": "07221e4a12a424bbc1bfdd11f9ae50ab9fbb59f4a3ed2db5c4e6169d6c9410eb"
+    },
+    "new_check": "c4f59b9e37d90c48763837639b63bbaafad16c092924334ee8435ddaddb22171"
+  },
+  "dcmi": {
+    "used": [
+      "DCMI_CWSIZE_VLINE_Pos",
+      "DCMI_CWSTRT_VST_Pos",
+      "DCMI_POSITION_CWSIZE_VLINE",
+      "DCMI_POSITION_CWSTRT_VST"
+    ],
+    "added": [],
+    "changed": [
+      "DCMI_CWSIZE_VLINE_Pos",
+      "DCMI_POSITION_CWSIZE_VLINE"
+    ],
+    "unchanged": [
+      "DCMI_CWSTRT_VST_Pos",
+      "DCMI_POSITION_CWSTRT_VST"
+    ],
+    "probes": 3072,
+    "cases": 384,
+    "inputs": 512,
+    "timing_ms": {
+      "reference": 1882.408,
+      "index": 875.123,
+      "trace": 1841.588,
+      "influence": 1361.727,
+      "next": 1069.215
+    },
+    "proofs": {
+      "coverage": "9f965d43299db427d77fd0b8bcbcaff1ef123c56e4749abce072f65e00e29b23",
+      "oracle": "20956149d261f01df21f3e1f42cceb09525c7d5f4e9227b0e3784499ac638576",
+      "influence": "a281310857b0fc26554c2081ffcd3c24a396f0f01eee4ba436093029100f3290"
+    },
+    "new_check": "36d57d56549a2e203cedbc762a1c52d9dbb36837ab19b0af5c63fe6ef488f71e"
+  }
+}

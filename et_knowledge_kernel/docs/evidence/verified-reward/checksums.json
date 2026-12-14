@@ -1,0 +1,19 @@
+{
+  "docs/evidence/verified-reward/assignment.json": "1cec96c6d57b9d8b43584ad0adddd402742aca23fd782a89f7e517d47e8df185",
+  "docs/evidence/verified-reward/design.json": "c9251cb41c0d9a4348b2c5b3eb0cb1d955b22f6a47590f108b977711d69ca514",
+  "docs/evidence/verified-reward/extra.json": "fd92f9164587d0114aa98100db2b093afca84918f1fa479e72ecf632dc0f6a02",
+  "docs/evidence/verified-reward/fallback.json": "939949336605794df85a11943e5dd1515d1522565d2eab80e1bb69f23a321181",
+  "docs/evidence/verified-reward/oracle.json": "fb8cfbc09777f868d6b3edae7849fc1b63e56e0f6a3d84104338cdc822aaf6ac",
+  "docs/evidence/verified-reward/original.json": "f5187bd99ba372c092acb8887c2448e188729d7395e9ce0c0cffe1a7244bd7d6",
+  "docs/evidence/verified-reward/pilot.json": "9b5cba06b7cbab8fdbac7c5c9d4437ce4f812165464e9aa2d455aa5e6dd80aa7",
+  "docs/evidence/verified-reward/plan.json": "b4faffa25265ff9c731cccbf89255c3d0e74636a1f943a96cf1a9c19b511f649",
+  "docs/evidence/verified-reward/results.json": "7696dc589cfe9812556d350121e46aa81cfb24d04118d7aaa7fda09f2f01bd0e",
+  "scripts/auto_intake_trial/verified_oracle.py": "a8f9739d78be33cb3b1df6d9ead8da5e400f3d10832a09e6993650d87e5177e2",
+  "scripts/auto_intake_trial/verified_reward_audit.py": "2918f976b75ad357debae6a007a3d3e6c1ec58cf42188f4af02faeeaa97069d1",
+  "scripts/auto_intake_trial/verified_reward_checks.py": "e0d6bdf3a832d47363e236e30d9c517df967ca511a57bb4b52ef63bb61faacd2",
+  "scripts/auto_intake_trial/verified_reward_extra.py": "0ce2185a9affefd088b3b8863b55f9ff2f23b9aa2fc5da30f74a85739ce178b8",
+  "scripts/auto_intake_trial/verified_reward_plan.py": "ac8e88416242f542560096e105dfb2ce78e839b6e552a32ee972fb93b67653d2",
+  "scripts/auto_intake_trial/verified_reward_rescue.py": "74d0bd5803fc22cd7a1358522dcaef431b1c13604ab914639dcead5a89d561e5",
+  "scripts/auto_intake_trial/verified_reward_run.py": "e4cbca2668d8c5f5997a466ba8388b91b72b9a9b2e02d3d1b1a6a9940a928ac3",
+  "scripts/auto_intake_trial/verified_reward_score.py": "0711f641bbb0db9d13a92257a9b0a9e735afbf7302c80b63ce8bfc42eedf73b4"
+}

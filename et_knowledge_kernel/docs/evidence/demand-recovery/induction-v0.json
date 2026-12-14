@@ -1,0 +1,17 @@
+{
+  "programs": [],
+  "choices": [
+    {
+      "side": "left",
+      "count": 1,
+      "fragment": "HAL",
+      "matches": 21
+    },
+    {
+      "side": "right",
+      "count": 1,
+      "fragment": "Suspend",
+      "matches": 1
+    }
+  ]
+}

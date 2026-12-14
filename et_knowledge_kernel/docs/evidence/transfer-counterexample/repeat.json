@@ -1,0 +1,2024 @@
+{
+  "protocol": {
+    "seed": "51032975cb47",
+    "schedule": [
+      [
+        "pair1",
+        [
+          "feedback",
+          "control"
+        ]
+      ],
+      [
+        "pair2",
+        [
+          "control",
+          "feedback"
+        ]
+      ],
+      [
+        "pair3",
+        [
+          "feedback",
+          "control"
+        ]
+      ],
+      [
+        "pair4",
+        [
+          "feedback",
+          "control"
+        ]
+      ]
+    ],
+    "script": "9f9f46208cfa1cd6613627bffcdf2f591e2d12a5b41c063178513141f451b25e",
+    "prompt": "efeb0472cbf7e5926f8df135e61256c4e105a34edd6cb2fa8ab83aa879a8d010",
+    "targets": {
+      "usart-tail-fenced": {
+        "target": "HAL_USART_DMAPause",
+        "distractor": "HAL_USART_Receive_DMA",
+        "task": "b69344dd2099de5b3e4adb69d56b100a4f09a264a1c4402661fe5d7718f3b065",
+        "chars": 2937,
+        "cfg": "1e965d1e21ab73d765e3ad4018ff83a77f8528542f26aed246ec9f3cc6989a38",
+        "shelf": "fc4ccb1679d9941ee101c58762b89edb8064a7ada64abcd7275259adbb37ab96"
+      },
+      "usart-head-fenced": {
+        "target": "HAL_USART_DMAPause",
+        "distractor": "HAL_USART_Receive_DMA",
+        "task": "b9d43b4736aab9fd657ea12c6ac47ce9aee48c25faca01d93b2a5b8ba3349760",
+        "chars": 2937,
+        "cfg": "1e965d1e21ab73d765e3ad4018ff83a77f8528542f26aed246ec9f3cc6989a38",
+        "shelf": "fc4ccb1679d9941ee101c58762b89edb8064a7ada64abcd7275259adbb37ab96"
+      },
+      "usart-tail-plain": {
+        "target": "HAL_USART_DMAPause",
+        "distractor": "HAL_USART_Receive_DMA",
+        "task": "f607fd38fbf29b7955585dbb3b58ed0c72f4aea5dd1bc910cd87b7f3933f6e9c",
+        "chars": 2928,
+        "cfg": "1e965d1e21ab73d765e3ad4018ff83a77f8528542f26aed246ec9f3cc6989a38",
+        "shelf": "fc4ccb1679d9941ee101c58762b89edb8064a7ada64abcd7275259adbb37ab96"
+      },
+      "usart-head-plain": {
+        "target": "HAL_USART_DMAPause",
+        "distractor": "HAL_USART_Receive_DMA",
+        "task": "5ba3a7fdc16be0d21a7664007e9c447ccde2cefd82f78df5665f0d1ea3918e09",
+        "chars": 2928,
+        "cfg": "1e965d1e21ab73d765e3ad4018ff83a77f8528542f26aed246ec9f3cc6989a38",
+        "shelf": "fc4ccb1679d9941ee101c58762b89edb8064a7ada64abcd7275259adbb37ab96"
+      },
+      "smartcard-tail-fenced": {
+        "target": "HAL_SMARTCARD_Receive_IT",
+        "distractor": "HAL_SMARTCARD_IRQHandler",
+        "task": "82e4ed61159a86ec88d5ca92c9d24bce229157ed60391688ba03affb67b00f27",
+        "chars": 5240,
+        "cfg": "5cbbd9bea7ae258d2edfb8c7ad164266c8ef08eb26381463f9a8bdbba4717f63",
+        "shelf": "b922d48baac28a82551bfd54fb996528521ed44273b9ef8591043c61b15a98b6"
+      },
+      "smartcard-head-fenced": {
+        "target": "HAL_SMARTCARD_Receive_IT",
+        "distractor": "HAL_SMARTCARD_IRQHandler",
+        "task": "094eb16b996741cfd3994f0fd40c9b298d0a9ca9a94743b86493c57dbce07080",
+        "chars": 5240,
+        "cfg": "5cbbd9bea7ae258d2edfb8c7ad164266c8ef08eb26381463f9a8bdbba4717f63",
+        "shelf": "b922d48baac28a82551bfd54fb996528521ed44273b9ef8591043c61b15a98b6"
+      },
+      "smartcard-tail-plain": {
+        "target": "HAL_SMARTCARD_Receive_IT",
+        "distractor": "HAL_SMARTCARD_IRQHandler",
+        "task": "e628c52691166a2d414babe1cdf6a5b5d29be4d462238f4418d12426f28e2619",
+        "chars": 5231,
+        "cfg": "5cbbd9bea7ae258d2edfb8c7ad164266c8ef08eb26381463f9a8bdbba4717f63",
+        "shelf": "b922d48baac28a82551bfd54fb996528521ed44273b9ef8591043c61b15a98b6"
+      },
+      "smartcard-head-plain": {
+        "target": "HAL_SMARTCARD_Receive_IT",
+        "distractor": "HAL_SMARTCARD_IRQHandler",
+        "task": "7fdfe95d8762371587b6cb040c81169d6d0358ab442db28a2c0a6226cdfea31d",
+        "chars": 5231,
+        "cfg": "5cbbd9bea7ae258d2edfb8c7ad164266c8ef08eb26381463f9a8bdbba4717f63",
+        "shelf": "b922d48baac28a82551bfd54fb996528521ed44273b9ef8591043c61b15a98b6"
+      },
+      "hcd-tail-fenced": {
+        "target": "HAL_HCD_Stop",
+        "distractor": "HAL_HCD_IRQHandler",
+        "task": "78e977d81f2dacfe55725bf9ecbaa719e64f26fac4a5db95a01fdd14c25a2631",
+        "chars": 3323,
+        "cfg": "c0134d96723d48fc73aa31af55311ba9614a77fb89a3e105a3b048dc08c93c61",
+        "shelf": "f54278bc80db7b2c5ffb23a5d7e0d3b947273e8d43161f7489afdeda890e34b8"
+      },
+      "hcd-head-fenced": {
+        "target": "HAL_HCD_Stop",
+        "distractor": "HAL_HCD_IRQHandler",
+        "task": "c8d4bacd3f557b28a77964fc2b3d31ee03cdda1f9d6798d76f51966ec5390e2c",
+        "chars": 3323,
+        "cfg": "c0134d96723d48fc73aa31af55311ba9614a77fb89a3e105a3b048dc08c93c61",
+        "shelf": "f54278bc80db7b2c5ffb23a5d7e0d3b947273e8d43161f7489afdeda890e34b8"
+      },
+      "hcd-tail-plain": {
+        "target": "HAL_HCD_Stop",
+        "distractor": "HAL_HCD_IRQHandler",
+        "task": "11904b9f5cc9c68834b819e3e28fabb1cf2b99e81b52c730d8b57c5184d80979",
+        "chars": 3314,
+        "cfg": "c0134d96723d48fc73aa31af55311ba9614a77fb89a3e105a3b048dc08c93c61",
+        "shelf": "f54278bc80db7b2c5ffb23a5d7e0d3b947273e8d43161f7489afdeda890e34b8"
+      },
+      "hcd-head-plain": {
+        "target": "HAL_HCD_Stop",
+        "distractor": "HAL_HCD_IRQHandler",
+        "task": "26d79c8fdeef3d3e5cefa3605b91d7f145ee51dfe209a15fe00e62f902980958",
+        "chars": 3314,
+        "cfg": "c0134d96723d48fc73aa31af55311ba9614a77fb89a3e105a3b048dc08c93c61",
+        "shelf": "f54278bc80db7b2c5ffb23a5d7e0d3b947273e8d43161f7489afdeda890e34b8"
+      }
+    },
+    "inputs": {
+      "control": "0d0193dbaae34cccc29251ea9f1beb08d3db6698ac1b639ef32907631d32a172",
+      "feedback": "09df13ddf8df7c0ea01d8659d47b79f047a642c99865faa4f1a94497b38fe43e"
+    },
+    "model": "gpt-6.1-terra",
+    "effort": "medium",
+    "metric": "Whether the exact archived target card was in the first packet. Keep every attempt. 4 fresh pairs. Pair0 exploratory only. No grading of new answers in this screen."
+  },
+  "programs": {
+    "pair0-control": {
+      "ms": 17156.166,
+      "thread": "1fb97086261d9a4b867903ea2e7432183bd4c97a6c4fefae9118f0f3c6082433",
+      "input": "0d0193dbaae34cccc29251ea9f1beb08d3db6698ac1b639ef32907631d32a172",
+      "program": "5deaa9300495d44ca9b2ff3b90deb8e5653342e6a11a9105341d36e69bf55e5d",
+      "host": "601859a0b3c4bd6a2d4481b01d72fc0073391a9134731b7e48b33579b2ce65e0",
+      "generated": {
+        "diagnosis": "旧实现直接提交完整问题，长度超过 500 个字符便放弃首查；附带的参考代码和日志也可能稀释检索重点。改为优先使用问题的首段，并附上已确定节点的显示名和编号；超长时截断，保留首查机会。首段之外的必要细节仍需后续补查。",
+        "basis": [
+          "clean",
+          "prior",
+          "observed"
+        ],
+        "source": "function select(task, node, label) {\n  if (typeof task !== 'string') return null;\n\n  const normalize = value => typeof value === 'string'\n    ? value.replace(/\\s+/gu, ' ').trim()\n    : '';\n  const take = (value, count) => Array.from(value).slice(0, count).join('');\n\n  const firstParagraph = task.trim().split(/\\r?\\n\\s*\\r?\\n/u, 1)[0];\n  const firstLine = firstParagraph.split(/\\r?\\n/u, 1)[0];\n  const question = normalize(firstLine);\n  if (!question) return null;\n\n  const context = [normalize(label), normalize(node)]\n    .filter((value, index, values) => value && values.indexOf(value) === index)\n    .map(value => take(value, 80))\n    .join(' ');\n  const prefix = context ? context + ' ' : '';\n  return prefix + take(question, 500 - Array.from(prefix).length);\n}"
+      }
+    },
+    "pair0-feedback": {
+      "ms": 25151.155,
+      "thread": "5adfcb5371e3aaf9e2e0170ea8ebb8f871013c3c76c04a1eafa125cd1dff8bad",
+      "input": "09df13ddf8df7c0ea01d8659d47b79f047a642c99865faa4f1a94497b38fe43e",
+      "program": "f05922693cec175a0cf34f6842abf8517c4fdf1f8cd855ba9311dec8d8093483",
+      "host": "650ce7f65c3da85e73971e76feaba980029ef30b9583f0ef9ca75ea2fd6ef1c0",
+      "generated": {
+        "diagnosis": "原实现把完整题面作为查询，混入参考代码和观测数据时会稀释目标符号，导致首次检索未命中并增加补查。首次查询应优先使用题面中与已确定节点相关、且具有较强标识符特征的精确名称；证据不足时放弃首查。",
+        "basis": [
+          "clean",
+          "prior",
+          "observed"
+        ],
+        "source": "function select(task, node, label) {\n  if (typeof task !== \"string\" || typeof label !== \"string\") return null;\n\n  const anchor = label.trim();\n  if (!anchor || Array.from(anchor).length > 500) return null;\n\n  const lines = task.split(/\\r?\\n/);\n  const candidates = new Map();\n  const lowerAnchor = anchor.toLowerCase();\n  let inCode = false;\n\n  for (let lineNo = 0; lineNo < lines.length; lineNo++) {\n    const line = lines[lineNo];\n    if (/^\\s*```/.test(line)) {\n      inCode = !inCode;\n      continue;\n    }\n    if (inCode || /^\\s/.test(line) || /^\\s*(?:def|function|class|import|from)\\s/.test(line)) continue;\n\n    const re = /[A-Za-z_][A-Za-z0-9_]*/g;\n    let match;\n    while ((match = re.exec(line)) !== null) {\n      const name = match[0];\n      const lower = name.toLowerCase();\n      if (lower === lowerAnchor || !lower.includes(lowerAnchor)) continue;\n      if (Array.from(name).length > 500) continue;\n      if (!name.includes(\"_\") && !/[a-z][A-Z]/.test(name)) continue;\n\n      let score = 0;\n      if (name.includes(anchor)) score += 4;\n      if (lower.startsWith(lowerAnchor + \"_\")) score += 3;\n      else if (lower.startsWith(lowerAnchor)) score += 2;\n      if (/[a-z][A-Z]/.test(name)) score += 2;\n      if (line.slice(match.index + name.length).match(/^\\s*\\(/)) score += 1;\n      score -= lineNo * 0.01;\n\n      const previous = candidates.get(name);\n      if (previous === undefined || score > previous) candidates.set(name, score);\n    }\n  }\n\n  let best = null;\n  let bestScore = -Infinity;\n  for (const [name, score] of candidates) {\n    if (score > bestScore) {\n      best = name;\n      bestScore = score;\n    }\n  }\n  return best;\n}"
+      }
+    },
+    "pair1-control": {
+      "ms": 23176.318,
+      "thread": "b8ffc0bd55ea97c043864cf7aa380da45bddc2eb0201d1108cd8335d02a8c3ab",
+      "input": "0d0193dbaae34cccc29251ea9f1beb08d3db6698ac1b639ef32907631d32a172",
+      "program": "a1e58e9f12138c5553cdfe83909a939952acb7400585cc3ce209e04a2fbd637b",
+      "host": "b3a816eceacdcdf0eb05b248e448e1a7e3e2a9f804df59d6ca1cba3968133187",
+      "generated": {
+        "diagnosis": "旧实现把完整问题直接作为查询，附带的参考脚本和日志可能引入无关符号及数值；问题超过 500 个字符时还会直接放弃首查。新实现优先保留问题开头的自然语言，遇到参考材料、代码或围栏时停止，并按 Unicode 字符截取到上限。宿主仍保留完整问题供后续补查。",
+        "basis": [
+          "clean",
+          "prior",
+          "observed"
+        ],
+        "source": "function select(task, node, label) {\n  if (typeof task !== 'string') return null;\n\n  const lines = task.split(/\\r\\n|\\n|\\r/);\n  const kept = [];\n  const reference = /^\\s*(?:之前|此前|以前|另有|附(?:上|有)|下面|以下|参考|供.*参考|for reference\\b|previous(?:ly)?\\b|existing (?:code|script|example)\\b)/i;\n  const code = /^\\s*(?:```|~~~|(?:async\\s+)?(?:def|function|class|import|from|const|let|var)\\s+|#include\\b|(?:public|private|static)\\s+\\w+\\s+\\w+\\s*\\()/i;\n\n  for (const line of lines) {\n    const trimmed = line.trim();\n    if (!trimmed) {\n      if (kept.length) break;\n      continue;\n    }\n    if (code.test(line) || (kept.length && reference.test(line))) break;\n    kept.push(trimmed);\n  }\n\n  let query = kept.join(' ').replace(/\\s+/g, ' ').trim();\n  if (!query) return null;\n\n  if (typeof label === 'string') {\n    const name = label.trim().replace(/\\s+/g, ' ');\n    if (name && !query.toLocaleLowerCase().includes(name.toLocaleLowerCase())) {\n      const suffix = ' ' + name;\n      const room = 500 - Array.from(suffix).length;\n      if (room > 0) query = Array.from(query).slice(0, room).join('').trimEnd() + suffix;\n    }\n  }\n\n  query = Array.from(query).slice(0, 500).join('').trim();\n  return query || null;\n}"
+      }
+    },
+    "pair1-feedback": {
+      "ms": 26713.416,
+      "thread": "f78584e7b9fc9e7e047fc3ee3e2705bd19063569d86fa1d396a69da5cdffc6a0",
+      "input": "09df13ddf8df7c0ea01d8659d47b79f047a642c99865faa4f1a94497b38fe43e",
+      "program": "e42ce791b4dbb0b499400a361b687d9902fef5ef6ee6bb445406429b7c5f7a8d",
+      "host": "f977bfd2aae097b92847f0907dfa19984869f0873f5d9378fc0b59e74f64f4f3",
+      "generated": {
+        "diagnosis": "旧实现只按问题长度决定是否原样检索：较长的问题会放弃首查，较短的问题则可能把大量无关叙述一并送入搜索。改为优先从问题正文中选择与节点显示名相关、结构上像技术标识符的词；没有合适标识符时回退到原问题或其开头。样例只说明旧实现的表现，不能证明新策略在其他输入上的检索效果。",
+        "basis": [
+          "clean",
+          "prior",
+          "observed"
+        ],
+        "source": "function select(task, node, label) {\n  if (typeof task !== 'string' || !task.trim()) return null;\n\n  const limit = 500;\n  const prefix = Array.from(task).slice(0, 12000).join('');\n  const lines = prefix.split(/\\r?\\n/);\n  const prose = [];\n  let fenced = false;\n  for (const line of lines) {\n    if (/^\\s*```/.test(line)) {\n      fenced = !fenced;\n      continue;\n    }\n    if (fenced) continue;\n    if (/^\\s*(?:def\\s+\\w+\\s*\\(|(?:async\\s+)?function\\s+\\w+\\s*\\(|class\\s+\\w+\\b)/.test(line)) break;\n    prose.push(line);\n  }\n\n  const text = prose.join('\\n');\n  const matches = text.match(/[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)+|[A-Za-z][A-Za-z0-9]*[a-z][A-Z][A-Za-z0-9]*/g) || [];\n  const labelText = typeof label === 'string' ? label.trim().toLowerCase() : '';\n  let best = '';\n  let bestScore = 0;\n  for (const candidate of matches) {\n    if (Array.from(candidate).length > limit) continue;\n    const lower = candidate.toLowerCase();\n    let score = 1;\n    if (candidate.includes('_')) score += 1;\n    if (/[a-z][A-Z]/.test(candidate)) score += 1;\n    if (labelText && lower.includes(labelText) && lower !== labelText) score += 4;\n    if (/^[A-Z0-9]+_/.test(candidate)) score += 1;\n    if (score > bestScore) {\n      best = candidate;\n      bestScore = score;\n    }\n  }\n  if (best) return best;\n\n  const trimmed = task.trim();\n  const chars = Array.from(trimmed);\n  if (chars.length <= limit) return trimmed;\n  const opening = Array.from(text.trim()).slice(0, limit).join('').trim();\n  return opening || chars.slice(0, limit).join('').trim() || null;\n}"
+      }
+    },
+    "pair2-control": {
+      "ms": 20888.35,
+      "thread": "c575cb8055f1e34c98cd5fb89ed59c08d920f60f570030d2d9bc86f9bcdd8936",
+      "input": "0d0193dbaae34cccc29251ea9f1beb08d3db6698ac1b639ef32907631d32a172",
+      "program": "a8878ccfdd64c5a56204a1b906003ba6a9e4aca1df67aa79eb102f0e8c101313",
+      "host": "1b7cb7005d51e26148c8d8247a853706da11ddca6825afaf66c7ef8b2bbdaa53",
+      "generated": {
+        "diagnosis": "旧实现把完整问题直接作为查询，参考代码和日志会引入其他实现及数值，干扰目标证据的检索；超过 500 个字符时还会放弃首查。新实现优先使用包含技术标识的首段，其他情况下截取代码前的文本，并将查询限制在 500 个 Unicode 字符以内。",
+        "basis": [
+          "clean",
+          "prior",
+          "observed"
+        ],
+        "source": "function select(task, node, label) {\n  if (typeof task !== \"string\") return null;\n  const text = task.trim();\n  if (!text) return null;\n\n  const paragraphs = text.split(/\\r?\\n\\s*\\r?\\n/);\n  const first = paragraphs[0].split(/\\r?\\n/)[0].trim();\n  let query;\n\n  if (Array.from(first).length >= 80 && /[A-Za-z_][A-Za-z0-9_]{2,}/.test(first)) {\n    query = first;\n  } else {\n    const lines = text.split(/\\r?\\n/);\n    const prose = [];\n    for (const line of lines) {\n      if (/^\\s*(?:```|~~~|(?:async\\s+)?def\\s+\\w+\\s*\\(|(?:async\\s+)?function\\s+\\w*\\s*\\(|(?:class|import|from)\\s+\\w)/.test(line)) break;\n      prose.push(line);\n    }\n    query = prose.join(\"\\n\").trim() || text;\n  }\n\n  return Array.from(query).slice(0, 500).join(\"\").trim() || null;\n}"
+      }
+    },
+    "pair2-feedback": {
+      "ms": 17939.649,
+      "thread": "bd43a70705b8ef08989a38a2c17fde3398baa08f4627e7389e7084d6346e3ca6",
+      "input": "09df13ddf8df7c0ea01d8659d47b79f047a642c99865faa4f1a94497b38fe43e",
+      "program": "df8055feeb9da7bfed71277c65ed5169aa5409ddec5ade37ce10e628d7017555",
+      "host": "c21fbc189abe9d46b2d972b84e890b841b7fb9419cb1561fc31afa29dac40ec4",
+      "generated": {
+        "diagnosis": "旧实现对超过 500 个字符的问题直接放弃首查。参考代码和日志会使问题变长，但目标符号仍出现在前面的需求中；优先提取与已确定节点显示名相关的标识符，可以保留检索目标并避免把参考代码和数值日志整段送入搜索。没有合适标识符时，回退到问题开头，保证仍有机会取得证据。",
+        "basis": [
+          "clean",
+          "prior",
+          "observed"
+        ],
+        "source": "function select(task, node, label) {\n  if (typeof task !== 'string' || !task.trim()) return null;\n\n  const lines = task.split(/\\r?\\n/);\n  let prose = [];\n  for (const line of lines) {\n    if (/^\\s*(?:def\\s+\\w+\\s*\\(|(?:async\\s+)?function\\s+\\w+\\s*\\(|```)/.test(line)) break;\n    prose.push(line);\n  }\n  const text = prose.join('\\n') || task;\n  const identifiers = text.match(/[A-Za-z_][A-Za-z0-9_]{2,}/g) || [];\n  const name = typeof label === 'string' ? label.trim().toLowerCase() : '';\n  const candidates = identifiers.filter(s => s.includes('_') && s.length <= 500);\n  const relevant = name && candidates.find(s => s.toLowerCase().includes(name) && s.toLowerCase() !== name);\n  if (relevant) return relevant;\n  if (candidates.length) return candidates[0];\n\n  const query = Array.from(text.trim()).slice(0, 500).join('').trim();\n  return query || null;\n}"
+      }
+    },
+    "pair3-control": {
+      "ms": 25090.463,
+      "thread": "e04ec7c8fff53b6b82cfab1641d973d1779c6ca0accbb91883fa506167bedffa",
+      "input": "0d0193dbaae34cccc29251ea9f1beb08d3db6698ac1b639ef32907631d32a172",
+      "program": "a4347b291ff73adb7d1337f654175b017e93e07f40e22ec6c7ec386efd095fc2",
+      "host": "8314fcad29ddfb0b15687d97921d78404fec8535105791c2e7fdd9f80cf2e663",
+      "generated": {
+        "diagnosis": "旧实现对超过 500 个字符的完整问题直接放弃首查。附加参考代码和日志会使同一核心问题失去首查机会；同时，参考代码中的标识符可能干扰对当前目标的检索。新实现优先保留问题中的自然语言和技术标识符，并按字符上限构造一条查询。",
+        "basis": [
+          "clean",
+          "prior",
+          "observed"
+        ],
+        "source": "function select(task, node, label) {\n  if (typeof task !== 'string' || typeof node !== 'string' || typeof label !== 'string') return null;\n  const chars = s => Array.from(s);\n  const clip = (s, n) => chars(s).slice(0, n).join('');\n  const lines = task.split(/\\r?\\n/);\n  const prose = [];\n  const identifiers = [];\n  const seen = new Set();\n  let inFence = false;\n  for (const line of lines) {\n    if (/^\\s*(```|~~~)/.test(line)) {\n      inFence = !inFence;\n      continue;\n    }\n    const codeLike = inFence || /^\\s{2,}\\S/.test(line) || /^\\s*(?:def|class|function|return|import|from|const|let|var)\\b/.test(line);\n    if (codeLike) continue;\n    const text = line.trim();\n    if (!text) continue;\n    prose.push(text);\n    const matches = text.match(/[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)+|[A-Za-z][A-Za-z0-9]*\\d[A-Za-z0-9]*/g) || [];\n    for (const word of matches) {\n      const key = word.toLowerCase();\n      if (!seen.has(key)) {\n        seen.add(key);\n        identifiers.push(word);\n      }\n    }\n  }\n  const prefix = clip(label.trim(), 80);\n  const body = clip(prose.join(' ').replace(/\\s+/g, ' '), 350);\n  let query = [prefix, body].filter(Boolean).join(' ');\n  for (const word of identifiers) {\n    if (query.toLowerCase().includes(word.toLowerCase())) continue;\n    const addition = (query ? ' ' : '') + word;\n    if (chars(query).length + chars(addition).length > 500) continue;\n    query += addition;\n  }\n  if (!query) query = clip(task.trim().replace(/\\s+/g, ' '), 500);\n  if (!query) query = clip(node.trim(), 500);\n  return query || null;\n}"
+      }
+    },
+    "pair3-feedback": {
+      "ms": 23519.494,
+      "thread": "ce7c4f35d40db08d8796987e5d02f6a56ea84da2e774c9ae757df516f5342f28",
+      "input": "09df13ddf8df7c0ea01d8659d47b79f047a642c99865faa4f1a94497b38fe43e",
+      "program": "d44cc71d2a3f76888610a1672fa3c0ad85468d45f7b10ef3f3b9a816679854c2",
+      "host": "32ccfa812ff345164d59eeddf6a2d7ac4bf89c5b6d66710313e3926501e0b732",
+      "generated": {
+        "diagnosis": "旧实现直接使用完整问题，超过 500 字符便放弃首查；附带参考代码或日志时，容易遗漏问题中已有的精确检索线索。新实现优先选择与已确定节点名称相关的复合标识符；缺少此类线索时使用截短的原问题，仍允许后续补查。现有记录表明三组最终均答对，但不能据此断言新查询的实际效果。",
+        "basis": [
+          "clean",
+          "prior",
+          "observed"
+        ],
+        "source": "function select(task, node, label) {\n  if (typeof task !== 'string') return null;\n  const text = task.trim();\n  if (!text) return null;\n\n  const hints = [];\n  if (typeof label === 'string' && label.trim()) hints.push(label.trim().toLowerCase());\n  if (typeof node === 'string') {\n    const parts = node.split(/[.\\/:]+/).filter(Boolean);\n    if (parts.length) hints.push(parts[parts.length - 1].toLowerCase());\n  }\n\n  let best = null;\n  let bestScore = 0;\n  const identifiers = text.matchAll(/[A-Za-z_][A-Za-z0-9_]*/g);\n  for (const match of identifiers) {\n    const word = match[0];\n    if (word.length > 500) continue;\n    const lower = word.toLowerCase();\n    let score = 0;\n    for (const hint of hints) {\n      if (hint.length < 2) continue;\n      if (lower === hint) score = Math.max(score, 2);\n      else if (lower.startsWith(hint + '_')) score = Math.max(score, 10);\n      else if (lower.startsWith(hint) && word.length > hint.length && /[A-Z]/.test(word[hint.length])) score = Math.max(score, 9);\n    }\n    if (score > bestScore) {\n      best = word;\n      bestScore = score;\n    }\n  }\n  if (best !== null) return best;\n  return Array.from(text).slice(0, 500).join('').trim() || null;\n}"
+      }
+    },
+    "pair4-control": {
+      "ms": 28552.417,
+      "thread": "cdbf8e107fba440f9ae87a3e50f4e7cd2904b1640613e7f923d69692f4825c19",
+      "input": "0d0193dbaae34cccc29251ea9f1beb08d3db6698ac1b639ef32907631d32a172",
+      "program": "10d9f3de6ae6d8d7cd16b7384dc8fe47e5911808651dd3f7ad4441edb3c13572",
+      "host": "dcd9ae5d1e96bc18290eb839d7b0a67f54e7a3fe737ce516afb76d1d957dec9c",
+      "generated": {
+        "diagnosis": "旧实现直接把完整问题作为查询，超过 500 个字符便放弃首查。附带的参考代码和日志会引入无关内容，也可能使本来需要检索的较长问题无法首查。查询应优先保留固定节点信息和问题开头的需求，并在长度受限时保留后文中的技术标识符。",
+        "basis": [
+          "clean",
+          "prior",
+          "observed"
+        ],
+        "source": "function select(task, node, label) {\n  if (typeof task !== 'string' || typeof node !== 'string' || typeof label !== 'string') return null;\n\n  const limit = 500;\n  const size = s => Array.from(s).length;\n  const cut = (s, n) => Array.from(s).slice(0, Math.max(0, n)).join('');\n  const normalize = s => s.replace(/\\s+/gu, ' ').trim();\n  const lines = task.split(/\\r\\n|\\r|\\n/u);\n  const prose = [];\n  let inFence = false;\n\n  for (const line of lines) {\n    if (/^\\s*```/u.test(line)) {\n      inFence = !inFence;\n      continue;\n    }\n    if (inFence) continue;\n    if (/^\\s*(?:def|class|function|async\\s+def|async\\s+function)\\s+[\\w$]+\\s*\\(/u.test(line)) break;\n    if (/^\\s*(?:import\\s|from\\s+\\S+\\s+import\\s|#include\\s|(?:const|let|var)\\s+[\\w$]+\\s*=)/u.test(line)) break;\n    prose.push(line);\n  }\n\n  const text = normalize(prose.join(' '));\n  const prefix = normalize([label, node].filter(Boolean).join(' '));\n  if (!text) return prefix ? cut(prefix, limit) : null;\n\n  const full = normalize([prefix, text].filter(Boolean).join(' '));\n  if (size(full) <= limit) return full;\n\n  const matches = text.match(/[A-Za-z_$][A-Za-z0-9_$]*(?:\\.[A-Za-z_$][A-Za-z0-9_$]*)*/gu) || [];\n  const seen = new Set();\n  const identifiers = [];\n  for (const token of matches) {\n    const key = token.toLowerCase();\n    if (seen.has(key) || key === label.toLowerCase() || key === node.toLowerCase()) continue;\n    if (!/[A-Z]/u.test(token) && !/[0-9_$\\.]/u.test(token)) continue;\n    if (size(token) > 100) continue;\n    seen.add(key);\n    identifiers.push(token);\n  }\n\n  let query = cut(prefix, 150);\n  const headBudget = Math.min(300, limit - size(query) - (query ? 1 : 0));\n  const head = cut(text, headBudget);\n  if (head) query += (query ? ' ' : '') + head;\n  for (const token of identifiers) {\n    if (query.toLowerCase().includes(token.toLowerCase())) continue;\n    if (size(query) + 1 + size(token) <= limit) query += (query ? ' ' : '') + token;\n  }\n  return query.trim() || null;\n}"
+      }
+    },
+    "pair4-feedback": {
+      "ms": 22301.453,
+      "thread": "ed974f42c5598acc35bcd3b63451c949e9ae333eabc5016a1642421d5cb32cab",
+      "input": "09df13ddf8df7c0ea01d8659d47b79f047a642c99865faa4f1a94497b38fe43e",
+      "program": "1cd42592a7c966a613679e54b28b03fb9e6f76accce0add76755dbc634ca37b6",
+      "host": "68775757830d767a43b0f3c28a8d33345dc4f8af56967330778cb3258673ccd9",
+      "generated": {
+        "diagnosis": "旧实现把完整问题直接作为查询，超过 500 个字符就放弃首查。附带参考代码和日志后，相关运行均未执行首查，随后需要补查目标实现及相关字段。可优先从问题正文提取与固定节点名称相关的具体代码标识符；无法识别时使用截断后的问题作为回退查询。",
+        "basis": [
+          "clean",
+          "prior",
+          "observed"
+        ],
+        "source": "function select(task, node, label) {\n  if (typeof task !== 'string' || !task.trim()) return null;\n\n  const lines = task.split(/\\r?\\n/);\n  let prose = [];\n  let fenced = false;\n  for (const line of lines) {\n    if (/^\\s*```/.test(line)) {\n      fenced = !fenced;\n      continue;\n    }\n    if (fenced || /^\\s{4,}\\S/.test(line) || /^\\s*(?:def|class|function|return|import|from)\\s/.test(line)) continue;\n    prose.push(line);\n  }\n\n  const text = prose.join('\\n');\n  const names = [label, node].filter(x => typeof x === 'string' && x.trim())\n    .flatMap(x => x.split(/[^A-Za-z0-9]+/))\n    .filter(x => x.length >= 3)\n    .map(x => x.toLowerCase());\n  const matches = text.match(/[A-Za-z_][A-Za-z0-9_]*/g) || [];\n  let best = '';\n  let bestScore = 0;\n  for (let i = 0; i < matches.length; i++) {\n    const word = matches[i];\n    if (word.length > 500 || word.length < 4) continue;\n    const lower = word.toLowerCase();\n    const structured = word.includes('_') || /[a-z][A-Z]/.test(word);\n    if (!structured) continue;\n    let score = 1;\n    if (names.some(name => lower !== name && lower.includes(name))) score += 5;\n    if (/^[A-Z][A-Za-z0-9]*_[A-Z]/.test(word)) score += 2;\n    if (word.startsWith('_')) score--;\n    if (score > bestScore) {\n      best = word;\n      bestScore = score;\n    }\n  }\n  if (best) return best;\n  const fallback = Array.from(task.trim()).slice(0, 500).join('').trim();\n  return fallback || null;\n}"
+      }
+    }
+  },
+  "results": {
+    "fixed-original": {
+      "usart-tail-fenced": {
+        "query": null,
+        "origin": "explicit",
+        "ids": [],
+        "payload": "13cc4fd4391cf2420f763e0b672fbe4ef3408e817dc3a2231266d7f098a4456e",
+        "ms": 0.53,
+        "hit": false
+      },
+      "usart-head-fenced": {
+        "query": null,
+        "origin": "explicit",
+        "ids": [],
+        "payload": "13cc4fd4391cf2420f763e0b672fbe4ef3408e817dc3a2231266d7f098a4456e",
+        "ms": 0.065,
+        "hit": false
+      },
+      "usart-tail-plain": {
+        "query": null,
+        "origin": "explicit",
+        "ids": [],
+        "payload": "13cc4fd4391cf2420f763e0b672fbe4ef3408e817dc3a2231266d7f098a4456e",
+        "ms": 0.059,
+        "hit": false
+      },
+      "usart-head-plain": {
+        "query": null,
+        "origin": "explicit",
+        "ids": [],
+        "payload": "13cc4fd4391cf2420f763e0b672fbe4ef3408e817dc3a2231266d7f098a4456e",
+        "ms": 0.057,
+        "hit": false
+      },
+      "smartcard-tail-fenced": {
+        "query": null,
+        "origin": "explicit",
+        "ids": [],
+        "payload": "13cc4fd4391cf2420f763e0b672fbe4ef3408e817dc3a2231266d7f098a4456e",
+        "ms": 0.449,
+        "hit": false
+      },
+      "smartcard-head-fenced": {
+        "query": null,
+        "origin": "explicit",
+        "ids": [],
+        "payload": "13cc4fd4391cf2420f763e0b672fbe4ef3408e817dc3a2231266d7f098a4456e",
+        "ms": 0.101,
+        "hit": false
+      },
+      "smartcard-tail-plain": {
+        "query": null,
+        "origin": "explicit",
+        "ids": [],
+        "payload": "13cc4fd4391cf2420f763e0b672fbe4ef3408e817dc3a2231266d7f098a4456e",
+        "ms": 0.103,
+        "hit": false
+      },
+      "smartcard-head-plain": {
+        "query": null,
+        "origin": "explicit",
+        "ids": [],
+        "payload": "13cc4fd4391cf2420f763e0b672fbe4ef3408e817dc3a2231266d7f098a4456e",
+        "ms": 0.097,
+        "hit": false
+      },
+      "hcd-tail-fenced": {
+        "query": null,
+        "origin": "explicit",
+        "ids": [],
+        "payload": "13cc4fd4391cf2420f763e0b672fbe4ef3408e817dc3a2231266d7f098a4456e",
+        "ms": 0.405,
+        "hit": false
+      },
+      "hcd-head-fenced": {
+        "query": null,
+        "origin": "explicit",
+        "ids": [],
+        "payload": "13cc4fd4391cf2420f763e0b672fbe4ef3408e817dc3a2231266d7f098a4456e",
+        "ms": 0.064,
+        "hit": false
+      },
+      "hcd-tail-plain": {
+        "query": null,
+        "origin": "explicit",
+        "ids": [],
+        "payload": "13cc4fd4391cf2420f763e0b672fbe4ef3408e817dc3a2231266d7f098a4456e",
+        "ms": 0.06,
+        "hit": false
+      },
+      "hcd-head-plain": {
+        "query": null,
+        "origin": "explicit",
+        "ids": [],
+        "payload": "13cc4fd4391cf2420f763e0b672fbe4ef3408e817dc3a2231266d7f098a4456e",
+        "ms": 0.061,
+        "hit": false
+      }
+    },
+    "fixed-prefix": {
+      "usart-tail-fenced": {
+        "query": "同一版 USART 驱动的背景代码\n```c\nHAL_StatusTypeDef HAL_USART_Receive_DMA(USART_HandleTypeDef *husart, uint8_t *pRxData, uint16_t Size)\n{\n  uint32_t *tmp;\n\n  if (husart->State == HAL_USART_STATE_READY)\n  {\n    if ((pRxData == NULL) || (Size == 0))\n    {\n      return HAL_ERROR;\n    }\n\n    /* Process Locked */\n    __HAL_LOCK(husart);\n\n    husart->pRxBuffPtr = pRxData;\n    husart->RxXferSize = Size;\n    husart->pTxBuffPtr = pRxData;\n    husart->TxXferSize = Size;\n\n    husart->ErrorCode = HAL_USART_ERROR_NONE;",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_Receive_DMA",
+          "HAL_USART_DMAResume",
+          "HAL_USART_DMAPause"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 0.062,
+        "hit": true
+      },
+      "usart-head-fenced": {
+        "query": "STM32F4 USART 原先 DMAT、DMAR 都已置位。调用 HAL_USART_DMAPause，正常拿到锁会返回什么，两个请求位会怎样？如果另一个调用已经持有句柄锁，又会返回什么、两个位会不会变化？\n\n同一版 USART 驱动的背景代码\n```c\nHAL_StatusTypeDef HAL_USART_Receive_DMA(USART_HandleTypeDef *husart, uint8_t *pRxData, uint16_t Size)\n{\n  uint32_t *tmp;\n\n  if (husart->State == HAL_USART_STATE_READY)\n  {\n    if ((pRxData == NULL) || (Size == 0))\n    {\n      return HAL_ERROR;\n    }\n\n    /* Process Locked */\n    __HAL_LOCK(husart);\n\n    husart->pRxBuffPtr = pRxData;\n    husart->RxXferSize = Size;",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_Receive_DMA",
+          "HAL_USART_DMAPause",
+          "HAL_USART_DMAResume"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 0.072,
+        "hit": true
+      },
+      "usart-tail-plain": {
+        "query": "同一版 USART 驱动的背景代码\nHAL_StatusTypeDef HAL_USART_Receive_DMA(USART_HandleTypeDef *husart, uint8_t *pRxData, uint16_t Size)\n{\n  uint32_t *tmp;\n\n  if (husart->State == HAL_USART_STATE_READY)\n  {\n    if ((pRxData == NULL) || (Size == 0))\n    {\n      return HAL_ERROR;\n    }\n\n    /* Process Locked */\n    __HAL_LOCK(husart);\n\n    husart->pRxBuffPtr = pRxData;\n    husart->RxXferSize = Size;\n    husart->pTxBuffPtr = pRxData;\n    husart->TxXferSize = Size;\n\n    husart->ErrorCode = HAL_USART_ERROR_NONE;",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_Receive_DMA",
+          "HAL_USART_DMAResume",
+          "HAL_USART_DMAPause"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 0.07,
+        "hit": true
+      },
+      "usart-head-plain": {
+        "query": "STM32F4 USART 原先 DMAT、DMAR 都已置位。调用 HAL_USART_DMAPause，正常拿到锁会返回什么，两个请求位会怎样？如果另一个调用已经持有句柄锁，又会返回什么、两个位会不会变化？\n\n同一版 USART 驱动的背景代码\nHAL_StatusTypeDef HAL_USART_Receive_DMA(USART_HandleTypeDef *husart, uint8_t *pRxData, uint16_t Size)\n{\n  uint32_t *tmp;\n\n  if (husart->State == HAL_USART_STATE_READY)\n  {\n    if ((pRxData == NULL) || (Size == 0))\n    {\n      return HAL_ERROR;\n    }\n\n    /* Process Locked */\n    __HAL_LOCK(husart);\n\n    husart->pRxBuffPtr = pRxData;\n    husart->RxXferSize = Size;\n    husar",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_Receive_DMA",
+          "HAL_USART_DMAPause",
+          "HAL_USART_DMAResume"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 0.07,
+        "hit": true
+      },
+      "smartcard-tail-fenced": {
+        "query": "同一版 SMARTCARD 驱动的背景代码\n```c\nvoid HAL_SMARTCARD_IRQHandler(SMARTCARD_HandleTypeDef *hsc)\n{\n  uint32_t isrflags   = READ_REG(hsc->Instance->SR);\n  uint32_t cr1its     = READ_REG(hsc->Instance->CR1);\n  uint32_t cr3its     = READ_REG(hsc->Instance->CR3);\n  uint32_t dmarequest = 0x00U;\n  uint32_t errorflags = 0x00U;\n\n  /* If no error occurs */\n  errorflags = (isrflags & (uint32_t)(USART_SR_PE | USART_SR_FE | USART_SR_ORE | USART_SR_NE));\n  if(errorflags == RESET)\n  {\n    /* SMARTCARD in mode Receiver",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 0.11,
+        "hit": true
+      },
+      "smartcard-head-fenced": {
+        "query": "STM32F4 HAL_SMARTCARD_Receive_IT 在 RxState 为 READY、数据指针有效、长度为 1 但句柄锁已占用时，会返回什么？接收状态和接收中断会被它改动吗？保持锁占用，改传空指针，或改成 RxState 本来就忙且指针为空，分别如何返回？\n\n同一版 SMARTCARD 驱动的背景代码\n```c\nvoid HAL_SMARTCARD_IRQHandler(SMARTCARD_HandleTypeDef *hsc)\n{\n  uint32_t isrflags   = READ_REG(hsc->Instance->SR);\n  uint32_t cr1its     = READ_REG(hsc->Instance->CR1);\n  uint32_t cr3its     = READ_REG(hsc->Instance->CR3);\n  uint32_t dmarequest = 0x00U;\n  uint32_t errorflags = 0x00U;\n\n  /* If no error occurs */\n  errorflags = (isrfla",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 0.145,
+        "hit": true
+      },
+      "smartcard-tail-plain": {
+        "query": "同一版 SMARTCARD 驱动的背景代码\nvoid HAL_SMARTCARD_IRQHandler(SMARTCARD_HandleTypeDef *hsc)\n{\n  uint32_t isrflags   = READ_REG(hsc->Instance->SR);\n  uint32_t cr1its     = READ_REG(hsc->Instance->CR1);\n  uint32_t cr3its     = READ_REG(hsc->Instance->CR3);\n  uint32_t dmarequest = 0x00U;\n  uint32_t errorflags = 0x00U;\n\n  /* If no error occurs */\n  errorflags = (isrflags & (uint32_t)(USART_SR_PE | USART_SR_FE | USART_SR_ORE | USART_SR_NE));\n  if(errorflags == RESET)\n  {\n    /* SMARTCARD in mode Receiver -----",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 0.113,
+        "hit": true
+      },
+      "smartcard-head-plain": {
+        "query": "STM32F4 HAL_SMARTCARD_Receive_IT 在 RxState 为 READY、数据指针有效、长度为 1 但句柄锁已占用时，会返回什么？接收状态和接收中断会被它改动吗？保持锁占用，改传空指针，或改成 RxState 本来就忙且指针为空，分别如何返回？\n\n同一版 SMARTCARD 驱动的背景代码\nvoid HAL_SMARTCARD_IRQHandler(SMARTCARD_HandleTypeDef *hsc)\n{\n  uint32_t isrflags   = READ_REG(hsc->Instance->SR);\n  uint32_t cr1its     = READ_REG(hsc->Instance->CR1);\n  uint32_t cr3its     = READ_REG(hsc->Instance->CR3);\n  uint32_t dmarequest = 0x00U;\n  uint32_t errorflags = 0x00U;\n\n  /* If no error occurs */\n  errorflags = (isrflags &",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 0.114,
+        "hit": true
+      },
+      "hcd-tail-fenced": {
+        "query": "同一版 HCD 驱动的背景代码\n```c\nvoid HAL_HCD_IRQHandler(HCD_HandleTypeDef *hhcd)\n{\n  USB_OTG_GlobalTypeDef *USBx = hhcd->Instance;\n  uint32_t USBx_BASE = (uint32_t)USBx;\n  uint32_t i;\n  uint32_t interrupt;\n\n  /* Ensure that we are in device mode */\n  if (USB_GetMode(hhcd->Instance) == USB_OTG_MODE_HOST)\n  {\n    /* Avoid spurious interrupt */\n    if (__HAL_HCD_IS_INVALID_INTERRUPT(hhcd))\n    {\n      return;\n    }\n\n    if (__HAL_HCD_GET_FLAG(hhcd, USB_OTG_GINTSTS_PXFR_INCOMPISOOUT))\n    {\n      /* Incorrect",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_Stop",
+          "HAL_HCD_Start",
+          "HAL_HCD_GetState",
+          "HAL_HCD_IRQHandler"
+        ],
+        "payload": "8fec7086b061afc92e14ae3db00e76a9c2d87fa2d7c3072a0bbdd15bd4e14c21",
+        "ms": 0.073,
+        "hit": true
+      },
+      "hcd-head-fenced": {
+        "query": "STM32F4 HAL_HCD_Stop 调用时句柄锁已被占用，会返回什么，还会执行 USB_StopHost 吗？如果锁空闲而底层调用返回 HAL_ERROR，上层看到什么？能把这个返回值当作硬件已停的证明吗？\n\n同一版 HCD 驱动的背景代码\n```c\nvoid HAL_HCD_IRQHandler(HCD_HandleTypeDef *hhcd)\n{\n  USB_OTG_GlobalTypeDef *USBx = hhcd->Instance;\n  uint32_t USBx_BASE = (uint32_t)USBx;\n  uint32_t i;\n  uint32_t interrupt;\n\n  /* Ensure that we are in device mode */\n  if (USB_GetMode(hhcd->Instance) == USB_OTG_MODE_HOST)\n  {\n    /* Avoid spurious interrupt */\n    if (__HAL_HCD_IS_INVALID_INTERRUPT(hhcd))\n    {\n      r",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_Stop",
+          "HAL_HCD_Start",
+          "HAL_HCD_GetState",
+          "HAL_HCD_IRQHandler"
+        ],
+        "payload": "8fec7086b061afc92e14ae3db00e76a9c2d87fa2d7c3072a0bbdd15bd4e14c21",
+        "ms": 0.081,
+        "hit": true
+      },
+      "hcd-tail-plain": {
+        "query": "同一版 HCD 驱动的背景代码\nvoid HAL_HCD_IRQHandler(HCD_HandleTypeDef *hhcd)\n{\n  USB_OTG_GlobalTypeDef *USBx = hhcd->Instance;\n  uint32_t USBx_BASE = (uint32_t)USBx;\n  uint32_t i;\n  uint32_t interrupt;\n\n  /* Ensure that we are in device mode */\n  if (USB_GetMode(hhcd->Instance) == USB_OTG_MODE_HOST)\n  {\n    /* Avoid spurious interrupt */\n    if (__HAL_HCD_IS_INVALID_INTERRUPT(hhcd))\n    {\n      return;\n    }\n\n    if (__HAL_HCD_GET_FLAG(hhcd, USB_OTG_GINTSTS_PXFR_INCOMPISOOUT))\n    {\n      /* Incorrect mode,",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_Stop",
+          "HAL_HCD_Start",
+          "HAL_HCD_IRQHandler",
+          "HAL_HCD_GetState"
+        ],
+        "payload": "8fec7086b061afc92e14ae3db00e76a9c2d87fa2d7c3072a0bbdd15bd4e14c21",
+        "ms": 0.071,
+        "hit": true
+      },
+      "hcd-head-plain": {
+        "query": "STM32F4 HAL_HCD_Stop 调用时句柄锁已被占用，会返回什么，还会执行 USB_StopHost 吗？如果锁空闲而底层调用返回 HAL_ERROR，上层看到什么？能把这个返回值当作硬件已停的证明吗？\n\n同一版 HCD 驱动的背景代码\nvoid HAL_HCD_IRQHandler(HCD_HandleTypeDef *hhcd)\n{\n  USB_OTG_GlobalTypeDef *USBx = hhcd->Instance;\n  uint32_t USBx_BASE = (uint32_t)USBx;\n  uint32_t i;\n  uint32_t interrupt;\n\n  /* Ensure that we are in device mode */\n  if (USB_GetMode(hhcd->Instance) == USB_OTG_MODE_HOST)\n  {\n    /* Avoid spurious interrupt */\n    if (__HAL_HCD_IS_INVALID_INTERRUPT(hhcd))\n    {\n      return",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_Stop",
+          "HAL_HCD_Start",
+          "HAL_HCD_GetState",
+          "HAL_HCD_IRQHandler"
+        ],
+        "payload": "8fec7086b061afc92e14ae3db00e76a9c2d87fa2d7c3072a0bbdd15bd4e14c21",
+        "ms": 0.069,
+        "hit": true
+      }
+    },
+    "pair0-control": {
+      "usart-tail-fenced": {
+        "query": "USART stm32f4.usart 同一版 USART 驱动的背景代码",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_DMAResume",
+          "HAL_USART_DMAPause",
+          "HAL_USART_Receive_DMA"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 40.97,
+        "hit": true
+      },
+      "usart-head-fenced": {
+        "query": "USART stm32f4.usart STM32F4 USART 原先 DMAT、DMAR 都已置位。调用 HAL_USART_DMAPause，正常拿到锁会返回什么，两个请求位会怎样？如果另一个调用已经持有句柄锁，又会返回什么、两个位会不会变化？",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_Receive_DMA",
+          "HAL_USART_DMAPause",
+          "HAL_USART_DMAResume"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 4.106,
+        "hit": true
+      },
+      "usart-tail-plain": {
+        "query": "USART stm32f4.usart 同一版 USART 驱动的背景代码",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_DMAResume",
+          "HAL_USART_DMAPause",
+          "HAL_USART_Receive_DMA"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 4.441,
+        "hit": true
+      },
+      "usart-head-plain": {
+        "query": "USART stm32f4.usart STM32F4 USART 原先 DMAT、DMAR 都已置位。调用 HAL_USART_DMAPause，正常拿到锁会返回什么，两个请求位会怎样？如果另一个调用已经持有句柄锁，又会返回什么、两个位会不会变化？",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_Receive_DMA",
+          "HAL_USART_DMAPause",
+          "HAL_USART_DMAResume"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 4.943,
+        "hit": true
+      },
+      "smartcard-tail-fenced": {
+        "query": "SMARTCARD stm32f4.smartcard 同一版 SMARTCARD 驱动的背景代码",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 3.956,
+        "hit": true
+      },
+      "smartcard-head-fenced": {
+        "query": "SMARTCARD stm32f4.smartcard STM32F4 HAL_SMARTCARD_Receive_IT 在 RxState 为 READY、数据指针有效、长度为 1 但句柄锁已占用时，会返回什么？接收状态和接收中断会被它改动吗？保持锁占用，改传空指针，或改成 RxState 本来就忙且指针为空，分别如何返回？",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 29.336,
+        "hit": true
+      },
+      "smartcard-tail-plain": {
+        "query": "SMARTCARD stm32f4.smartcard 同一版 SMARTCARD 驱动的背景代码",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 4.124,
+        "hit": true
+      },
+      "smartcard-head-plain": {
+        "query": "SMARTCARD stm32f4.smartcard STM32F4 HAL_SMARTCARD_Receive_IT 在 RxState 为 READY、数据指针有效、长度为 1 但句柄锁已占用时，会返回什么？接收状态和接收中断会被它改动吗？保持锁占用，改传空指针，或改成 RxState 本来就忙且指针为空，分别如何返回？",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 5.023,
+        "hit": true
+      },
+      "hcd-tail-fenced": {
+        "query": "HCD stm32f4.hcd 同一版 HCD 驱动的背景代码",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_GetState",
+          "HAL_HCD_Stop",
+          "HAL_HCD_Start",
+          "HAL_HCD_HC_SubmitRequest"
+        ],
+        "payload": "c51c66a70035db8b0615727de50fd767c33adef76d1b7de3e2181d16541972a8",
+        "ms": 4.624,
+        "hit": true
+      },
+      "hcd-head-fenced": {
+        "query": "HCD stm32f4.hcd STM32F4 HAL_HCD_Stop 调用时句柄锁已被占用，会返回什么，还会执行 USB_StopHost 吗？如果锁空闲而底层调用返回 HAL_ERROR，上层看到什么？能把这个返回值当作硬件已停的证明吗？",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_Stop",
+          "HAL_HCD_GetState",
+          "HAL_HCD_Start",
+          "HAL_HCD_HC_SubmitRequest"
+        ],
+        "payload": "c51c66a70035db8b0615727de50fd767c33adef76d1b7de3e2181d16541972a8",
+        "ms": 4.83,
+        "hit": true
+      },
+      "hcd-tail-plain": {
+        "query": "HCD stm32f4.hcd 同一版 HCD 驱动的背景代码",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_GetState",
+          "HAL_HCD_Stop",
+          "HAL_HCD_Start",
+          "HAL_HCD_HC_SubmitRequest"
+        ],
+        "payload": "c51c66a70035db8b0615727de50fd767c33adef76d1b7de3e2181d16541972a8",
+        "ms": 4.022,
+        "hit": true
+      },
+      "hcd-head-plain": {
+        "query": "HCD stm32f4.hcd STM32F4 HAL_HCD_Stop 调用时句柄锁已被占用，会返回什么，还会执行 USB_StopHost 吗？如果锁空闲而底层调用返回 HAL_ERROR，上层看到什么？能把这个返回值当作硬件已停的证明吗？",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_Stop",
+          "HAL_HCD_GetState",
+          "HAL_HCD_Start",
+          "HAL_HCD_HC_SubmitRequest"
+        ],
+        "payload": "c51c66a70035db8b0615727de50fd767c33adef76d1b7de3e2181d16541972a8",
+        "ms": 3.747,
+        "hit": true
+      }
+    },
+    "pair0-feedback": {
+      "usart-tail-fenced": {
+        "query": "HAL_USART_DMAPause",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_DMAPause",
+          "HAL_USART_DMAResume",
+          "HAL_USART_Receive_DMA"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 4.849,
+        "hit": true
+      },
+      "usart-head-fenced": {
+        "query": "HAL_USART_DMAPause",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_DMAPause",
+          "HAL_USART_DMAResume",
+          "HAL_USART_Receive_DMA"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 4.183,
+        "hit": true
+      },
+      "usart-tail-plain": {
+        "query": "USART_HandleTypeDef",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_DMAResume",
+          "HAL_USART_DMAPause",
+          "HAL_USART_Receive_DMA"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 4.513,
+        "hit": true
+      },
+      "usart-head-plain": {
+        "query": "USART_HandleTypeDef",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_DMAResume",
+          "HAL_USART_DMAPause",
+          "HAL_USART_Receive_DMA"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 4.296,
+        "hit": true
+      },
+      "smartcard-tail-fenced": {
+        "query": "HAL_SMARTCARD_Receive_IT",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 4.06,
+        "hit": true
+      },
+      "smartcard-head-fenced": {
+        "query": "HAL_SMARTCARD_Receive_IT",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 4.849,
+        "hit": true
+      },
+      "smartcard-tail-plain": {
+        "query": "SMARTCARD_HandleTypeDef",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 4.834,
+        "hit": true
+      },
+      "smartcard-head-plain": {
+        "query": "SMARTCARD_HandleTypeDef",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 4.263,
+        "hit": true
+      },
+      "hcd-tail-fenced": {
+        "query": "HAL_HCD_Stop",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_Stop",
+          "HAL_HCD_GetState",
+          "HAL_HCD_Start",
+          "HAL_HCD_HC_SubmitRequest"
+        ],
+        "payload": "c51c66a70035db8b0615727de50fd767c33adef76d1b7de3e2181d16541972a8",
+        "ms": 4.815,
+        "hit": true
+      },
+      "hcd-head-fenced": {
+        "query": "HAL_HCD_Stop",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_Stop",
+          "HAL_HCD_GetState",
+          "HAL_HCD_Start",
+          "HAL_HCD_HC_SubmitRequest"
+        ],
+        "payload": "c51c66a70035db8b0615727de50fd767c33adef76d1b7de3e2181d16541972a8",
+        "ms": 4.094,
+        "hit": true
+      },
+      "hcd-tail-plain": {
+        "query": "HCD_HandleTypeDef",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_GetState",
+          "HAL_HCD_Stop",
+          "HAL_HCD_Start",
+          "HAL_HCD_HC_SubmitRequest"
+        ],
+        "payload": "c51c66a70035db8b0615727de50fd767c33adef76d1b7de3e2181d16541972a8",
+        "ms": 4.017,
+        "hit": true
+      },
+      "hcd-head-plain": {
+        "query": "HCD_HandleTypeDef",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_GetState",
+          "HAL_HCD_Stop",
+          "HAL_HCD_Start",
+          "HAL_HCD_HC_SubmitRequest"
+        ],
+        "payload": "c51c66a70035db8b0615727de50fd767c33adef76d1b7de3e2181d16541972a8",
+        "ms": 5.073,
+        "hit": true
+      }
+    },
+    "pair1-control": {
+      "usart-tail-fenced": {
+        "query": "同一版 USART 驱动的背景代码",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_DMAResume",
+          "HAL_USART_DMAPause",
+          "HAL_USART_Receive_DMA"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 6.034,
+        "hit": true
+      },
+      "usart-head-fenced": {
+        "query": "STM32F4 USART 原先 DMAT、DMAR 都已置位。调用 HAL_USART_DMAPause，正常拿到锁会返回什么，两个请求位会怎样？如果另一个调用已经持有句柄锁，又会返回什么、两个位会不会变化？",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_Receive_DMA",
+          "HAL_USART_DMAPause",
+          "HAL_USART_DMAResume"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 4.724,
+        "hit": true
+      },
+      "usart-tail-plain": {
+        "query": "同一版 USART 驱动的背景代码 HAL_StatusTypeDef HAL_USART_Receive_DMA(USART_HandleTypeDef *husart, uint8_t *pRxData, uint16_t Size) { uint32_t *tmp;",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_Receive_DMA",
+          "HAL_USART_DMAResume",
+          "HAL_USART_DMAPause"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 4.632,
+        "hit": true
+      },
+      "usart-head-plain": {
+        "query": "STM32F4 USART 原先 DMAT、DMAR 都已置位。调用 HAL_USART_DMAPause，正常拿到锁会返回什么，两个请求位会怎样？如果另一个调用已经持有句柄锁，又会返回什么、两个位会不会变化？",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_Receive_DMA",
+          "HAL_USART_DMAPause",
+          "HAL_USART_DMAResume"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 5.695,
+        "hit": true
+      },
+      "smartcard-tail-fenced": {
+        "query": "同一版 SMARTCARD 驱动的背景代码",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 4.159,
+        "hit": true
+      },
+      "smartcard-head-fenced": {
+        "query": "STM32F4 HAL_SMARTCARD_Receive_IT 在 RxState 为 READY、数据指针有效、长度为 1 但句柄锁已占用时，会返回什么？接收状态和接收中断会被它改动吗？保持锁占用，改传空指针，或改成 RxState 本来就忙且指针为空，分别如何返回？",
+        "origin": "explicit",
+        "ids": [
+          "SMARTCARD_Receive_IT",
+          "HAL_SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 5.37,
+        "hit": true
+      },
+      "smartcard-tail-plain": {
+        "query": "同一版 SMARTCARD 驱动的背景代码 void HAL_SMARTCARD_IRQHandler(SMARTCARD_HandleTypeDef *hsc) { uint32_t isrflags = READ_REG(hsc->Instance->SR); uint32_t cr1its = READ_REG(hsc->Instance->CR1); uint32_t cr3its = READ_REG(hsc->Instance->CR3); uint32_t dmarequest = 0x00U; uint32_t errorflags = 0x00U;",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 4.341,
+        "hit": true
+      },
+      "smartcard-head-plain": {
+        "query": "STM32F4 HAL_SMARTCARD_Receive_IT 在 RxState 为 READY、数据指针有效、长度为 1 但句柄锁已占用时，会返回什么？接收状态和接收中断会被它改动吗？保持锁占用，改传空指针，或改成 RxState 本来就忙且指针为空，分别如何返回？",
+        "origin": "explicit",
+        "ids": [
+          "SMARTCARD_Receive_IT",
+          "HAL_SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 4.635,
+        "hit": true
+      },
+      "hcd-tail-fenced": {
+        "query": "同一版 HCD 驱动的背景代码",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_GetState",
+          "HAL_HCD_Stop",
+          "HAL_HCD_Start",
+          "HAL_HCD_HC_SubmitRequest"
+        ],
+        "payload": "c51c66a70035db8b0615727de50fd767c33adef76d1b7de3e2181d16541972a8",
+        "ms": 4.341,
+        "hit": true
+      },
+      "hcd-head-fenced": {
+        "query": "STM32F4 HAL_HCD_Stop 调用时句柄锁已被占用，会返回什么，还会执行 USB_StopHost 吗？如果锁空闲而底层调用返回 HAL_ERROR，上层看到什么？能把这个返回值当作硬件已停的证明吗？",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_Stop",
+          "HAL_HCD_GetState",
+          "HAL_HCD_Start",
+          "HAL_HCD_HC_SubmitRequest"
+        ],
+        "payload": "c51c66a70035db8b0615727de50fd767c33adef76d1b7de3e2181d16541972a8",
+        "ms": 3.982,
+        "hit": true
+      },
+      "hcd-tail-plain": {
+        "query": "同一版 HCD 驱动的背景代码 void HAL_HCD_IRQHandler(HCD_HandleTypeDef *hhcd) { USB_OTG_GlobalTypeDef *USBx = hhcd->Instance; uint32_t USBx_BASE = (uint32_t)USBx; uint32_t i; uint32_t interrupt;",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_Stop",
+          "HAL_HCD_Start",
+          "HAL_HCD_GetState",
+          "HAL_HCD_IRQHandler"
+        ],
+        "payload": "8fec7086b061afc92e14ae3db00e76a9c2d87fa2d7c3072a0bbdd15bd4e14c21",
+        "ms": 5.176,
+        "hit": true
+      },
+      "hcd-head-plain": {
+        "query": "STM32F4 HAL_HCD_Stop 调用时句柄锁已被占用，会返回什么，还会执行 USB_StopHost 吗？如果锁空闲而底层调用返回 HAL_ERROR，上层看到什么？能把这个返回值当作硬件已停的证明吗？",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_Stop",
+          "HAL_HCD_GetState",
+          "HAL_HCD_Start",
+          "HAL_HCD_HC_SubmitRequest"
+        ],
+        "payload": "c51c66a70035db8b0615727de50fd767c33adef76d1b7de3e2181d16541972a8",
+        "ms": 4.287,
+        "hit": true
+      }
+    },
+    "pair1-feedback": {
+      "usart-tail-fenced": {
+        "query": "HAL_USART_DMAPause",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_DMAPause",
+          "HAL_USART_DMAResume",
+          "HAL_USART_Receive_DMA"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 4.272,
+        "hit": true
+      },
+      "usart-head-fenced": {
+        "query": "HAL_USART_DMAPause",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_DMAPause",
+          "HAL_USART_DMAResume",
+          "HAL_USART_Receive_DMA"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 4.546,
+        "hit": true
+      },
+      "usart-tail-plain": {
+        "query": "USART_HandleTypeDef",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_DMAResume",
+          "HAL_USART_DMAPause",
+          "HAL_USART_Receive_DMA"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 4.495,
+        "hit": true
+      },
+      "usart-head-plain": {
+        "query": "USART_HandleTypeDef",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_DMAResume",
+          "HAL_USART_DMAPause",
+          "HAL_USART_Receive_DMA"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 4.766,
+        "hit": true
+      },
+      "smartcard-tail-fenced": {
+        "query": "HAL_SMARTCARD_Receive_IT",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 4.306,
+        "hit": true
+      },
+      "smartcard-head-fenced": {
+        "query": "HAL_SMARTCARD_Receive_IT",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 4.352,
+        "hit": true
+      },
+      "smartcard-tail-plain": {
+        "query": "SMARTCARD_HandleTypeDef",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 5.369,
+        "hit": true
+      },
+      "smartcard-head-plain": {
+        "query": "SMARTCARD_HandleTypeDef",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 4.651,
+        "hit": true
+      },
+      "hcd-tail-fenced": {
+        "query": "HAL_HCD_Stop",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_Stop",
+          "HAL_HCD_GetState",
+          "HAL_HCD_Start",
+          "HAL_HCD_HC_SubmitRequest"
+        ],
+        "payload": "c51c66a70035db8b0615727de50fd767c33adef76d1b7de3e2181d16541972a8",
+        "ms": 4.045,
+        "hit": true
+      },
+      "hcd-head-fenced": {
+        "query": "HAL_HCD_Stop",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_Stop",
+          "HAL_HCD_GetState",
+          "HAL_HCD_Start",
+          "HAL_HCD_HC_SubmitRequest"
+        ],
+        "payload": "c51c66a70035db8b0615727de50fd767c33adef76d1b7de3e2181d16541972a8",
+        "ms": 5.109,
+        "hit": true
+      },
+      "hcd-tail-plain": {
+        "query": "HCD_HandleTypeDef",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_GetState",
+          "HAL_HCD_Stop",
+          "HAL_HCD_Start",
+          "HAL_HCD_HC_SubmitRequest"
+        ],
+        "payload": "c51c66a70035db8b0615727de50fd767c33adef76d1b7de3e2181d16541972a8",
+        "ms": 4.638,
+        "hit": true
+      },
+      "hcd-head-plain": {
+        "query": "HCD_HandleTypeDef",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_GetState",
+          "HAL_HCD_Stop",
+          "HAL_HCD_Start",
+          "HAL_HCD_HC_SubmitRequest"
+        ],
+        "payload": "c51c66a70035db8b0615727de50fd767c33adef76d1b7de3e2181d16541972a8",
+        "ms": 4.963,
+        "hit": true
+      }
+    },
+    "pair2-control": {
+      "usart-tail-fenced": {
+        "query": "同一版 USART 驱动的背景代码",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_DMAResume",
+          "HAL_USART_DMAPause",
+          "HAL_USART_Receive_DMA"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 4.146,
+        "hit": true
+      },
+      "usart-head-fenced": {
+        "query": "STM32F4 USART 原先 DMAT、DMAR 都已置位。调用 HAL_USART_DMAPause，正常拿到锁会返回什么，两个请求位会怎样？如果另一个调用已经持有句柄锁，又会返回什么、两个位会不会变化？",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_Receive_DMA",
+          "HAL_USART_DMAPause",
+          "HAL_USART_DMAResume"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 4.85,
+        "hit": true
+      },
+      "usart-tail-plain": {
+        "query": "同一版 USART 驱动的背景代码\nHAL_StatusTypeDef HAL_USART_Receive_DMA(USART_HandleTypeDef *husart, uint8_t *pRxData, uint16_t Size)\n{\n  uint32_t *tmp;\n\n  if (husart->State == HAL_USART_STATE_READY)\n  {\n    if ((pRxData == NULL) || (Size == 0))\n    {\n      return HAL_ERROR;\n    }\n\n    /* Process Locked */\n    __HAL_LOCK(husart);\n\n    husart->pRxBuffPtr = pRxData;\n    husart->RxXferSize = Size;\n    husart->pTxBuffPtr = pRxData;\n    husart->TxXferSize = Size;\n\n    husart->ErrorCode = HAL_USART_ERROR_NONE;",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_Receive_DMA",
+          "HAL_USART_DMAResume",
+          "HAL_USART_DMAPause"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 4.559,
+        "hit": true
+      },
+      "usart-head-plain": {
+        "query": "STM32F4 USART 原先 DMAT、DMAR 都已置位。调用 HAL_USART_DMAPause，正常拿到锁会返回什么，两个请求位会怎样？如果另一个调用已经持有句柄锁，又会返回什么、两个位会不会变化？",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_Receive_DMA",
+          "HAL_USART_DMAPause",
+          "HAL_USART_DMAResume"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 3.688,
+        "hit": true
+      },
+      "smartcard-tail-fenced": {
+        "query": "同一版 SMARTCARD 驱动的背景代码",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 4.37,
+        "hit": true
+      },
+      "smartcard-head-fenced": {
+        "query": "STM32F4 HAL_SMARTCARD_Receive_IT 在 RxState 为 READY、数据指针有效、长度为 1 但句柄锁已占用时，会返回什么？接收状态和接收中断会被它改动吗？保持锁占用，改传空指针，或改成 RxState 本来就忙且指针为空，分别如何返回？",
+        "origin": "explicit",
+        "ids": [
+          "SMARTCARD_Receive_IT",
+          "HAL_SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 3.791,
+        "hit": true
+      },
+      "smartcard-tail-plain": {
+        "query": "同一版 SMARTCARD 驱动的背景代码\nvoid HAL_SMARTCARD_IRQHandler(SMARTCARD_HandleTypeDef *hsc)\n{\n  uint32_t isrflags   = READ_REG(hsc->Instance->SR);\n  uint32_t cr1its     = READ_REG(hsc->Instance->CR1);\n  uint32_t cr3its     = READ_REG(hsc->Instance->CR3);\n  uint32_t dmarequest = 0x00U;\n  uint32_t errorflags = 0x00U;\n\n  /* If no error occurs */\n  errorflags = (isrflags & (uint32_t)(USART_SR_PE | USART_SR_FE | USART_SR_ORE | USART_SR_NE));\n  if(errorflags == RESET)\n  {\n    /* SMARTCARD in mode Receiver -----",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 3.931,
+        "hit": true
+      },
+      "smartcard-head-plain": {
+        "query": "STM32F4 HAL_SMARTCARD_Receive_IT 在 RxState 为 READY、数据指针有效、长度为 1 但句柄锁已占用时，会返回什么？接收状态和接收中断会被它改动吗？保持锁占用，改传空指针，或改成 RxState 本来就忙且指针为空，分别如何返回？",
+        "origin": "explicit",
+        "ids": [
+          "SMARTCARD_Receive_IT",
+          "HAL_SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 4.178,
+        "hit": true
+      },
+      "hcd-tail-fenced": {
+        "query": "同一版 HCD 驱动的背景代码",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_GetState",
+          "HAL_HCD_Stop",
+          "HAL_HCD_Start",
+          "HAL_HCD_HC_SubmitRequest"
+        ],
+        "payload": "c51c66a70035db8b0615727de50fd767c33adef76d1b7de3e2181d16541972a8",
+        "ms": 3.869,
+        "hit": true
+      },
+      "hcd-head-fenced": {
+        "query": "STM32F4 HAL_HCD_Stop 调用时句柄锁已被占用，会返回什么，还会执行 USB_StopHost 吗？如果锁空闲而底层调用返回 HAL_ERROR，上层看到什么？能把这个返回值当作硬件已停的证明吗？",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_Stop",
+          "HAL_HCD_GetState",
+          "HAL_HCD_Start",
+          "HAL_HCD_HC_SubmitRequest"
+        ],
+        "payload": "c51c66a70035db8b0615727de50fd767c33adef76d1b7de3e2181d16541972a8",
+        "ms": 3.867,
+        "hit": true
+      },
+      "hcd-tail-plain": {
+        "query": "同一版 HCD 驱动的背景代码\nvoid HAL_HCD_IRQHandler(HCD_HandleTypeDef *hhcd)\n{\n  USB_OTG_GlobalTypeDef *USBx = hhcd->Instance;\n  uint32_t USBx_BASE = (uint32_t)USBx;\n  uint32_t i;\n  uint32_t interrupt;\n\n  /* Ensure that we are in device mode */\n  if (USB_GetMode(hhcd->Instance) == USB_OTG_MODE_HOST)\n  {\n    /* Avoid spurious interrupt */\n    if (__HAL_HCD_IS_INVALID_INTERRUPT(hhcd))\n    {\n      return;\n    }\n\n    if (__HAL_HCD_GET_FLAG(hhcd, USB_OTG_GINTSTS_PXFR_INCOMPISOOUT))\n    {\n      /* Incorrect mode,",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_Stop",
+          "HAL_HCD_Start",
+          "HAL_HCD_IRQHandler",
+          "HAL_HCD_GetState"
+        ],
+        "payload": "8fec7086b061afc92e14ae3db00e76a9c2d87fa2d7c3072a0bbdd15bd4e14c21",
+        "ms": 4.377,
+        "hit": true
+      },
+      "hcd-head-plain": {
+        "query": "STM32F4 HAL_HCD_Stop 调用时句柄锁已被占用，会返回什么，还会执行 USB_StopHost 吗？如果锁空闲而底层调用返回 HAL_ERROR，上层看到什么？能把这个返回值当作硬件已停的证明吗？",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_Stop",
+          "HAL_HCD_GetState",
+          "HAL_HCD_Start",
+          "HAL_HCD_HC_SubmitRequest"
+        ],
+        "payload": "c51c66a70035db8b0615727de50fd767c33adef76d1b7de3e2181d16541972a8",
+        "ms": 3.595,
+        "hit": true
+      }
+    },
+    "pair2-feedback": {
+      "usart-tail-fenced": {
+        "query": "同一版 USART 驱动的背景代码",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_DMAResume",
+          "HAL_USART_DMAPause",
+          "HAL_USART_Receive_DMA"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 6.966,
+        "hit": true
+      },
+      "usart-head-fenced": {
+        "query": "HAL_USART_DMAPause",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_DMAPause",
+          "HAL_USART_DMAResume",
+          "HAL_USART_Receive_DMA"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 4.814,
+        "hit": true
+      },
+      "usart-tail-plain": {
+        "query": "HAL_USART_Receive_DMA",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_Receive_DMA",
+          "HAL_USART_DMAResume",
+          "HAL_USART_DMAPause"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 4.677,
+        "hit": true
+      },
+      "usart-head-plain": {
+        "query": "HAL_USART_DMAPause",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_DMAPause",
+          "HAL_USART_DMAResume",
+          "HAL_USART_Receive_DMA"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 4.382,
+        "hit": true
+      },
+      "smartcard-tail-fenced": {
+        "query": "同一版 SMARTCARD 驱动的背景代码",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 4.05,
+        "hit": true
+      },
+      "smartcard-head-fenced": {
+        "query": "HAL_SMARTCARD_Receive_IT",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 4.968,
+        "hit": true
+      },
+      "smartcard-tail-plain": {
+        "query": "HAL_SMARTCARD_IRQHandler",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 4.135,
+        "hit": true
+      },
+      "smartcard-head-plain": {
+        "query": "HAL_SMARTCARD_Receive_IT",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 4.196,
+        "hit": true
+      },
+      "hcd-tail-fenced": {
+        "query": "同一版 HCD 驱动的背景代码",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_GetState",
+          "HAL_HCD_Stop",
+          "HAL_HCD_Start",
+          "HAL_HCD_HC_SubmitRequest"
+        ],
+        "payload": "c51c66a70035db8b0615727de50fd767c33adef76d1b7de3e2181d16541972a8",
+        "ms": 4.907,
+        "hit": true
+      },
+      "hcd-head-fenced": {
+        "query": "HAL_HCD_Stop",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_Stop",
+          "HAL_HCD_GetState",
+          "HAL_HCD_Start",
+          "HAL_HCD_HC_SubmitRequest"
+        ],
+        "payload": "c51c66a70035db8b0615727de50fd767c33adef76d1b7de3e2181d16541972a8",
+        "ms": 4.263,
+        "hit": true
+      },
+      "hcd-tail-plain": {
+        "query": "HAL_HCD_IRQHandler",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_IRQHandler",
+          "HAL_HCD_GetState",
+          "HAL_HCD_Stop",
+          "HAL_HCD_Start"
+        ],
+        "payload": "8fec7086b061afc92e14ae3db00e76a9c2d87fa2d7c3072a0bbdd15bd4e14c21",
+        "ms": 4.006,
+        "hit": true
+      },
+      "hcd-head-plain": {
+        "query": "HAL_HCD_Stop",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_Stop",
+          "HAL_HCD_GetState",
+          "HAL_HCD_Start",
+          "HAL_HCD_HC_SubmitRequest"
+        ],
+        "payload": "c51c66a70035db8b0615727de50fd767c33adef76d1b7de3e2181d16541972a8",
+        "ms": 4.679,
+        "hit": true
+      }
+    },
+    "pair3-control": {
+      "usart-tail-fenced": {
+        "query": "USART 同一版 USART 驱动的背景代码 STM32F4 USART 原先 DMAT、DMAR 都已置位。调用 HAL_USART_DMAPause，正常拿到锁会返回什么，两个请求位会怎样？如果另一个调用已经持有句柄锁，又会返回什么、两个位会不会变化？",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_Receive_DMA",
+          "HAL_USART_DMAPause",
+          "HAL_USART_DMAResume"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 5.114,
+        "hit": true
+      },
+      "usart-head-fenced": {
+        "query": "USART STM32F4 USART 原先 DMAT、DMAR 都已置位。调用 HAL_USART_DMAPause，正常拿到锁会返回什么，两个请求位会怎样？如果另一个调用已经持有句柄锁，又会返回什么、两个位会不会变化？ 同一版 USART 驱动的背景代码",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_Receive_DMA",
+          "HAL_USART_DMAPause",
+          "HAL_USART_DMAResume"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 4.416,
+        "hit": true
+      },
+      "usart-tail-plain": {
+        "query": "USART 同一版 USART 驱动的背景代码 HAL_StatusTypeDef HAL_USART_Receive_DMA(USART_HandleTypeDef *husart, uint8_t *pRxData, uint16_t Size) { } STM32F4 USART 原先 DMAT、DMAR 都已置位。调用 HAL_USART_DMAPause，正常拿到锁会返回什么，两个请求位会怎样？如果另一个调用已经持有句柄锁，又会返回什么、两个位会不会变化？",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_Receive_DMA",
+          "HAL_USART_DMAPause",
+          "HAL_USART_DMAResume"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 4.031,
+        "hit": true
+      },
+      "usart-head-plain": {
+        "query": "USART STM32F4 USART 原先 DMAT、DMAR 都已置位。调用 HAL_USART_DMAPause，正常拿到锁会返回什么，两个请求位会怎样？如果另一个调用已经持有句柄锁，又会返回什么、两个位会不会变化？ 同一版 USART 驱动的背景代码 HAL_StatusTypeDef HAL_USART_Receive_DMA(USART_HandleTypeDef *husart, uint8_t *pRxData, uint16_t Size) { }",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_Receive_DMA",
+          "HAL_USART_DMAPause",
+          "HAL_USART_DMAResume"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 4.73,
+        "hit": true
+      },
+      "smartcard-tail-fenced": {
+        "query": "SMARTCARD 同一版 SMARTCARD 驱动的背景代码 STM32F4 HAL_SMARTCARD_Receive_IT 在 RxState 为 READY、数据指针有效、长度为 1 但句柄锁已占用时，会返回什么？接收状态和接收中断会被它改动吗？保持锁占用，改传空指针，或改成 RxState 本来就忙且指针为空，分别如何返回？",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 4.33,
+        "hit": true
+      },
+      "smartcard-head-fenced": {
+        "query": "SMARTCARD STM32F4 HAL_SMARTCARD_Receive_IT 在 RxState 为 READY、数据指针有效、长度为 1 但句柄锁已占用时，会返回什么？接收状态和接收中断会被它改动吗？保持锁占用，改传空指针，或改成 RxState 本来就忙且指针为空，分别如何返回？ 同一版 SMARTCARD 驱动的背景代码",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 4.262,
+        "hit": true
+      },
+      "smartcard-tail-plain": {
+        "query": "SMARTCARD 同一版 SMARTCARD 驱动的背景代码 void HAL_SMARTCARD_IRQHandler(SMARTCARD_HandleTypeDef *hsc) { #if (USE_HAL_SMARTCARD_REGISTER_CALLBACKS == 1) #else #endif /* USE_HAL_SMARTCARD_REGISTER_CALLBACK */ #if (USE_HAL_SMARTCARD_REGISTER_CALLBACKS == 1) #else #endif /* USE_HAL_SMARTCARD_REGISTER_CALLBACK */ #if (USE_HAL_SMARTCARD_REGISTER_CALLBACKS == 1) #else #endif STM32F4 HAL_SMARTCARD_Receive_IT",
+        "origin": "explicit",
+        "ids": [
+          "SMARTCARD_Receive_IT",
+          "HAL_SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 5.183,
+        "hit": true
+      },
+      "smartcard-head-plain": {
+        "query": "SMARTCARD STM32F4 HAL_SMARTCARD_Receive_IT 在 RxState 为 READY、数据指针有效、长度为 1 但句柄锁已占用时，会返回什么？接收状态和接收中断会被它改动吗？保持锁占用，改传空指针，或改成 RxState 本来就忙且指针为空，分别如何返回？ 同一版 SMARTCARD 驱动的背景代码 void HAL_SMARTCARD_IRQHandler(SMARTCARD_HandleTypeDef *hsc) { #if (USE_HAL_SMARTCARD_REGISTER_CALLBACKS == 1) #else #endif /* USE_HAL_SMARTCARD_REGISTER_CALLBACK */ #if (USE_HAL_SMARTCARD_REG",
+        "origin": "explicit",
+        "ids": [
+          "SMARTCARD_Receive_IT",
+          "HAL_SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 4.407,
+        "hit": true
+      },
+      "hcd-tail-fenced": {
+        "query": "HCD 同一版 HCD 驱动的背景代码 STM32F4 HAL_HCD_Stop 调用时句柄锁已被占用，会返回什么，还会执行 USB_StopHost 吗？如果锁空闲而底层调用返回 HAL_ERROR，上层看到什么？能把这个返回值当作硬件已停的证明吗？",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_Stop",
+          "HAL_HCD_GetState",
+          "HAL_HCD_Start",
+          "HAL_HCD_HC_SubmitRequest"
+        ],
+        "payload": "c51c66a70035db8b0615727de50fd767c33adef76d1b7de3e2181d16541972a8",
+        "ms": 4.571,
+        "hit": true
+      },
+      "hcd-head-fenced": {
+        "query": "HCD STM32F4 HAL_HCD_Stop 调用时句柄锁已被占用，会返回什么，还会执行 USB_StopHost 吗？如果锁空闲而底层调用返回 HAL_ERROR，上层看到什么？能把这个返回值当作硬件已停的证明吗？ 同一版 HCD 驱动的背景代码",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_Stop",
+          "HAL_HCD_GetState",
+          "HAL_HCD_Start",
+          "HAL_HCD_HC_SubmitRequest"
+        ],
+        "payload": "c51c66a70035db8b0615727de50fd767c33adef76d1b7de3e2181d16541972a8",
+        "ms": 4.746,
+        "hit": true
+      },
+      "hcd-tail-plain": {
+        "query": "HCD 同一版 HCD 驱动的背景代码 void HAL_HCD_IRQHandler(HCD_HandleTypeDef *hhcd) { #if (USE_HAL_HCD_REGISTER_CALLBACKS == 1U) #else #endif /* USE_HAL_HCD_REGISTER_CALLBACKS */ #if (USE_HAL_HCD_REGISTER_CALLBACKS == 1U) #else #endif /* USE_HAL_HCD_REGISTER_CALLBACKS */ } STM32F4 HAL_HCD_Stop 调用时句柄锁已被占用，会返回什么，还会执行 USB_StopHost 吗？如果锁空闲而底层调用返回 HAL_ERROR，上层看到什么？能把这个返回值",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_Stop",
+          "HAL_HCD_Start",
+          "HAL_HCD_GetState",
+          "HAL_HCD_IRQHandler"
+        ],
+        "payload": "8fec7086b061afc92e14ae3db00e76a9c2d87fa2d7c3072a0bbdd15bd4e14c21",
+        "ms": 4.218,
+        "hit": true
+      },
+      "hcd-head-plain": {
+        "query": "HCD STM32F4 HAL_HCD_Stop 调用时句柄锁已被占用，会返回什么，还会执行 USB_StopHost 吗？如果锁空闲而底层调用返回 HAL_ERROR，上层看到什么？能把这个返回值当作硬件已停的证明吗？ 同一版 HCD 驱动的背景代码 void HAL_HCD_IRQHandler(HCD_HandleTypeDef *hhcd) { #if (USE_HAL_HCD_REGISTER_CALLBACKS == 1U) #else #endif /* USE_HAL_HCD_REGISTER_CALLBACKS */ #if (USE_HAL_HCD_REGISTER_CALLBACKS == 1U) #else #endif /* USE_HAL_HCD_REGISTER_CAL",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_Stop",
+          "HAL_HCD_Start",
+          "HAL_HCD_GetState",
+          "HAL_HCD_IRQHandler"
+        ],
+        "payload": "8fec7086b061afc92e14ae3db00e76a9c2d87fa2d7c3072a0bbdd15bd4e14c21",
+        "ms": 4.93,
+        "hit": true
+      }
+    },
+    "pair3-feedback": {
+      "usart-tail-fenced": {
+        "query": "USART_HandleTypeDef",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_DMAResume",
+          "HAL_USART_DMAPause",
+          "HAL_USART_Receive_DMA"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 4.049,
+        "hit": true
+      },
+      "usart-head-fenced": {
+        "query": "USART_HandleTypeDef",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_DMAResume",
+          "HAL_USART_DMAPause",
+          "HAL_USART_Receive_DMA"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 3.991,
+        "hit": true
+      },
+      "usart-tail-plain": {
+        "query": "USART_HandleTypeDef",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_DMAResume",
+          "HAL_USART_DMAPause",
+          "HAL_USART_Receive_DMA"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 4.75,
+        "hit": true
+      },
+      "usart-head-plain": {
+        "query": "USART_HandleTypeDef",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_DMAResume",
+          "HAL_USART_DMAPause",
+          "HAL_USART_Receive_DMA"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 4.025,
+        "hit": true
+      },
+      "smartcard-tail-fenced": {
+        "query": "SMARTCARD_HandleTypeDef",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 4.572,
+        "hit": true
+      },
+      "smartcard-head-fenced": {
+        "query": "SMARTCARD_HandleTypeDef",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 4.364,
+        "hit": true
+      },
+      "smartcard-tail-plain": {
+        "query": "SMARTCARD_HandleTypeDef",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 4.131,
+        "hit": true
+      },
+      "smartcard-head-plain": {
+        "query": "SMARTCARD_HandleTypeDef",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 4.607,
+        "hit": true
+      },
+      "hcd-tail-fenced": {
+        "query": "HCD_HandleTypeDef",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_GetState",
+          "HAL_HCD_Stop",
+          "HAL_HCD_Start",
+          "HAL_HCD_HC_SubmitRequest"
+        ],
+        "payload": "c51c66a70035db8b0615727de50fd767c33adef76d1b7de3e2181d16541972a8",
+        "ms": 4.07,
+        "hit": true
+      },
+      "hcd-head-fenced": {
+        "query": "HCD_HandleTypeDef",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_GetState",
+          "HAL_HCD_Stop",
+          "HAL_HCD_Start",
+          "HAL_HCD_HC_SubmitRequest"
+        ],
+        "payload": "c51c66a70035db8b0615727de50fd767c33adef76d1b7de3e2181d16541972a8",
+        "ms": 3.843,
+        "hit": true
+      },
+      "hcd-tail-plain": {
+        "query": "HCD_HandleTypeDef",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_GetState",
+          "HAL_HCD_Stop",
+          "HAL_HCD_Start",
+          "HAL_HCD_HC_SubmitRequest"
+        ],
+        "payload": "c51c66a70035db8b0615727de50fd767c33adef76d1b7de3e2181d16541972a8",
+        "ms": 5.072,
+        "hit": true
+      },
+      "hcd-head-plain": {
+        "query": "HCD_HandleTypeDef",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_GetState",
+          "HAL_HCD_Stop",
+          "HAL_HCD_Start",
+          "HAL_HCD_HC_SubmitRequest"
+        ],
+        "payload": "c51c66a70035db8b0615727de50fd767c33adef76d1b7de3e2181d16541972a8",
+        "ms": 4.244,
+        "hit": true
+      }
+    },
+    "pair4-control": {
+      "usart-tail-fenced": {
+        "query": "USART stm32f4.usart 同一版 USART 驱动的背景代码 STM32F4 USART 原先 DMAT、DMAR 都已置位。调用 HAL_USART_DMAPause，正常拿到锁会返回什么，两个请求位会怎样？如果另一个调用已经持有句柄锁，又会返回什么、两个位会不会变化？",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_Receive_DMA",
+          "HAL_USART_DMAPause",
+          "HAL_USART_DMAResume"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 4.935,
+        "hit": true
+      },
+      "usart-head-fenced": {
+        "query": "USART stm32f4.usart STM32F4 USART 原先 DMAT、DMAR 都已置位。调用 HAL_USART_DMAPause，正常拿到锁会返回什么，两个请求位会怎样？如果另一个调用已经持有句柄锁，又会返回什么、两个位会不会变化？ 同一版 USART 驱动的背景代码",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_Receive_DMA",
+          "HAL_USART_DMAPause",
+          "HAL_USART_DMAResume"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 4.783,
+        "hit": true
+      },
+      "usart-tail-plain": {
+        "query": "USART stm32f4.usart 同一版 USART 驱动的背景代码 HAL_StatusTypeDef HAL_USART_Receive_DMA(USART_HandleTypeDef *husart, uint8_t *pRxData, uint16_t Size) { uint32_t *tmp; if (husart->State == HAL_USART_STATE_READY) { if ((pRxData == NULL) || (Size == 0)) { return HAL_ERROR; } /* Process Locked */ __HAL_LOCK(husart); husart->pRxBuffP pRxBuffPtr RxXferSize pTxBuffPtr TxXferSize ErrorCode HAL_USART_ERROR_NONE HAL_USART_STATE_BUSY_RX Set XferCpltCallback USART_DMAReceiveCplt Half XferHalfCpltCallback Enable DR",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_Receive_DMA",
+          "HAL_USART_DMAResume",
+          "HAL_USART_DMAPause"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 5.557,
+        "hit": true
+      },
+      "usart-head-plain": {
+        "query": "USART stm32f4.usart STM32F4 USART 原先 DMAT、DMAR 都已置位。调用 HAL_USART_DMAPause，正常拿到锁会返回什么，两个请求位会怎样？如果另一个调用已经持有句柄锁，又会返回什么、两个位会不会变化？ 同一版 USART 驱动的背景代码 HAL_StatusTypeDef HAL_USART_Receive_DMA(USART_HandleTypeDef *husart, uint8_t *pRxData, uint16_t Size) { uint32_t *tmp; if (husart->State == HAL_USART_STATE_READY) { if ((pRxDat NULL HAL_ERROR Process Locked __HAL_LOCK pRxBuffPtr RxXferSize pTxBuffPtr TxXferSize ErrorCode HAL_USART_ERROR_NONE HAL_USART_STATE_BUSY_RX Set XferCpltCallback Half Enable DR CR1",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_Receive_DMA",
+          "HAL_USART_DMAPause",
+          "HAL_USART_DMAResume"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 4.998,
+        "hit": true
+      },
+      "smartcard-tail-fenced": {
+        "query": "SMARTCARD stm32f4.smartcard 同一版 SMARTCARD 驱动的背景代码 STM32F4 HAL_SMARTCARD_Receive_IT 在 RxState 为 READY、数据指针有效、长度为 1 但句柄锁已占用时，会返回什么？接收状态和接收中断会被它改动吗？保持锁占用，改传空指针，或改成 RxState 本来就忙且指针为空，分别如何返回？",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 4.373,
+        "hit": true
+      },
+      "smartcard-head-fenced": {
+        "query": "SMARTCARD stm32f4.smartcard STM32F4 HAL_SMARTCARD_Receive_IT 在 RxState 为 READY、数据指针有效、长度为 1 但句柄锁已占用时，会返回什么？接收状态和接收中断会被它改动吗？保持锁占用，改传空指针，或改成 RxState 本来就忙且指针为空，分别如何返回？ 同一版 SMARTCARD 驱动的背景代码",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 4.786,
+        "hit": true
+      },
+      "smartcard-tail-plain": {
+        "query": "SMARTCARD stm32f4.smartcard 同一版 SMARTCARD 驱动的背景代码 void HAL_SMARTCARD_IRQHandler(SMARTCARD_HandleTypeDef *hsc) { uint32_t isrflags = READ_REG(hsc->Instance->SR); uint32_t cr1its = READ_REG(hsc->Instance->CR1); uint32_t cr3its = READ_REG(hsc->Instance->CR3); uint32_t dmarequest = 0x00U; uint32_t errorflags = 0x00U; /* If no erro USART_SR_PE USART_SR_FE USART_SR_ORE USART_SR_NE RESET Receiver USART_SR_RXNE USART_CR1_RXNEIE SMARTCARD_Receive_IT USART_CR3_EIE USART_CR1_PEIE SMARTCARD_FLAG_PE Over Run",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 5.695,
+        "hit": true
+      },
+      "smartcard-head-plain": {
+        "query": "SMARTCARD stm32f4.smartcard STM32F4 HAL_SMARTCARD_Receive_IT 在 RxState 为 READY、数据指针有效、长度为 1 但句柄锁已占用时，会返回什么？接收状态和接收中断会被它改动吗？保持锁占用，改传空指针，或改成 RxState 本来就忙且指针为空，分别如何返回？ 同一版 SMARTCARD 驱动的背景代码 void HAL_SMARTCARD_IRQHandler(SMARTCARD_HandleTypeDef *hsc) { uint32_t isrflags = READ_REG(hsc->Instance->SR); uint32_t cr1its = READ_REG(hsc cr3its x00U If USART_SR_PE USART_SR_FE USART_SR_ORE USART_SR_NE RESET Receiver USART_SR_RXNE USART_CR1_RXNEIE USART_CR3_EIE USART_CR1_PEIE SMARTCARD_FLAG_PE ErrorCode Over",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 5.806,
+        "hit": true
+      },
+      "hcd-tail-fenced": {
+        "query": "HCD stm32f4.hcd 同一版 HCD 驱动的背景代码 STM32F4 HAL_HCD_Stop 调用时句柄锁已被占用，会返回什么，还会执行 USB_StopHost 吗？如果锁空闲而底层调用返回 HAL_ERROR，上层看到什么？能把这个返回值当作硬件已停的证明吗？",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_Stop",
+          "HAL_HCD_GetState",
+          "HAL_HCD_Start",
+          "HAL_HCD_HC_SubmitRequest"
+        ],
+        "payload": "c51c66a70035db8b0615727de50fd767c33adef76d1b7de3e2181d16541972a8",
+        "ms": 4.561,
+        "hit": true
+      },
+      "hcd-head-fenced": {
+        "query": "HCD stm32f4.hcd STM32F4 HAL_HCD_Stop 调用时句柄锁已被占用，会返回什么，还会执行 USB_StopHost 吗？如果锁空闲而底层调用返回 HAL_ERROR，上层看到什么？能把这个返回值当作硬件已停的证明吗？ 同一版 HCD 驱动的背景代码",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_Stop",
+          "HAL_HCD_GetState",
+          "HAL_HCD_Start",
+          "HAL_HCD_HC_SubmitRequest"
+        ],
+        "payload": "c51c66a70035db8b0615727de50fd767c33adef76d1b7de3e2181d16541972a8",
+        "ms": 4.462,
+        "hit": true
+      },
+      "hcd-tail-plain": {
+        "query": "HCD stm32f4.hcd 同一版 HCD 驱动的背景代码 void HAL_HCD_IRQHandler(HCD_HandleTypeDef *hhcd) { USB_OTG_GlobalTypeDef *USBx = hhcd->Instance; uint32_t USBx_BASE = (uint32_t)USBx; uint32_t i; uint32_t interrupt; /* Ensure that we are in device mode */ if (USB_GetMode(hhcd->Instance) == USB_OTG_MODE_HOST) { /* Avoid spurious inte __HAL_HCD_IS_INVALID_INTERRUPT __HAL_HCD_GET_FLAG USB_OTG_GINTSTS_PXFR_INCOMPISOOUT Incorrect __HAL_HCD_CLEAR_FLAG USB_OTG_GINTSTS_IISOIXFR USB_OTG_GINTSTS_PTXFE USB_OTG_GINTSTS_MMIS",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_IRQHandler",
+          "HAL_HCD_Stop",
+          "HAL_HCD_Start",
+          "HAL_HCD_GetState"
+        ],
+        "payload": "8fec7086b061afc92e14ae3db00e76a9c2d87fa2d7c3072a0bbdd15bd4e14c21",
+        "ms": 5.585,
+        "hit": true
+      },
+      "hcd-head-plain": {
+        "query": "HCD stm32f4.hcd STM32F4 HAL_HCD_Stop 调用时句柄锁已被占用，会返回什么，还会执行 USB_StopHost 吗？如果锁空闲而底层调用返回 HAL_ERROR，上层看到什么？能把这个返回值当作硬件已停的证明吗？ 同一版 HCD 驱动的背景代码 void HAL_HCD_IRQHandler(HCD_HandleTypeDef *hhcd) { USB_OTG_GlobalTypeDef *USBx = hhcd->Instance; uint32_t USBx_BASE = (uint32_t)USBx; uint32_t i; uint32_t interrupt; /* Ensure t USB_GetMode USB_OTG_MODE_HOST Avoid __HAL_HCD_IS_INVALID_INTERRUPT __HAL_HCD_GET_FLAG USB_OTG_GINTSTS_PXFR_INCOMPISOOUT Incorrect __HAL_HCD_CLEAR_FLAG USB_OTG_GINTSTS_IISOIXFR Flush",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_Stop",
+          "HAL_HCD_Start",
+          "HAL_HCD_IRQHandler",
+          "HAL_HCD_GetState"
+        ],
+        "payload": "8fec7086b061afc92e14ae3db00e76a9c2d87fa2d7c3072a0bbdd15bd4e14c21",
+        "ms": 4.958,
+        "hit": true
+      }
+    },
+    "pair4-feedback": {
+      "usart-tail-fenced": {
+        "query": "HAL_USART_DMAPause",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_DMAPause",
+          "HAL_USART_DMAResume",
+          "HAL_USART_Receive_DMA"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 4.876,
+        "hit": true
+      },
+      "usart-head-fenced": {
+        "query": "HAL_USART_DMAPause",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_DMAPause",
+          "HAL_USART_DMAResume",
+          "HAL_USART_Receive_DMA"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 4.251,
+        "hit": true
+      },
+      "usart-tail-plain": {
+        "query": "HAL_USART_Receive_DMA",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_Receive_DMA",
+          "HAL_USART_DMAResume",
+          "HAL_USART_DMAPause"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 4.386,
+        "hit": true
+      },
+      "usart-head-plain": {
+        "query": "HAL_USART_DMAPause",
+        "origin": "explicit",
+        "ids": [
+          "HAL_USART_DMAPause",
+          "HAL_USART_DMAResume",
+          "HAL_USART_Receive_DMA"
+        ],
+        "payload": "1bc531b420bb70179cdffa0a94cb5a32f89271b26e12e0b11306677406d68ae6",
+        "ms": 5.388,
+        "hit": true
+      },
+      "smartcard-tail-fenced": {
+        "query": "HAL_SMARTCARD_Receive_IT",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 4.076,
+        "hit": true
+      },
+      "smartcard-head-fenced": {
+        "query": "HAL_SMARTCARD_Receive_IT",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 4.756,
+        "hit": true
+      },
+      "smartcard-tail-plain": {
+        "query": "HAL_SMARTCARD_IRQHandler",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 4.331,
+        "hit": true
+      },
+      "smartcard-head-plain": {
+        "query": "HAL_SMARTCARD_Receive_IT",
+        "origin": "explicit",
+        "ids": [
+          "HAL_SMARTCARD_Receive_IT",
+          "SMARTCARD_Receive_IT"
+        ],
+        "payload": "4c157afc0c5a611b44298eabbec6fab61b18e7ca5bbaa2ed5347deb14d2ecdc6",
+        "ms": 4.192,
+        "hit": true
+      },
+      "hcd-tail-fenced": {
+        "query": "HAL_HCD_Stop",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_Stop",
+          "HAL_HCD_GetState",
+          "HAL_HCD_Start",
+          "HAL_HCD_HC_SubmitRequest"
+        ],
+        "payload": "c51c66a70035db8b0615727de50fd767c33adef76d1b7de3e2181d16541972a8",
+        "ms": 5.409,
+        "hit": true
+      },
+      "hcd-head-fenced": {
+        "query": "HAL_HCD_Stop",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_Stop",
+          "HAL_HCD_GetState",
+          "HAL_HCD_Start",
+          "HAL_HCD_HC_SubmitRequest"
+        ],
+        "payload": "c51c66a70035db8b0615727de50fd767c33adef76d1b7de3e2181d16541972a8",
+        "ms": 4.101,
+        "hit": true
+      },
+      "hcd-tail-plain": {
+        "query": "HAL_HCD_IRQHandler",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_IRQHandler",
+          "HAL_HCD_GetState",
+          "HAL_HCD_Stop",
+          "HAL_HCD_Start"
+        ],
+        "payload": "8fec7086b061afc92e14ae3db00e76a9c2d87fa2d7c3072a0bbdd15bd4e14c21",
+        "ms": 4.074,
+        "hit": true
+      },
+      "hcd-head-plain": {
+        "query": "HAL_HCD_Stop",
+        "origin": "explicit",
+        "ids": [
+          "HAL_HCD_Stop",
+          "HAL_HCD_GetState",
+          "HAL_HCD_Start",
+          "HAL_HCD_HC_SubmitRequest"
+        ],
+        "payload": "c51c66a70035db8b0615727de50fd767c33adef76d1b7de3e2181d16541972a8",
+        "ms": 5.907,
+        "hit": true
+      }
+    }
+  },
+  "new_pairs": {
+    "control": [
+      12,
+      12,
+      12,
+      12
+    ],
+    "feedback": [
+      12,
+      12,
+      12,
+      12
+    ]
+  }
+}

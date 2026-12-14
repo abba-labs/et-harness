@@ -1,0 +1,273 @@
+{
+  "history_count": 4774,
+  "history_digest": "d32c873d221b59d0a938d9a561c3f55038467a80de8ec5862a97a2afda9958c5",
+  "software": {
+    "scripts/auto_intake_trial/natural_transfer_plan.py": "2a10eb03d77dddf74caac2120ccd9d802e691847d17fb947f8582f0116e7e0d2",
+    "scripts/auto_intake_trial/natural_transfer_run.py": "f3a283c2266e901b93962ab91f27a811f33edc28d9c87c1a16cbe9887e86e81f",
+    "scripts/auto_intake_trial/citation_induction.py": "f283b38104c060994f32ae0e3430a2e12c55269d2db441b09f77b934784c95d3",
+    "scripts/auto_intake_trial/citation_induction_db.py": "eaa467bfc23014b5538eceb01660670990fce6a2cc92110710e9aa49b246daf7",
+    "scripts/auto_intake_trial/citation_induction_trial.py": "5d95de785b1c0fce653d207c9f375ce69e5407c793ee6842775cfc573780c4d4",
+    "scripts/auto_intake_trial/manual_prose_replay.py": "a1886d5f1220ab9151ec636131cb70798a2dc2146db18d8a0598c31cc1096b28",
+    "scripts/auto_intake_trial/isolated_reader.py": "c5a52fe6c20df1f25e72bbea87f4fbd59028da0e76bb3d37dec915cb0b469f3d",
+    "scripts/auto_intake_trial/feedback_transfer_coresc.py": "3253c8bfd317e48f98c3a8ddc96c7fb569afe9369bca9829c99519f390af0bea",
+    "adapters/project/code_dependencies.py": "93e1ec8431917f11e335a53d23712e5e3f3b0be34e959a062845c6a65d092f71",
+    "adapters/project/code_flow_answer.py": "d99debc646e3bda05e35bb73db38038e224a275fc6db7bb3e35186b0b886021a",
+    "adapters/project/code_sources.py": "34ef749e02f01f02ca94066cbd66995d229fedd7adc7e8d6997edac453ac220b",
+    "adapters/project/coverage_answer.py": "0fa01c709d1e0e36a788ac8f58907e4358f86d05cda9fed97b26da41b85c6c81",
+    "adapters/project/fact_answer.py": "01d5353341d6ba998e4868cf61ca655e9abab24ce531ed894aaa6e2d2c70ea9a",
+    "adapters/project/feature_draft.py": "444b0416078b8aa1c68046c106811760c4ad9a4fc24f764bd1bb3f5ca1200b7b",
+    "adapters/project/feedback_attribution.py": "c6e2e21626e26cd941f4555cfc07f148c102f7bad964b1f1ae6a3f153bd6b020",
+    "adapters/project/feedback_credit.py": "05ed6a18bfd86258bfa9e8dd11611615bba6cf473ed8f4891a74e3a48ee13651",
+    "adapters/project/feedback_discovery.py": "8dbaa3a8db832c52270f8449ff414f6224414b95f4be45b6b9c570aab4c44804",
+    "adapters/project/feedback_effect.py": "958a8899a969b4b70bd5e629f026f43a764ed385e351706c1053c637558fd551",
+    "adapters/project/feedback_ledger.py": "0e0ece6fec4c2c53355df5c04858b8126287fe9e85dcc0900db8955c9dd75ab4",
+    "adapters/project/field_evidence.py": "575c68fef4c7ef8d7f4d68fa5c4bb00f903ba2237d92c3cdaff220bb5ef00fee",
+    "adapters/project/field_findings.py": "ed596f51f50a12aecf515466f32e1187292faf4bf3b89b2dd4fc601ae85b804a",
+    "adapters/project/intake_scope.py": "2c63a926360551b0461281e0ca1fed7ef62d885660b2815b2223c10e8b1e5152",
+    "adapters/project/manual_examples.py": "a8a6f4ad449a013a58d1c61baa085c1864b6d504612e33adec78500e1bdba29d",
+    "adapters/project/manual_handoff.py": "b645a4dafd99f49832266ad5a0b285306f132b110340c79895a289ec772da21a",
+    "adapters/project/manual_sections.py": "cb30688fc9a42d115a0e6c53be8d616af7d2e9b6e5a10750875e69ec8f95eee7",
+    "adapters/project/manual_sources.py": "5f61e9dda0e0bde3c8a8aa300891936ad705621a18de3c9c3f9ac8d7ebcab069",
+    "adapters/project/manual_tables.py": "d58f3966388055cfc0231ddac55181c9add95281b10bbee8f9dd988c8711c196",
+    "adapters/project/project_files.py": "c8c09a6abff3ab7ed655e39c036f0ca373dc928bcf9418e86ca62efefaa213a2",
+    "adapters/project/project_plugin.py": "66333c2cf8b70ccc5e63f2c86ce7c58a23ad2c1b795ac179cac79b94e974dd67",
+    "adapters/project/query_delivery.py": "d0dcd03582700a1180f8aa866f892f711448b41a6807f7bddab32f994a65805f",
+    "adapters/project/query_feedback.py": "637aeab613fa74888039c788fb316d21f8c3be1aaf43211f06b3ef0743b15ad6",
+    "adapters/project/query_search_tool.py": "c8492e46c1ee39f4e9cb9ecc2cf9f8d1ec9ac612602aeecf4057487022a17975",
+    "adapters/project/query_session.py": "404401b8637662ff4bf5328b7212be36ccdc4bd9c4d6c8bbb6f4ce517a06264a",
+    "adapters/project/query_timing.py": "0914b04ba4098e4788b7a298713b17e86d0f2e90ebbd2e761b019bcf646df80c",
+    "adapters/project/registered_search.py": "401c90cbc81fbe8c9b4ff6e0c04cc544d28fbd98493d05d365f9a831731a4a23",
+    "adapters/project/retrieval_policy.py": "fbde4fa502ccee03f792e0090cff6fa2565dfbe48a0da22d282ecf740d1c0b93",
+    "adapters/project/run_codex.py": "4f5058d5bbbdae8966160812b0f9b6a59ad3e0c99c5eb2ac76ef5dcebf477038",
+    "adapters/project/svd_read_objects.py": "ea967ae59fca23219e4807506b025fd4d6f8b1e00c01047cd218b3f673e59d25",
+    ".local/tests/feedback-induction/runtime/isolated.sh": "f5a179d39ac414320bb5811b0fcf0e560f046cab2d821e6fc6d5f0c65b005002",
+    ".local/tests/feedback-induction/runtime/target/debug/kernel-cli": "e9eed1e137b45812420d666877a1e3ce9ca23faeeecb8fb606aca3a1de10a8e9",
+    ".local/tests/feedback-induction/runtime/dist/usr/lib/postgresql/14/bin/postgres": "f47940772cf5cad7dcc6f2d941d43fe0d1f245b49a35ea863da5c1870561ca72"
+  },
+  "runner": "2e628808a72092533650ffd42bbb3073aee5a648248a26a818750db85d181800",
+  "cases": {
+    "eth": {
+      "uid": "ddc94a07",
+      "node": "stm32f4.eth",
+      "ref": "code:sha256:66747d43b7234473d73a06e2f0ad12743be1c0a8f22808c5a10753812af47bb7#stm32f4.eth/driver/stm32f4xx_hal_eth.c/HAL_ETH_IRQHandler",
+      "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_eth.c",
+      "sha": "66747d43b7234473d73a06e2f0ad12743be1c0a8f22808c5a10753812af47bb7",
+      "question": "STM32F407 的 HAL_ETH_IRQHandler 收包分支同时给 RS 和 NIS 写 1。现在只开了接收相关的正常中断，只有 RS 这一个来源，NIS 已经置位且没有新事件。精简为读一次 DMASR 再只给 RS 写 1，读能清 RS 吗？只清 RS 后 NIS 会跟着消失吗？",
+      "task": "STM32F407 网口在休眠唤醒和收包中断附近出现事件丢失。请分析这版 HAL_ETH_IRQHandler 在接收中断及电源管理中断里检查了哪些条件，写了哪些状态，以及回调前后怎样保留事件。\nE:/SVN/Software/ET5601/FPGA验证/STM32_Project/5601_FPGAVerify/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_eth.c",
+      "span": [
+        1869,
+        1980
+      ],
+      "points": [
+        {
+          "ref": "code:sha256:66747d43b7234473d73a06e2f0ad12743be1c0a8f22808c5a10753812af47bb7#stm32f4.eth/driver/stm32f4xx_hal_eth.c/HAL_ETH_IRQHandler",
+          "body_hash": "82a14822f986a773cb5b45989a203f6434dfd79173c1e8f0667edf63b4f53317"
+        }
+      ]
+    },
+    "rng": {
+      "uid": "aa3c876d",
+      "node": "stm32f4.rng",
+      "ref": "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_IRQHandler",
+      "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_rng.c",
+      "sha": "e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76",
+      "question": "STM32F407 的 HAL_RNG_IRQHandler 遇到时钟错、种子错都会走错误回调。两次独立故障中，DR 都已有一个满足常规使用条件且 DRDY 为 1 的数。只报 CEIS 和只报 SEIS 时，这个已在 DR 里的数分别要不要作废？我只问故障本身对这个数的影响。",
+      "task": "STM32F407 的随机数中断遇到错误，核对此版 HAL_RNG_IRQHandler 对时钟、种子错误和数据就绪的处理，梳理它给应用的通知以及状态如何清理。\nE:/SVN/Software/ET5601/FPGA验证/STM32_Project/5601_FPGAVerify/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rng.c",
+      "span": [
+        697,
+        763
+      ],
+      "points": [
+        {
+          "ref": "code:sha256:e11c42e30da6f582c7a021b384ec50b9c2411cc4b183387960c7deff4ba42d76#stm32f4.rng/driver/stm32f4xx_hal_rng.c/HAL_RNG_IRQHandler",
+          "body_hash": "80be2a17412a77ca8a869ebd16a2cacc330b02fc780e178c77e63123a45d9065"
+        }
+      ]
+    },
+    "nand": {
+      "uid": "c5794428",
+      "node": "stm32f4.nand",
+      "ref": "code:sha256:7155acdd5a62f75ed5ce4234c6bbb2606de3841f6db9e545e520241f8ee2d194#stm32f4.nand/driver/stm32f4xx_hal_nand.c/HAL_NAND_IRQHandler",
+      "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_nand.c",
+      "sha": "7155acdd5a62f75ed5ce4234c6bbb2606de3841f6db9e545e520241f8ee2d194",
+      "question": "STM32F407 用 FSMC 的 NAND bank 2。HAL_NAND_IRQHandler 的 FIFO 空分支已经执行了清标志的宏，回调没做读写，FIFO 一直是空的。返回后再读 SR2 的 FEMPT 应该是几？如果因别的原因再进一次这个处理函数，还会走 FIFO 空回调吗？",
+      "task": "我在排查 STM32F407 外接 NAND 的回调次数。请根据这个驱动分析 HAL_NAND_IRQHandler 检查哪些状态、进回调的顺序、各分支怎么清标志。\nE:/SVN/Software/ET5601/FPGA验证/STM32_Project/5601_FPGAVerify/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_nand.c",
+      "span": [
+        282,
+        356
+      ],
+      "points": [
+        {
+          "ref": "code:sha256:7155acdd5a62f75ed5ce4234c6bbb2606de3841f6db9e545e520241f8ee2d194#stm32f4.nand/driver/stm32f4xx_hal_nand.c/HAL_NAND_IRQHandler",
+          "body_hash": "eb870712af672f8a8178acf5fe0efcadf2e1c8528ec7356c10df7928fe2c4c5a"
+        }
+      ]
+    }
+  },
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "feedback": {
+    "history": "a51ab8f2b4eefb31e702eb9ba17c901e2d3a0973151ddad358090231519650ad",
+    "selector": "8a8f8b8b681e6664b2806b9f79b386e29bc8f20c6fa0ff831c559c8e8b647a93",
+    "old": "register",
+    "learned": [
+      "BASE",
+      "CLEAR",
+      "PERIPH"
+    ],
+    "risk_sources": 3,
+    "remaining_sources": 1
+  },
+  "book": {
+    "sha256": "27a42f9259c05d43ff693392580326dfc287c38dcc90efde53acd6df990be29e",
+    "revision": "RM0090 Rev 18",
+    "url": "https://gab.wallawalla.edu/~larry.aamodt/cptr480/stm/stm32f4xx_ref_manual.pdf"
+  },
+  "questions": {
+    "rx": [
+      "eth",
+      "STM32F407 的 HAL_ETH_IRQHandler 收包分支同时给 RS 和 NIS 写 1。现在只开了接收相关的正常中断，只有 RS 这一个来源，NIS 已经置位且没有新事件。精简为读一次 DMASR 再只给 RS 写 1，读能清 RS 吗？只清 RS 后 NIS 会跟着消失吗？",
+      [
+        "单纯读取 DMASR 不清 RS，RS 写 1 清。",
+        "NIS 是粘滞位，清唯一的 RS 仍须给 NIS 本身写 1，不能指望自动消失。"
+      ],
+      "ETH_DMASR",
+      "DMA status register",
+      [
+        [
+          1226,
+          17,
+          25
+        ],
+        [
+          1228,
+          5,
+          14
+        ]
+      ]
+    ],
+    "pmt": [
+      "eth",
+      "STM32F407 进 HAL_ETH_IRQHandler 的 PMT 分支，原先只有 MPR 置位，之后没有新事件。PMT 回调里重新读 MACPMTCSR 还能看到这次的 MPR 吗？要在回调里确认唤醒来源应该看哪里，等函数返回后那份值还在吗？",
+      [
+        "进入回调前驱动已读 MACPMTCSR，读取清除 MPR，回调再次读无新事件则看不到这次 MPR。",
+        "在回调内读 heth->MACWakeUpEvent 才能用那份保存值，回调返回后这份软件记录被置零。"
+      ],
+      "ETH_MACPMTCSR",
+      "PMT status",
+      [
+        [
+          1201,
+          70,
+          75
+        ],
+        [
+          1204,
+          56,
+          60
+        ]
+      ]
+    ],
+    "sample": [
+      "rng",
+      "STM32F407 的 HAL_RNG_IRQHandler 遇到时钟错、种子错都会走错误回调。两次独立故障中，DR 都已有一个满足常规使用条件且 DRDY 为 1 的数。只报 CEIS 和只报 SEIS 时，这个已在 DR 里的数分别要不要作废？我只问故障本身对这个数的影响。",
+      [
+        "单独时钟错误本身不影响先前已经生成的合格数据，可以保留 DR 的这个数。",
+        "单独种子错误时即使 DR 有数也不能使用，可能熵不足。"
+      ],
+      "RNG_DR",
+      "24.3.2",
+      [
+        [
+          768,
+          32,
+          45
+        ],
+        [
+          770,
+          6,
+          12
+        ]
+      ]
+    ],
+    "status": [
+      "rng",
+      "调试 STM32F407 的 HAL_RNG_IRQHandler，进函数时 CEIS=1、CECS=0。此时是时钟仍然异常还是此前发生过而现在恢复了？若只想清 CEIS，这一位该写 1 还是写 0？",
+      [
+        "CEIS 为 1 且 CECS 为 0 是此前曾出现时钟错误、当前已恢复。",
+        "CEIS 位写 0 清除，不能按写 1 清来处理。"
+      ],
+      "RNG_SR",
+      "24.4.2",
+      [
+        [
+          769,
+          121,
+          125
+        ],
+        [
+          770,
+          23,
+          26
+        ]
+      ]
+    ],
+    "fifo": [
+      "nand",
+      "STM32F407 用 FSMC 的 NAND bank 2。HAL_NAND_IRQHandler 的 FIFO 空分支已经执行了清标志的宏，回调没做读写，FIFO 一直是空的。返回后再读 SR2 的 FEMPT 应该是几？如果因别的原因再进一次这个处理函数，还会走 FIFO 空回调吗？",
+      [
+        "FEMPT 只读，写清无效，FIFO 仍空时再读仍为 1。",
+        "另因再次进入同一处理函数时仍会命中该分支调用回调。不能推导它自己一定连续产生硬件中断。"
+      ],
+      "FSMC_SR2",
+      "NAND status",
+      [
+        [
+          1594,
+          5,
+          14
+        ],
+        [
+          1595,
+          17,
+          21
+        ]
+      ]
+    ],
+    "edge": [
+      "nand",
+      "STM32F407 的 NAND bank 2 做驱动自检，没有外部跳变。能不能用软件把 FSMC_SR2 的 IRS、IFS 置成 1，随后手动调用 HAL_NAND_IRQHandler 命中这两个分支？仅看这两位，它们的回调总共执行几次？忽略 FIFO 和电平分支，回调不改这些位。",
+      [
+        "IRS 与 IFS 均支持软件写 1 置位，即使没有外部边沿也可以预置这两位。",
+        "两位都置上后显式调用该函数时，两次独立检查分别回调一次，共两次。题目未要求产生真实引脚边沿或 NVIC 请求。"
+      ],
+      "FSMC_SR2",
+      "NAND edge flags",
+      [
+        [
+          1594,
+          5,
+          12
+        ],
+        [
+          1595,
+          34,
+          50
+        ]
+      ]
+    ]
+  },
+  "initial": [
+    "rx",
+    "pmt",
+    "sample",
+    "status"
+  ],
+  "holdout": [
+    "fifo",
+    "edge"
+  ],
+  "controls": "Two independent readers per shelf. Freeze each question and the same actual driver and macro payload. The extra independent manual record is the only treatment. Same anonymous reference for both arms. Do not show references used by B or arm to grader.",
+  "metric": "Classify each answer point correct, contradicted or unknown. Never count missing citation as technical error. Robust correction requires both code-only readers explicitly wrong and both treated readers correct with cited manual and code, with equal non-manual delivery. Count losses, abstentions, filling gaps and grounding separately. No production changes.",
+  "selection": "Use the locked historical candidate as shadow on all questions. On the two initial IPs, require one repeatable technical repair, no losses or new hard errors before advancing an action; if no tested improvement over old, keep old. Test blind on the reserved IP regardless, show all alternatives. Ties with always including the exact manual cannot show superiority to it."
+}

@@ -1,0 +1,106 @@
+{
+  "selected": "all_called",
+  "repeated_gain": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "risk": {
+    "hard": 2,
+    "unsupported": 2
+  },
+  "result": "suspend",
+  "after_restart": "unchanged",
+  "snapshot": "c1fe249e17846757f61cd9c586b795b4676b1d5572aa9ffac674d7ee31cfd634",
+  "prior_unchanged": true,
+  "events": [
+    {
+      "action": "bf3c6f5eef076de54e9a6778f705ecff3670872098d42ca4a2eb134e2056a842",
+      "scope": "58c70dd7d725ee4f4f7868b4f40f87064d0d65b0d7411a98bc1151140f834f45",
+      "record": {
+        "function": "274ec229523a1cace92fd4a03c8ffab04cd8c6d925cd79ebb1591f111dc34633",
+        "source": "ca20d3e70d8b17e43248f089b9be76e4851fd064bc7d50e3775f4f29d4b81ae8",
+        "status": "reproduced"
+      }
+    },
+    {
+      "action": "bf3c6f5eef076de54e9a6778f705ecff3670872098d42ca4a2eb134e2056a842",
+      "scope": "646712b170e16062a1df9c07716794c6429141008403e1a38bbb2165f1522411",
+      "record": {
+        "additional_risk": {
+          "hard": 0,
+          "unsupported": 0
+        },
+        "context_digest": "4658a097a58c3a9cebfdbd5a59b98973504a9377c9ac83c9c4e631904f81570d",
+        "loss": [],
+        "published": false,
+        "status": "retain",
+        "verified_points": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "action": "bf3c6f5eef076de54e9a6778f705ecff3670872098d42ca4a2eb134e2056a842",
+      "scope": "d7a09530f48b3b73a43cefa8f905817b33afc54128f5c6a6d20b1c2978782e31",
+      "record": {
+        "additional_risk": {
+          "hard": 0,
+          "unsupported": 0
+        },
+        "context_digest": "4658a097a58c3a9cebfdbd5a59b98973504a9377c9ac83c9c4e631904f81570d",
+        "loss": [],
+        "published": false,
+        "status": "retain",
+        "verified_points": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "action": "bf3c6f5eef076de54e9a6778f705ecff3670872098d42ca4a2eb134e2056a842",
+      "scope": "d048514bca7213f08c6b81c14a788abebc414f5c91ad7fc9e65fe421ab0af43a",
+      "record": {
+        "additional_risk": {
+          "hard": 0,
+          "unsupported": 0
+        },
+        "context_digest": "4658a097a58c3a9cebfdbd5a59b98973504a9377c9ac83c9c4e631904f81570d",
+        "loss": [],
+        "published": false,
+        "status": "retain",
+        "verified_points": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "action": "324c2ea33d63dc5163e7b22221ef7760b531dba111366890a3430e053189d5a8",
+      "scope": "0e21d5bd89e38d45170e7f77230180f125c30720899ed29e6021e026f667eebf",
+      "record": {
+        "proposal": "all_called",
+        "status": "reproduced"
+      }
+    },
+    {
+      "action": "324c2ea33d63dc5163e7b22221ef7760b531dba111366890a3430e053189d5a8",
+      "scope": "49d8456a3d3928c995ab69aa6db2ed108215fffe5d5006e33027a8e70c70e50b",
+      "record": {
+        "additional_risk": {
+          "hard": 2,
+          "unsupported": 2
+        },
+        "context_digest": "9edb2708050333e072d4964544fca0e97f50354df6a151a8659dfdf7f6ae0e11",
+        "loss": [],
+        "published": false,
+        "status": "suspend",
+        "verified_points": []
+      }
+    }
+  ],
+  "automatic_release": false
+}

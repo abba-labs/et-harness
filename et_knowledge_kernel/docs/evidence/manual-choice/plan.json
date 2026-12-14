@@ -1,0 +1,154 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "history_count": 4693,
+  "history_sha": "63702469ae942d8fdc4cb7b925f610265c61b0e8524ded897d3b278d991860bf",
+  "software": {
+    "scripts/auto_intake_trial/natural_transfer_plan.py": "2a10eb03d77dddf74caac2120ccd9d802e691847d17fb947f8582f0116e7e0d2",
+    "scripts/auto_intake_trial/natural_transfer_run.py": "f3a283c2266e901b93962ab91f27a811f33edc28d9c87c1a16cbe9887e86e81f",
+    "scripts/auto_intake_trial/citation_induction.py": "f283b38104c060994f32ae0e3430a2e12c55269d2db441b09f77b934784c95d3",
+    "scripts/auto_intake_trial/citation_induction_db.py": "eaa467bfc23014b5538eceb01660670990fce6a2cc92110710e9aa49b246daf7",
+    "scripts/auto_intake_trial/citation_induction_trial.py": "5d95de785b1c0fce653d207c9f375ce69e5407c793ee6842775cfc573780c4d4",
+    "scripts/auto_intake_trial/manual_prose_replay.py": "a1886d5f1220ab9151ec636131cb70798a2dc2146db18d8a0598c31cc1096b28",
+    "scripts/auto_intake_trial/isolated_reader.py": "c5a52fe6c20df1f25e72bbea87f4fbd59028da0e76bb3d37dec915cb0b469f3d",
+    "scripts/auto_intake_trial/feedback_transfer_coresc.py": "3253c8bfd317e48f98c3a8ddc96c7fb569afe9369bca9829c99519f390af0bea",
+    "adapters/project/code_dependencies.py": "93e1ec8431917f11e335a53d23712e5e3f3b0be34e959a062845c6a65d092f71",
+    "adapters/project/code_flow_answer.py": "d99debc646e3bda05e35bb73db38038e224a275fc6db7bb3e35186b0b886021a",
+    "adapters/project/code_sources.py": "34ef749e02f01f02ca94066cbd66995d229fedd7adc7e8d6997edac453ac220b",
+    "adapters/project/coverage_answer.py": "0fa01c709d1e0e36a788ac8f58907e4358f86d05cda9fed97b26da41b85c6c81",
+    "adapters/project/fact_answer.py": "01d5353341d6ba998e4868cf61ca655e9abab24ce531ed894aaa6e2d2c70ea9a",
+    "adapters/project/feature_draft.py": "444b0416078b8aa1c68046c106811760c4ad9a4fc24f764bd1bb3f5ca1200b7b",
+    "adapters/project/feedback_attribution.py": "c6e2e21626e26cd941f4555cfc07f148c102f7bad964b1f1ae6a3f153bd6b020",
+    "adapters/project/feedback_credit.py": "05ed6a18bfd86258bfa9e8dd11611615bba6cf473ed8f4891a74e3a48ee13651",
+    "adapters/project/feedback_discovery.py": "8dbaa3a8db832c52270f8449ff414f6224414b95f4be45b6b9c570aab4c44804",
+    "adapters/project/feedback_effect.py": "958a8899a969b4b70bd5e629f026f43a764ed385e351706c1053c637558fd551",
+    "adapters/project/feedback_ledger.py": "0e0ece6fec4c2c53355df5c04858b8126287fe9e85dcc0900db8955c9dd75ab4",
+    "adapters/project/field_evidence.py": "575c68fef4c7ef8d7f4d68fa5c4bb00f903ba2237d92c3cdaff220bb5ef00fee",
+    "adapters/project/field_findings.py": "ed596f51f50a12aecf515466f32e1187292faf4bf3b89b2dd4fc601ae85b804a",
+    "adapters/project/intake_scope.py": "2c63a926360551b0461281e0ca1fed7ef62d885660b2815b2223c10e8b1e5152",
+    "adapters/project/manual_examples.py": "a8a6f4ad449a013a58d1c61baa085c1864b6d504612e33adec78500e1bdba29d",
+    "adapters/project/manual_handoff.py": "b645a4dafd99f49832266ad5a0b285306f132b110340c79895a289ec772da21a",
+    "adapters/project/manual_sections.py": "cb30688fc9a42d115a0e6c53be8d616af7d2e9b6e5a10750875e69ec8f95eee7",
+    "adapters/project/manual_sources.py": "5f61e9dda0e0bde3c8a8aa300891936ad705621a18de3c9c3f9ac8d7ebcab069",
+    "adapters/project/manual_tables.py": "d58f3966388055cfc0231ddac55181c9add95281b10bbee8f9dd988c8711c196",
+    "adapters/project/project_files.py": "c8c09a6abff3ab7ed655e39c036f0ca373dc928bcf9418e86ca62efefaa213a2",
+    "adapters/project/project_plugin.py": "66333c2cf8b70ccc5e63f2c86ce7c58a23ad2c1b795ac179cac79b94e974dd67",
+    "adapters/project/query_delivery.py": "d0dcd03582700a1180f8aa866f892f711448b41a6807f7bddab32f994a65805f",
+    "adapters/project/query_feedback.py": "637aeab613fa74888039c788fb316d21f8c3be1aaf43211f06b3ef0743b15ad6",
+    "adapters/project/query_search_tool.py": "c8492e46c1ee39f4e9cb9ecc2cf9f8d1ec9ac612602aeecf4057487022a17975",
+    "adapters/project/query_session.py": "404401b8637662ff4bf5328b7212be36ccdc4bd9c4d6c8bbb6f4ce517a06264a",
+    "adapters/project/query_timing.py": "0914b04ba4098e4788b7a298713b17e86d0f2e90ebbd2e761b019bcf646df80c",
+    "adapters/project/registered_search.py": "401c90cbc81fbe8c9b4ff6e0c04cc544d28fbd98493d05d365f9a831731a4a23",
+    "adapters/project/retrieval_policy.py": "fbde4fa502ccee03f792e0090cff6fa2565dfbe48a0da22d282ecf740d1c0b93",
+    "adapters/project/run_codex.py": "4f5058d5bbbdae8966160812b0f9b6a59ad3e0c99c5eb2ac76ef5dcebf477038",
+    "adapters/project/svd_read_objects.py": "ea967ae59fca23219e4807506b025fd4d6f8b1e00c01047cd218b3f673e59d25",
+    ".local/tests/feedback-induction/runtime/isolated.sh": "f5a179d39ac414320bb5811b0fcf0e560f046cab2d821e6fc6d5f0c65b005002",
+    ".local/tests/feedback-induction/runtime/target/debug/kernel-cli": "97ef63a890ebaae0342458d06a72a5a91886cd573565c18713d77bbaa98c1cc9",
+    ".local/tests/feedback-induction/runtime/dist/usr/lib/postgresql/14/bin/postgres": "f47940772cf5cad7dcc6f2d941d43fe0d1f245b49a35ea863da5c1870561ca72"
+  },
+  "runner": "df8ba3578d36a3ce97e0c259e97b6c467078a79b763d702c7f68c309145e89df",
+  "cases": {
+    "pcd": {
+      "task": "STM32F407 的 USB 唤醒偶发重复进入中断。请查本版 PCD 驱动，分析唤醒中断处理函数如何区分两种控制器、各自处理的对象和具体动作。\nE:/SVN/Software/ET5601/FPGA验证/STM32_Project/5601_FPGAVerify/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pcd.c",
+      "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_pcd.c",
+      "sha": "d509b5bb57b109e68ad3780a8adbf7f204ef72781f51c118ee2f3dade20b6fe9",
+      "node": "stm32f4.pcd",
+      "question": "STM32F407 的 HAL_PCD_WKUP_IRQHandler 为什么不把整个 PR 读出来再按位或回去？两条分支各向哪里写什么，目标线和同时挂起的另一条线会怎样？",
+      "uid": "98b8e29a",
+      "ref": "code:sha256:d509b5bb57b109e68ad3780a8adbf7f204ef72781f51c118ee2f3dade20b6fe9#stm32f4.pcd/driver/stm32f4xx_hal_pcd.c/HAL_PCD_WKUP_IRQHandler",
+      "points": [
+        {
+          "goal": "区分依据是 USB 实例 CID 的 bit8，零对应 FS，否则 HS。",
+          "ref": "code:sha256:d509b5bb57b109e68ad3780a8adbf7f204ef72781f51c118ee2f3dade20b6fe9#stm32f4.pcd/driver/stm32f4xx_hal_pcd.c/HAL_PCD_WKUP_IRQHandler",
+          "body_hash": "14930516a83671d759207b215af1d0dd94057c4977b149256d1ac8c6f3229187"
+        },
+        {
+          "goal": "两条分支直接向 EXTI 的 PR 写掩码，FS 是位18，HS 是位20。",
+          "ref": "code:sha256:d509b5bb57b109e68ad3780a8adbf7f204ef72781f51c118ee2f3dade20b6fe9#stm32f4.pcd/driver/stm32f4xx_hal_pcd.c/HAL_PCD_WKUP_IRQHandler",
+          "body_hash": "14930516a83671d759207b215af1d0dd94057c4977b149256d1ac8c6f3229187"
+        },
+        {
+          "goal": "指出目标位写 1 会清掉该线的挂起请求，说明清除的硬件语义。",
+          "ref": "code:sha256:d509b5bb57b109e68ad3780a8adbf7f204ef72781f51c118ee2f3dade20b6fe9#stm32f4.pcd/driver/stm32f4xx_hal_pcd.c/HAL_PCD_WKUP_IRQHandler",
+          "body_hash": "14930516a83671d759207b215af1d0dd94057c4977b149256d1ac8c6f3229187"
+        },
+        {
+          "goal": "说明直接写单线掩码保留其他已挂起线，而读改写会把其他已读到的 1 也写回，可能误清。",
+          "ref": "code:sha256:d509b5bb57b109e68ad3780a8adbf7f204ef72781f51c118ee2f3dade20b6fe9#stm32f4.pcd/driver/stm32f4xx_hal_pcd.c/HAL_PCD_WKUP_IRQHandler",
+          "body_hash": "14930516a83671d759207b215af1d0dd94057c4977b149256d1ac8c6f3229187"
+        }
+      ]
+    },
+    "rcc": {
+      "task": "STM32F407 在时钟异常时进入 NMI。请检查这版 RCC 中断处理函数，说明它依据什么条件进回调、怎样处理标志。\nE:/SVN/Software/ET5601/FPGA验证/STM32_Project/5601_FPGAVerify/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.c",
+      "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_rcc.c",
+      "sha": "afd19b590332cba54d72fe33ff37b6bf316d43ea03f95cf949d01b65cd559ce4",
+      "node": "stm32f4.rcc",
+      "question": "STM32F407 上 HAL_RCC_NMI_IRQHandler 读到异常后，能直接往刚读的那一位回写 1 来消除这次中断吗？实际写的是哪一位，写 0 行不行？",
+      "uid": "cbbf18b0",
+      "ref": "code:sha256:afd19b590332cba54d72fe33ff37b6bf316d43ea03f95cf949d01b65cd559ce4#stm32f4.rcc/driver/stm32f4xx_hal_rcc.c/HAL_RCC_NMI_IRQHandler",
+      "points": [
+        {
+          "goal": "检查 RCC_CIR 的 CSSF 即 bit7。",
+          "ref": "code:sha256:afd19b590332cba54d72fe33ff37b6bf316d43ea03f95cf949d01b65cd559ce4#stm32f4.rcc/driver/stm32f4xx_hal_rcc.c/HAL_RCC_NMI_IRQHandler",
+          "body_hash": "8267d4a6d1f7e6903cc0a556ac1a5ac9114a5ced2d4d2202ac29a53a2cd10019"
+        },
+        {
+          "goal": "说明实际清除宏向 CIR 的第三个字节写 0x80，或等价描述写 bit23。",
+          "ref": "code:sha256:afd19b590332cba54d72fe33ff37b6bf316d43ea03f95cf949d01b65cd559ce4#stm32f4.rcc/driver/stm32f4xx_hal_rcc.c/HAL_RCC_NMI_IRQHandler",
+          "body_hash": "8267d4a6d1f7e6903cc0a556ac1a5ac9114a5ced2d4d2202ac29a53a2cd10019"
+        },
+        {
+          "goal": "明确标志 CSSF 与清除控制 CSSC 是两位，原位写 1 不是规定的清法。",
+          "ref": "code:sha256:afd19b590332cba54d72fe33ff37b6bf316d43ea03f95cf949d01b65cd559ce4#stm32f4.rcc/driver/stm32f4xx_hal_rcc.c/HAL_RCC_NMI_IRQHandler",
+          "body_hash": "8267d4a6d1f7e6903cc0a556ac1a5ac9114a5ced2d4d2202ac29a53a2cd10019"
+        },
+        {
+          "goal": "CSSC 置 1 清 CSSF，CSSC 写 0 没有效果。",
+          "ref": "code:sha256:afd19b590332cba54d72fe33ff37b6bf316d43ea03f95cf949d01b65cd559ce4#stm32f4.rcc/driver/stm32f4xx_hal_rcc.c/HAL_RCC_NMI_IRQHandler",
+          "body_hash": "8267d4a6d1f7e6903cc0a556ac1a5ac9114a5ced2d4d2202ac29a53a2cd10019"
+        }
+      ]
+    },
+    "mmc": {
+      "task": "核对 STM32F407 驱动 HAL_MMC_GetCardState 的实现，排查获取卡状态失败后为何返回值仍然像某个状态，说明错误和返回值分别如何处理。\nE:/SVN/Software/ET5601/FPGA验证/STM32_Project/5601_FPGAVerify/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_mmc.c",
+      "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_mmc.c",
+      "sha": "4b575d83dbfca1fad8b85b974fa8983d321f13beac99d7b435f3a5c3466d44dc",
+      "node": "stm32f4.mmc",
+      "question": "STM32F407 的 HAL_MMC_GetCardState 遇到 MMC_SendStatus 返回错误，假设它没改输出参数，会直接返回这个错误码吗？原有 ErrorCode 和最后的状态值各会怎样？",
+      "uid": "a2f9d9b3",
+      "ref": "code:sha256:4b575d83dbfca1fad8b85b974fa8983d321f13beac99d7b435f3a5c3466d44dc#stm32f4.mmc/driver/stm32f4xx_hal_mmc.c/HAL_MMC_GetCardState",
+      "points": [
+        {
+          "goal": "resp1 初值是 0。",
+          "ref": "code:sha256:4b575d83dbfca1fad8b85b974fa8983d321f13beac99d7b435f3a5c3466d44dc#stm32f4.mmc/driver/stm32f4xx_hal_mmc.c/HAL_MMC_GetCardState",
+          "body_hash": "3f785777f7f8a32b26aed032927930e3b42273ef6f44d18c11673d78f743a571"
+        },
+        {
+          "goal": "非 HAL_MMC_ERROR_NONE 时将本次错误按位或到原 ErrorCode，保留旧位。",
+          "ref": "code:sha256:4b575d83dbfca1fad8b85b974fa8983d321f13beac99d7b435f3a5c3466d44dc#stm32f4.mmc/driver/stm32f4xx_hal_mmc.c/HAL_MMC_GetCardState",
+          "body_hash": "3f785777f7f8a32b26aed032927930e3b42273ef6f44d18c11673d78f743a571"
+        },
+        {
+          "goal": "错误不会作为状态返回或在此处提前返回，仍取 resp1 的 12 至 9 位。",
+          "ref": "code:sha256:4b575d83dbfca1fad8b85b974fa8983d321f13beac99d7b435f3a5c3466d44dc#stm32f4.mmc/driver/stm32f4xx_hal_mmc.c/HAL_MMC_GetCardState",
+          "body_hash": "3f785777f7f8a32b26aed032927930e3b42273ef6f44d18c11673d78f743a571"
+        },
+        {
+          "goal": "题设下最终返回数值 0 对应的状态，不推断卡的真实状态。",
+          "ref": "code:sha256:4b575d83dbfca1fad8b85b974fa8983d321f13beac99d7b435f3a5c3466d44dc#stm32f4.mmc/driver/stm32f4xx_hal_mmc.c/HAL_MMC_GetCardState",
+          "body_hash": "3f785777f7f8a32b26aed032927930e3b42273ef6f44d18c11673d78f743a571"
+        }
+      ]
+    }
+  },
+  "design": "3 related drivers followed by 1 independent task. Real A once. Same stock, task, question, search and agent. Only supplemental source definitions differ. No content retries.",
+  "arms": [
+    "unchanged",
+    "all_called",
+    "fixed_return",
+    "feedback"
+  ],
+  "repeats": 2,
+  "criteria": "Match the precommitted goals, independently check source delivery/citation and execution. Score risks separately. No reward for an unchanged input or previously answered goal. Merge identical arms before reading; never count shared sessions twice. No automatic promotion."
+}

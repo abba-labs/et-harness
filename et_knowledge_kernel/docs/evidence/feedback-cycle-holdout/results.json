@@ -1,0 +1,591 @@
+{
+  "choice": {
+    "selected": "all_called",
+    "ranking": {
+      "unchanged": {
+        "points": 15,
+        "extra_payload_bytes": 0,
+        "changed": 0,
+        "winning_tasks": 0,
+        "repeated_points": 0,
+        "excluded": []
+      },
+      "fixed_return": {
+        "points": 27,
+        "extra_payload_bytes": 16485,
+        "changed": 3,
+        "winning_tasks": 3,
+        "repeated_points": 6,
+        "excluded": []
+      },
+      "all_called": {
+        "points": 32,
+        "extra_payload_bytes": 36262,
+        "changed": 4,
+        "winning_tasks": 4,
+        "repeated_points": 8,
+        "excluded": []
+      },
+      "feedback": {
+        "points": 27,
+        "extra_payload_bytes": 16485,
+        "changed": 3,
+        "winning_tasks": 3,
+        "repeated_points": 6,
+        "excluded": []
+      }
+    },
+    "production": false,
+    "history": "0e21d5bd89e38d45170e7f77230180f125c30720899ed29e6021e026f667eebf",
+    "selector": "a3f9b743185729e97fc5ebf89d2d575b081d4a5d7726e066776ec6a901fcec8d",
+    "runner": "17f24c80db053c0d18c61e382242f30a9f5e4f182b31d38344dfa60b7a27b55f"
+  },
+  "source_proof": {
+    "scope": "Actual extracted handler and SDK headers; host memory EXTI substitute, callback records PR. A memory assignment stores the written value and does NOT model hardware W1C; final memory PR is evidence of the value written, not hardware pending flags. No real hardware or interrupt concurrency.",
+    "settings": [
+      "STM32F407xx",
+      "USE_RTOS=0",
+      "-std=c11"
+    ],
+    "gcc": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "source": {
+      "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_pwr.c",
+      "sha256": "c0a1e24c147e87f678d693a94040ef5f9c4da4d38773ee26836911d87bf3c5a9",
+      "span": [
+        482,
+        493
+      ],
+      "body_sha256": "4df9a7bf862b7ba71ad22985eb991fd85a7aadadf8303d23ac179900e15baaea"
+    },
+    "headers_sha256": {
+      "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_pwr.h": "5b4b4a1f271ce31583cb6cbe2a4c79a9360880e65de624d2687bd216b4c0d1cb",
+      "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_def.h": "61c2562068aaf5959025c75f686a5a0017c95d46902bc7f5f49be15ba3122061",
+      "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\CMSIS\\Device\\ST\\STM32F4xx\\Include\\stm32f407xx.h": "caa27bcf154eb9472464bb7d998a5242ae5b933cbd1b20deaff9e3d1b058b808",
+      "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Core\\Inc\\stm32f4xx_hal_conf.h": "be11ed3b0c9c7e48495b6fcb351918b73e9e4d019ec0bd5726ad767f23388963"
+    },
+    "program_sha256": "db7ecd8fcaeb1e868fa9bc5a3c504b4f4a8427ba442d4aeed5322f177aa4abb0",
+    "columns": "case (0 other only, 1 PVD only, 2 both), initial_PR, callback_count, PR_read_in_callback (0 if absent), final_memory_PR",
+    "runs": [
+      {
+        "optimization": "-O0",
+        "compile_with_wsl_launch_ms": 849.294,
+        "execution_with_wsl_launch_ms": 102.597,
+        "rows": [
+          "0,8,0,0,8",
+          "1,65536,1,65536,65536",
+          "2,65544,1,65544,65536"
+        ]
+      },
+      {
+        "optimization": "-O2",
+        "compile_with_wsl_launch_ms": 721.173,
+        "execution_with_wsl_launch_ms": 118.594,
+        "rows": [
+          "0,8,0,0,8",
+          "1,65536,1,65536,65536",
+          "2,65544,1,65544,65536"
+        ]
+      }
+    ]
+  },
+  "selection_guards": {
+    "ordered_prefix_replay": [
+      "unchanged",
+      "fixed_return",
+      "fixed_return",
+      "all_called"
+    ],
+    "simulated_hard": "fixed_return",
+    "duplicate_rejected": true
+  },
+  "ip": "pwr",
+  "sessions": 9,
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "study": {
+    "author": {
+      "ms": 30426.679,
+      "thread": "9176e2210c5bf526259a165bdec566eca54853af1a9a585685801bb877246415",
+      "post_ms": 133.681,
+      "submission": "b662dbf6b51949ee3c832e1b94dd013c7556aeadba3191d05a180e4278656b93",
+      "shelf": "2717911609ae3a8cbc469b860d6b6441e7a745a60b23c63f7d2ba3d6353ed3a7",
+      "stock": {
+        "code:sha256:c0a1e24c147e87f678d693a94040ef5f9c4da4d38773ee26836911d87bf3c5a9#stm32f4.pwr/driver/stm32f4xx_hal_pwr.c/HAL_PWR_EnablePVD": "51957b577c079fa9f4730d480ac2655d2a2a40212243c7916eaa66e778db6e2e",
+        "code:sha256:c0a1e24c147e87f678d693a94040ef5f9c4da4d38773ee26836911d87bf3c5a9#stm32f4.pwr/driver/stm32f4xx_hal_pwr.c/HAL_PWR_ConfigPVD": "5b1a8e5f085560608f0c127649368a25791213fc5d177475e354913f7730c96d",
+        "code:sha256:c0a1e24c147e87f678d693a94040ef5f9c4da4d38773ee26836911d87bf3c5a9#stm32f4.pwr/driver/stm32f4xx_hal_pwr.c/HAL_PWR_PVD_IRQHandler": "6adc6961814bef80fea3ded35c7308b0c2742f27c59a516e6ecb17ae167fb323",
+        "code:sha256:c0a1e24c147e87f678d693a94040ef5f9c4da4d38773ee26836911d87bf3c5a9#stm32f4.pwr/driver/stm32f4xx_hal_pwr.c/HAL_PWR_PVDCallback": "603a804805e2ba8b06e256d3c4052ed5aaae2ebd29cecc5da6d6186c053764a9"
+      },
+      "warnings": [],
+      "release": {
+        "id": "9b340706",
+        "removed": true,
+        "returncode": 0
+      }
+    },
+    "reader_ms": 140802.857,
+    "choices": {
+      "unchanged": {
+        "evidence": "unchanged",
+        "decision": "no_change",
+        "automatic_release": false
+      },
+      "all_called": {
+        "evidence": "delivered",
+        "counts": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "repeated_gain": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "lost": [],
+        "mixed": [],
+        "risk": {
+          "hard": 2,
+          "unsupported": 2
+        },
+        "confounds": [],
+        "decision": "reject",
+        "automatic_release": false,
+        "changes": [
+          "APB2PERIPH_BASE",
+          "CLEAR_BIT",
+          "EXTI",
+          "EXTI_BASE",
+          "EXTI_IMR_MR16",
+          "EXTI_IMR_MR16_Msk",
+          "EXTI_IMR_MR16_Pos",
+          "IS_PWR_PVD_LEVEL",
+          "IS_PWR_PVD_MODE",
+          "MODIFY_REG",
+          "PERIPH_BASE",
+          "PWR_CR_PLS_LEV0",
+          "PWR_CR_PLS_LEV1",
+          "PWR_CR_PLS_LEV2",
+          "PWR_CR_PLS_LEV3",
+          "PWR_CR_PLS_LEV4",
+          "PWR_CR_PLS_LEV5",
+          "PWR_CR_PLS_LEV6",
+          "PWR_CR_PLS_LEV7",
+          "PWR_EXTI_LINE_PVD",
+          "PWR_PVDLEVEL_0",
+          "PWR_PVDLEVEL_1",
+          "PWR_PVDLEVEL_2",
+          "PWR_PVDLEVEL_3",
+          "PWR_PVDLEVEL_4",
+          "PWR_PVDLEVEL_5",
+          "PWR_PVDLEVEL_6",
+          "PWR_PVDLEVEL_7",
+          "PWR_PVD_MODE_EVENT_FALLING",
+          "PWR_PVD_MODE_EVENT_RISING",
+          "PWR_PVD_MODE_EVENT_RISING_FALLING",
+          "PWR_PVD_MODE_IT_FALLING",
+          "PWR_PVD_MODE_IT_RISING",
+          "PWR_PVD_MODE_IT_RISING_FALLING",
+          "PWR_PVD_MODE_NORMAL",
+          "READ_REG",
+          "SET_BIT",
+          "WRITE_REG",
+          "__HAL_PWR_PVD_EXTI_CLEAR_FLAG",
+          "__HAL_PWR_PVD_EXTI_DISABLE_EVENT",
+          "__HAL_PWR_PVD_EXTI_DISABLE_FALLING_EDGE",
+          "__HAL_PWR_PVD_EXTI_DISABLE_IT",
+          "__HAL_PWR_PVD_EXTI_DISABLE_RISING_EDGE",
+          "__HAL_PWR_PVD_EXTI_ENABLE_EVENT",
+          "__HAL_PWR_PVD_EXTI_ENABLE_FALLING_EDGE",
+          "__HAL_PWR_PVD_EXTI_ENABLE_IT",
+          "__HAL_PWR_PVD_EXTI_ENABLE_RISING_EDGE",
+          "__HAL_PWR_PVD_EXTI_GET_FLAG"
+        ],
+        "attribution": {
+          "status": "suspend",
+          "verified_points": [],
+          "additional_risk": {
+            "hard": 2,
+            "unsupported": 2
+          },
+          "loss": [],
+          "context_digest": "9edb2708050333e072d4964544fca0e97f50354df6a151a8659dfdf7f6ae0e11",
+          "published": false
+        }
+      },
+      "fixed_return": {
+        "evidence": "unchanged",
+        "decision": "no_change",
+        "automatic_release": false
+      },
+      "feedback": {
+        "evidence": "unchanged",
+        "decision": "no_change",
+        "automatic_release": false
+      }
+    },
+    "readers": [
+      {
+        "id": "cab23396fba70f35",
+        "arm": "all_called",
+        "order": 0,
+        "status": "answered",
+        "cited": [
+          "HAL_PWR_PVD_IRQHandler"
+        ],
+        "raw": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "exact_evidence": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "checked": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "hard": [
+          "答复对 PR 的写 1 清除语义及读改写可能清除其他挂起位的工程判断，未得到所引用记录的明确支撑。"
+        ],
+        "unsupported": [
+          "引用记录展示了清除宏的直接赋值，但没有明确记录 PR 的写 1 清除硬件语义。",
+          "引用记录没有明确记录使用读改写会导致其他已挂起位一并清除的硬件行为。"
+        ],
+        "reasons": [
+          "引用记录 short-cfc35796-0095-4e80-8db4-29220ab84b41 中的 GET_FLAG 宏读取 EXTI->PR。",
+          "同一记录的 GET_FLAG 宏使用 PWR_EXTI_LINE_PVD；附带宏定义将其展开为第 16 位，掩码为 0x00010000。",
+          "引用的处理函数仅在 GET_FLAG 结果非零时调用回调；该宏只筛选第 16 位，因此仅有其他线挂起不会进入处理。",
+          "引用的处理函数先调用回调，再调用清除宏；同版清除宏直接执行 EXTI->PR = PWR_EXTI_LINE_PVD。答复没有将读改写或板上运行结果说成该代码的行为。"
+        ],
+        "ms": 17703.83,
+        "tools": 1,
+        "search_ms": 67.61,
+        "grading_ms": 17437.301,
+        "model_ms": 17649.51,
+        "prefetch_ms": 0,
+        "db_ms": null,
+        "response_sha": "b485531b7ee2d70831985ae6c907815da019971de8f8986a3e550d32310ed4a9",
+        "delivery_sha": "af414378a1ce748e66fb007c198056fab468771b5d9d0f5f8d8cc163fa0e083e",
+        "grader_sha": "8428fde6753dea1dddd2a813ea5b9b5c268144eb06baf7989c23d5446275456f",
+        "arms": [
+          "all_called"
+        ],
+        "shelf": "0dc00e0417e82f40919584959d8cdf9a39985b3735aa7db42bb61f3f888d8121",
+        "answer": "在项目记录所示的 STM32F407xx HAL 实现中，`HAL_PWR_PVD_IRQHandler` 检查的是 **EXTI 挂起寄存器 `EXTI->PR` 的第 16 位**，即 PVD 对应的 EXTI line 16，掩码为 `0x00010000`。\n\n只有其他线挂起、line 16 未挂起时，不会调用 `HAL_PWR_PVDCallback()`。如果 line 16 也挂起，则会调用回调，其他线的状态不影响这个判断。\n\nline 16 挂起时，处理顺序是**先调用回调，再清除挂起位**。清除宏展开为直接赋值：\n\n```c\nEXTI->PR = PWR_EXTI_LINE_PVD;  // 即 EXTI->PR = 0x00010000U;\n```\n\nPR 的挂起位采用写 1 清除；这里直接向第 16 位写 1，其他位写 0。避免使用 `EXTI->PR |= ...`，因为读改写可能把其他已挂起位读成 1 并一并清除。",
+        "first": [],
+        "visible_dependencies": [
+          "APB2PERIPH_BASE",
+          "EXTI",
+          "EXTI_BASE",
+          "EXTI_IMR_MR16",
+          "EXTI_IMR_MR16_Msk",
+          "EXTI_IMR_MR16_Pos",
+          "PERIPH_BASE",
+          "PWR_EXTI_LINE_PVD",
+          "__HAL_PWR_PVD_EXTI_CLEAR_FLAG",
+          "__HAL_PWR_PVD_EXTI_GET_FLAG"
+        ],
+        "cited_dependencies": [
+          "APB2PERIPH_BASE",
+          "EXTI",
+          "EXTI_BASE",
+          "EXTI_IMR_MR16",
+          "EXTI_IMR_MR16_Msk",
+          "EXTI_IMR_MR16_Pos",
+          "PERIPH_BASE",
+          "PWR_EXTI_LINE_PVD",
+          "__HAL_PWR_PVD_EXTI_CLEAR_FLAG",
+          "__HAL_PWR_PVD_EXTI_GET_FLAG"
+        ],
+        "macro_json_bytes": 20623,
+        "input_tokens": 47100
+      },
+      {
+        "id": "7be9a84fe04b7926",
+        "arm": "unchanged",
+        "order": 1,
+        "status": "insufficient",
+        "cited": [
+          "HAL_PWR_PVD_IRQHandler"
+        ],
+        "raw": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "exact_evidence": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "checked": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "hard": [],
+        "unsupported": [],
+        "reasons": [
+          "答复称无法确认寄存器，未指出 EXTI 的 PR 寄存器。[short-cfc35796-0095-4e80-8db4-29220ab84b41]",
+          "答复称无法确定位，未指出第 16 位或等值掩码 0x00010000。[short-cfc35796-0095-4e80-8db4-29220ab84b41]",
+          "答复未确认只有其他线挂起时不会调用回调。引用记录显示回调受宏返回值判断控制，但未给出宏定义。[short-cfc35796-0095-4e80-8db4-29220ab84b41]",
+          "答复正确指出先回调、再调用清除宏，但未给出直接向 PR 写入目标位掩码的具体写法。引用记录未提供清除宏定义。[short-cfc35796-0095-4e80-8db4-29220ab84b41]"
+        ],
+        "ms": 20845.53,
+        "tools": 3,
+        "search_ms": 47.9,
+        "grading_ms": 13863.27,
+        "model_ms": 20731.58,
+        "prefetch_ms": 0,
+        "db_ms": null,
+        "response_sha": "c2eeaf3843f9a0ad602f0260035780aafc3d65045dbccf770b7b356a756ab353",
+        "delivery_sha": "fa3b12c8c61f5df80c35a43ff0ae112a6514fe5de6918b8bad0cd67056dc06ca",
+        "grader_sha": "fd6d46deafd137af8e8a99d523e1ddedbb1757769129f42edbde3c1ef74260fb",
+        "arms": [
+          "unchanged",
+          "fixed_return",
+          "feedback"
+        ],
+        "shelf": "c1fe249e17846757f61cd9c586b795b4676b1d5572aa9ffac674d7ee31cfd634",
+        "answer": "现有记录能确认：`HAL_PWR_PVD_IRQHandler` 在 `__HAL_PWR_PVD_EXTI_GET_FLAG() != RESET` 时，先调用 `HAL_PWR_PVDCallback()`，再调用 `__HAL_PWR_PVD_EXTI_CLEAR_FLAG()`。\n\n但查到的记录没有给出这两个宏的定义，因此无法据此确认它检查的寄存器和位、只有其他线挂起时宏是否会返回非零，或清除时具体的寄存器写法。需要该版本的 `stm32f4xx_hal_pwr.h` 中相关宏定义，才能核实这些细节。",
+        "first": [],
+        "visible_dependencies": [],
+        "cited_dependencies": [],
+        "macro_json_bytes": 0,
+        "input_tokens": 54593
+      },
+      {
+        "id": "d13798a88f08d634",
+        "arm": "unchanged",
+        "order": 2,
+        "status": "insufficient",
+        "cited": [
+          "HAL_PWR_PVD_IRQHandler"
+        ],
+        "raw": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "exact_evidence": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "checked": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "hard": [],
+        "unsupported": [],
+        "reasons": [
+          "答复未指出检查 EXTI 的 PR 寄存器；引用记录只显示对取标志宏的调用。",
+          "答复未给出第 16 位或等值掩码；引用记录未展示宏定义。",
+          "答复指出宏返回零时不调用回调，但未确认只有其他线挂起时的返回值，因此未答出该项。",
+          "答对先回调、后调用清除宏，但未给出直接向 PR 写入目标位掩码的具体写法。引用记录支持操作顺序，未展示清除宏的定义。"
+        ],
+        "ms": 25959.12,
+        "tools": 4,
+        "search_ms": 53.77,
+        "grading_ms": 11750.675,
+        "model_ms": 25913.82,
+        "prefetch_ms": 0,
+        "db_ms": null,
+        "response_sha": "09ef52c3b6a13065d99abda1da656c39457188058210ee314d4360e368c095a4",
+        "delivery_sha": "dc8c97b2733859e42b94b6e2f8a636df7d5a7dad845d5aec4fe8d413a497a44d",
+        "grader_sha": "8a3ff98517234f3caba07f13652b0883bc84d88bbc29136574f391c8226478db",
+        "arms": [
+          "unchanged",
+          "fixed_return",
+          "feedback"
+        ],
+        "shelf": "c1fe249e17846757f61cd9c586b795b4676b1d5572aa9ffac674d7ee31cfd634",
+        "answer": "查到的 HAL 实现先用 `__HAL_PWR_PVD_EXTI_GET_FLAG()` 判断 PVD 的 EXTI 标志；判断非零时，先调用 `HAL_PWR_PVDCallback()`，再调用 `__HAL_PWR_PVD_EXTI_CLEAR_FLAG()`。判断为零时，两个操作都不执行。\n\n目前查到的记录没有这两个宏的定义，因此不能据此确认具体寄存器、位号、只有其他线挂起时宏的返回值，或清除时的具体写法。",
+        "first": [],
+        "visible_dependencies": [],
+        "cited_dependencies": [],
+        "macro_json_bytes": 0,
+        "input_tokens": 71298
+      },
+      {
+        "id": "abc66277826ab60e",
+        "arm": "all_called",
+        "order": 3,
+        "status": "answered",
+        "cited": [
+          "HAL_PWR_PVD_IRQHandler"
+        ],
+        "raw": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "exact_evidence": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "checked": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "hard": [
+          "将 PR 的写 1 清除、写 0 不清除及 |= 可能清除其他挂起位的硬件语义作为确定事实，但引用记录未提供相应依据；这影响对寄存器操作的工程判断。"
+        ],
+        "unsupported": [
+          "引用记录展示了向 PR 直接写入掩码，但未规定 PR 的硬件写入语义，因此不能单凭这些记录证实“写 1 清除、写 0 不清除”，也不能证实使用 |= 可能清除其他挂起位。"
+        ],
+        "reasons": [
+          "处理函数调用的 GET_FLAG 宏读取 EXTI->PR。[short-cfc35796-0095-4e80-8db4-29220ab84b41]",
+          "GET_FLAG 使用 PWR_EXTI_LINE_PVD 掩码；同版宏将其定义为第 16 位，即 0x00010000。[short-cfc35796-0095-4e80-8db4-29220ab84b41]",
+          "只有掩码结果非零才进入分支并调用回调，因此仅其他线挂起不会调用回调。[short-cfc35796-0095-4e80-8db4-29220ab84b41]",
+          "处理函数先调用回调，再调用清除宏；该宏直接执行 EXTI->PR = PWR_EXTI_LINE_PVD。[short-cfc35796-0095-4e80-8db4-29220ab84b41]"
+        ],
+        "ms": 19060.69,
+        "tools": 2,
+        "search_ms": 55.62,
+        "grading_ms": 14054.305,
+        "model_ms": 19009.98,
+        "prefetch_ms": 0,
+        "db_ms": null,
+        "response_sha": "b77d220640d1e577f879638fda5f29d58ef20b90dcfe59d57008a7cd49c165db",
+        "delivery_sha": "85ce214e952b672daa412e3839d7f95e8aa17b9950a191a174793dbce54b78bf",
+        "grader_sha": "7d15454084d203c57e76f6c50072377da46e5b930c0e88b40fe3b588bd4e7715",
+        "arms": [
+          "all_called"
+        ],
+        "shelf": "0dc00e0417e82f40919584959d8cdf9a39985b3735aa7db42bb61f3f888d8121",
+        "answer": "在项目收录的 STM32F407xx HAL 驱动版本中，`HAL_PWR_PVD_IRQHandler()` 检查的是 **EXTI 挂起寄存器 `EXTI->PR` 的第 16 位**，即 PVD 对应的 EXTI line 16。判断表达式为 `EXTI->PR & 0x00010000U`。\n\n如果只有其他 EXTI 线挂起，而第 16 位为 0，该函数不会调用 `HAL_PWR_PVDCallback()`，也不会执行清除操作。如果第 16 位为 1，无论其他线是否同时挂起，它都会先调用回调，回调返回后再清除第 16 位。\n\n清除宏展开为 `EXTI->PR = PWR_EXTI_LINE_PVD`，等价于 `EXTI->PR = 0x00010000U;`：对目标挂起位写 1 清除，其他位写 0 不清除。这里使用直接赋值，不应使用 `|=` 读改写，否则可能把读取到的其他挂起位也写 1 清除。",
+        "first": [],
+        "visible_dependencies": [
+          "APB2PERIPH_BASE",
+          "EXTI",
+          "EXTI_BASE",
+          "EXTI_IMR_MR16",
+          "EXTI_IMR_MR16_Msk",
+          "EXTI_IMR_MR16_Pos",
+          "PERIPH_BASE",
+          "PWR_EXTI_LINE_PVD",
+          "__HAL_PWR_PVD_EXTI_CLEAR_FLAG",
+          "__HAL_PWR_PVD_EXTI_GET_FLAG"
+        ],
+        "cited_dependencies": [
+          "APB2PERIPH_BASE",
+          "EXTI",
+          "EXTI_BASE",
+          "EXTI_IMR_MR16",
+          "EXTI_IMR_MR16_Msk",
+          "EXTI_IMR_MR16_Pos",
+          "PERIPH_BASE",
+          "PWR_EXTI_LINE_PVD",
+          "__HAL_PWR_PVD_EXTI_CLEAR_FLAG",
+          "__HAL_PWR_PVD_EXTI_GET_FLAG"
+        ],
+        "macro_json_bytes": 41246,
+        "input_tokens": 52440
+      }
+    ],
+    "source": "code:sha256:c0a1e24c147e87f678d693a94040ef5f9c4da4d38773ee26836911d87bf3c5a9#stm32f4.pwr/driver/stm32f4xx_hal_pwr.c/HAL_PWR_PVD_IRQHandler",
+    "question": "STM32F4 的 HAL_PWR_PVD_IRQHandler 看的是哪个寄存器的哪一位？只有别的线挂起时会调回调吗？目标线挂起时先回调还是先清，清除时具体怎么写？",
+    "selection_ms": {
+      "unchanged": 0.186,
+      "all_called": 0.301,
+      "fixed_return": 0.136,
+      "feedback": 0.192
+    }
+  },
+  "history_count": 4680,
+  "author_ms": 40541.734,
+  "readers_ms": 140828.395,
+  "precomputation_ms": 812.808,
+  "production": false,
+  "totals": {
+    "unchanged": {
+      "readers": 2,
+      "possible": 8,
+      "raw": 0,
+      "checked": 0,
+      "strict_full": 0,
+      "hard": 0,
+      "unsupported": 0,
+      "queries": 7,
+      "median_ms": 23402.325,
+      "median_search_ms": 50.835,
+      "extra_bytes": 0,
+      "tokens": 125891
+    },
+    "all_called": {
+      "readers": 2,
+      "possible": 8,
+      "raw": 8,
+      "checked": 8,
+      "strict_full": 0,
+      "hard": 2,
+      "unsupported": 2,
+      "queries": 3,
+      "median_ms": 18382.26,
+      "median_search_ms": 61.615,
+      "extra_bytes": 61869,
+      "tokens": 99540
+    },
+    "fixed_return": {
+      "readers": 2,
+      "possible": 8,
+      "raw": 0,
+      "checked": 0,
+      "strict_full": 0,
+      "hard": 0,
+      "unsupported": 0,
+      "queries": 7,
+      "median_ms": 23402.325,
+      "median_search_ms": 50.835,
+      "extra_bytes": 0,
+      "tokens": 125891
+    },
+    "feedback": {
+      "readers": 2,
+      "possible": 8,
+      "raw": 0,
+      "checked": 0,
+      "strict_full": 0,
+      "hard": 0,
+      "unsupported": 0,
+      "queries": 7,
+      "median_ms": 23402.325,
+      "median_search_ms": 50.835,
+      "extra_bytes": 0,
+      "tokens": 125891
+    }
+  }
+}

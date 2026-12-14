@@ -1,0 +1,456 @@
+{
+  "early": "1093586e3f07ef05588f0f52dba93ddb55ea3d26555a53cfbc9985920760d301",
+  "learning": {
+    "details": [
+      {
+        "id": "9b4d9d2a70a6e9212b",
+        "current": "miss",
+        "author_snapshots": 1,
+        "recovered": 1
+      },
+      {
+        "id": "df718220b0a4b8db57",
+        "current": "direct",
+        "author_snapshots": 1,
+        "recovered": 0
+      },
+      {
+        "id": "663ec79e1658fffec5",
+        "current": "direct",
+        "author_snapshots": 1,
+        "recovered": 0
+      },
+      {
+        "id": "5600071480c0ada2e9",
+        "current": "direct",
+        "author_snapshots": 1,
+        "recovered": 0
+      },
+      {
+        "id": "8f51c19e7f2aee5d37",
+        "current": "direct",
+        "author_snapshots": 1,
+        "recovered": 0
+      },
+      {
+        "id": "e5b70eeda4a013dec4",
+        "current": "direct",
+        "author_snapshots": 1,
+        "recovered": 0
+      },
+      {
+        "id": "96ad7014471e12d9da",
+        "current": "attached",
+        "author_snapshots": 2,
+        "recovered": 0
+      },
+      {
+        "id": "b8c509fa5de2d7e9e0",
+        "current": "direct",
+        "author_snapshots": 1,
+        "recovered": 0
+      },
+      {
+        "id": "ad090dd08d3d074b9b",
+        "current": "direct",
+        "author_snapshots": 2,
+        "recovered": 0
+      },
+      {
+        "id": "e5741436c3420d6541",
+        "current": "direct",
+        "author_snapshots": 1,
+        "recovered": 0
+      },
+      {
+        "id": "ffe90a6c052f706c8b",
+        "current": "direct",
+        "author_snapshots": 2,
+        "recovered": 0
+      },
+      {
+        "id": "fcdebbb79389e1d829",
+        "current": "direct",
+        "author_snapshots": 2,
+        "recovered": 0
+      },
+      {
+        "id": "8db9380781a928b1fa",
+        "current": "direct",
+        "author_snapshots": 2,
+        "recovered": 0
+      },
+      {
+        "id": "ba67019f591c5b41ae",
+        "current": "direct",
+        "author_snapshots": 2,
+        "recovered": 0
+      },
+      {
+        "id": "4f7efd11873a8c653c",
+        "current": "direct",
+        "author_snapshots": 1,
+        "recovered": 0
+      },
+      {
+        "id": "8333305f4723892c34",
+        "current": "direct",
+        "author_snapshots": 1,
+        "recovered": 0
+      },
+      {
+        "id": "c639be95cde98b3c61",
+        "current": "direct",
+        "author_snapshots": 1,
+        "recovered": 0
+      },
+      {
+        "id": "e57307d80f84257894",
+        "current": "direct",
+        "author_snapshots": 1,
+        "recovered": 0
+      },
+      {
+        "id": "7425151890295c2f31",
+        "current": "direct",
+        "author_snapshots": 1,
+        "recovered": 0
+      },
+      {
+        "id": "f245ac074c589d11fd",
+        "current": "direct",
+        "author_snapshots": 1,
+        "recovered": 0
+      },
+      {
+        "id": "1951c68283e6d3f20b",
+        "current": "direct",
+        "author_snapshots": 1,
+        "recovered": 0
+      },
+      {
+        "id": "2ad0a1d908edee2ed7",
+        "current": "attached",
+        "author_snapshots": 1,
+        "recovered": 0
+      },
+      {
+        "id": "d0007d4a431033896b",
+        "current": "direct",
+        "author_snapshots": 1,
+        "recovered": 0
+      },
+      {
+        "id": "7e18ea4396d6281d4a",
+        "current": "direct",
+        "author_snapshots": 1,
+        "recovered": 0
+      },
+      {
+        "id": "31da86b4575625dc58",
+        "current": "miss",
+        "author_snapshots": 1,
+        "recovered": 0
+      },
+      {
+        "id": "d2aac91f2793de1849",
+        "current": "attached",
+        "author_snapshots": 3,
+        "recovered": 0
+      },
+      {
+        "id": "262ee8171e06711cba",
+        "current": "direct",
+        "author_snapshots": 1,
+        "recovered": 0
+      },
+      {
+        "id": "870aee146003964276",
+        "current": "direct",
+        "author_snapshots": 2,
+        "recovered": 0
+      },
+      {
+        "id": "7b72cefd6480271a7f",
+        "current": "direct",
+        "author_snapshots": 1,
+        "recovered": 0
+      },
+      {
+        "id": "acbcaf37e4a422e17b",
+        "current": "direct",
+        "author_snapshots": 2,
+        "recovered": 0
+      },
+      {
+        "id": "546fc7824885e55a0e",
+        "current": "direct",
+        "author_snapshots": 2,
+        "recovered": 0
+      },
+      {
+        "id": "c7f67d22a37889dbb3",
+        "current": "direct",
+        "author_snapshots": 2,
+        "recovered": 0
+      },
+      {
+        "id": "686f6d4c42215ada90",
+        "current": "direct",
+        "author_snapshots": 2,
+        "recovered": 0
+      }
+    ],
+    "counts": {
+      "miss": 2,
+      "direct": 28,
+      "attached": 3
+    },
+    "inputs": [
+      {
+        "author": "27352e74ee6a6642fbe896b24c96856a96084cf738dac5436596e7c65f65be42",
+        "node": "et6001.ptimer",
+        "occurrences": 1,
+        "candidates": [
+          "d2aac91f2793de1849"
+        ],
+        "current": [
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_ClearITStatus",
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_Disable",
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_Enable",
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_GetITStatus",
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_ITDisable",
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_ITEnable",
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_Init",
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_SetPeriod",
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_StructInit",
+          "code:sha256:f35d4a97b9246ab9e01b3149f4b1eacbee8aad8d2acd7dedc04257b55ecd4ab3#et6001.ptimer/test/main.c/PIT64_0_IRQHandler",
+          "code:sha256:f35d4a97b9246ab9e01b3149f4b1eacbee8aad8d2acd7dedc04257b55ecd4ab3#et6001.ptimer/test/main.c/PTIMER_peripheral_init",
+          "code:sha256:f35d4a97b9246ab9e01b3149f4b1eacbee8aad8d2acd7dedc04257b55ecd4ab3#et6001.ptimer/test/main.c/main"
+        ],
+        "dependencies": [
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/IS_PRESCALER_VALUE",
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/IS_PTIM_32_PERIPH",
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/MAX_PRESCALER_VALUE",
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_BIT_SET",
+          "code:sha256:fc7b7336d555a66c4332ebd48e7db8196d437356a421acd453120aa37ecb848f#et6001.ptimer/driver/et6x_ptimer.h/IS_LOAD_MODE",
+          "code:sha256:fc7b7336d555a66c4332ebd48e7db8196d437356a421acd453120aa37ecb848f#et6001.ptimer/driver/et6x_ptimer.h/IS_PTIM_ALL_PERIPH",
+          "code:sha256:fc7b7336d555a66c4332ebd48e7db8196d437356a421acd453120aa37ecb848f#et6001.ptimer/driver/et6x_ptimer.h/IS_WORK_MODE",
+          "code:sha256:fc7b7336d555a66c4332ebd48e7db8196d437356a421acd453120aa37ecb848f#et6001.ptimer/driver/et6x_ptimer.h/PTIM_LOAD_IMMEDIATELY",
+          "code:sha256:fc7b7336d555a66c4332ebd48e7db8196d437356a421acd453120aa37ecb848f#et6001.ptimer/driver/et6x_ptimer.h/PTIM_LOAD_SHADOW",
+          "code:sha256:fc7b7336d555a66c4332ebd48e7db8196d437356a421acd453120aa37ecb848f#et6001.ptimer/driver/et6x_ptimer.h/PTIM_TIM_SET_CPU_HALT_BIT",
+          "code:sha256:fc7b7336d555a66c4332ebd48e7db8196d437356a421acd453120aa37ecb848f#et6001.ptimer/driver/et6x_ptimer.h/PTIM_TIM_SET_EN_BIT",
+          "code:sha256:fc7b7336d555a66c4332ebd48e7db8196d437356a421acd453120aa37ecb848f#et6001.ptimer/driver/et6x_ptimer.h/PTIM_TIM_SET_LOAD_PER_BIT",
+          "code:sha256:fc7b7336d555a66c4332ebd48e7db8196d437356a421acd453120aa37ecb848f#et6001.ptimer/driver/et6x_ptimer.h/PTIM_TIM_SET_SHANDOW_BIT",
+          "code:sha256:fc7b7336d555a66c4332ebd48e7db8196d437356a421acd453120aa37ecb848f#et6001.ptimer/driver/et6x_ptimer.h/PTIM_TIM_SET_WORK_MODE_BIT",
+          "code:sha256:fc7b7336d555a66c4332ebd48e7db8196d437356a421acd453120aa37ecb848f#et6001.ptimer/driver/et6x_ptimer.h/PTIM_WORK_FREERUN",
+          "code:sha256:fc7b7336d555a66c4332ebd48e7db8196d437356a421acd453120aa37ecb848f#et6001.ptimer/driver/et6x_ptimer.h/PTIM_WORK_ONESHOT"
+        ],
+        "added": [],
+        "added_dependencies": []
+      },
+      {
+        "author": "7d2187595a28cfa14afd7cf790540de82bd04b1efd3dffc21b2cc10727ebd6cd",
+        "node": "et6001.pga",
+        "occurrences": 4,
+        "candidates": [
+          "1951c68283e6d3f20b",
+          "2ad0a1d908edee2ed7",
+          "31da86b4575625dc58",
+          "7e18ea4396d6281d4a",
+          "d0007d4a431033896b",
+          "f245ac074c589d11fd"
+        ],
+        "current": [
+          "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/DEFAULT_TRIM_OS_NMOS_VAL",
+          "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/DEFAULT_TRIM_OS_PMOS_VAL",
+          "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/PGA_Enable",
+          "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/PGA_Init",
+          "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/PGA_StructInit",
+          "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/ACMP_PGA_cDAC_input_init",
+          "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/PGA_gain_2_init"
+        ],
+        "dependencies": [
+          "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/DEFAULT_TRIM_OS_NMOS_VAL",
+          "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/DEFAULT_TRIM_OS_PMOS_VAL",
+          "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/IS_PGA_CONNECT_OUTPUT_PARAM",
+          "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/IS_PGA_WORK_MODE_PARAM",
+          "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/MAX_PGA_CH"
+        ],
+        "added": [],
+        "added_dependencies": []
+      },
+      {
+        "author": "b7c1a8d3ebf12462350578d749d7609da9a5e0454e0695e007088a19a7574c6c",
+        "node": "et6801.sysc",
+        "occurrences": 1,
+        "candidates": [
+          "9b4d9d2a70a6e9212b"
+        ],
+        "current": [
+          "code:sha256:02b7ffbf17d706f4e4721d30b251dfc089502fbacccd9747e18fdb624e4af5b1#et6801.sysc/driver/et6x_sysctrl.c/SYSCTRL_configFLASHBankSwapMode"
+        ],
+        "dependencies": [],
+        "added": [
+          "code:sha256:02b7ffbf17d706f4e4721d30b251dfc089502fbacccd9747e18fdb624e4af5b1#et6801.sysc/driver/et6x_sysctrl.c/SYSCTRL_selectSYSCNTClockSource"
+        ],
+        "added_dependencies": []
+      },
+      {
+        "author": "b9721132afe2f8f5b4d5bbeb9fd6e1929d83d9e8ebc640f9bf1021c2a0b7effe",
+        "node": "et6001.ptimer",
+        "occurrences": 3,
+        "candidates": [
+          "546fc7824885e55a0e",
+          "686f6d4c42215ada90",
+          "870aee146003964276",
+          "8db9380781a928b1fa",
+          "96ad7014471e12d9da",
+          "acbcaf37e4a422e17b",
+          "ad090dd08d3d074b9b",
+          "ba67019f591c5b41ae",
+          "c7f67d22a37889dbb3",
+          "d2aac91f2793de1849",
+          "fcdebbb79389e1d829",
+          "ffe90a6c052f706c8b"
+        ],
+        "current": [
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_ClearITStatus",
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_Disable",
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_Enable",
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_GetITStatus",
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_ITDisable",
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_ITEnable",
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_Init",
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_StructInit",
+          "code:sha256:f35d4a97b9246ab9e01b3149f4b1eacbee8aad8d2acd7dedc04257b55ecd4ab3#et6001.ptimer/test/main.c/PIT64_0_IRQHandler",
+          "code:sha256:f35d4a97b9246ab9e01b3149f4b1eacbee8aad8d2acd7dedc04257b55ecd4ab3#et6001.ptimer/test/main.c/PTIMER_peripheral_init",
+          "code:sha256:f35d4a97b9246ab9e01b3149f4b1eacbee8aad8d2acd7dedc04257b55ecd4ab3#et6001.ptimer/test/main.c/main"
+        ],
+        "dependencies": [
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/IS_PRESCALER_VALUE",
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/IS_PTIM_32_PERIPH",
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/MAX_PRESCALER_VALUE",
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_BIT_SET",
+          "code:sha256:fc7b7336d555a66c4332ebd48e7db8196d437356a421acd453120aa37ecb848f#et6001.ptimer/driver/et6x_ptimer.h/IS_LOAD_MODE",
+          "code:sha256:fc7b7336d555a66c4332ebd48e7db8196d437356a421acd453120aa37ecb848f#et6001.ptimer/driver/et6x_ptimer.h/IS_PTIM_ALL_PERIPH",
+          "code:sha256:fc7b7336d555a66c4332ebd48e7db8196d437356a421acd453120aa37ecb848f#et6001.ptimer/driver/et6x_ptimer.h/IS_WORK_MODE",
+          "code:sha256:fc7b7336d555a66c4332ebd48e7db8196d437356a421acd453120aa37ecb848f#et6001.ptimer/driver/et6x_ptimer.h/PTIM_LOAD_IMMEDIATELY",
+          "code:sha256:fc7b7336d555a66c4332ebd48e7db8196d437356a421acd453120aa37ecb848f#et6001.ptimer/driver/et6x_ptimer.h/PTIM_LOAD_SHADOW",
+          "code:sha256:fc7b7336d555a66c4332ebd48e7db8196d437356a421acd453120aa37ecb848f#et6001.ptimer/driver/et6x_ptimer.h/PTIM_TIM_SET_CPU_HALT_BIT",
+          "code:sha256:fc7b7336d555a66c4332ebd48e7db8196d437356a421acd453120aa37ecb848f#et6001.ptimer/driver/et6x_ptimer.h/PTIM_TIM_SET_EN_BIT",
+          "code:sha256:fc7b7336d555a66c4332ebd48e7db8196d437356a421acd453120aa37ecb848f#et6001.ptimer/driver/et6x_ptimer.h/PTIM_TIM_SET_LOAD_PER_BIT",
+          "code:sha256:fc7b7336d555a66c4332ebd48e7db8196d437356a421acd453120aa37ecb848f#et6001.ptimer/driver/et6x_ptimer.h/PTIM_TIM_SET_SHANDOW_BIT",
+          "code:sha256:fc7b7336d555a66c4332ebd48e7db8196d437356a421acd453120aa37ecb848f#et6001.ptimer/driver/et6x_ptimer.h/PTIM_TIM_SET_WORK_MODE_BIT",
+          "code:sha256:fc7b7336d555a66c4332ebd48e7db8196d437356a421acd453120aa37ecb848f#et6001.ptimer/driver/et6x_ptimer.h/PTIM_WORK_FREERUN",
+          "code:sha256:fc7b7336d555a66c4332ebd48e7db8196d437356a421acd453120aa37ecb848f#et6001.ptimer/driver/et6x_ptimer.h/PTIM_WORK_ONESHOT"
+        ],
+        "added": [],
+        "added_dependencies": []
+      },
+      {
+        "author": "c3cfd663b54808fbe5807251f9ff4da0fe35f634da619f14c1e9a8375e07a610",
+        "node": "et6001.fdcan",
+        "occurrences": 1,
+        "candidates": [
+          "4f7efd11873a8c653c",
+          "5600071480c0ada2e9",
+          "663ec79e1658fffec5",
+          "7425151890295c2f31",
+          "8333305f4723892c34",
+          "8f51c19e7f2aee5d37",
+          "c639be95cde98b3c61",
+          "df718220b0a4b8db57",
+          "e57307d80f84257894",
+          "e5b70eeda4a013dec4"
+        ],
+        "current": [
+          "code:sha256:441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232#et6001.fdcan/test/test_canfd.c/FDCAN_TestCase_PowerDown",
+          "code:sha256:441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232#et6001.fdcan/test/test_canfd.c/FDCAN_TestCase_WaterMark",
+          "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_ConfigFifoWatermark",
+          "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_EnterPowerDownMode",
+          "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_ExitPowerDownMode"
+        ],
+        "dependencies": [
+          "code:sha256:d63269f3fecab0231f1e8691d4e358413c9af2b4165b8c71ff969eeaaa1e578f#et6001.fdcan/driver/et6x_fdcan.h/FDCAN_CFG_RX_FIFO0",
+          "code:sha256:d63269f3fecab0231f1e8691d4e358413c9af2b4165b8c71ff969eeaaa1e578f#et6001.fdcan/driver/et6x_fdcan.h/FDCAN_CFG_RX_FIFO1",
+          "code:sha256:d63269f3fecab0231f1e8691d4e358413c9af2b4165b8c71ff969eeaaa1e578f#et6001.fdcan/driver/et6x_fdcan.h/FDCAN_CFG_TX_EVENT_FIFO",
+          "code:sha256:d63269f3fecab0231f1e8691d4e358413c9af2b4165b8c71ff969eeaaa1e578f#et6001.fdcan/driver/et6x_fdcan.h/IS_FDCAN_FIFO_WATERMARK",
+          "code:sha256:d63269f3fecab0231f1e8691d4e358413c9af2b4165b8c71ff969eeaaa1e578f#et6001.fdcan/driver/et6x_fdcan.h/IS_FDCAN_MAX_VALUE",
+          "code:sha256:d63269f3fecab0231f1e8691d4e358413c9af2b4165b8c71ff969eeaaa1e578f#et6001.fdcan/driver/et6x_fdcan.h/IS_FDCAN_VALID_HANDLE"
+        ],
+        "added": [],
+        "added_dependencies": []
+      },
+      {
+        "author": "f770e07c324e46b659492792d180269453f56e7ec38684c22d8a4432a40fd242",
+        "node": "et6001.ptimer",
+        "occurrences": 1,
+        "candidates": [
+          "262ee8171e06711cba",
+          "546fc7824885e55a0e",
+          "686f6d4c42215ada90",
+          "7b72cefd6480271a7f",
+          "870aee146003964276",
+          "8db9380781a928b1fa",
+          "96ad7014471e12d9da",
+          "acbcaf37e4a422e17b",
+          "ad090dd08d3d074b9b",
+          "b8c509fa5de2d7e9e0",
+          "ba67019f591c5b41ae",
+          "c7f67d22a37889dbb3",
+          "d2aac91f2793de1849",
+          "e5741436c3420d6541",
+          "fcdebbb79389e1d829",
+          "ffe90a6c052f706c8b"
+        ],
+        "current": [
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_ClearITStatus",
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_Disable",
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_Enable",
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_GetITStatus",
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_ITDisable",
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_ITEnable",
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_Init",
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_SetPeriod",
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_StructInit",
+          "code:sha256:f35d4a97b9246ab9e01b3149f4b1eacbee8aad8d2acd7dedc04257b55ecd4ab3#et6001.ptimer/test/main.c/PIT64_0_IRQHandler",
+          "code:sha256:f35d4a97b9246ab9e01b3149f4b1eacbee8aad8d2acd7dedc04257b55ecd4ab3#et6001.ptimer/test/main.c/PTIMER_peripheral_init",
+          "code:sha256:f35d4a97b9246ab9e01b3149f4b1eacbee8aad8d2acd7dedc04257b55ecd4ab3#et6001.ptimer/test/main.c/main"
+        ],
+        "dependencies": [
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/IS_PRESCALER_VALUE",
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/IS_PTIM_32_PERIPH",
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/MAX_PRESCALER_VALUE",
+          "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_BIT_SET",
+          "code:sha256:fc7b7336d555a66c4332ebd48e7db8196d437356a421acd453120aa37ecb848f#et6001.ptimer/driver/et6x_ptimer.h/IS_LOAD_MODE",
+          "code:sha256:fc7b7336d555a66c4332ebd48e7db8196d437356a421acd453120aa37ecb848f#et6001.ptimer/driver/et6x_ptimer.h/IS_PTIM_ALL_PERIPH",
+          "code:sha256:fc7b7336d555a66c4332ebd48e7db8196d437356a421acd453120aa37ecb848f#et6001.ptimer/driver/et6x_ptimer.h/IS_WORK_MODE",
+          "code:sha256:fc7b7336d555a66c4332ebd48e7db8196d437356a421acd453120aa37ecb848f#et6001.ptimer/driver/et6x_ptimer.h/PTIM_LOAD_IMMEDIATELY",
+          "code:sha256:fc7b7336d555a66c4332ebd48e7db8196d437356a421acd453120aa37ecb848f#et6001.ptimer/driver/et6x_ptimer.h/PTIM_LOAD_SHADOW",
+          "code:sha256:fc7b7336d555a66c4332ebd48e7db8196d437356a421acd453120aa37ecb848f#et6001.ptimer/driver/et6x_ptimer.h/PTIM_TIM_SET_CPU_HALT_BIT",
+          "code:sha256:fc7b7336d555a66c4332ebd48e7db8196d437356a421acd453120aa37ecb848f#et6001.ptimer/driver/et6x_ptimer.h/PTIM_TIM_SET_EN_BIT",
+          "code:sha256:fc7b7336d555a66c4332ebd48e7db8196d437356a421acd453120aa37ecb848f#et6001.ptimer/driver/et6x_ptimer.h/PTIM_TIM_SET_LOAD_PER_BIT",
+          "code:sha256:fc7b7336d555a66c4332ebd48e7db8196d437356a421acd453120aa37ecb848f#et6001.ptimer/driver/et6x_ptimer.h/PTIM_TIM_SET_SHANDOW_BIT",
+          "code:sha256:fc7b7336d555a66c4332ebd48e7db8196d437356a421acd453120aa37ecb848f#et6001.ptimer/driver/et6x_ptimer.h/PTIM_TIM_SET_WORK_MODE_BIT",
+          "code:sha256:fc7b7336d555a66c4332ebd48e7db8196d437356a421acd453120aa37ecb848f#et6001.ptimer/driver/et6x_ptimer.h/PTIM_WORK_FREERUN",
+          "code:sha256:fc7b7336d555a66c4332ebd48e7db8196d437356a421acd453120aa37ecb848f#et6001.ptimer/driver/et6x_ptimer.h/PTIM_WORK_ONESHOT"
+        ],
+        "added": [],
+        "added_dependencies": []
+      }
+    ],
+    "proposals": [
+      {
+        "author": "b7c1a8d3ebf12462350578d749d7609da9a5e0454e0695e007088a19a7574c6c",
+        "node": "et6801.sysc",
+        "programs": {
+          "{symbol}": 1
+        }
+      }
+    ]
+  },
+  "programs": {
+    "{symbol}": 1
+  }
+}

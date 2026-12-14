@@ -1,0 +1,943 @@
+{
+  "general": [
+    {
+      "tag": "93c429d7e0c40e",
+      "arms": [
+        "parent"
+      ],
+      "reused": true,
+      "receipt": {
+        "body_first": "52412ca5a4839441311b02a06050638742541c14dc499ee500cb8246b5a14318",
+        "first": [
+          "HAL_CEC_SetDeviceAddress"
+        ],
+        "target_seen": true,
+        "symbols": [
+          "APB1PERIPH_BASE",
+          "CEC",
+          "CEC_BASE",
+          "CEC_CFGR_OAR",
+          "CEC_CFGR_OAR_Msk",
+          "CEC_CFGR_OAR_Pos",
+          "CEC_CR_CECEN",
+          "CEC_CR_CECEN_Msk",
+          "CEC_CR_CECEN_Pos",
+          "CEC_OWN_ADDRESS_NONE",
+          "HAL_CEC_ERROR_ARBLST",
+          "HAL_CEC_ERROR_BRE",
+          "HAL_CEC_ERROR_LBPE",
+          "HAL_CEC_ERROR_NONE",
+          "HAL_CEC_ERROR_RXACKE",
+          "HAL_CEC_ERROR_RXOVR",
+          "HAL_CEC_ERROR_SBPE",
+          "HAL_CEC_ERROR_TXACKE",
+          "HAL_CEC_ERROR_TXERR",
+          "HAL_CEC_ERROR_TXUDR",
+          "HAL_CEC_STATE_BUSY",
+          "HAL_CEC_STATE_READY",
+          "IS_CEC_OWN_ADDRESS",
+          "PERIPH_BASE",
+          "__HAL_CEC_CLEAR_OAR",
+          "__HAL_CEC_DISABLE",
+          "__HAL_CEC_ENABLE",
+          "__HAL_CEC_FIRST_BYTE_TX_SET",
+          "__HAL_CEC_GET_FLAG",
+          "__HAL_CEC_LAST_BYTE_TX_SET",
+          "__HAL_CEC_SET_OAR",
+          "__HAL_LOCK",
+          "__HAL_UNLOCK"
+        ],
+        "calls": 0,
+        "bytes": 14627,
+        "queries": []
+      },
+      "proven": true,
+      "score": {
+        "label": "pass",
+        "tested": 312,
+        "failed": 0,
+        "counterexample": null,
+        "body": "1b16334bbad6709ca0752d06320364fbd1239db93b93e42a2149ab35a6fbee85"
+      },
+      "score_ms": 2.801,
+      "pass_with_evidence": true,
+      "logs": {
+        "context.json": "f41800d07c52b679239fdcdb16c5513d1a845b78607e2724b1531e03b2533350",
+        "result.json": "45d12f378d4168a4aa608ab9a33f306bff39a304ac8e5b1db1fba1d8c0de6748",
+        "submission.json": "84008bc553870e58e088487e12dd4088e783957bcd3c9750646dfd261300f0a2",
+        "metrics.json": "e76caa27053e54ee961279a13d7f8889a11272b88c7b060e73ce98b1a8400888",
+        "search.jsonl": "c72a59a6f48321da0c540f95133970fa09952c7d5ab4b8f38628de32bef300a9",
+        "host.jsonl": "377ea299909d3f074e319632dbc7d10bd397c518c799d6652e3145086c082bee"
+      },
+      "thread": "73ca7f9c218ba1bcff934dea4873584c4ca66df5b2b89edd1cc2a1114ebd820a",
+      "status": "answered",
+      "answer": "本版驱动在 `own` 非零时将地址位按位或入 CFGR；`own` 为零时清除 CFGR 的地址字段。函数如下：\n\n```python\ndef cec_update(cfgr, own):\n    if own != 0:\n        return (cfgr | (own << 16)) & 0xFFFFFFFF\n    return cfgr & ~0x7FFF0000 & 0xFFFFFFFF\n```\n\n因此，非零地址会保留原来已置位的地址位；它不会先清除旧地址。其他 CFGR 位保持不变。",
+      "refs": [
+        "code:sha256:c45179bb7b11913fa53dd166f136a0964980ec5750fad9e681735b9d7768f726#stm32f4.cec/driver/stm32f4xx_hal_cec.c/HAL_CEC_SetDeviceAddress"
+      ],
+      "ms": 10384.57,
+      "search_ms": 42.78,
+      "calls": 0
+    },
+    {
+      "tag": "871001c127dd90",
+      "arms": [
+        "stock"
+      ],
+      "reused": true,
+      "receipt": {
+        "body_first": "52412ca5a4839441311b02a06050638742541c14dc499ee500cb8246b5a14318",
+        "first": [
+          "HAL_CEC_SetDeviceAddress"
+        ],
+        "target_seen": true,
+        "symbols": [],
+        "calls": 1,
+        "bytes": 2382,
+        "queries": [
+          "CEC_OWN_ADDRESS_NONE CEC_CFGR_OAR 定义 数值"
+        ]
+      },
+      "proven": true,
+      "score": {
+        "label": "missing"
+      },
+      "score_ms": 0.04,
+      "pass_with_evidence": false,
+      "logs": {
+        "context.json": "a700b52c62d6529fbb2e69a1697c59c97a16e742230cc93d74ca1924ffb08c6b",
+        "result.json": "a11d7e6492ee1b88460f46de3b20b68adc2c5f36d37d97a4e0a026acb733a204",
+        "submission.json": "4d26438e48e92f7ae047082e5c35088916f4acd9d8bf99d659d1b0b7aad637b5",
+        "metrics.json": "671647f8fc085289cf3fc31976d35b2bb2e80c68ce1c45e2e4236e9ce7c7a2df",
+        "search.jsonl": "b0ed95b8a104264188200deef2802b9d24466eac3ad930198c906a867ac05190",
+        "host.jsonl": "9306ad81a93544be144caa6cd61db89490f2c20e02f3f3166d60a63ec033acf1"
+      },
+      "thread": "6bfbae8a216ab6408323be3a6a92e97aae782e94ba4b7c776dc5a65381ebde5f",
+      "status": "insufficient",
+      "answer": "现有记录不足以写出可独立运行的函数：驱动片段没有给出 `CEC_OWN_ADDRESS_NONE` 和 `CEC_CFGR_OAR` 的数值，无法确定何时进入清空分支及该分支清除哪些位。\n\n已知的复算逻辑是：当 `own != CEC_OWN_ADDRESS_NONE` 时，返回 `(cfgr | (own << 16)) & 0xFFFFFFFF`；否则返回 `(cfgr & ~CEC_CFGR_OAR) & 0xFFFFFFFF`。非清空分支使用按位或，会保留之前已置位的地址位。\n\n请提供本版头文件中这两个常量的定义，才能补全独立函数。",
+      "refs": [
+        "code:sha256:c45179bb7b11913fa53dd166f136a0964980ec5750fad9e681735b9d7768f726#stm32f4.cec/driver/stm32f4xx_hal_cec.c/HAL_CEC_SetDeviceAddress"
+      ],
+      "ms": 17547.01,
+      "search_ms": 87.92,
+      "calls": 1
+    },
+    {
+      "tag": "34d9dad5682ecd",
+      "arms": [
+        "stock"
+      ],
+      "reused": true,
+      "receipt": {
+        "body_first": "52412ca5a4839441311b02a06050638742541c14dc499ee500cb8246b5a14318",
+        "first": [
+          "HAL_CEC_SetDeviceAddress"
+        ],
+        "target_seen": true,
+        "symbols": [],
+        "calls": 2,
+        "bytes": 3573,
+        "queries": [
+          "CEC_CFGR_OAR CEC_OWN_ADDRESS_NONE 定义 位掩码 STM32F446",
+          "HAL_CEC_SetDeviceAddress own address mask CFGR OAR"
+        ]
+      },
+      "proven": true,
+      "score": {
+        "label": "missing"
+      },
+      "score_ms": 0.036,
+      "pass_with_evidence": false,
+      "logs": {
+        "context.json": "a700b52c62d6529fbb2e69a1697c59c97a16e742230cc93d74ca1924ffb08c6b",
+        "result.json": "f997019c888a829f344b3c94a5b69fe5e32b14acd61f6277db8ecd901a17c646",
+        "submission.json": "e9923b89726d3affafcb06ebd3560c8ab912663ddf3a2260cf61dc380085e272",
+        "metrics.json": "4fa68c5b2da82995e7f05fd88f16187abbd2c745311c70d3d015b7bd863581bc",
+        "search.jsonl": "2b1b7559537cf6450775e94e9ca3b9e121c73cac0c410ca287f681fc40f1e1e7",
+        "host.jsonl": "651e53d6c3f8a15ac040b22d43c7f11858e7783f46385f18bb354afe4a4687b9"
+      },
+      "thread": "758db222afbed6f2989b54c7fe5b57ed332fc1dc7282c29b0a6bada228da8b47",
+      "status": "insufficient",
+      "answer": "现有记录不足以写出包含清空情形的独立函数：驱动代码使用了 `CEC_OWN_ADDRESS_NONE` 和 `CEC_CFGR_OAR`，但没有给出这两个宏的数值。需要本版 HAL 和设备头文件中的定义，才能确定清空分支的触发条件和位掩码。\n\n可以确认的是，非清空分支执行 `cfgr | (own << 16)`：它会累加地址位，不会先清除已有地址位。",
+      "refs": [
+        "code:sha256:c45179bb7b11913fa53dd166f136a0964980ec5750fad9e681735b9d7768f726#stm32f4.cec/driver/stm32f4xx_hal_cec.c/HAL_CEC_SetDeviceAddress"
+      ],
+      "ms": 16886.55,
+      "search_ms": 100.9,
+      "calls": 2
+    },
+    {
+      "tag": "6f4bfd0aa380f9",
+      "arms": [
+        "parent"
+      ],
+      "reused": true,
+      "receipt": {
+        "body_first": "52412ca5a4839441311b02a06050638742541c14dc499ee500cb8246b5a14318",
+        "first": [
+          "HAL_CEC_SetDeviceAddress"
+        ],
+        "target_seen": true,
+        "symbols": [
+          "APB1PERIPH_BASE",
+          "CEC",
+          "CEC_BASE",
+          "CEC_CFGR_OAR",
+          "CEC_CFGR_OAR_Msk",
+          "CEC_CFGR_OAR_Pos",
+          "CEC_CR_CECEN",
+          "CEC_CR_CECEN_Msk",
+          "CEC_CR_CECEN_Pos",
+          "CEC_OWN_ADDRESS_NONE",
+          "HAL_CEC_ERROR_ARBLST",
+          "HAL_CEC_ERROR_BRE",
+          "HAL_CEC_ERROR_LBPE",
+          "HAL_CEC_ERROR_NONE",
+          "HAL_CEC_ERROR_RXACKE",
+          "HAL_CEC_ERROR_RXOVR",
+          "HAL_CEC_ERROR_SBPE",
+          "HAL_CEC_ERROR_TXACKE",
+          "HAL_CEC_ERROR_TXERR",
+          "HAL_CEC_ERROR_TXUDR",
+          "HAL_CEC_STATE_BUSY",
+          "HAL_CEC_STATE_READY",
+          "IS_CEC_OWN_ADDRESS",
+          "PERIPH_BASE",
+          "__HAL_CEC_CLEAR_OAR",
+          "__HAL_CEC_DISABLE",
+          "__HAL_CEC_ENABLE",
+          "__HAL_CEC_FIRST_BYTE_TX_SET",
+          "__HAL_CEC_GET_FLAG",
+          "__HAL_CEC_LAST_BYTE_TX_SET",
+          "__HAL_CEC_SET_OAR",
+          "__HAL_LOCK",
+          "__HAL_UNLOCK"
+        ],
+        "calls": 0,
+        "bytes": 14627,
+        "queries": []
+      },
+      "proven": true,
+      "score": {
+        "label": "pass",
+        "tested": 312,
+        "failed": 0,
+        "counterexample": null,
+        "body": "b9306e6ef5d422a369b4df53abc2d5e7cdd29b0212a12e663a3461b7513dc2ac"
+      },
+      "score_ms": 2.572,
+      "pass_with_evidence": true,
+      "logs": {
+        "context.json": "f41800d07c52b679239fdcdb16c5513d1a845b78607e2724b1531e03b2533350",
+        "result.json": "2a2843f5609d12dd32feb25d0b29e28246007b75a172ed8095f639689f62c30e",
+        "submission.json": "a256911b94cf6c8207fa8c65b08135c8f9ad440a37a9804d2a1f3a3217ee8ae7",
+        "metrics.json": "186ccf79431442f359b33f91c126e2ddc9941cd354ef669f35af5720125fea3a",
+        "search.jsonl": "ecea67b4f361c84d52845614645931acb87238aee0a813a552a233d8c2344b9e",
+        "host.jsonl": "8c5c40c99d89592c70ac2742f9cc6cfdc4ce632508aa4f54314715a366ccac57"
+      },
+      "thread": "54c95af69469c9c7ea9049f9ade34e548fc98c44aa9ede16faaf703ab61d1b93",
+      "status": "answered",
+      "answer": "```python\ndef cec_update(cfgr, own):\n    if own == 0:  # CEC_OWN_ADDRESS_NONE\n        return cfgr & ~0x7FFF0000 & 0xFFFFFFFF\n    return (cfgr | (own << 16)) & 0xFFFFFFFF\n```\n\n本版驱动对非零地址执行按位或，因此会保留原有的地址位；只有 `own == 0` 时才清除整个 OAR 字段。其余 CFGR 位保持不变。",
+      "refs": [
+        "code:sha256:c45179bb7b11913fa53dd166f136a0964980ec5750fad9e681735b9d7768f726#stm32f4.cec/driver/stm32f4xx_hal_cec.c/HAL_CEC_SetDeviceAddress"
+      ],
+      "ms": 9884.96,
+      "search_ms": 47.13,
+      "calls": 0
+    },
+    {
+      "tag": "a4eb4fef4916d5",
+      "arms": [
+        "trace",
+        "control"
+      ],
+      "reused": false,
+      "receipt": {
+        "body_first": "52412ca5a4839441311b02a06050638742541c14dc499ee500cb8246b5a14318",
+        "first": [
+          "HAL_CEC_SetDeviceAddress"
+        ],
+        "target_seen": true,
+        "symbols": [
+          "APB1PERIPH_BASE",
+          "CEC",
+          "CEC_BASE",
+          "CEC_CFGR_OAR",
+          "CEC_CFGR_OAR_Msk",
+          "CEC_CFGR_OAR_Pos",
+          "CEC_OWN_ADDRESS_NONE",
+          "HAL_CEC_STATE_READY",
+          "PERIPH_BASE"
+        ],
+        "calls": 0,
+        "bytes": 4447,
+        "queries": []
+      },
+      "proven": true,
+      "score": {
+        "label": "pass",
+        "tested": 312,
+        "failed": 0,
+        "counterexample": null,
+        "body": "037575c3c334481346d1143bb4142a372b9c40271149b7928ac557c710f2e7fb"
+      },
+      "score_ms": 2.57,
+      "pass_with_evidence": true,
+      "logs": {
+        "context.json": "7972a9e8359ec93dfc630e8aee45759ff1cf28f01508a42f8560158c00a80079",
+        "result.json": "e7b8a8f55ae2f4c9576e71362966f4c27d6a37d12c337a1e85887b281ecc6a3b",
+        "submission.json": "9ed0ad31f3381ed639ecc7ab9350edc44766e5485c40dc225ded7ab775a5870e",
+        "metrics.json": "5c6a9bbeac2d3590fd161fdd33f7049b2671b3f10d9ebcd7ad9dd3a74f0e8b40",
+        "search.jsonl": "577050319951f52b149665fa255eff75d62f2fd126c8890158129ac6f696584c",
+        "host.jsonl": "6b871dede576ca17ce9fe4939228fe0c1c9dec391e353ccb70cfd8bcbf5d902d"
+      },
+      "thread": "5ea1c79ef15430af2949afe6b0427d9590aed0496c4ae4cce597651cccec13a8",
+      "status": "answered",
+      "answer": "```python\ndef cec_update(cfgr, own):\n    if own != 0:  # CEC_OWN_ADDRESS_NONE\n        return (cfgr | (own << 16)) & 0xFFFFFFFF\n    return cfgr & 0x8000FFFF\n```\n\n非零地址通过按位或写入，已有地址位会保留；`own == 0` 时清除 CFGR 的第 16～30 位。其他位保持不变，结果为 uint32 范围内的整数。",
+      "refs": [
+        "code:sha256:c45179bb7b11913fa53dd166f136a0964980ec5750fad9e681735b9d7768f726#stm32f4.cec/driver/stm32f4xx_hal_cec.c/HAL_CEC_SetDeviceAddress"
+      ],
+      "ms": 10653.98,
+      "search_ms": 45.8,
+      "calls": 0
+    },
+    {
+      "tag": "33bbc78f29ee46",
+      "arms": [
+        "trim"
+      ],
+      "reused": false,
+      "receipt": {
+        "body_first": "52412ca5a4839441311b02a06050638742541c14dc499ee500cb8246b5a14318",
+        "first": [
+          "HAL_CEC_SetDeviceAddress"
+        ],
+        "target_seen": true,
+        "symbols": [
+          "APB1PERIPH_BASE",
+          "CEC",
+          "CEC_BASE",
+          "CEC_CFGR_OAR",
+          "CEC_CFGR_OAR_Msk",
+          "CEC_CFGR_OAR_Pos",
+          "CEC_OWN_ADDRESS_NONE",
+          "IS_CEC_OWN_ADDRESS",
+          "__HAL_CEC_ENABLE"
+        ],
+        "calls": 0,
+        "bytes": 4403,
+        "queries": []
+      },
+      "proven": true,
+      "score": {
+        "label": "pass",
+        "tested": 312,
+        "failed": 0,
+        "counterexample": null,
+        "body": "037575c3c334481346d1143bb4142a372b9c40271149b7928ac557c710f2e7fb"
+      },
+      "score_ms": 2.339,
+      "pass_with_evidence": true,
+      "logs": {
+        "context.json": "c8cca1c9652828d9924971cf2cf2d0b5ff78b5f220b07f822567b56921a03a0f",
+        "result.json": "fd97883b7dae7875eca06019233ffa01d05feb0f41864d5fc737dd216633cbd7",
+        "submission.json": "20433bd3f4562703a948caee8fae28f5f0b76bf4645456549bb739013c48587c",
+        "metrics.json": "ddac65c2b24282d7b9bf143d9a8843583a32d2105c32fe01ecd3bf8f4921469c",
+        "search.jsonl": "e4d556be8670ba6facb6569a4cdeeccf0c472f5c7c5445d80aeec9400f9fd25d",
+        "host.jsonl": "f848e1cdad46133d78608b3a7b41c7f009381f7e92432a1e6549a74c4df5483e"
+      },
+      "thread": "315fed1435ffa6f73ffd0f3a874c1817d0429e8c2b3228c9b3c0a4c3f5c3fa02",
+      "status": "answered",
+      "answer": "```python\ndef cec_update(cfgr, own):\n    if own != 0:\n        return (cfgr | (own << 16)) & 0xFFFFFFFF\n    return cfgr & 0x8000FFFF\n```\n本版驱动在 `own` 非零时将地址位按位或入 CFGR，不会先清除原有地址位；`own` 为零时清除 CFGR 的第 16～30 位，其余位保持不变。",
+      "refs": [
+        "code:sha256:c45179bb7b11913fa53dd166f136a0964980ec5750fad9e681735b9d7768f726#stm32f4.cec/driver/stm32f4xx_hal_cec.c/HAL_CEC_SetDeviceAddress"
+      ],
+      "ms": 11611.24,
+      "search_ms": 46.12,
+      "calls": 0
+    },
+    {
+      "tag": "78254d8fca3e3f",
+      "arms": [
+        "trim"
+      ],
+      "reused": false,
+      "receipt": {
+        "body_first": "52412ca5a4839441311b02a06050638742541c14dc499ee500cb8246b5a14318",
+        "first": [
+          "HAL_CEC_SetDeviceAddress"
+        ],
+        "target_seen": true,
+        "symbols": [
+          "APB1PERIPH_BASE",
+          "CEC",
+          "CEC_BASE",
+          "CEC_CFGR_OAR",
+          "CEC_CFGR_OAR_Msk",
+          "CEC_CFGR_OAR_Pos",
+          "CEC_OWN_ADDRESS_NONE",
+          "IS_CEC_OWN_ADDRESS",
+          "__HAL_CEC_ENABLE"
+        ],
+        "calls": 0,
+        "bytes": 4403,
+        "queries": []
+      },
+      "proven": true,
+      "score": {
+        "label": "pass",
+        "tested": 312,
+        "failed": 0,
+        "counterexample": null,
+        "body": "b9306e6ef5d422a369b4df53abc2d5e7cdd29b0212a12e663a3461b7513dc2ac"
+      },
+      "score_ms": 3.218,
+      "pass_with_evidence": true,
+      "logs": {
+        "context.json": "c8cca1c9652828d9924971cf2cf2d0b5ff78b5f220b07f822567b56921a03a0f",
+        "result.json": "525bb905ba00dfa745d820d54be9b7e820b547b1cb54da0c8498aad96600c315",
+        "submission.json": "06da884448fe748d187d6e64d47a1ecf3392818398b537c937ec34b8538c5c8f",
+        "metrics.json": "f81cb2b387eead90a11f34d1c6358ef0122648a9460f8e5e25513a135b95adc6",
+        "search.jsonl": "a91e21a543983ff0ba56317236e6291689c4b0c51b8bcd38003c435003f77326",
+        "host.jsonl": "3af53f1fb4cbf1154d3664638c06027f18c171ee4b97f8ffcfd33cec4d374ac0"
+      },
+      "thread": "e988154f0f7be4a786c5485b75b603637e9a0b4c6eb7d36a915537956d818b25",
+      "status": "answered",
+      "answer": "```python\ndef cec_update(cfgr, own):\n    if own == 0:  # CEC_OWN_ADDRESS_NONE\n        return cfgr & ~0x7FFF0000 & 0xFFFFFFFF\n    return (cfgr | (own << 16)) & 0xFFFFFFFF\n```\n\n非零地址通过按位或写入，因此会保留原有地址位；传入 0 时清除 CFGR 的 OAR 位（第 16–30 位）。其余位保持不变。",
+      "refs": [
+        "code:sha256:c45179bb7b11913fa53dd166f136a0964980ec5750fad9e681735b9d7768f726#stm32f4.cec/driver/stm32f4xx_hal_cec.c/HAL_CEC_SetDeviceAddress"
+      ],
+      "ms": 10795.19,
+      "search_ms": 44.47,
+      "calls": 0
+    },
+    {
+      "tag": "0c45c00085dfe7",
+      "arms": [
+        "trace",
+        "control"
+      ],
+      "reused": false,
+      "receipt": {
+        "body_first": "52412ca5a4839441311b02a06050638742541c14dc499ee500cb8246b5a14318",
+        "first": [
+          "HAL_CEC_SetDeviceAddress"
+        ],
+        "target_seen": true,
+        "symbols": [
+          "APB1PERIPH_BASE",
+          "CEC",
+          "CEC_BASE",
+          "CEC_CFGR_OAR",
+          "CEC_CFGR_OAR_Msk",
+          "CEC_CFGR_OAR_Pos",
+          "CEC_OWN_ADDRESS_NONE",
+          "HAL_CEC_STATE_READY",
+          "PERIPH_BASE"
+        ],
+        "calls": 0,
+        "bytes": 4447,
+        "queries": []
+      },
+      "proven": true,
+      "score": {
+        "label": "pass",
+        "tested": 312,
+        "failed": 0,
+        "counterexample": null,
+        "body": "037575c3c334481346d1143bb4142a372b9c40271149b7928ac557c710f2e7fb"
+      },
+      "score_ms": 2.439,
+      "pass_with_evidence": true,
+      "logs": {
+        "context.json": "7972a9e8359ec93dfc630e8aee45759ff1cf28f01508a42f8560158c00a80079",
+        "result.json": "c5d85f68c7b3124da9651fc6c86b9f02863cb4ece0917f8744c6073e7d9d5b67",
+        "submission.json": "cdcdd4731622c70ab5214a1b90795daaa2ea038eef0db51ef55a355394515e24",
+        "metrics.json": "b562f85babf72bb90d80e930929a45dbffc299ec90c6a6a34491b3e8a86997d0",
+        "search.jsonl": "2f552aae2a8364d44cece1b5fddc4e794d588e92d68c7c48c7a69c7ea3e836b3",
+        "host.jsonl": "810551b7b558ffefbc0494ed0290d6e19d7356e3517fb77acd5865a8b5ff77d5"
+      },
+      "thread": "f5cd2bf812f484bb960fd08390116f9f399df46065581f71b35014d99dde02e9",
+      "status": "answered",
+      "answer": "```python\ndef cec_update(cfgr, own):\n    if own != 0:  # CEC_OWN_ADDRESS_NONE\n        return (cfgr | (own << 16)) & 0xFFFFFFFF\n    return cfgr & 0x8000FFFF  # 清除 CFGR 的 OAR 位 [30:16]\n```\n非零地址通过按位或写入，因此原有 OAR 位会保留；`own == 0` 时清除整个 OAR 字段，其他位不变。",
+      "refs": [
+        "code:sha256:c45179bb7b11913fa53dd166f136a0964980ec5750fad9e681735b9d7768f726#stm32f4.cec/driver/stm32f4xx_hal_cec.c/HAL_CEC_SetDeviceAddress"
+      ],
+      "ms": 15716.82,
+      "search_ms": 44.1,
+      "calls": 0
+    }
+  ],
+  "add": [
+    {
+      "tag": "9477a07eeaec4c",
+      "arms": [
+        "stock"
+      ],
+      "reused": true,
+      "receipt": {
+        "body_first": "52412ca5a4839441311b02a06050638742541c14dc499ee500cb8246b5a14318",
+        "first": [
+          "HAL_CEC_SetDeviceAddress"
+        ],
+        "target_seen": true,
+        "symbols": [],
+        "calls": 0,
+        "bytes": 1191,
+        "queries": []
+      },
+      "proven": true,
+      "score": {
+        "label": "pass",
+        "tested": 240,
+        "failed": 0,
+        "counterexample": null,
+        "body": "388ae205045ae0d4a56640922d5029c5d85fbe2b59f06a2f6d61fd5a25d13c84"
+      },
+      "score_ms": 2.283,
+      "pass_with_evidence": true,
+      "logs": {
+        "context.json": "a700b52c62d6529fbb2e69a1697c59c97a16e742230cc93d74ca1924ffb08c6b",
+        "result.json": "2b0922d282fedf851ebb07bc3467fde6ae043152b908428b7e7ef978ceb30369",
+        "submission.json": "e784d38f644888171d92b52523565216b3a2e506396bc2469405e46b98f3d15a",
+        "metrics.json": "bcf72906589667a7daaf7f09df606761b6c537f092a4aedf227c041e2d0dbb73",
+        "search.jsonl": "800fdb7994a9dd7d992384342f326c45127e1b6d4442dfee952db8084c23c751",
+        "host.jsonl": "b7a8141089e86293c61ea70c2ae183c92f5a699736bc353de11717ffd314fbff"
+      },
+      "thread": "3fdee9bdb967329ca3ee019790377000e24935fe27d5534a69b8b9e7ac7d739e",
+      "status": "answered",
+      "answer": "```python\ndef cec_add(cfgr, own):\n    return (cfgr | (own << 16)) & 0xFFFFFFFF\n```\n\n该版本驱动在追加分支将地址位图左移 16 位后按位或入 CFGR，不清除已有地址位；结果按 uint32 截断。",
+      "refs": [
+        "code:sha256:c45179bb7b11913fa53dd166f136a0964980ec5750fad9e681735b9d7768f726#stm32f4.cec/driver/stm32f4xx_hal_cec.c/HAL_CEC_SetDeviceAddress"
+      ],
+      "ms": 9287.74,
+      "search_ms": 44.19,
+      "calls": 0
+    },
+    {
+      "tag": "3a78044c946065",
+      "arms": [
+        "parent"
+      ],
+      "reused": true,
+      "receipt": {
+        "body_first": "52412ca5a4839441311b02a06050638742541c14dc499ee500cb8246b5a14318",
+        "first": [
+          "HAL_CEC_SetDeviceAddress"
+        ],
+        "target_seen": true,
+        "symbols": [
+          "APB1PERIPH_BASE",
+          "CEC",
+          "CEC_BASE",
+          "CEC_CFGR_OAR",
+          "CEC_CFGR_OAR_Msk",
+          "CEC_CFGR_OAR_Pos",
+          "CEC_CR_CECEN",
+          "CEC_CR_CECEN_Msk",
+          "CEC_CR_CECEN_Pos",
+          "CEC_OWN_ADDRESS_NONE",
+          "HAL_CEC_ERROR_ARBLST",
+          "HAL_CEC_ERROR_BRE",
+          "HAL_CEC_ERROR_LBPE",
+          "HAL_CEC_ERROR_NONE",
+          "HAL_CEC_ERROR_RXACKE",
+          "HAL_CEC_ERROR_RXOVR",
+          "HAL_CEC_ERROR_SBPE",
+          "HAL_CEC_ERROR_TXACKE",
+          "HAL_CEC_ERROR_TXERR",
+          "HAL_CEC_ERROR_TXUDR",
+          "HAL_CEC_STATE_BUSY",
+          "HAL_CEC_STATE_READY",
+          "IS_CEC_OWN_ADDRESS",
+          "PERIPH_BASE",
+          "__HAL_CEC_CLEAR_OAR",
+          "__HAL_CEC_DISABLE",
+          "__HAL_CEC_ENABLE",
+          "__HAL_CEC_FIRST_BYTE_TX_SET",
+          "__HAL_CEC_GET_FLAG",
+          "__HAL_CEC_LAST_BYTE_TX_SET",
+          "__HAL_CEC_SET_OAR",
+          "__HAL_LOCK",
+          "__HAL_UNLOCK"
+        ],
+        "calls": 0,
+        "bytes": 14627,
+        "queries": []
+      },
+      "proven": true,
+      "score": {
+        "label": "pass",
+        "tested": 240,
+        "failed": 0,
+        "counterexample": null,
+        "body": "9354a9b13fee72b9b077c817d652a88a59059d84b97f73cbd42769fd3d44978c"
+      },
+      "score_ms": 1.093,
+      "pass_with_evidence": true,
+      "logs": {
+        "context.json": "f41800d07c52b679239fdcdb16c5513d1a845b78607e2724b1531e03b2533350",
+        "result.json": "06ef00eb0e765c328b640c005b87bbb60d959b794d7e543104d4522f2430c2e9",
+        "submission.json": "e4a888c030207116e2541ce2b2ae4b4768feaed4279985997d56be33128d44f8",
+        "metrics.json": "7807a18727805cde3c1bc1719950abc2a28c6cc899db64d6ec42374832c8886f",
+        "search.jsonl": "ee53eefdd43bc41bca2ef748a58f1d9fa1a499818509ac2cd33a88d6daba3e1c",
+        "host.jsonl": "a6e3ecfe163af0ef8b1f100746df52b36f603f1ca775ee58c3667962044f564e"
+      },
+      "thread": "0111ab7f6ab6c32f7c999c7474bed5a017aca968c3571ceba12f4523640593bd",
+      "status": "answered",
+      "answer": "```python\ndef cec_add(cfgr: int, own: int) -> int:\n    return cfgr | (own << 16)\n```\n\n该版本在追加分支直接按位或写入 CFGR，不会清除已有地址位。输入保证为完整 uint32 快照和合法的非零地址位图，因此结果仍在 uint32 范围内。",
+      "refs": [
+        "code:sha256:c45179bb7b11913fa53dd166f136a0964980ec5750fad9e681735b9d7768f726#stm32f4.cec/driver/stm32f4xx_hal_cec.c/HAL_CEC_SetDeviceAddress"
+      ],
+      "ms": 9219.94,
+      "search_ms": 48.39,
+      "calls": 0
+    },
+    {
+      "tag": "c2c63f960648c9",
+      "arms": [
+        "parent"
+      ],
+      "reused": true,
+      "receipt": {
+        "body_first": "52412ca5a4839441311b02a06050638742541c14dc499ee500cb8246b5a14318",
+        "first": [
+          "HAL_CEC_SetDeviceAddress"
+        ],
+        "target_seen": true,
+        "symbols": [
+          "APB1PERIPH_BASE",
+          "CEC",
+          "CEC_BASE",
+          "CEC_CFGR_OAR",
+          "CEC_CFGR_OAR_Msk",
+          "CEC_CFGR_OAR_Pos",
+          "CEC_CR_CECEN",
+          "CEC_CR_CECEN_Msk",
+          "CEC_CR_CECEN_Pos",
+          "CEC_OWN_ADDRESS_NONE",
+          "HAL_CEC_ERROR_ARBLST",
+          "HAL_CEC_ERROR_BRE",
+          "HAL_CEC_ERROR_LBPE",
+          "HAL_CEC_ERROR_NONE",
+          "HAL_CEC_ERROR_RXACKE",
+          "HAL_CEC_ERROR_RXOVR",
+          "HAL_CEC_ERROR_SBPE",
+          "HAL_CEC_ERROR_TXACKE",
+          "HAL_CEC_ERROR_TXERR",
+          "HAL_CEC_ERROR_TXUDR",
+          "HAL_CEC_STATE_BUSY",
+          "HAL_CEC_STATE_READY",
+          "IS_CEC_OWN_ADDRESS",
+          "PERIPH_BASE",
+          "__HAL_CEC_CLEAR_OAR",
+          "__HAL_CEC_DISABLE",
+          "__HAL_CEC_ENABLE",
+          "__HAL_CEC_FIRST_BYTE_TX_SET",
+          "__HAL_CEC_GET_FLAG",
+          "__HAL_CEC_LAST_BYTE_TX_SET",
+          "__HAL_CEC_SET_OAR",
+          "__HAL_LOCK",
+          "__HAL_UNLOCK"
+        ],
+        "calls": 0,
+        "bytes": 14627,
+        "queries": []
+      },
+      "proven": true,
+      "score": {
+        "label": "pass",
+        "tested": 240,
+        "failed": 0,
+        "counterexample": null,
+        "body": "9354a9b13fee72b9b077c817d652a88a59059d84b97f73cbd42769fd3d44978c"
+      },
+      "score_ms": 1.047,
+      "pass_with_evidence": true,
+      "logs": {
+        "context.json": "f41800d07c52b679239fdcdb16c5513d1a845b78607e2724b1531e03b2533350",
+        "result.json": "5d61b3e16fe6a135d5bfd517b49fb5ba7e9fd28daebe21230afc060de497bbe8",
+        "submission.json": "99835ffe5ee4b73e470102d93f03c4b7a6c3ab98e151211bb71ad8ebf54dae5f",
+        "metrics.json": "ab80a1b226dc5dfa9bc168a1b4ad53c8d03b147a9a4776648e94628db18e6693",
+        "search.jsonl": "788d579a3c2dc92633d22a31384e463e7dc4f35217928459e9e7a66ae7b95b49",
+        "host.jsonl": "01609bc1ec7c8efbbf3effe71373cd141a388ff5fa95189d0c337cf2be78bea9"
+      },
+      "thread": "1b1bd8adf8f1ee2642c14ef4f23d4c451c628b2213c23bead4bdf5ee44e1ec0c",
+      "status": "answered",
+      "answer": "```python\ndef cec_add(cfgr: int, own: int) -> int:\n    return cfgr | (own << 16)\n```\n\n在给定前提下，驱动直接将地址位图左移 16 位后与原 CFGR 按位或，已有地址位和其他位均保留。合法 `own` 不超过 `0x7FFF`，因此结果仍是 uint32。",
+      "refs": [
+        "code:sha256:c45179bb7b11913fa53dd166f136a0964980ec5750fad9e681735b9d7768f726#stm32f4.cec/driver/stm32f4xx_hal_cec.c/HAL_CEC_SetDeviceAddress"
+      ],
+      "ms": 9315.06,
+      "search_ms": 46.7,
+      "calls": 0
+    },
+    {
+      "tag": "f520a7baa35eb1",
+      "arms": [
+        "stock"
+      ],
+      "reused": true,
+      "receipt": {
+        "body_first": "52412ca5a4839441311b02a06050638742541c14dc499ee500cb8246b5a14318",
+        "first": [
+          "HAL_CEC_SetDeviceAddress"
+        ],
+        "target_seen": true,
+        "symbols": [],
+        "calls": 0,
+        "bytes": 1191,
+        "queries": []
+      },
+      "proven": true,
+      "score": {
+        "label": "pass",
+        "tested": 240,
+        "failed": 0,
+        "counterexample": null,
+        "body": "9354a9b13fee72b9b077c817d652a88a59059d84b97f73cbd42769fd3d44978c"
+      },
+      "score_ms": 1.046,
+      "pass_with_evidence": true,
+      "logs": {
+        "context.json": "a700b52c62d6529fbb2e69a1697c59c97a16e742230cc93d74ca1924ffb08c6b",
+        "result.json": "763d2ac4cffa6f8e4e29595aed90b6b365991b7a5f212e968eef50e3cf25e9e5",
+        "submission.json": "78fe54d35bf30ef32b7eadf794b22a18a26293cb2110e23620d9fea44b800770",
+        "metrics.json": "5ffc27381df61a6965569c95c7794968232bc774039ec1fe66dfaf3ab3f0f1d0",
+        "search.jsonl": "b929455982e038619466fdc7f032c55cd34fec71997aa3bfa9ea642d9908bbbc",
+        "host.jsonl": "e86e4c39b823ce5caa3e80dfadc4c1e6bb344ba59a49fe7682dd8e7331fd66a0"
+      },
+      "thread": "d9f608bf414eef133fd69ed2228102193ee157105cc3e89a12f8dd5e27a0d92b",
+      "status": "answered",
+      "answer": "```python\ndef cec_add(cfgr: int, own: int) -> int:\n    return cfgr | (own << 16)\n```\n\n在题设条件下，驱动将地址位图左移 16 位后与原 CFGR 按位或；已有地址位和其他位保持不变。",
+      "refs": [
+        "code:sha256:c45179bb7b11913fa53dd166f136a0964980ec5750fad9e681735b9d7768f726#stm32f4.cec/driver/stm32f4xx_hal_cec.c/HAL_CEC_SetDeviceAddress"
+      ],
+      "ms": 9420.2,
+      "search_ms": 59.46,
+      "calls": 0
+    },
+    {
+      "tag": "b54cd14c3223f0",
+      "arms": [
+        "trim"
+      ],
+      "reused": false,
+      "receipt": {
+        "body_first": "52412ca5a4839441311b02a06050638742541c14dc499ee500cb8246b5a14318",
+        "first": [
+          "HAL_CEC_SetDeviceAddress"
+        ],
+        "target_seen": true,
+        "symbols": [
+          "APB1PERIPH_BASE",
+          "CEC",
+          "CEC_BASE",
+          "CEC_CFGR_OAR",
+          "CEC_CFGR_OAR_Msk",
+          "CEC_CFGR_OAR_Pos",
+          "CEC_OWN_ADDRESS_NONE",
+          "IS_CEC_OWN_ADDRESS",
+          "__HAL_CEC_ENABLE"
+        ],
+        "calls": 0,
+        "bytes": 4403,
+        "queries": []
+      },
+      "proven": true,
+      "score": {
+        "label": "pass",
+        "tested": 240,
+        "failed": 0,
+        "counterexample": null,
+        "body": "00785bd0eec69d7663a6986f800343d0daa1de2a16c9e1b187a573fceba4b895"
+      },
+      "score_ms": 1.072,
+      "pass_with_evidence": true,
+      "logs": {
+        "context.json": "c8cca1c9652828d9924971cf2cf2d0b5ff78b5f220b07f822567b56921a03a0f",
+        "result.json": "25e3a279c7404096e5ac9d7ee3aed52225452537fc27e352a5c761c8e923505e",
+        "submission.json": "efe5cec36a6d7cd769f8fa423a15f57bb703c4908c103324b9ca61b97de0c77b",
+        "metrics.json": "8a646eb8a498811e2f020211c981ec320477f1fe4865b61853aa6027bb4bc694",
+        "search.jsonl": "e3245803aef74ff7da3a62fdbc6386fa512d76ba97ace4f069b26264c9505374",
+        "host.jsonl": "2bad071c750e8f4a38c64035ac7f6e572e0753bd326735eddff3068e62f64e1e"
+      },
+      "thread": "3b77f2861b988aa73aa6be2fe9ccf9c7a8e8d6f8a87ff5b9c9f2d09fb2aaca88",
+      "status": "answered",
+      "answer": "```python\ndef cec_add(cfgr, own):\n    return cfgr | (own << 16)\n```\n\n按题设，`cfgr` 是完整的 uint32 快照，`own` 是进入非零追加分支的合法地址位图。该版本驱动用按位或追加地址，不会清除已有的地址位，也不会改变 CFGR 的其他位。",
+      "refs": [
+        "code:sha256:c45179bb7b11913fa53dd166f136a0964980ec5750fad9e681735b9d7768f726#stm32f4.cec/driver/stm32f4xx_hal_cec.c/HAL_CEC_SetDeviceAddress"
+      ],
+      "ms": 9511.58,
+      "search_ms": 44.44,
+      "calls": 0
+    },
+    {
+      "tag": "5e480c69ffefd3",
+      "arms": [
+        "trace",
+        "control"
+      ],
+      "reused": false,
+      "receipt": {
+        "body_first": "52412ca5a4839441311b02a06050638742541c14dc499ee500cb8246b5a14318",
+        "first": [
+          "HAL_CEC_SetDeviceAddress"
+        ],
+        "target_seen": true,
+        "symbols": [
+          "APB1PERIPH_BASE",
+          "CEC",
+          "CEC_BASE",
+          "CEC_CFGR_OAR",
+          "CEC_CFGR_OAR_Msk",
+          "CEC_CFGR_OAR_Pos",
+          "CEC_OWN_ADDRESS_NONE",
+          "HAL_CEC_STATE_READY",
+          "PERIPH_BASE"
+        ],
+        "calls": 0,
+        "bytes": 4447,
+        "queries": []
+      },
+      "proven": true,
+      "score": {
+        "label": "pass",
+        "tested": 240,
+        "failed": 0,
+        "counterexample": null,
+        "body": "71a660e6985c656c32fbcdef6c9c5e961be0eedd38a875c07e6d1d02e1d18fe8"
+      },
+      "score_ms": 1.392,
+      "pass_with_evidence": true,
+      "logs": {
+        "context.json": "7972a9e8359ec93dfc630e8aee45759ff1cf28f01508a42f8560158c00a80079",
+        "result.json": "a11555ee0b4c27b1bc04c03b93d36e25f45a09fbe3a4a00abe2631b659d18f0c",
+        "submission.json": "f4a0b5fe383c6ee7c2391604e835b2197b55d5bde2952cb1f325e0637e5540f0",
+        "metrics.json": "91329b48479ec869bcb52356ff1dcd6ebce97e1b1c5522692d68ee8a4591ab8d",
+        "search.jsonl": "0efa991c6b53a9266c93a2442913f11abf5c3da888c14bd8a41df88dbed8bb8c",
+        "host.jsonl": "10f6490403dac1753baf9e1a76a8d78bc6902a4f4ca3317a708d7475e53310f3"
+      },
+      "thread": "1c1b809164736de2f5d98cb7b557cc3315515e10bdef70871582aff7cfac66f6",
+      "status": "answered",
+      "answer": "```python\ndef cec_add(cfgr: int, own: int) -> int:\n    return (cfgr | (own << 16)) & 0xFFFFFFFF\n```\n该版本的追加分支对 CFGR 执行按位或，保留原有地址位及其他位；结果按 uint32 截断。",
+      "refs": [
+        "code:sha256:c45179bb7b11913fa53dd166f136a0964980ec5750fad9e681735b9d7768f726#stm32f4.cec/driver/stm32f4xx_hal_cec.c/HAL_CEC_SetDeviceAddress"
+      ],
+      "ms": 11564.73,
+      "search_ms": 50.24,
+      "calls": 0
+    },
+    {
+      "tag": "db856e2ab230a8",
+      "arms": [
+        "trace",
+        "control"
+      ],
+      "reused": false,
+      "receipt": {
+        "body_first": "52412ca5a4839441311b02a06050638742541c14dc499ee500cb8246b5a14318",
+        "first": [
+          "HAL_CEC_SetDeviceAddress"
+        ],
+        "target_seen": true,
+        "symbols": [
+          "APB1PERIPH_BASE",
+          "CEC",
+          "CEC_BASE",
+          "CEC_CFGR_OAR",
+          "CEC_CFGR_OAR_Msk",
+          "CEC_CFGR_OAR_Pos",
+          "CEC_OWN_ADDRESS_NONE",
+          "HAL_CEC_STATE_READY",
+          "PERIPH_BASE"
+        ],
+        "calls": 0,
+        "bytes": 4447,
+        "queries": []
+      },
+      "proven": true,
+      "score": {
+        "label": "pass",
+        "tested": 240,
+        "failed": 0,
+        "counterexample": null,
+        "body": "9354a9b13fee72b9b077c817d652a88a59059d84b97f73cbd42769fd3d44978c"
+      },
+      "score_ms": 1.075,
+      "pass_with_evidence": true,
+      "logs": {
+        "context.json": "7972a9e8359ec93dfc630e8aee45759ff1cf28f01508a42f8560158c00a80079",
+        "result.json": "362f468aede63a9e1e8ed1c493f19a64cd371941f079c93bc3100cc5a28431cc",
+        "submission.json": "36e1f867cddb9afa1c365aa047901ae068678799e66ef0dd981ba99572ffbb3e",
+        "metrics.json": "baf5071b289124b8384f9b4426b8ba6155c7c56a2d153fbe61bf6e2334037d51",
+        "search.jsonl": "c39302e3f3e6fafd30491faff7828e6830b7998d6e5bf5f7a5e3598bdcae88e9",
+        "host.jsonl": "48c312a2d4320a7aaee2436c6868c3705c995dfacdccd2d9e001c73f7457cee7"
+      },
+      "thread": "47af579174b9dd6e3b0293889842e1d134805e16b28d8a307f3bb582d20d2116",
+      "status": "answered",
+      "answer": "```python\ndef cec_add(cfgr: int, own: int) -> int:\n    return cfgr | (own << 16)\n```\n\n该版本在追加分支中使用按位或写入 CFGR：已有地址位和其他寄存器位均保留。按照题设，`cfgr` 是完整的 uint32 快照，`own` 是合法的非零地址位图。",
+      "refs": [
+        "code:sha256:c45179bb7b11913fa53dd166f136a0964980ec5750fad9e681735b9d7768f726#stm32f4.cec/driver/stm32f4xx_hal_cec.c/HAL_CEC_SetDeviceAddress"
+      ],
+      "ms": 9617.92,
+      "search_ms": 45.9,
+      "calls": 0
+    },
+    {
+      "tag": "13369181b24f87",
+      "arms": [
+        "trim"
+      ],
+      "reused": false,
+      "receipt": {
+        "body_first": "52412ca5a4839441311b02a06050638742541c14dc499ee500cb8246b5a14318",
+        "first": [
+          "HAL_CEC_SetDeviceAddress"
+        ],
+        "target_seen": true,
+        "symbols": [
+          "APB1PERIPH_BASE",
+          "CEC",
+          "CEC_BASE",
+          "CEC_CFGR_OAR",
+          "CEC_CFGR_OAR_Msk",
+          "CEC_CFGR_OAR_Pos",
+          "CEC_OWN_ADDRESS_NONE",
+          "IS_CEC_OWN_ADDRESS",
+          "__HAL_CEC_ENABLE"
+        ],
+        "calls": 0,
+        "bytes": 4403,
+        "queries": []
+      },
+      "proven": true,
+      "score": {
+        "label": "pass",
+        "tested": 240,
+        "failed": 0,
+        "counterexample": null,
+        "body": "00785bd0eec69d7663a6986f800343d0daa1de2a16c9e1b187a573fceba4b895"
+      },
+      "score_ms": 1.026,
+      "pass_with_evidence": true,
+      "logs": {
+        "context.json": "c8cca1c9652828d9924971cf2cf2d0b5ff78b5f220b07f822567b56921a03a0f",
+        "result.json": "4492e94770a1ca63c8a16b9ab8d2bac86e39f2860a1f34a82278b0f90bfec0b4",
+        "submission.json": "e0dbb5659c1595b791f398288cefc2b4c99e16b6afba25ad2a2425c0ba198279",
+        "metrics.json": "e1f195dca4cd01c982d9cf1a34d023bbc1a13e4e20ecb18a812ce8499efe32a2",
+        "search.jsonl": "4e17f69246ec612a9b38bac4e6d3b0fa9dd0b2a1d0b5d043570479cad1790f9a",
+        "host.jsonl": "717200257e9c6b93f769513d2b2281ffd4569bd059610087a09cc3e6cc611313"
+      },
+      "thread": "21c69eab03c1c4bdd8baf11d1820de426bad319b9f45d2b09d95a059c2d011b0",
+      "status": "answered",
+      "answer": "```python\ndef cec_add(cfgr, own):\n    return cfgr | (own << 16)\n```\n\n在题设范围内，`cfgr` 是完整的 uint32 快照，`own` 是合法且非零的地址位图。该驱动通过按位或追加地址，保留原有地址位和 CFGR 中其他位。",
+      "refs": [
+        "code:sha256:c45179bb7b11913fa53dd166f136a0964980ec5750fad9e681735b9d7768f726#stm32f4.cec/driver/stm32f4xx_hal_cec.c/HAL_CEC_SetDeviceAddress"
+      ],
+      "ms": 10612.39,
+      "search_ms": 44.34,
+      "calls": 0
+    }
+  ]
+}

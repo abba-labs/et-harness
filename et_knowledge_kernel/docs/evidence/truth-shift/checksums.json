@@ -1,0 +1,20 @@
+{
+  "docs/evidence/truth-shift/plan.json": "20d2958038c9fc40bcdd29b90873739313a4d4d4d3ac1d39262128c72a41c730",
+  "docs/evidence/truth-shift/assignment.json": "30fcee7d50a5c0c12fd034f1b50cb00478d26bab861e0f75e7d0e59acfabd7d3",
+  "docs/evidence/truth-shift/decision.json": "44fe825092cca87c40d2e90c82848a06d2e638786c840ef428cb3b911b84ba63",
+  "docs/evidence/truth-shift/followup-plan.json": "a92622bdd53df1e050652e618881949dfd5208c1aa1aa78bd1389ca1541c4b8e",
+  "docs/evidence/truth-shift/followup-assignment.json": "9435cfb5e482986740cb4146dbf9215a27a8d7ea7dbd0539e8d4b5a795f227e4",
+  "docs/evidence/truth-shift/results.json": "124a888c197328f19f46565f44088d63e728ad9d75dd35407ff5f6d58c8084ab",
+  "docs/evidence/truth-shift/controls.json": "4cc6774f1207ca62d1115003591b88f0a58870a95b3456a989798fe9e55f0ca6",
+  "docs/evidence/truth-shift/stability.json": "48d4df2f09e17c51ddebfecf99f91280fba40147e1b33e8ef71bf9612315766b",
+  "scripts/auto_intake_trial/truth_shift_audit.py": "5838e9bf60f91ce7ed46dcf73f5bff8e5f5de7b12b888df30794dc3eac8ad307",
+  "scripts/auto_intake_trial/truth_shift_controls.py": "3b64f69dae695926b7859c1b329016ab346155d9533a0a57a1671d8675209683",
+  "scripts/auto_intake_trial/truth_shift_followup.py": "39e0031855d06070201af3a45afa457ec4ad041bdcb03cdbfd801b9629064954",
+  "scripts/auto_intake_trial/truth_shift_judge.py": "103d4a54786ebe0f384376c08fa8a92cf9d24b49a002bacfae2849bcc8505a15",
+  "scripts/auto_intake_trial/truth_shift_plan.py": "2e628808a72092533650ffd42bbb3073aee5a648248a26a818750db85d181800",
+  "scripts/auto_intake_trial/truth_shift_results.py": "0e9f245c57ee5da2da9c1b1413eefd0849f689f942e86a683885029fe65e74e5",
+  "scripts/auto_intake_trial/truth_shift_run.py": "631774763c76ad51e09e85fba7c2150e8a408faa418481c73ab270406733f98b",
+  "scripts/auto_intake_trial/truth_shift_stability.py": "e04705eba0b407370809332c74653840940690dde6a33690bbd7d43b97956451",
+  "scripts/auto_intake_trial/truth_shift_views.py": "baf784029204f7b928d28216fcbac3f2cd6eb7f62fe6e27b3a1b28d8e45a3f34",
+  "scripts/test-truth-shift.py": "b2704d8f6b3a57c82eedcfa9bcbe2b5ebadedeec5dbdb7ddb161e2a9118a8bb4"
+}

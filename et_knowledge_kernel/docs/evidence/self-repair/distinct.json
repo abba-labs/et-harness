@@ -1,0 +1,7 @@
+{
+  "discovery": 3,
+  "validation": 4,
+  "read-confirm": 6,
+  "read-forward": 14,
+  "transfer-read": 20
+}

@@ -1,0 +1,1025 @@
+{
+  "index_ms": 812.808,
+  "discovery": {
+    "active": [
+      "__HAL_LOCK"
+    ],
+    "changed": [
+      2
+    ],
+    "memory": {
+      "bf3c6f5eef076de54e9a6778f705ecff3670872098d42ca4a2eb134e2056a842": {
+        "events": [
+          "58c70dd7d725ee4f4f7868b4f40f87064d0d65b0d7411a98bc1151140f834f45"
+        ],
+        "enabled": true
+      }
+    },
+    "source": "ca20d3e70d8b17e43248f089b9be76e4851fd064bc7d50e3775f4f29d4b81ae8",
+    "counterexample": "58c70dd7d725ee4f4f7868b4f40f87064d0d65b0d7411a98bc1151140f834f45",
+    "function_body": "274ec229523a1cace92fd4a03c8ffab04cd8c6d925cd79ebb1591f111dc34633"
+  },
+  "definitions": {
+    "APB2PERIPH_BASE": {
+      "file": "stm32f407xx.h",
+      "sha": "caa27bcf154eb9472464bb7d998a5242ae5b933cbd1b20deaff9e3d1b058b808",
+      "symbol": "APB2PERIPH_BASE",
+      "start": 928,
+      "end": 928,
+      "quote": "#define APB2PERIPH_BASE       (PERIPH_BASE + 0x00010000UL)",
+      "tokens": [
+        "(",
+        "PERIPH_BASE",
+        "+",
+        "0x00010000UL",
+        ")"
+      ],
+      "callable": false
+    },
+    "CLEAR_BIT": {
+      "file": "stm32f4xx.h",
+      "sha": "b6ec6184ed8efe67d5edd9402011ebfcc30b2d981c7f4eb69086113369bbe264",
+      "symbol": "CLEAR_BIT",
+      "start": 213,
+      "end": 213,
+      "quote": "#define CLEAR_BIT(REG, BIT)   ((REG) &= ~(BIT))",
+      "tokens": [
+        "(",
+        "REG",
+        ",",
+        "BIT",
+        ")",
+        "(",
+        "(",
+        "REG",
+        ")",
+        "&",
+        "=",
+        "~",
+        "(",
+        "BIT",
+        ")",
+        ")"
+      ],
+      "callable": true
+    },
+    "EXTI": {
+      "file": "stm32f407xx.h",
+      "sha": "caa27bcf154eb9472464bb7d998a5242ae5b933cbd1b20deaff9e3d1b058b808",
+      "symbol": "EXTI",
+      "start": 1098,
+      "end": 1098,
+      "quote": "#define EXTI                ((EXTI_TypeDef *) EXTI_BASE)",
+      "tokens": [
+        "(",
+        "(",
+        "EXTI_TypeDef",
+        "*",
+        ")",
+        "EXTI_BASE",
+        ")"
+      ],
+      "callable": false
+    },
+    "EXTI_BASE": {
+      "file": "stm32f407xx.h",
+      "sha": "caa27bcf154eb9472464bb7d998a5242ae5b933cbd1b20deaff9e3d1b058b808",
+      "symbol": "EXTI_BASE",
+      "start": 975,
+      "end": 975,
+      "quote": "#define EXTI_BASE             (APB2PERIPH_BASE + 0x3C00UL)",
+      "tokens": [
+        "(",
+        "APB2PERIPH_BASE",
+        "+",
+        "0x3C00UL",
+        ")"
+      ],
+      "callable": false
+    },
+    "EXTI_IMR_MR16": {
+      "file": "stm32f407xx.h",
+      "sha": "caa27bcf154eb9472464bb7d998a5242ae5b933cbd1b20deaff9e3d1b058b808",
+      "symbol": "EXTI_IMR_MR16",
+      "start": 6249,
+      "end": 6249,
+      "quote": "#define EXTI_IMR_MR16             EXTI_IMR_MR16_Msk                            /*!< Interrupt Mask on line 16 */",
+      "tokens": [
+        "EXTI_IMR_MR16_Msk"
+      ],
+      "callable": false
+    },
+    "EXTI_IMR_MR16_Msk": {
+      "file": "stm32f407xx.h",
+      "sha": "caa27bcf154eb9472464bb7d998a5242ae5b933cbd1b20deaff9e3d1b058b808",
+      "symbol": "EXTI_IMR_MR16_Msk",
+      "start": 6248,
+      "end": 6248,
+      "quote": "#define EXTI_IMR_MR16_Msk         (0x1UL << EXTI_IMR_MR16_Pos)                  /*!< 0x00010000 */",
+      "tokens": [
+        "(",
+        "0x1UL",
+        "<",
+        "<",
+        "EXTI_IMR_MR16_Pos",
+        ")"
+      ],
+      "callable": false
+    },
+    "EXTI_IMR_MR16_Pos": {
+      "file": "stm32f407xx.h",
+      "sha": "caa27bcf154eb9472464bb7d998a5242ae5b933cbd1b20deaff9e3d1b058b808",
+      "symbol": "EXTI_IMR_MR16_Pos",
+      "start": 6247,
+      "end": 6247,
+      "quote": "#define EXTI_IMR_MR16_Pos         (16U)                                        ",
+      "tokens": [
+        "(",
+        "16U",
+        ")"
+      ],
+      "callable": false
+    },
+    "IS_PWR_PVD_LEVEL": {
+      "file": "stm32f4xx_hal_pwr.h",
+      "sha": "5b4b4a1f271ce31583cb6cbe2a4c79a9360880e65de624d2687bd216b4c0d1cb",
+      "symbol": "IS_PWR_PVD_LEVEL",
+      "start": 394,
+      "end": 397,
+      "quote": "#define IS_PWR_PVD_LEVEL(LEVEL) (((LEVEL) == PWR_PVDLEVEL_0) || ((LEVEL) == PWR_PVDLEVEL_1)|| \\\n                                 ((LEVEL) == PWR_PVDLEVEL_2) || ((LEVEL) == PWR_PVDLEVEL_3)|| \\\n                                 ((LEVEL) == PWR_PVDLEVEL_4) || ((LEVEL) == PWR_PVDLEVEL_5)|| \\\n                                 ((LEVEL) == PWR_PVDLEVEL_6) || ((LEVEL) == PWR_PVDLEVEL_7))",
+      "tokens": [
+        "(",
+        "LEVEL",
+        ")",
+        "(",
+        "(",
+        "(",
+        "LEVEL",
+        ")",
+        "=",
+        "=",
+        "PWR_PVDLEVEL_0",
+        ")",
+        "|",
+        "|",
+        "(",
+        "(",
+        "LEVEL",
+        ")",
+        "=",
+        "=",
+        "PWR_PVDLEVEL_1",
+        ")",
+        "|",
+        "|",
+        "(",
+        "(",
+        "LEVEL",
+        ")",
+        "=",
+        "=",
+        "PWR_PVDLEVEL_2",
+        ")",
+        "|",
+        "|",
+        "(",
+        "(",
+        "LEVEL",
+        ")",
+        "=",
+        "=",
+        "PWR_PVDLEVEL_3",
+        ")",
+        "|",
+        "|",
+        "(",
+        "(",
+        "LEVEL",
+        ")",
+        "=",
+        "=",
+        "PWR_PVDLEVEL_4",
+        ")",
+        "|",
+        "|",
+        "(",
+        "(",
+        "LEVEL",
+        ")",
+        "=",
+        "=",
+        "PWR_PVDLEVEL_5",
+        ")",
+        "|",
+        "|",
+        "(",
+        "(",
+        "LEVEL",
+        ")",
+        "=",
+        "=",
+        "PWR_PVDLEVEL_6",
+        ")",
+        "|",
+        "|",
+        "(",
+        "(",
+        "LEVEL",
+        ")",
+        "=",
+        "=",
+        "PWR_PVDLEVEL_7",
+        ")",
+        ")"
+      ],
+      "callable": true
+    },
+    "IS_PWR_PVD_MODE": {
+      "file": "stm32f4xx_hal_pwr.h",
+      "sha": "5b4b4a1f271ce31583cb6cbe2a4c79a9360880e65de624d2687bd216b4c0d1cb",
+      "symbol": "IS_PWR_PVD_MODE",
+      "start": 398,
+      "end": 401,
+      "quote": "#define IS_PWR_PVD_MODE(MODE) (((MODE) == PWR_PVD_MODE_IT_RISING)|| ((MODE) == PWR_PVD_MODE_IT_FALLING) || \\\n                              ((MODE) == PWR_PVD_MODE_IT_RISING_FALLING) || ((MODE) == PWR_PVD_MODE_EVENT_RISING) || \\\n                              ((MODE) == PWR_PVD_MODE_EVENT_FALLING) || ((MODE) == PWR_PVD_MODE_EVENT_RISING_FALLING) || \\\n                              ((MODE) == PWR_PVD_MODE_NORMAL))",
+      "tokens": [
+        "(",
+        "MODE",
+        ")",
+        "(",
+        "(",
+        "(",
+        "MODE",
+        ")",
+        "=",
+        "=",
+        "PWR_PVD_MODE_IT_RISING",
+        ")",
+        "|",
+        "|",
+        "(",
+        "(",
+        "MODE",
+        ")",
+        "=",
+        "=",
+        "PWR_PVD_MODE_IT_FALLING",
+        ")",
+        "|",
+        "|",
+        "(",
+        "(",
+        "MODE",
+        ")",
+        "=",
+        "=",
+        "PWR_PVD_MODE_IT_RISING_FALLING",
+        ")",
+        "|",
+        "|",
+        "(",
+        "(",
+        "MODE",
+        ")",
+        "=",
+        "=",
+        "PWR_PVD_MODE_EVENT_RISING",
+        ")",
+        "|",
+        "|",
+        "(",
+        "(",
+        "MODE",
+        ")",
+        "=",
+        "=",
+        "PWR_PVD_MODE_EVENT_FALLING",
+        ")",
+        "|",
+        "|",
+        "(",
+        "(",
+        "MODE",
+        ")",
+        "=",
+        "=",
+        "PWR_PVD_MODE_EVENT_RISING_FALLING",
+        ")",
+        "|",
+        "|",
+        "(",
+        "(",
+        "MODE",
+        ")",
+        "=",
+        "=",
+        "PWR_PVD_MODE_NORMAL",
+        ")",
+        ")"
+      ],
+      "callable": true
+    },
+    "MODIFY_REG": {
+      "file": "stm32f4xx.h",
+      "sha": "b6ec6184ed8efe67d5edd9402011ebfcc30b2d981c7f4eb69086113369bbe264",
+      "symbol": "MODIFY_REG",
+      "start": 223,
+      "end": 223,
+      "quote": "#define MODIFY_REG(REG, CLEARMASK, SETMASK)  WRITE_REG((REG), (((READ_REG(REG)) & (~(CLEARMASK))) | (SETMASK)))",
+      "tokens": [
+        "(",
+        "REG",
+        ",",
+        "CLEARMASK",
+        ",",
+        "SETMASK",
+        ")",
+        "WRITE_REG",
+        "(",
+        "(",
+        "REG",
+        ")",
+        ",",
+        "(",
+        "(",
+        "(",
+        "READ_REG",
+        "(",
+        "REG",
+        ")",
+        ")",
+        "&",
+        "(",
+        "~",
+        "(",
+        "CLEARMASK",
+        ")",
+        ")",
+        ")",
+        "|",
+        "(",
+        "SETMASK",
+        ")",
+        ")",
+        ")"
+      ],
+      "callable": true
+    },
+    "PERIPH_BASE": {
+      "file": "stm32f407xx.h",
+      "sha": "caa27bcf154eb9472464bb7d998a5242ae5b933cbd1b20deaff9e3d1b058b808",
+      "symbol": "PERIPH_BASE",
+      "start": 910,
+      "end": 910,
+      "quote": "#define PERIPH_BASE           0x40000000UL /*!< Peripheral base address in the alias region                                */",
+      "tokens": [
+        "0x40000000UL"
+      ],
+      "callable": false
+    },
+    "PWR_CR_PLS_LEV0": {
+      "file": "stm32f407xx.h",
+      "sha": "caa27bcf154eb9472464bb7d998a5242ae5b933cbd1b20deaff9e3d1b058b808",
+      "symbol": "PWR_CR_PLS_LEV0",
+      "start": 9384,
+      "end": 9384,
+      "quote": "#define PWR_CR_PLS_LEV0        0x00000000U                                     /*!< PVD level 0 */",
+      "tokens": [
+        "0x00000000U"
+      ],
+      "callable": false
+    },
+    "PWR_CR_PLS_LEV1": {
+      "file": "stm32f407xx.h",
+      "sha": "caa27bcf154eb9472464bb7d998a5242ae5b933cbd1b20deaff9e3d1b058b808",
+      "symbol": "PWR_CR_PLS_LEV1",
+      "start": 9385,
+      "end": 9385,
+      "quote": "#define PWR_CR_PLS_LEV1        0x00000020U                                     /*!< PVD level 1 */",
+      "tokens": [
+        "0x00000020U"
+      ],
+      "callable": false
+    },
+    "PWR_CR_PLS_LEV2": {
+      "file": "stm32f407xx.h",
+      "sha": "caa27bcf154eb9472464bb7d998a5242ae5b933cbd1b20deaff9e3d1b058b808",
+      "symbol": "PWR_CR_PLS_LEV2",
+      "start": 9386,
+      "end": 9386,
+      "quote": "#define PWR_CR_PLS_LEV2        0x00000040U                                     /*!< PVD level 2 */",
+      "tokens": [
+        "0x00000040U"
+      ],
+      "callable": false
+    },
+    "PWR_CR_PLS_LEV3": {
+      "file": "stm32f407xx.h",
+      "sha": "caa27bcf154eb9472464bb7d998a5242ae5b933cbd1b20deaff9e3d1b058b808",
+      "symbol": "PWR_CR_PLS_LEV3",
+      "start": 9387,
+      "end": 9387,
+      "quote": "#define PWR_CR_PLS_LEV3        0x00000060U                                     /*!< PVD level 3 */",
+      "tokens": [
+        "0x00000060U"
+      ],
+      "callable": false
+    },
+    "PWR_CR_PLS_LEV4": {
+      "file": "stm32f407xx.h",
+      "sha": "caa27bcf154eb9472464bb7d998a5242ae5b933cbd1b20deaff9e3d1b058b808",
+      "symbol": "PWR_CR_PLS_LEV4",
+      "start": 9388,
+      "end": 9388,
+      "quote": "#define PWR_CR_PLS_LEV4        0x00000080U                                     /*!< PVD level 4 */",
+      "tokens": [
+        "0x00000080U"
+      ],
+      "callable": false
+    },
+    "PWR_CR_PLS_LEV5": {
+      "file": "stm32f407xx.h",
+      "sha": "caa27bcf154eb9472464bb7d998a5242ae5b933cbd1b20deaff9e3d1b058b808",
+      "symbol": "PWR_CR_PLS_LEV5",
+      "start": 9389,
+      "end": 9389,
+      "quote": "#define PWR_CR_PLS_LEV5        0x000000A0U                                     /*!< PVD level 5 */",
+      "tokens": [
+        "0x000000A0U"
+      ],
+      "callable": false
+    },
+    "PWR_CR_PLS_LEV6": {
+      "file": "stm32f407xx.h",
+      "sha": "caa27bcf154eb9472464bb7d998a5242ae5b933cbd1b20deaff9e3d1b058b808",
+      "symbol": "PWR_CR_PLS_LEV6",
+      "start": 9390,
+      "end": 9390,
+      "quote": "#define PWR_CR_PLS_LEV6        0x000000C0U                                     /*!< PVD level 6 */",
+      "tokens": [
+        "0x000000C0U"
+      ],
+      "callable": false
+    },
+    "PWR_CR_PLS_LEV7": {
+      "file": "stm32f407xx.h",
+      "sha": "caa27bcf154eb9472464bb7d998a5242ae5b933cbd1b20deaff9e3d1b058b808",
+      "symbol": "PWR_CR_PLS_LEV7",
+      "start": 9391,
+      "end": 9391,
+      "quote": "#define PWR_CR_PLS_LEV7        0x000000E0U                                     /*!< PVD level 7 */",
+      "tokens": [
+        "0x000000E0U"
+      ],
+      "callable": false
+    },
+    "PWR_EXTI_LINE_PVD": {
+      "file": "stm32f4xx_hal_pwr.h",
+      "sha": "5b4b4a1f271ce31583cb6cbe2a4c79a9360880e65de624d2687bd216b4c0d1cb",
+      "symbol": "PWR_EXTI_LINE_PVD",
+      "start": 335,
+      "end": 335,
+      "quote": "#define PWR_EXTI_LINE_PVD  ((uint32_t)EXTI_IMR_MR16)  /*!< External interrupt line 16 Connected to the PVD EXTI Line */",
+      "tokens": [
+        "(",
+        "(",
+        "uint32_t",
+        ")",
+        "EXTI_IMR_MR16",
+        ")"
+      ],
+      "callable": false
+    },
+    "PWR_PVDLEVEL_0": {
+      "file": "stm32f4xx_hal_pwr.h",
+      "sha": "5b4b4a1f271ce31583cb6cbe2a4c79a9360880e65de624d2687bd216b4c0d1cb",
+      "symbol": "PWR_PVDLEVEL_0",
+      "start": 75,
+      "end": 75,
+      "quote": "#define PWR_PVDLEVEL_0                  PWR_CR_PLS_LEV0",
+      "tokens": [
+        "PWR_CR_PLS_LEV0"
+      ],
+      "callable": false
+    },
+    "PWR_PVDLEVEL_1": {
+      "file": "stm32f4xx_hal_pwr.h",
+      "sha": "5b4b4a1f271ce31583cb6cbe2a4c79a9360880e65de624d2687bd216b4c0d1cb",
+      "symbol": "PWR_PVDLEVEL_1",
+      "start": 76,
+      "end": 76,
+      "quote": "#define PWR_PVDLEVEL_1                  PWR_CR_PLS_LEV1",
+      "tokens": [
+        "PWR_CR_PLS_LEV1"
+      ],
+      "callable": false
+    },
+    "PWR_PVDLEVEL_2": {
+      "file": "stm32f4xx_hal_pwr.h",
+      "sha": "5b4b4a1f271ce31583cb6cbe2a4c79a9360880e65de624d2687bd216b4c0d1cb",
+      "symbol": "PWR_PVDLEVEL_2",
+      "start": 77,
+      "end": 77,
+      "quote": "#define PWR_PVDLEVEL_2                  PWR_CR_PLS_LEV2",
+      "tokens": [
+        "PWR_CR_PLS_LEV2"
+      ],
+      "callable": false
+    },
+    "PWR_PVDLEVEL_3": {
+      "file": "stm32f4xx_hal_pwr.h",
+      "sha": "5b4b4a1f271ce31583cb6cbe2a4c79a9360880e65de624d2687bd216b4c0d1cb",
+      "symbol": "PWR_PVDLEVEL_3",
+      "start": 78,
+      "end": 78,
+      "quote": "#define PWR_PVDLEVEL_3                  PWR_CR_PLS_LEV3",
+      "tokens": [
+        "PWR_CR_PLS_LEV3"
+      ],
+      "callable": false
+    },
+    "PWR_PVDLEVEL_4": {
+      "file": "stm32f4xx_hal_pwr.h",
+      "sha": "5b4b4a1f271ce31583cb6cbe2a4c79a9360880e65de624d2687bd216b4c0d1cb",
+      "symbol": "PWR_PVDLEVEL_4",
+      "start": 79,
+      "end": 79,
+      "quote": "#define PWR_PVDLEVEL_4                  PWR_CR_PLS_LEV4",
+      "tokens": [
+        "PWR_CR_PLS_LEV4"
+      ],
+      "callable": false
+    },
+    "PWR_PVDLEVEL_5": {
+      "file": "stm32f4xx_hal_pwr.h",
+      "sha": "5b4b4a1f271ce31583cb6cbe2a4c79a9360880e65de624d2687bd216b4c0d1cb",
+      "symbol": "PWR_PVDLEVEL_5",
+      "start": 80,
+      "end": 80,
+      "quote": "#define PWR_PVDLEVEL_5                  PWR_CR_PLS_LEV5",
+      "tokens": [
+        "PWR_CR_PLS_LEV5"
+      ],
+      "callable": false
+    },
+    "PWR_PVDLEVEL_6": {
+      "file": "stm32f4xx_hal_pwr.h",
+      "sha": "5b4b4a1f271ce31583cb6cbe2a4c79a9360880e65de624d2687bd216b4c0d1cb",
+      "symbol": "PWR_PVDLEVEL_6",
+      "start": 81,
+      "end": 81,
+      "quote": "#define PWR_PVDLEVEL_6                  PWR_CR_PLS_LEV6",
+      "tokens": [
+        "PWR_CR_PLS_LEV6"
+      ],
+      "callable": false
+    },
+    "PWR_PVDLEVEL_7": {
+      "file": "stm32f4xx_hal_pwr.h",
+      "sha": "5b4b4a1f271ce31583cb6cbe2a4c79a9360880e65de624d2687bd216b4c0d1cb",
+      "symbol": "PWR_PVDLEVEL_7",
+      "start": 82,
+      "end": 82,
+      "quote": "#define PWR_PVDLEVEL_7                  PWR_CR_PLS_LEV7/* External input analog voltage ",
+      "tokens": [
+        "PWR_CR_PLS_LEV7"
+      ],
+      "callable": false
+    },
+    "PWR_PVD_MODE_EVENT_FALLING": {
+      "file": "stm32f4xx_hal_pwr.h",
+      "sha": "5b4b4a1f271ce31583cb6cbe2a4c79a9360880e65de624d2687bd216b4c0d1cb",
+      "symbol": "PWR_PVD_MODE_EVENT_FALLING",
+      "start": 96,
+      "end": 96,
+      "quote": "#define PWR_PVD_MODE_EVENT_FALLING          0x00020002U   /*!< Event Mode with Falling edge trigger detection */",
+      "tokens": [
+        "0x00020002U"
+      ],
+      "callable": false
+    },
+    "PWR_PVD_MODE_EVENT_RISING": {
+      "file": "stm32f4xx_hal_pwr.h",
+      "sha": "5b4b4a1f271ce31583cb6cbe2a4c79a9360880e65de624d2687bd216b4c0d1cb",
+      "symbol": "PWR_PVD_MODE_EVENT_RISING",
+      "start": 95,
+      "end": 95,
+      "quote": "#define PWR_PVD_MODE_EVENT_RISING           0x00020001U   /*!< Event Mode with Rising edge trigger detection */",
+      "tokens": [
+        "0x00020001U"
+      ],
+      "callable": false
+    },
+    "PWR_PVD_MODE_EVENT_RISING_FALLING": {
+      "file": "stm32f4xx_hal_pwr.h",
+      "sha": "5b4b4a1f271ce31583cb6cbe2a4c79a9360880e65de624d2687bd216b4c0d1cb",
+      "symbol": "PWR_PVD_MODE_EVENT_RISING_FALLING",
+      "start": 97,
+      "end": 97,
+      "quote": "#define PWR_PVD_MODE_EVENT_RISING_FALLING   0x00020003U   /*!< Event Mode with Rising/Falling edge trigger detection */",
+      "tokens": [
+        "0x00020003U"
+      ],
+      "callable": false
+    },
+    "PWR_PVD_MODE_IT_FALLING": {
+      "file": "stm32f4xx_hal_pwr.h",
+      "sha": "5b4b4a1f271ce31583cb6cbe2a4c79a9360880e65de624d2687bd216b4c0d1cb",
+      "symbol": "PWR_PVD_MODE_IT_FALLING",
+      "start": 93,
+      "end": 93,
+      "quote": "#define PWR_PVD_MODE_IT_FALLING             0x00010002U   /*!< External Interrupt Mode with Falling edge trigger detection */",
+      "tokens": [
+        "0x00010002U"
+      ],
+      "callable": false
+    },
+    "PWR_PVD_MODE_IT_RISING": {
+      "file": "stm32f4xx_hal_pwr.h",
+      "sha": "5b4b4a1f271ce31583cb6cbe2a4c79a9360880e65de624d2687bd216b4c0d1cb",
+      "symbol": "PWR_PVD_MODE_IT_RISING",
+      "start": 92,
+      "end": 92,
+      "quote": "#define PWR_PVD_MODE_IT_RISING              0x00010001U   /*!< External Interrupt Mode with Rising edge trigger detection */",
+      "tokens": [
+        "0x00010001U"
+      ],
+      "callable": false
+    },
+    "PWR_PVD_MODE_IT_RISING_FALLING": {
+      "file": "stm32f4xx_hal_pwr.h",
+      "sha": "5b4b4a1f271ce31583cb6cbe2a4c79a9360880e65de624d2687bd216b4c0d1cb",
+      "symbol": "PWR_PVD_MODE_IT_RISING_FALLING",
+      "start": 94,
+      "end": 94,
+      "quote": "#define PWR_PVD_MODE_IT_RISING_FALLING      0x00010003U   /*!< External Interrupt Mode with Rising/Falling edge trigger detection */",
+      "tokens": [
+        "0x00010003U"
+      ],
+      "callable": false
+    },
+    "PWR_PVD_MODE_NORMAL": {
+      "file": "stm32f4xx_hal_pwr.h",
+      "sha": "5b4b4a1f271ce31583cb6cbe2a4c79a9360880e65de624d2687bd216b4c0d1cb",
+      "symbol": "PWR_PVD_MODE_NORMAL",
+      "start": 91,
+      "end": 91,
+      "quote": "#define PWR_PVD_MODE_NORMAL                 0x00000000U   /*!< basic mode is used */",
+      "tokens": [
+        "0x00000000U"
+      ],
+      "callable": false
+    },
+    "READ_REG": {
+      "file": "stm32f4xx.h",
+      "sha": "b6ec6184ed8efe67d5edd9402011ebfcc30b2d981c7f4eb69086113369bbe264",
+      "symbol": "READ_REG",
+      "start": 221,
+      "end": 221,
+      "quote": "#define READ_REG(REG)         ((REG))",
+      "tokens": [
+        "(",
+        "REG",
+        ")",
+        "(",
+        "(",
+        "REG",
+        ")",
+        ")"
+      ],
+      "callable": true
+    },
+    "SET_BIT": {
+      "file": "stm32f4xx.h",
+      "sha": "b6ec6184ed8efe67d5edd9402011ebfcc30b2d981c7f4eb69086113369bbe264",
+      "symbol": "SET_BIT",
+      "start": 211,
+      "end": 211,
+      "quote": "#define SET_BIT(REG, BIT)     ((REG) |= (BIT))",
+      "tokens": [
+        "(",
+        "REG",
+        ",",
+        "BIT",
+        ")",
+        "(",
+        "(",
+        "REG",
+        ")",
+        "|",
+        "=",
+        "(",
+        "BIT",
+        ")",
+        ")"
+      ],
+      "callable": true
+    },
+    "WRITE_REG": {
+      "file": "stm32f4xx.h",
+      "sha": "b6ec6184ed8efe67d5edd9402011ebfcc30b2d981c7f4eb69086113369bbe264",
+      "symbol": "WRITE_REG",
+      "start": 219,
+      "end": 219,
+      "quote": "#define WRITE_REG(REG, VAL)   ((REG) = (VAL))",
+      "tokens": [
+        "(",
+        "REG",
+        ",",
+        "VAL",
+        ")",
+        "(",
+        "(",
+        "REG",
+        ")",
+        "=",
+        "(",
+        "VAL",
+        ")",
+        ")"
+      ],
+      "callable": true
+    },
+    "__HAL_LOCK": {
+      "file": "stm32f4xx_hal_def.h",
+      "sha": "61c2562068aaf5959025c75f686a5a0017c95d46902bc7f5f49be15ba3122061",
+      "symbol": "__HAL_LOCK",
+      "start": 91,
+      "end": 101,
+      "quote": "  #define __HAL_LOCK(__HANDLE__)                                           \\\n                                do{                                        \\\n                                    if((__HANDLE__)->Lock == HAL_LOCKED)   \\\n                                    {                                      \\\n                                       return HAL_BUSY;                    \\\n                                    }                                      \\\n                                    else                                   \\\n                                    {                                      \\\n                                       (__HANDLE__)->Lock = HAL_LOCKED;    \\\n                                    }                                      \\\n                                  }while (0U)",
+      "tokens": [
+        "(",
+        "__HANDLE__",
+        ")",
+        "do",
+        "{",
+        "if",
+        "(",
+        "(",
+        "__HANDLE__",
+        ")",
+        "-",
+        ">",
+        "Lock",
+        "=",
+        "=",
+        "HAL_LOCKED",
+        ")",
+        "{",
+        "return",
+        "HAL_BUSY",
+        ";",
+        "}",
+        "else",
+        "{",
+        "(",
+        "__HANDLE__",
+        ")",
+        "-",
+        ">",
+        "Lock",
+        "=",
+        "HAL_LOCKED",
+        ";",
+        "}",
+        "}",
+        "while",
+        "(",
+        "0U",
+        ")"
+      ],
+      "callable": true
+    },
+    "__HAL_PWR_PVD_EXTI_CLEAR_FLAG": {
+      "file": "stm32f4xx_hal_pwr.h",
+      "sha": "5b4b4a1f271ce31583cb6cbe2a4c79a9360880e65de624d2687bd216b4c0d1cb",
+      "symbol": "__HAL_PWR_PVD_EXTI_CLEAR_FLAG",
+      "start": 259,
+      "end": 259,
+      "quote": "#define __HAL_PWR_PVD_EXTI_CLEAR_FLAG()  (EXTI->PR = (PWR_EXTI_LINE_PVD))",
+      "tokens": [
+        "(",
+        ")",
+        "(",
+        "EXTI",
+        "-",
+        ">",
+        "PR",
+        "=",
+        "(",
+        "PWR_EXTI_LINE_PVD",
+        ")",
+        ")"
+      ],
+      "callable": true
+    },
+    "__HAL_PWR_PVD_EXTI_DISABLE_EVENT": {
+      "file": "stm32f4xx_hal_pwr.h",
+      "sha": "5b4b4a1f271ce31583cb6cbe2a4c79a9360880e65de624d2687bd216b4c0d1cb",
+      "symbol": "__HAL_PWR_PVD_EXTI_DISABLE_EVENT",
+      "start": 204,
+      "end": 204,
+      "quote": "#define __HAL_PWR_PVD_EXTI_DISABLE_EVENT()  (EXTI->EMR &= ~(PWR_EXTI_LINE_PVD))",
+      "tokens": [
+        "(",
+        ")",
+        "(",
+        "EXTI",
+        "-",
+        ">",
+        "EMR",
+        "&",
+        "=",
+        "~",
+        "(",
+        "PWR_EXTI_LINE_PVD",
+        ")",
+        ")"
+      ],
+      "callable": true
+    },
+    "__HAL_PWR_PVD_EXTI_DISABLE_FALLING_EDGE": {
+      "file": "stm32f4xx_hal_pwr.h",
+      "sha": "5b4b4a1f271ce31583cb6cbe2a4c79a9360880e65de624d2687bd216b4c0d1cb",
+      "symbol": "__HAL_PWR_PVD_EXTI_DISABLE_FALLING_EDGE",
+      "start": 229,
+      "end": 229,
+      "quote": "#define __HAL_PWR_PVD_EXTI_DISABLE_FALLING_EDGE()  CLEAR_BIT(EXTI->FTSR, PWR_EXTI_LINE_PVD)",
+      "tokens": [
+        "(",
+        ")",
+        "CLEAR_BIT",
+        "(",
+        "EXTI",
+        "-",
+        ">",
+        "FTSR",
+        ",",
+        "PWR_EXTI_LINE_PVD",
+        ")"
+      ],
+      "callable": true
+    },
+    "__HAL_PWR_PVD_EXTI_DISABLE_IT": {
+      "file": "stm32f4xx_hal_pwr.h",
+      "sha": "5b4b4a1f271ce31583cb6cbe2a4c79a9360880e65de624d2687bd216b4c0d1cb",
+      "symbol": "__HAL_PWR_PVD_EXTI_DISABLE_IT",
+      "start": 192,
+      "end": 192,
+      "quote": "#define __HAL_PWR_PVD_EXTI_DISABLE_IT()  (EXTI->IMR &= ~(PWR_EXTI_LINE_PVD))",
+      "tokens": [
+        "(",
+        ")",
+        "(",
+        "EXTI",
+        "-",
+        ">",
+        "IMR",
+        "&",
+        "=",
+        "~",
+        "(",
+        "PWR_EXTI_LINE_PVD",
+        ")",
+        ")"
+      ],
+      "callable": true
+    },
+    "__HAL_PWR_PVD_EXTI_DISABLE_RISING_EDGE": {
+      "file": "stm32f4xx_hal_pwr.h",
+      "sha": "5b4b4a1f271ce31583cb6cbe2a4c79a9360880e65de624d2687bd216b4c0d1cb",
+      "symbol": "__HAL_PWR_PVD_EXTI_DISABLE_RISING_EDGE",
+      "start": 216,
+      "end": 216,
+      "quote": "#define __HAL_PWR_PVD_EXTI_DISABLE_RISING_EDGE()  CLEAR_BIT(EXTI->RTSR, PWR_EXTI_LINE_PVD)",
+      "tokens": [
+        "(",
+        ")",
+        "CLEAR_BIT",
+        "(",
+        "EXTI",
+        "-",
+        ">",
+        "RTSR",
+        ",",
+        "PWR_EXTI_LINE_PVD",
+        ")"
+      ],
+      "callable": true
+    },
+    "__HAL_PWR_PVD_EXTI_ENABLE_EVENT": {
+      "file": "stm32f4xx_hal_pwr.h",
+      "sha": "5b4b4a1f271ce31583cb6cbe2a4c79a9360880e65de624d2687bd216b4c0d1cb",
+      "symbol": "__HAL_PWR_PVD_EXTI_ENABLE_EVENT",
+      "start": 198,
+      "end": 198,
+      "quote": "#define __HAL_PWR_PVD_EXTI_ENABLE_EVENT()   (EXTI->EMR |= (PWR_EXTI_LINE_PVD))",
+      "tokens": [
+        "(",
+        ")",
+        "(",
+        "EXTI",
+        "-",
+        ">",
+        "EMR",
+        "|",
+        "=",
+        "(",
+        "PWR_EXTI_LINE_PVD",
+        ")",
+        ")"
+      ],
+      "callable": true
+    },
+    "__HAL_PWR_PVD_EXTI_ENABLE_FALLING_EDGE": {
+      "file": "stm32f4xx_hal_pwr.h",
+      "sha": "5b4b4a1f271ce31583cb6cbe2a4c79a9360880e65de624d2687bd216b4c0d1cb",
+      "symbol": "__HAL_PWR_PVD_EXTI_ENABLE_FALLING_EDGE",
+      "start": 222,
+      "end": 222,
+      "quote": "#define __HAL_PWR_PVD_EXTI_ENABLE_FALLING_EDGE()   SET_BIT(EXTI->FTSR, PWR_EXTI_LINE_PVD)",
+      "tokens": [
+        "(",
+        ")",
+        "SET_BIT",
+        "(",
+        "EXTI",
+        "-",
+        ">",
+        "FTSR",
+        ",",
+        "PWR_EXTI_LINE_PVD",
+        ")"
+      ],
+      "callable": true
+    },
+    "__HAL_PWR_PVD_EXTI_ENABLE_IT": {
+      "file": "stm32f4xx_hal_pwr.h",
+      "sha": "5b4b4a1f271ce31583cb6cbe2a4c79a9360880e65de624d2687bd216b4c0d1cb",
+      "symbol": "__HAL_PWR_PVD_EXTI_ENABLE_IT",
+      "start": 186,
+      "end": 186,
+      "quote": "#define __HAL_PWR_PVD_EXTI_ENABLE_IT()   (EXTI->IMR |= (PWR_EXTI_LINE_PVD))",
+      "tokens": [
+        "(",
+        ")",
+        "(",
+        "EXTI",
+        "-",
+        ">",
+        "IMR",
+        "|",
+        "=",
+        "(",
+        "PWR_EXTI_LINE_PVD",
+        ")",
+        ")"
+      ],
+      "callable": true
+    },
+    "__HAL_PWR_PVD_EXTI_ENABLE_RISING_EDGE": {
+      "file": "stm32f4xx_hal_pwr.h",
+      "sha": "5b4b4a1f271ce31583cb6cbe2a4c79a9360880e65de624d2687bd216b4c0d1cb",
+      "symbol": "__HAL_PWR_PVD_EXTI_ENABLE_RISING_EDGE",
+      "start": 210,
+      "end": 210,
+      "quote": "#define __HAL_PWR_PVD_EXTI_ENABLE_RISING_EDGE()   SET_BIT(EXTI->RTSR, PWR_EXTI_LINE_PVD)",
+      "tokens": [
+        "(",
+        ")",
+        "SET_BIT",
+        "(",
+        "EXTI",
+        "-",
+        ">",
+        "RTSR",
+        ",",
+        "PWR_EXTI_LINE_PVD",
+        ")"
+      ],
+      "callable": true
+    },
+    "__HAL_PWR_PVD_EXTI_GET_FLAG": {
+      "file": "stm32f4xx_hal_pwr.h",
+      "sha": "5b4b4a1f271ce31583cb6cbe2a4c79a9360880e65de624d2687bd216b4c0d1cb",
+      "symbol": "__HAL_PWR_PVD_EXTI_GET_FLAG",
+      "start": 253,
+      "end": 253,
+      "quote": "#define __HAL_PWR_PVD_EXTI_GET_FLAG()  (EXTI->PR & (PWR_EXTI_LINE_PVD))",
+      "tokens": [
+        "(",
+        ")",
+        "(",
+        "EXTI",
+        "-",
+        ">",
+        "PR",
+        "&",
+        "(",
+        "PWR_EXTI_LINE_PVD",
+        ")",
+        ")"
+      ],
+      "callable": true
+    }
+  }
+}

@@ -13,7 +13,7 @@ from project_plugin import ProjectPlugin, context, load, material_preview
 from project_files import task_materials, required_materials, audit_reads, file_evidence_refs, answer_svd_citations, answer_file_citations, pdf_field_quotes
 from field_evidence import field_evidence, handoff_cited_fields, handoff_selected_bound_fields
 from feature_draft import classify_delivery
-from code_sources import cited_code, cited_call_sites
+from code_sources import cited_code, cited_call_sites, function_evidence_refs
 from manual_handoff import handoff_manual, manual_context_citations
 from fact_answer import direct_base_lookup, source_answer
 from coverage_answer import render_test_evidence
@@ -210,8 +210,14 @@ def run(args, *, feature_draft=None):
             except (OSError, ValueError, RuntimeError) as exc:
                 warnings.append(str(exc))
         evidence_keys = dict.fromkeys(response["evidence"])
-        file_refs = file_evidence_refs((key for key in evidence_keys if key not in entries and
-            key not in read_objects and not (plugin and key in plugin.conflict_members)), reads, digests)
+        new_evidence = [key for key in evidence_keys if key not in entries and
+                        key not in read_objects and not (plugin and key in plugin.conflict_members)]
+        file_refs = file_evidence_refs(new_evidence, reads, digests)
+        if plugin and kernel:
+            try:
+                file_refs.update(function_evidence_refs(cfg,source_nodes,new_evidence,reads,digests))
+            except (OSError,ValueError) as exc:
+                warnings.append(str(exc))
         for key in evidence_keys:
             if key in read_objects:
                 results.append(read_objects[key])

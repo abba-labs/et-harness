@@ -1,0 +1,232 @@
+{
+  "checks": {
+    "lptim": [
+      "current",
+      "no_active_seal",
+      "changed_project",
+      "missing_project",
+      "changed_source",
+      "missing_source",
+      "changed_build",
+      "missing_build",
+      "changed_survey",
+      "missing_survey",
+      "changed_catalog",
+      "missing_catalog",
+      "changed_invocation",
+      "missing_invocation",
+      "corrupted_links",
+      "corrupted_index",
+      "original_excerpt",
+      "absent",
+      "stale_file",
+      "line_shift",
+      "outside",
+      "unavailable",
+      "incomplete_observation",
+      "unseen_symbol",
+      "no_failure",
+      "not_delivered",
+      "unrepeatable",
+      "duplicate",
+      "regression",
+      "misrouted",
+      "over_budget"
+    ],
+    "spdifrx": [
+      "current",
+      "no_active_seal",
+      "changed_project",
+      "missing_project",
+      "changed_source",
+      "missing_source",
+      "changed_build",
+      "missing_build",
+      "changed_survey",
+      "missing_survey",
+      "changed_catalog",
+      "missing_catalog",
+      "changed_invocation",
+      "missing_invocation",
+      "corrupted_links",
+      "corrupted_index",
+      "original_excerpt",
+      "absent",
+      "stale_file",
+      "line_shift",
+      "outside",
+      "unavailable",
+      "incomplete_observation",
+      "unseen_symbol",
+      "no_failure",
+      "not_delivered",
+      "unrepeatable",
+      "duplicate",
+      "regression",
+      "misrouted",
+      "over_budget"
+    ],
+    "cryp": [
+      "current",
+      "no_active_seal",
+      "changed_project",
+      "missing_project",
+      "changed_source",
+      "missing_source",
+      "changed_build",
+      "missing_build",
+      "changed_survey",
+      "missing_survey",
+      "changed_catalog",
+      "missing_catalog",
+      "changed_invocation",
+      "missing_invocation",
+      "corrupted_links",
+      "corrupted_index",
+      "original_excerpt",
+      "absent",
+      "stale_file",
+      "line_shift",
+      "outside",
+      "unavailable",
+      "incomplete_observation",
+      "unseen_symbol",
+      "no_failure",
+      "not_delivered",
+      "unrepeatable",
+      "duplicate",
+      "regression",
+      "misrouted",
+      "over_budget"
+    ],
+    "dcmi": [
+      "stable_baseline_no_write"
+    ]
+  },
+  "assessment": [
+    "tie",
+    "improved",
+    "inconclusive",
+    "reject",
+    "reject"
+  ],
+  "guard": "a49a3bfa0be44ba96b949499a7e8f7cffec46e773f2009c3fd3141c83c4f3441",
+  "timing": {
+    "lptim": {
+      "links": 28,
+      "files": 2,
+      "times": [
+        {
+          "by_file": 4.847,
+          "by_record": 145.289
+        },
+        {
+          "by_record": 138.018,
+          "by_file": 5.189
+        },
+        {
+          "by_file": 5.064,
+          "by_record": 145.902
+        },
+        {
+          "by_record": 135.177,
+          "by_file": 5.37
+        },
+        {
+          "by_file": 5.292,
+          "by_record": 140.521
+        },
+        {
+          "by_record": 133.95,
+          "by_file": 6.464
+        },
+        {
+          "by_file": 6.571,
+          "by_record": 137.363
+        }
+      ],
+      "median": {
+        "by_file": 5.292,
+        "by_record": 138.018
+      }
+    },
+    "spdifrx": {
+      "links": 28,
+      "files": 2,
+      "times": [
+        {
+          "by_file": 4.969,
+          "by_record": 143.319
+        },
+        {
+          "by_record": 151.343,
+          "by_file": 6.679
+        },
+        {
+          "by_file": 5.608,
+          "by_record": 154.12
+        },
+        {
+          "by_record": 151.96,
+          "by_file": 4.828
+        },
+        {
+          "by_file": 5.355,
+          "by_record": 144.872
+        },
+        {
+          "by_record": 145.227,
+          "by_file": 5.659
+        },
+        {
+          "by_file": 5.743,
+          "by_record": 148.93
+        }
+      ],
+      "median": {
+        "by_file": 5.608,
+        "by_record": 148.93
+      }
+    },
+    "cryp": {
+      "links": 21,
+      "files": 3,
+      "times": [
+        {
+          "by_file": 6.795,
+          "by_record": 90.997
+        },
+        {
+          "by_record": 96.759,
+          "by_file": 7.087
+        },
+        {
+          "by_file": 5.163,
+          "by_record": 98.278
+        },
+        {
+          "by_record": 97.377,
+          "by_file": 5.294
+        },
+        {
+          "by_file": 6.173,
+          "by_record": 97.146
+        },
+        {
+          "by_record": 102.296,
+          "by_file": 6.304
+        },
+        {
+          "by_file": 7.219,
+          "by_record": 96.428
+        }
+      ],
+      "median": {
+        "by_file": 6.304,
+        "by_record": 97.146
+      }
+    },
+    "dcmi": null
+  },
+  "script": "ef554db71a0210d9e5a848ce0b6b11a5b3f90faa4eac041e38e848acf1883361"
+}

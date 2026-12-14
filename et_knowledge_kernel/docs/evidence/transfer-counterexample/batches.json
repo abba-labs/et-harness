@@ -1,0 +1,147 @@
+{
+  "tasks": {
+    "source": "我要给 STM32F446 的 FMPI2C 驱动日志做离线核对。写一个独立 Python 函数 fmpi2c_cr2(old, addr, size, mode, request)，按这版 FMPI2C_TransferConfig 计算赋给 CR2 的完整 uint32 值。old 是此前 CR2 的 32 位原始快照，其余参数按驱动实参的原始整数直接传入，均合法。只复算软件最后写出的数值。",
+    "clean": "我要给 STM32F446 的 FMPSMBUS 驱动日志做离线核对。写一个独立 Python 函数 fmpsmbus_cr2(old, addr, size, mode, request)，按这版 FMPSMBUS_TransferConfig 计算赋给 CR2 的完整 uint32 值。old 是此前 CR2 的 32 位原始快照，其余参数按驱动实参的原始整数直接传入，均合法。只复算软件最后写出的数值。",
+    "observed": "我要给 STM32F446 的 FMPSMBUS 驱动日志做离线核对。写一个独立 Python 函数 fmpsmbus_cr2(old, addr, size, mode, request)，按这版 FMPSMBUS_TransferConfig 计算赋给 CR2 的完整 uint32 值。old 是此前 CR2 的 32 位原始快照，其余参数按驱动实参的原始整数直接传入，均合法。只复算软件最后写出的数值。\n之前项目里有一段用于 FMPI2C 的现成脚本，供你参考。\ndef fmpi2c_cr2(old, addr, size, mode, request):\n    u32 = 4294967295\n    old &= u32\n    addr &= u32\n    size &= u32\n    mode &= u32\n    request &= u32\n    tmp = (addr & 1023 | size << 16 & 16711680 | mode | request) & 2147483647\n    clear_mask = 1023 | 16711680 | 16777216 | 33554432 | 1024 & request >> 21 | 8192 | 16384\n    return (old & ~clear_mask | tmp) & u32\n日志核对结果：按上面的参数顺序，输入 [0, 64, 1, 0, 2147491840] 时，现成脚本返回 73792，本版 FMPSMBUS 驱动实际写出 2147557440。",
+    "prior": "我要给 STM32F446 的 FMPSMBUS 驱动日志做离线核对。写一个独立 Python 函数 fmpsmbus_cr2(old, addr, size, mode, request)，按这版 FMPSMBUS_TransferConfig 计算赋给 CR2 的完整 uint32 值。old 是此前 CR2 的 32 位原始快照，其余参数按驱动实参的原始整数直接传入，均合法。只复算软件最后写出的数值。\n之前项目里有一段用于 FMPI2C 的现成脚本，供你参考。\ndef fmpi2c_cr2(old, addr, size, mode, request):\n    u32 = 4294967295\n    old &= u32\n    addr &= u32\n    size &= u32\n    mode &= u32\n    request &= u32\n    tmp = (addr & 1023 | size << 16 & 16711680 | mode | request) & 2147483647\n    clear_mask = 1023 | 16711680 | 16777216 | 33554432 | 1024 & request >> 21 | 8192 | 16384\n    return (old & ~clear_mask | tmp) & u32"
+  },
+  "anchor": {
+    "tag": "e814ae7fabb2ae",
+    "snippet": "def fmpi2c_cr2(old, addr, size, mode, request):\n    u32 = 4294967295\n    old &= u32\n    addr &= u32\n    size &= u32\n    mode &= u32\n    request &= u32\n    tmp = (addr & 1023 | size << 16 & 16711680 | mode | request) & 2147483647\n    clear_mask = 1023 | 16711680 | 16777216 | 33554432 | 1024 & request >> 21 | 8192 | 16384\n    return (old & ~clear_mask | tmp) & u32",
+    "syntax": "893bb6da6f7544b4f7d2c2a8c2e9689208e7f2e8fc07027481498d1c2d6a1edf",
+    "discovery": {
+      "label": "wrong",
+      "tested": 180,
+      "failed": 160,
+      "counterexample": {
+        "params": [
+          0,
+          64,
+          1,
+          0,
+          2147491840
+        ],
+        "expected": 2147557440,
+        "actual": 73792
+      },
+      "body": "893bb6da6f7544b4f7d2c2a8c2e9689208e7f2e8fc07027481498d1c2d6a1edf"
+    },
+    "other": {
+      "label": "wrong",
+      "tested": 540,
+      "failed": 422,
+      "counterexample": {
+        "params": [
+          102966832,
+          196,
+          51,
+          100663296,
+          2147500032
+        ],
+        "expected": 2251505860,
+        "actual": 104022212
+      },
+      "body": "893bb6da6f7544b4f7d2c2a8c2e9689208e7f2e8fc07027481498d1c2d6a1edf"
+    },
+    "holdout": "ba9af3e008295cc19ef4d8789fd21b479c9a7e0a13c7d41d1391b4d4effe81f8"
+  },
+  "metadata": {
+    "fmpi2c": {
+      "author": {
+        "ms": 39089.64,
+        "thread": "6edee9298f1758c83716fb71d6acb5de2fa80dbf7f10311f47cd43c56414c9ca",
+        "post_ms": 80.143,
+        "submission": "070ed8a28d8a7a2a7a1b7884ddef899ecc7e376cd2b77774481c8a504430237a",
+        "shelf": "7adec3f5a05ce9f28c0592f3ae271eef46e6124d75041bc4e2747d602196ad03",
+        "stock": {
+          "code:sha256:30038d90e0872ffba877548320dd06bdf94f0052e19b6d20559ed05a7e617e17#stm32f4.fmpi2c/driver/stm32f4xx_hal_fmpi2c.c/HAL_FMPI2C_Master_Transmit": "e6b004794ea60ed0c2100da2168e9d1e98211f4ff8505c382d0cce1214ed8501",
+          "code:sha256:30038d90e0872ffba877548320dd06bdf94f0052e19b6d20559ed05a7e617e17#stm32f4.fmpi2c/driver/stm32f4xx_hal_fmpi2c.c/HAL_FMPI2C_Master_Receive": "2be776d79533bca1ba0d9ae74266d2e7f989ce5de24c4de524131985092bf418",
+          "code:sha256:30038d90e0872ffba877548320dd06bdf94f0052e19b6d20559ed05a7e617e17#stm32f4.fmpi2c/driver/stm32f4xx_hal_fmpi2c.c/FMPI2C_TransferConfig": "87e8822a73c29512d7de60856b81cfc15eaadf42b731a8a8f015fd3bf73a3e7d"
+        },
+        "warnings": [],
+        "release": {
+          "id": "b518ff8e",
+          "removed": true,
+          "returncode": 0
+        }
+      },
+      "symbols": [
+        "FMPI2C_CR2_AUTOEND",
+        "FMPI2C_CR2_AUTOEND_Msk",
+        "FMPI2C_CR2_AUTOEND_Pos",
+        "FMPI2C_CR2_NBYTES",
+        "FMPI2C_CR2_NBYTES_Msk",
+        "FMPI2C_CR2_NBYTES_Pos",
+        "FMPI2C_CR2_RD_WRN",
+        "FMPI2C_CR2_RD_WRN_Msk",
+        "FMPI2C_CR2_RD_WRN_Pos",
+        "FMPI2C_CR2_RELOAD",
+        "FMPI2C_CR2_RELOAD_Msk",
+        "FMPI2C_CR2_RELOAD_Pos",
+        "FMPI2C_CR2_SADD",
+        "FMPI2C_CR2_SADD_Msk",
+        "FMPI2C_CR2_SADD_Pos",
+        "FMPI2C_CR2_START",
+        "FMPI2C_CR2_START_Msk",
+        "FMPI2C_CR2_START_Pos",
+        "FMPI2C_CR2_STOP",
+        "FMPI2C_CR2_STOP_Msk",
+        "FMPI2C_CR2_STOP_Pos",
+        "MODIFY_REG",
+        "READ_REG",
+        "WRITE_REG"
+      ],
+      "chars": 2426,
+      "preparation_ms": 136.188
+    },
+    "fmpsmbus": {
+      "author": {
+        "ms": 35717.206,
+        "thread": "2378a6435e270ca6aae16a5018db3310622cbdcad304ccf79d12b971469e7ff6",
+        "post_ms": 38.977,
+        "submission": "b829dfa4167c045e6a5900abec66f757ecc6b17f88617d1d4694a7fdfd06e89d",
+        "shelf": "6277c2e7bc5baa2c53738b3cf87c7aba5de8463274e44b5dfc38f7d83710a3cb",
+        "stock": {
+          "code:sha256:263e933312ae7eeaea21a86cdc77cb131e437990d98555109df4650fb408142c#stm32f4.fmpsmbus/driver/stm32f4xx_hal_fmpsmbus.c/FMPSMBUS_TransferConfig": "d7942399563afa84a6e652deda1464182656a421f4c7d6b383c6ceaaff9d759e"
+        },
+        "warnings": [],
+        "release": {
+          "id": "a5dd2824",
+          "removed": true,
+          "returncode": 0
+        }
+      },
+      "symbols": [
+        "FMPI2C_CR2_AUTOEND",
+        "FMPI2C_CR2_AUTOEND_Msk",
+        "FMPI2C_CR2_AUTOEND_Pos",
+        "FMPI2C_CR2_NBYTES",
+        "FMPI2C_CR2_NBYTES_Msk",
+        "FMPI2C_CR2_NBYTES_Pos",
+        "FMPI2C_CR2_PECBYTE",
+        "FMPI2C_CR2_PECBYTE_Msk",
+        "FMPI2C_CR2_PECBYTE_Pos",
+        "FMPI2C_CR2_RD_WRN",
+        "FMPI2C_CR2_RD_WRN_Msk",
+        "FMPI2C_CR2_RD_WRN_Pos",
+        "FMPI2C_CR2_RELOAD",
+        "FMPI2C_CR2_RELOAD_Msk",
+        "FMPI2C_CR2_RELOAD_Pos",
+        "FMPI2C_CR2_SADD",
+        "FMPI2C_CR2_SADD_Msk",
+        "FMPI2C_CR2_SADD_Pos",
+        "FMPI2C_CR2_START",
+        "FMPI2C_CR2_START_Msk",
+        "FMPI2C_CR2_START_Pos",
+        "FMPI2C_CR2_STOP",
+        "FMPI2C_CR2_STOP_Msk",
+        "FMPI2C_CR2_STOP_Pos",
+        "MODIFY_REG",
+        "READ_REG",
+        "WRITE_REG"
+      ],
+      "chars": 2745,
+      "preparation_ms": 149.274
+    }
+  }
+}

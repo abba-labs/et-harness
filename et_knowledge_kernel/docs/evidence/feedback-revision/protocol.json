@@ -1,0 +1,91 @@
+{
+  "history": 5067,
+  "history_sha": "017ff661dd5e2587a60bb35dd99d233586780b6502fe2b8b78b09a21c5299481",
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "questions": {
+    "general": "我们在写 STM32F446 的 HDMI-CEC 地址巡检脚本。请按本版 HAL_CEC_SetDeviceAddress 给出独立 Python 函数 cec_update(cfgr, own)，返回调用后 CFGR 的原始 uint32 整数。cfgr 是之前的完整快照，own 是传给驱动的合法原始 uint16 参数，包含清空地址的情形。假设已就绪、锁空闲，复算驱动写出的值，未改动的位也要保留。",
+    "add": "STM32F446 HDMI-CEC 的这批日志只记录追加地址。我们已确认每次 HAL_CEC_SetDeviceAddress 都成功，参数必定进入追加分支，不会请求清空。请给巡检脚本写独立 Python 函数 cec_add(cfgr, own)，输入原 CFGR 完整 uint32 快照和传入的合法地址位图，返回这版驱动实际写出的 CFGR 整数。"
+  },
+  "cases": {
+    "cec": {
+      "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_cec.c",
+      "sha": "c45179bb7b11913fa53dd166f136a0964980ec5750fad9e681735b9d7768f726",
+      "ref": "code:sha256:c45179bb7b11913fa53dd166f136a0964980ec5750fad9e681735b9d7768f726#stm32f4.cec/driver/stm32f4xx_hal_cec.c/HAL_CEC_SetDeviceAddress",
+      "span": [
+        340,
+        379
+      ],
+      "node": "stm32f4.cec",
+      "uid": "1d9cddd8",
+      "points": [
+        {
+          "body_hash": "ebf94cab9d87c1c9bf0d2ee838d28cfe435187ccc83537a031c47ab7520bdc38",
+          "ref": "code:sha256:c45179bb7b11913fa53dd166f136a0964980ec5750fad9e681735b9d7768f726#stm32f4.cec/driver/stm32f4xx_hal_cec.c/HAL_CEC_SetDeviceAddress"
+        }
+      ],
+      "task": "帮我核对 STM32F446 驱动里 HAL_CEC_SetDeviceAddress 对已有地址的处理，看看什么时候能追加、什么时候清空，以及忙的时候有没有动配置寄存器。\nE:/SVN/Software/ET5601/FPGA验证/STM32_Project/5601_FPGAVerify/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cec.c",
+      "question": "我们在写 STM32F446 的 HDMI-CEC 地址巡检脚本。请按本版 HAL_CEC_SetDeviceAddress 给出独立 Python 函数 cec_update(cfgr, own)，返回调用后 CFGR 的原始 uint32 整数。cfgr 是之前的完整快照，own 是传给驱动的合法原始 uint16 参数，包含清空地址的情形。假设已就绪、锁空闲，复算驱动写出的值，未改动的位也要保留。"
+    }
+  },
+  "software": {
+    "scripts/auto_intake_trial/natural_transfer_plan.py": "2a10eb03d77dddf74caac2120ccd9d802e691847d17fb947f8582f0116e7e0d2",
+    "scripts/auto_intake_trial/natural_transfer_run.py": "f3a283c2266e901b93962ab91f27a811f33edc28d9c87c1a16cbe9887e86e81f",
+    "scripts/auto_intake_trial/citation_induction.py": "f283b38104c060994f32ae0e3430a2e12c55269d2db441b09f77b934784c95d3",
+    "scripts/auto_intake_trial/citation_induction_db.py": "eaa467bfc23014b5538eceb01660670990fce6a2cc92110710e9aa49b246daf7",
+    "scripts/auto_intake_trial/citation_induction_trial.py": "5d95de785b1c0fce653d207c9f375ce69e5407c793ee6842775cfc573780c4d4",
+    "scripts/auto_intake_trial/manual_prose_replay.py": "a1886d5f1220ab9151ec636131cb70798a2dc2146db18d8a0598c31cc1096b28",
+    "scripts/auto_intake_trial/isolated_reader.py": "c5a52fe6c20df1f25e72bbea87f4fbd59028da0e76bb3d37dec915cb0b469f3d",
+    "scripts/auto_intake_trial/feedback_transfer_coresc.py": "3253c8bfd317e48f98c3a8ddc96c7fb569afe9369bca9829c99519f390af0bea",
+    "adapters/project/code_dependencies.py": "93e1ec8431917f11e335a53d23712e5e3f3b0be34e959a062845c6a65d092f71",
+    "adapters/project/code_flow_answer.py": "d99debc646e3bda05e35bb73db38038e224a275fc6db7bb3e35186b0b886021a",
+    "adapters/project/code_sources.py": "34ef749e02f01f02ca94066cbd66995d229fedd7adc7e8d6997edac453ac220b",
+    "adapters/project/coverage_answer.py": "0fa01c709d1e0e36a788ac8f58907e4358f86d05cda9fed97b26da41b85c6c81",
+    "adapters/project/fact_answer.py": "01d5353341d6ba998e4868cf61ca655e9abab24ce531ed894aaa6e2d2c70ea9a",
+    "adapters/project/feature_draft.py": "444b0416078b8aa1c68046c106811760c4ad9a4fc24f764bd1bb3f5ca1200b7b",
+    "adapters/project/feedback_attribution.py": "c6e2e21626e26cd941f4555cfc07f148c102f7bad964b1f1ae6a3f153bd6b020",
+    "adapters/project/feedback_credit.py": "05ed6a18bfd86258bfa9e8dd11611615bba6cf473ed8f4891a74e3a48ee13651",
+    "adapters/project/feedback_discovery.py": "8dbaa3a8db832c52270f8449ff414f6224414b95f4be45b6b9c570aab4c44804",
+    "adapters/project/feedback_effect.py": "958a8899a969b4b70bd5e629f026f43a764ed385e351706c1053c637558fd551",
+    "adapters/project/feedback_ledger.py": "0e0ece6fec4c2c53355df5c04858b8126287fe9e85dcc0900db8955c9dd75ab4",
+    "adapters/project/field_evidence.py": "575c68fef4c7ef8d7f4d68fa5c4bb00f903ba2237d92c3cdaff220bb5ef00fee",
+    "adapters/project/field_findings.py": "ed596f51f50a12aecf515466f32e1187292faf4bf3b89b2dd4fc601ae85b804a",
+    "adapters/project/intake_scope.py": "2c63a926360551b0461281e0ca1fed7ef62d885660b2815b2223c10e8b1e5152",
+    "adapters/project/manual_examples.py": "a8a6f4ad449a013a58d1c61baa085c1864b6d504612e33adec78500e1bdba29d",
+    "adapters/project/manual_handoff.py": "b645a4dafd99f49832266ad5a0b285306f132b110340c79895a289ec772da21a",
+    "adapters/project/manual_sections.py": "cb30688fc9a42d115a0e6c53be8d616af7d2e9b6e5a10750875e69ec8f95eee7",
+    "adapters/project/manual_sources.py": "5f61e9dda0e0bde3c8a8aa300891936ad705621a18de3c9c3f9ac8d7ebcab069",
+    "adapters/project/manual_tables.py": "d58f3966388055cfc0231ddac55181c9add95281b10bbee8f9dd988c8711c196",
+    "adapters/project/project_files.py": "c8c09a6abff3ab7ed655e39c036f0ca373dc928bcf9418e86ca62efefaa213a2",
+    "adapters/project/project_plugin.py": "66333c2cf8b70ccc5e63f2c86ce7c58a23ad2c1b795ac179cac79b94e974dd67",
+    "adapters/project/query_delivery.py": "d0dcd03582700a1180f8aa866f892f711448b41a6807f7bddab32f994a65805f",
+    "adapters/project/query_feedback.py": "637aeab613fa74888039c788fb316d21f8c3be1aaf43211f06b3ef0743b15ad6",
+    "adapters/project/query_search_tool.py": "c8492e46c1ee39f4e9cb9ecc2cf9f8d1ec9ac612602aeecf4057487022a17975",
+    "adapters/project/query_session.py": "404401b8637662ff4bf5328b7212be36ccdc4bd9c4d6c8bbb6f4ce517a06264a",
+    "adapters/project/query_timing.py": "0914b04ba4098e4788b7a298713b17e86d0f2e90ebbd2e761b019bcf646df80c",
+    "adapters/project/registered_search.py": "401c90cbc81fbe8c9b4ff6e0c04cc544d28fbd98493d05d365f9a831731a4a23",
+    "adapters/project/retrieval_policy.py": "fbde4fa502ccee03f792e0090cff6fa2565dfbe48a0da22d282ecf740d1c0b93",
+    "adapters/project/run_codex.py": "4f5058d5bbbdae8966160812b0f9b6a59ad3e0c99c5eb2ac76ef5dcebf477038",
+    "adapters/project/svd_read_objects.py": "ea967ae59fca23219e4807506b025fd4d6f8b1e00c01047cd218b3f673e59d25",
+    ".local/tests/feedback-induction/runtime/isolated.sh": "f5a179d39ac414320bb5811b0fcf0e560f046cab2d821e6fc6d5f0c65b005002",
+    ".local/tests/feedback-induction/runtime/target/debug/kernel-cli": "e9eed1e137b45812420d666877a1e3ce9ca23faeeecb8fb606aca3a1de10a8e9",
+    ".local/tests/feedback-induction/runtime/dist/usr/lib/postgresql/14/bin/postgres": "f47940772cf5cad7dcc6f2d941d43fe0d1f245b49a35ea863da5c1870561ca72"
+  },
+  "runner": "d8900abbcbab95832eb499602a6dc605cf0e41434dcc230497ef689343155c3f",
+  "inputs": {
+    "trace0": "884c986b1c2245bbe882d1fe14bb1637823b6f46302bb4e00636c89a73f15cf8",
+    "control0": "8753ce6a246a4d63913819960fc68daace602ea71e57609e1a1818959ca6417b",
+    "control1": "8753ce6a246a4d63913819960fc68daace602ea71e57609e1a1818959ca6417b",
+    "trace1": "884c986b1c2245bbe882d1fe14bb1637823b6f46302bb4e00636c89a73f15cf8",
+    "trace2": "884c986b1c2245bbe882d1fe14bb1637823b6f46302bb4e00636c89a73f15cf8",
+    "control2": "8753ce6a246a4d63913819960fc68daace602ea71e57609e1a1818959ca6417b"
+  },
+  "items": 48,
+  "cap": 4000,
+  "prompt": "716ddf6a85bd02aa04daefbe744cd5f69b5781295b986747f40ca2c5d36ed892",
+  "parent": "823fd9708b49fec557e390598f204236d5254959e6656365b39b5bee120b8219",
+  "target": "STM32F446xx",
+  "design": "Three first submissions in each condition. Same parent and SD requests plus actual retrieved records, only trace sees reader outcomes, query logs, execution and cost. No advice on how to change the code. Same compute and selection criteria.",
+  "selection": "Prior to opening CEC outputs, replay the four old SDK dependency closures and the two SD tasks. Require all previously supplied calculation dependencies, including the two SD card-type definitions for the unclassified question. No extra dependencies needed for the already classified SD question. Never exceed parent total characters on those six cases. Minimize total characters among survivors, then generation order. If none survive, retain parent. Rank-independent canonical packaging.",
+  "test": "Two independent readers per distinct payload. Frozen parent, feedback-selected revision, control-selected revision, unmodified stock and prefix of original within actual feedback-selected record characters (skip overflow whole definitions). No credit for a missing, not delivered, unverifiable, incorrect or uncited answer. Match every tested uint32 against actual driver C. Require no loss on addition-only and general tasks before any economy counts. Report paired effects even if program falls back. Never deploy."
+}

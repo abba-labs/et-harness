@@ -1,0 +1,96 @@
+{
+  "history": 5128,
+  "history_sha": "664b40f92c58fc7a78da854210089af827c88b638ba1e8d5d8f370dfdfa93cb1",
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "cases": {
+    "fmpi2c": {
+      "symbol": "FMPI2C_TransferConfig",
+      "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_fmpi2c.c",
+      "sha": "30038d90e0872ffba877548320dd06bdf94f0052e19b6d20559ed05a7e617e17",
+      "node": "stm32f4.fmpi2c",
+      "ref": "code:sha256:30038d90e0872ffba877548320dd06bdf94f0052e19b6d20559ed05a7e617e17#stm32f4.fmpi2c/driver/stm32f4xx_hal_fmpi2c.c/FMPI2C_TransferConfig",
+      "span": [
+        6668,
+        6686
+      ],
+      "uid": "b518ff8e",
+      "question": "我要给 STM32F446 的 FMPI2C 驱动日志做离线核对。写一个独立 Python 函数 fmpi2c_cr2(old, addr, size, mode, request)，按这版 FMPI2C_TransferConfig 计算赋给 CR2 的完整 uint32 值。old 是此前 CR2 的 32 位原始快照，其余参数按驱动实参的原始整数直接传入，均合法。只复算软件最后写出的数值。",
+      "task": "帮我核对 STM32F446 这版 FMPI2C_TransferConfig 的实现，看传输配置时怎样处理已有的 CR2、传输字节数和读写方向，便于把日志和驱动行为对上。\nE:/SVN/Software/ET5601/FPGA验证/STM32_Project/5601_FPGAVerify/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_fmpi2c.c",
+      "points": [
+        {
+          "body_hash": "87e8822a73c29512d7de60856b81cfc15eaadf42b731a8a8f015fd3bf73a3e7d",
+          "ref": "code:sha256:30038d90e0872ffba877548320dd06bdf94f0052e19b6d20559ed05a7e617e17#stm32f4.fmpi2c/driver/stm32f4xx_hal_fmpi2c.c/FMPI2C_TransferConfig"
+        }
+      ]
+    },
+    "fmpsmbus": {
+      "symbol": "FMPSMBUS_TransferConfig",
+      "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_fmpsmbus.c",
+      "sha": "263e933312ae7eeaea21a86cdc77cb131e437990d98555109df4650fb408142c",
+      "node": "stm32f4.fmpsmbus",
+      "ref": "code:sha256:263e933312ae7eeaea21a86cdc77cb131e437990d98555109df4650fb408142c#stm32f4.fmpsmbus/driver/stm32f4xx_hal_fmpsmbus.c/FMPSMBUS_TransferConfig",
+      "span": [
+        2677,
+        2693
+      ],
+      "uid": "a5dd2824",
+      "question": "我要给 STM32F446 的 FMPSMBUS 驱动日志做离线核对。写一个独立 Python 函数 fmpsmbus_cr2(old, addr, size, mode, request)，按这版 FMPSMBUS_TransferConfig 计算赋给 CR2 的完整 uint32 值。old 是此前 CR2 的 32 位原始快照，其余参数按驱动实参的原始整数直接传入，均合法。只复算软件最后写出的数值。",
+      "task": "帮我核对 STM32F446 这版 FMPSMBUS_TransferConfig 的实现，看传输配置时怎样处理已有的 CR2、传输字节数和读写方向，便于把日志和驱动行为对上。\nE:/SVN/Software/ET5601/FPGA验证/STM32_Project/5601_FPGAVerify/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_fmpsmbus.c",
+      "points": [
+        {
+          "body_hash": "d7942399563afa84a6e652deda1464182656a421f4c7d6b383c6ceaaff9d759e",
+          "ref": "code:sha256:263e933312ae7eeaea21a86cdc77cb131e437990d98555109df4650fb408142c#stm32f4.fmpsmbus/driver/stm32f4xx_hal_fmpsmbus.c/FMPSMBUS_TransferConfig"
+        }
+      ]
+    }
+  },
+  "software": {
+    "scripts/auto_intake_trial/natural_transfer_plan.py": "2a10eb03d77dddf74caac2120ccd9d802e691847d17fb947f8582f0116e7e0d2",
+    "scripts/auto_intake_trial/natural_transfer_run.py": "f3a283c2266e901b93962ab91f27a811f33edc28d9c87c1a16cbe9887e86e81f",
+    "scripts/auto_intake_trial/citation_induction.py": "f283b38104c060994f32ae0e3430a2e12c55269d2db441b09f77b934784c95d3",
+    "scripts/auto_intake_trial/citation_induction_db.py": "eaa467bfc23014b5538eceb01660670990fce6a2cc92110710e9aa49b246daf7",
+    "scripts/auto_intake_trial/citation_induction_trial.py": "5d95de785b1c0fce653d207c9f375ce69e5407c793ee6842775cfc573780c4d4",
+    "scripts/auto_intake_trial/manual_prose_replay.py": "a1886d5f1220ab9151ec636131cb70798a2dc2146db18d8a0598c31cc1096b28",
+    "scripts/auto_intake_trial/isolated_reader.py": "c5a52fe6c20df1f25e72bbea87f4fbd59028da0e76bb3d37dec915cb0b469f3d",
+    "scripts/auto_intake_trial/feedback_transfer_coresc.py": "3253c8bfd317e48f98c3a8ddc96c7fb569afe9369bca9829c99519f390af0bea",
+    "adapters/project/code_dependencies.py": "93e1ec8431917f11e335a53d23712e5e3f3b0be34e959a062845c6a65d092f71",
+    "adapters/project/code_flow_answer.py": "d99debc646e3bda05e35bb73db38038e224a275fc6db7bb3e35186b0b886021a",
+    "adapters/project/code_sources.py": "34ef749e02f01f02ca94066cbd66995d229fedd7adc7e8d6997edac453ac220b",
+    "adapters/project/coverage_answer.py": "0fa01c709d1e0e36a788ac8f58907e4358f86d05cda9fed97b26da41b85c6c81",
+    "adapters/project/fact_answer.py": "01d5353341d6ba998e4868cf61ca655e9abab24ce531ed894aaa6e2d2c70ea9a",
+    "adapters/project/feature_draft.py": "444b0416078b8aa1c68046c106811760c4ad9a4fc24f764bd1bb3f5ca1200b7b",
+    "adapters/project/feedback_attribution.py": "c6e2e21626e26cd941f4555cfc07f148c102f7bad964b1f1ae6a3f153bd6b020",
+    "adapters/project/feedback_credit.py": "05ed6a18bfd86258bfa9e8dd11611615bba6cf473ed8f4891a74e3a48ee13651",
+    "adapters/project/feedback_discovery.py": "8dbaa3a8db832c52270f8449ff414f6224414b95f4be45b6b9c570aab4c44804",
+    "adapters/project/feedback_effect.py": "958a8899a969b4b70bd5e629f026f43a764ed385e351706c1053c637558fd551",
+    "adapters/project/feedback_ledger.py": "0e0ece6fec4c2c53355df5c04858b8126287fe9e85dcc0900db8955c9dd75ab4",
+    "adapters/project/field_evidence.py": "575c68fef4c7ef8d7f4d68fa5c4bb00f903ba2237d92c3cdaff220bb5ef00fee",
+    "adapters/project/field_findings.py": "ed596f51f50a12aecf515466f32e1187292faf4bf3b89b2dd4fc601ae85b804a",
+    "adapters/project/intake_scope.py": "2c63a926360551b0461281e0ca1fed7ef62d885660b2815b2223c10e8b1e5152",
+    "adapters/project/manual_examples.py": "a8a6f4ad449a013a58d1c61baa085c1864b6d504612e33adec78500e1bdba29d",
+    "adapters/project/manual_handoff.py": "b645a4dafd99f49832266ad5a0b285306f132b110340c79895a289ec772da21a",
+    "adapters/project/manual_sections.py": "cb30688fc9a42d115a0e6c53be8d616af7d2e9b6e5a10750875e69ec8f95eee7",
+    "adapters/project/manual_sources.py": "5f61e9dda0e0bde3c8a8aa300891936ad705621a18de3c9c3f9ac8d7ebcab069",
+    "adapters/project/manual_tables.py": "d58f3966388055cfc0231ddac55181c9add95281b10bbee8f9dd988c8711c196",
+    "adapters/project/project_files.py": "c8c09a6abff3ab7ed655e39c036f0ca373dc928bcf9418e86ca62efefaa213a2",
+    "adapters/project/project_plugin.py": "66333c2cf8b70ccc5e63f2c86ce7c58a23ad2c1b795ac179cac79b94e974dd67",
+    "adapters/project/query_delivery.py": "d0dcd03582700a1180f8aa866f892f711448b41a6807f7bddab32f994a65805f",
+    "adapters/project/query_feedback.py": "637aeab613fa74888039c788fb316d21f8c3be1aaf43211f06b3ef0743b15ad6",
+    "adapters/project/query_search_tool.py": "c8492e46c1ee39f4e9cb9ecc2cf9f8d1ec9ac612602aeecf4057487022a17975",
+    "adapters/project/query_session.py": "404401b8637662ff4bf5328b7212be36ccdc4bd9c4d6c8bbb6f4ce517a06264a",
+    "adapters/project/query_timing.py": "0914b04ba4098e4788b7a298713b17e86d0f2e90ebbd2e761b019bcf646df80c",
+    "adapters/project/registered_search.py": "401c90cbc81fbe8c9b4ff6e0c04cc544d28fbd98493d05d365f9a831731a4a23",
+    "adapters/project/retrieval_policy.py": "fbde4fa502ccee03f792e0090cff6fa2565dfbe48a0da22d282ecf740d1c0b93",
+    "adapters/project/run_codex.py": "4f5058d5bbbdae8966160812b0f9b6a59ad3e0c99c5eb2ac76ef5dcebf477038",
+    "adapters/project/svd_read_objects.py": "ea967ae59fca23219e4807506b025fd4d6f8b1e00c01047cd218b3f673e59d25",
+    ".local/tests/feedback-induction/runtime/isolated.sh": "f5a179d39ac414320bb5811b0fcf0e560f046cab2d821e6fc6d5f0c65b005002",
+    ".local/tests/feedback-induction/runtime/target/debug/kernel-cli": "e9eed1e137b45812420d666877a1e3ce9ca23faeeecb8fb606aca3a1de10a8e9",
+    ".local/tests/feedback-induction/runtime/dist/usr/lib/postgresql/14/bin/postgres": "f47940772cf5cad7dcc6f2d941d43fe0d1f245b49a35ea863da5c1870561ca72"
+  },
+  "runner": "34c1fa0a77f2534332eee1bfdc1dd1f041cb62788648e1198fa45f2fc0391b90",
+  "items": 48,
+  "cap": 4000,
+  "contract": "Two closely related drivers on the same controller; not independent architectures. Unchanged A and active versioned definitions. Calibrate on the first driver, reserve the second. Executable host oracle from exact function under corresponding SDK. Compare only software output for valid parameters. Freeze reference and split before readers.",
+  "design": "Two fresh B sessions without old answers on each task. On the second compare the same task plus the first independently verified solution as prior example. Do not include any supposed fix or diagnosis. Separate abstention, unsupported syntax, failed vectors, passing results. Do not claim a corrected reader from rejecting a reused algorithm. No changes to live behavior."
+}

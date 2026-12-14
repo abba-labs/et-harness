@@ -1,0 +1,41 @@
+{
+  "selected": "all_called",
+  "ranking": {
+    "unchanged": {
+      "points": 15,
+      "extra_payload_bytes": 0,
+      "changed": 0,
+      "winning_tasks": 0,
+      "repeated_points": 0,
+      "excluded": []
+    },
+    "fixed_return": {
+      "points": 27,
+      "extra_payload_bytes": 16485,
+      "changed": 3,
+      "winning_tasks": 3,
+      "repeated_points": 6,
+      "excluded": []
+    },
+    "all_called": {
+      "points": 32,
+      "extra_payload_bytes": 36262,
+      "changed": 4,
+      "winning_tasks": 4,
+      "repeated_points": 8,
+      "excluded": []
+    },
+    "feedback": {
+      "points": 27,
+      "extra_payload_bytes": 16485,
+      "changed": 3,
+      "winning_tasks": 3,
+      "repeated_points": 6,
+      "excluded": []
+    }
+  },
+  "production": false,
+  "history": "0e21d5bd89e38d45170e7f77230180f125c30720899ed29e6021e026f667eebf",
+  "selector": "a3f9b743185729e97fc5ebf89d2d575b081d4a5d7726e066776ec6a901fcec8d",
+  "runner": "17f24c80db053c0d18c61e382242f30a9f5e4f182b31d38344dfa60b7a27b55f"
+}

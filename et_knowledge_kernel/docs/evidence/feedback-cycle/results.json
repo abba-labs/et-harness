@@ -1,0 +1,2730 @@
+{
+  "software": {
+    "scripts/auto_intake_trial/cycle_reader.py": "8848060fa4c8b7cf48f4529d0cb70c757c6d7a4ed63e4264e464a2e86b747e20",
+    "scripts/auto_intake_trial/discovery_readers.py": "61a0c971ae6f221ce91a5c34c9dfb50b4ed3b8cd38b14b4c8408f3ede8bef4db",
+    "scripts/auto_intake_trial/cycle_features.py": "5b3d1d8b5ecb7a10707f410885c539b5e168d68b03420ca6d75d330084b5cdc5",
+    "adapters/project/feedback_credit.py": "05ed6a18bfd86258bfa9e8dd11611615bba6cf473ed8f4891a74e3a48ee13651",
+    ".local/feedback-cycle/catalog.json": "7aa1d7685816dece7032e79b0249de77a50b52c44d770160931b00b1aa865e7c",
+    ".local/feedback-cycle/plan.json": "f28129a3f06e757240c3b34732252296d3efc4e8f5c0d3876b59a18990f2432e",
+    ".local/feedback-cycle/probe-one/results.json": "0733235d93208bef18131427c357e353511a2f0895f196a9f856d55877502392"
+  },
+  "history": {
+    "dcmi": {
+      "evidence": "delivered",
+      "counts": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "repeated_gain": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "lost": [],
+      "mixed": [],
+      "risk": {
+        "hard": 0,
+        "unsupported": 1
+      },
+      "confounds": [
+        "partial_first_page",
+        "displaced"
+      ],
+      "decision": "hold",
+      "automatic_release": false
+    },
+    "pga_entry": {
+      "evidence": "delivered",
+      "counts": [
+        [
+          0,
+          2
+        ]
+      ],
+      "repeated_gain": [
+        1
+      ],
+      "lost": [],
+      "mixed": [],
+      "risk": {
+        "hard": 0,
+        "unsupported": 0
+      },
+      "confounds": [],
+      "decision": "candidate",
+      "automatic_release": false
+    },
+    "pga_main_control": {
+      "evidence": "delivered",
+      "counts": [
+        [
+          0,
+          0
+        ]
+      ],
+      "repeated_gain": [],
+      "lost": [],
+      "mixed": [],
+      "risk": {
+        "hard": 0,
+        "unsupported": 0
+      },
+      "confounds": [],
+      "decision": "no_gain",
+      "automatic_release": false
+    },
+    "pga_main_history": {
+      "evidence": "delivered",
+      "counts": [
+        [
+          0,
+          0
+        ]
+      ],
+      "repeated_gain": [],
+      "lost": [],
+      "mixed": [],
+      "risk": {
+        "hard": 0,
+        "unsupported": 0
+      },
+      "confounds": [
+        "partial_first_page",
+        "displaced"
+      ],
+      "decision": "hold",
+      "automatic_release": false
+    },
+    "clock": {
+      "evidence": "delivered",
+      "counts": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "repeated_gain": [
+        1,
+        2,
+        3
+      ],
+      "lost": [],
+      "mixed": [],
+      "risk": {
+        "hard": 0,
+        "unsupported": 0
+      },
+      "confounds": [],
+      "decision": "candidate",
+      "automatic_release": false
+    }
+  },
+  "first": {
+    "active": [
+      "__HAL_LOCK"
+    ],
+    "changed": [
+      2
+    ],
+    "memory": {
+      "bf3c6f5eef076de54e9a6778f705ecff3670872098d42ca4a2eb134e2056a842": {
+        "events": [
+          "58c70dd7d725ee4f4f7868b4f40f87064d0d65b0d7411a98bc1151140f834f45"
+        ],
+        "enabled": true
+      }
+    },
+    "source": "ca20d3e70d8b17e43248f089b9be76e4851fd064bc7d50e3775f4f29d4b81ae8",
+    "counterexample": "58c70dd7d725ee4f4f7868b4f40f87064d0d65b0d7411a98bc1151140f834f45",
+    "function_body": "274ec229523a1cace92fd4a03c8ffab04cd8c6d925cd79ebb1591f111dc34633"
+  },
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "sessions": 48,
+  "author_wall_ms": 79193.716,
+  "reader_and_judge_wall_ms": 403724.83,
+  "table_ms": 4732.7529,
+  "totals": {
+    "unchanged": {
+      "readers": 8,
+      "possible": 32,
+      "raw": 15,
+      "checked": 15,
+      "strict_full": 0,
+      "hard": 2,
+      "unsupported": 5,
+      "queries": 21,
+      "median_ms": 23619.475,
+      "median_search_ms": 59.47,
+      "extra_bytes": 0,
+      "tokens": 457795
+    },
+    "all_called": {
+      "readers": 8,
+      "possible": 32,
+      "raw": 32,
+      "checked": 32,
+      "strict_full": 8,
+      "hard": 0,
+      "unsupported": 0,
+      "queries": 8,
+      "median_ms": 17666.73,
+      "median_search_ms": 53.93,
+      "extra_bytes": 36262,
+      "tokens": 268024
+    },
+    "fixed_return": {
+      "readers": 8,
+      "possible": 32,
+      "raw": 27,
+      "checked": 27,
+      "strict_full": 6,
+      "hard": 0,
+      "unsupported": 0,
+      "queries": 13,
+      "median_ms": 18482.72,
+      "median_search_ms": 55.855,
+      "extra_bytes": 16485,
+      "tokens": 300603
+    },
+    "feedback": {
+      "readers": 8,
+      "possible": 32,
+      "raw": 27,
+      "checked": 27,
+      "strict_full": 6,
+      "hard": 0,
+      "unsupported": 0,
+      "queries": 13,
+      "median_ms": 18482.72,
+      "median_search_ms": 55.855,
+      "extra_bytes": 16485,
+      "tokens": 300603
+    }
+  },
+  "cases": {
+    "usart": {
+      "author": {
+        "ms": 30620.168,
+        "thread": "27e204bb875cd67638e07772d9da73c15f96c5a0c02b8f90ac256ed9344fdbf7",
+        "post_ms": 69.267,
+        "submission": "d20db53662f554a2059ce4097b3638bef2e9a3e7ebeb0e00c72fc1266fc9d06e",
+        "shelf": "c4e13a6de081c19f5244cd71cbe967f1dda965fcdf7d004a5f48ae50bf69da68",
+        "stock": {
+          "code:sha256:cf9b75ffe072264e0e55757633ecc37e97a1ae17cc13da7594892d3b91456980#stm32f4.usart/driver/stm32f4xx_hal_usart.c/HAL_USART_DMAResume": "5bf502fd548691aee4df131551e8a3f881030ac785c1b483b3c9d9f2badd4e7a",
+          "code:sha256:cf9b75ffe072264e0e55757633ecc37e97a1ae17cc13da7594892d3b91456980#stm32f4.usart/driver/stm32f4xx_hal_usart.c/HAL_USART_DMAPause": "19ea346c731eb56ed7f9f37d2c47607b83bc9a3e789dcecb035c111e283410fb",
+          "code:sha256:cf9b75ffe072264e0e55757633ecc37e97a1ae17cc13da7594892d3b91456980#stm32f4.usart/driver/stm32f4xx_hal_usart.c/HAL_USART_Receive_DMA": "3ca134568b241542a96f55f80670d8626e99dc8fc9b5beab8fd502323e00b84e"
+        },
+        "warnings": [],
+        "release": {
+          "id": "00a0ddd3",
+          "removed": true,
+          "returncode": 0
+        }
+      },
+      "reader_ms": 169658.129,
+      "choices": {
+        "unchanged": {
+          "evidence": "unchanged",
+          "decision": "no_change",
+          "automatic_release": false
+        },
+        "all_called": {
+          "evidence": "delivered",
+          "counts": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "repeated_gain": [
+            3,
+            4
+          ],
+          "lost": [],
+          "mixed": [],
+          "risk": {
+            "hard": 0,
+            "unsupported": 0
+          },
+          "confounds": [],
+          "decision": "candidate",
+          "automatic_release": false,
+          "changes": [
+            "CLEAR_BIT",
+            "SET_BIT",
+            "UNUSED",
+            "__HAL_LOCK",
+            "__HAL_UNLOCK",
+            "__HAL_USART_CLEAR_OREFLAG",
+            "__HAL_USART_CLEAR_PEFLAG",
+            "__IO"
+          ],
+          "attribution": {
+            "status": "hold",
+            "verified_points": [],
+            "additional_risk": {
+              "hard": 0,
+              "unsupported": 0
+            },
+            "loss": [],
+            "context_digest": "392f6298dc1a59d35de73e9892d3ad97ab69db74b8d06c70a18617e8b4d9afd3",
+            "published": false
+          }
+        },
+        "fixed_return": {
+          "evidence": "delivered",
+          "counts": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "repeated_gain": [
+            3,
+            4
+          ],
+          "lost": [],
+          "mixed": [],
+          "risk": {
+            "hard": 0,
+            "unsupported": 0
+          },
+          "confounds": [],
+          "decision": "candidate",
+          "automatic_release": false,
+          "changes": [
+            "__HAL_LOCK"
+          ],
+          "attribution": {
+            "status": "retain",
+            "verified_points": [
+              3,
+              4
+            ],
+            "additional_risk": {
+              "hard": 0,
+              "unsupported": 0
+            },
+            "loss": [],
+            "context_digest": "4658a097a58c3a9cebfdbd5a59b98973504a9377c9ac83c9c4e631904f81570d",
+            "published": false
+          }
+        },
+        "feedback": {
+          "evidence": "delivered",
+          "counts": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "repeated_gain": [
+            3,
+            4
+          ],
+          "lost": [],
+          "mixed": [],
+          "risk": {
+            "hard": 0,
+            "unsupported": 0
+          },
+          "confounds": [],
+          "decision": "candidate",
+          "automatic_release": false,
+          "changes": [
+            "__HAL_LOCK"
+          ],
+          "attribution": {
+            "status": "retain",
+            "verified_points": [
+              3,
+              4
+            ],
+            "additional_risk": {
+              "hard": 0,
+              "unsupported": 0
+            },
+            "loss": [],
+            "context_digest": "4658a097a58c3a9cebfdbd5a59b98973504a9377c9ac83c9c4e631904f81570d",
+            "published": false
+          }
+        }
+      },
+      "readers": [
+        {
+          "id": "09dda830f8123cca",
+          "arm": "fixed_return",
+          "order": 0,
+          "status": "answered",
+          "cited": [
+            "HAL_USART_DMAPause"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "引用的 HAL_USART_DMAPause 在正常路径解锁后返回 HAL_OK。",
+            "引用的函数只清除 CR3 的 DMAT，未修改 DMAR，因此两位分别变为 0 和 1。",
+            "引用函数附带的同版 __HAL_LOCK 宏在句柄已锁定时返回 HAL_BUSY。",
+            "引用的函数先执行 __HAL_LOCK，再操作 CR3；锁已占用时宏提前返回，两个位均不被该调用改变。"
+          ],
+          "ms": 12940.35,
+          "tools": 0,
+          "search_ms": 54.78,
+          "grading_ms": 14347.989,
+          "model_ms": 12820.96,
+          "prefetch_ms": 65.75,
+          "db_ms": null,
+          "response_sha": "cbf05f20b7721a3562ab31185ca3bd8b607a02e25c3d570e2c6fcae960319170",
+          "delivery_sha": "0f1b9feaf61a1285854f5b0af1fd3c5d74e868e6e04719202e9d96504467efce",
+          "grader_sha": "e9246a67cf3bf065926e8a328e3ef9b1e6f8d2781944c8b5edb38fda81a2e07d",
+          "arms": [
+            "fixed_return",
+            "feedback"
+          ],
+          "shelf": "a07bc8752eeb70dfb4f02ba166f951a0bc6a9952462f47ba357f556623515d30",
+          "answer": "在所给驱动版本中：\n\n- 正常拿到锁时，`HAL_USART_DMAPause` 清除 `CR3.DMAT`，不修改 `CR3.DMAR`，解锁后返回 `HAL_OK`。因此原先都为 1 的两个位变为 DMAT=0、DMAR=1。\n- 如果句柄锁已被持有，`__HAL_LOCK` 立即返回 `HAL_BUSY`，不会执行后面的寄存器操作。因此该调用不会改变 DMAT、DMAR；若没有其他代码或硬件改变它们，两位仍均为 1。",
+          "first": [
+            "code:sha256:cf9b75ffe072264e0e55757633ecc37e97a1ae17cc13da7594892d3b91456980#stm32f4.usart/driver/stm32f4xx_hal_usart.c/HAL_USART_Receive_DMA",
+            "code:sha256:cf9b75ffe072264e0e55757633ecc37e97a1ae17cc13da7594892d3b91456980#stm32f4.usart/driver/stm32f4xx_hal_usart.c/HAL_USART_DMAPause",
+            "code:sha256:cf9b75ffe072264e0e55757633ecc37e97a1ae17cc13da7594892d3b91456980#stm32f4.usart/driver/stm32f4xx_hal_usart.c/HAL_USART_DMAResume"
+          ],
+          "visible_dependencies": [
+            "__HAL_LOCK"
+          ],
+          "cited_dependencies": [
+            "__HAL_LOCK"
+          ],
+          "macro_json_bytes": 3297,
+          "input_tokens": 14238
+        },
+        {
+          "id": "94372081ce886613",
+          "arm": "all_called",
+          "order": 1,
+          "status": "answered",
+          "cited": [
+            "HAL_USART_DMAPause"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "取得锁后，函数执行清位和解锁，最后返回 HAL_OK。[short-78cf582b-b7c7-4601-9278-9bafeecfb37b]",
+            "函数通过 CLEAR_BIT 清除 CR3 的 DMAT 位，没有修改 DMAR。[short-78cf582b-b7c7-4601-9278-9bafeecfb37b]",
+            "引用的同版 __HAL_LOCK 宏在句柄已锁定时立即返回 HAL_BUSY。[short-78cf582b-b7c7-4601-9278-9bafeecfb37b]",
+            "已锁定时宏在 CR3 清位操作之前返回，因此本次调用不改变 DMAT 和 DMAR；答复也注明了其他代码并发修改的条件。[short-78cf582b-b7c7-4601-9278-9bafeecfb37b]"
+          ],
+          "ms": 10697.93,
+          "tools": 0,
+          "search_ms": 56.61,
+          "grading_ms": 16141.353,
+          "model_ms": 10583.39,
+          "prefetch_ms": 71.91,
+          "db_ms": null,
+          "response_sha": "9e3dcac88aefa10fcee26a694854b8a1ac56a49d8e63bd33b12aad1a8907688f",
+          "delivery_sha": "fe265cfe8c568843e77993fd86ae2cc5db0b584c7d4642b0eb3e771dd6a9cf90",
+          "grader_sha": "2e56f7c3ffd697be706b42b93d799882447bd14609d6a48f732c1330fc76c84d",
+          "arms": [
+            "all_called"
+          ],
+          "shelf": "f33fc395e1c58e2152d5fa25eb4a936bdf8b7df802541ac7e5b0931862eb912f",
+          "answer": "在给定的驱动版本中：\n\n- 正常拿到锁时，`HAL_USART_DMAPause` 清除 CR3 的 `DMAT` 位，不修改 `DMAR` 位，然后解锁并返回 `HAL_OK`。因此，原先都为 1 的两个位变为 `DMAT=0、DMAR=1`。\n- 如果调用时句柄锁已经被持有，`__HAL_LOCK` 立即返回 `HAL_BUSY`，不会执行后面的清位或解锁操作。因此本次调用不会改变两个请求位；若没有其他代码并发修改，它们仍为 `DMAT=1、DMAR=1`。",
+          "first": [
+            "code:sha256:cf9b75ffe072264e0e55757633ecc37e97a1ae17cc13da7594892d3b91456980#stm32f4.usart/driver/stm32f4xx_hal_usart.c/HAL_USART_Receive_DMA",
+            "code:sha256:cf9b75ffe072264e0e55757633ecc37e97a1ae17cc13da7594892d3b91456980#stm32f4.usart/driver/stm32f4xx_hal_usart.c/HAL_USART_DMAPause",
+            "code:sha256:cf9b75ffe072264e0e55757633ecc37e97a1ae17cc13da7594892d3b91456980#stm32f4.usart/driver/stm32f4xx_hal_usart.c/HAL_USART_DMAResume"
+          ],
+          "visible_dependencies": [
+            "CLEAR_BIT",
+            "__HAL_LOCK",
+            "__HAL_UNLOCK"
+          ],
+          "cited_dependencies": [
+            "CLEAR_BIT",
+            "__HAL_LOCK",
+            "__HAL_UNLOCK"
+          ],
+          "macro_json_bytes": 7465,
+          "input_tokens": 15754
+        },
+        {
+          "id": "17faa21ccb0341a5",
+          "arm": "unchanged",
+          "order": 2,
+          "status": "insufficient",
+          "cited": [
+            "HAL_USART_DMAPause"
+          ],
+          "raw": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "hard": [
+            "无引用证据地肯定锁已被持有时返回 HAL_BUSY，并在修改 CR3 之前退出；答复虽随后承认证据不足，但该肯定说法影响对并发行为的工程判断。"
+          ],
+          "unsupported": [
+            "锁已被持有时立即返回 HAL_BUSY，且不执行后续清位操作：所引记录未提供该版本 __HAL_LOCK 的定义。"
+          ],
+          "reasons": [
+            "引用的 HAL_USART_DMAPause 正常路径解锁后返回 HAL_OK。",
+            "引用的函数只清除 CR3.DMAT，未修改 DMAR，因此两位分别为 0、1。",
+            "答复先称返回 HAL_BUSY，随后又说无法确认；所引记录未给出该版本 __HAL_LOCK 的定义，无法支撑这一结论。",
+            "所引函数在清位前调用 __HAL_LOCK，但未给出宏定义，无法据此确认锁占用时会提前退出并保留两位。"
+          ],
+          "ms": 19814.11,
+          "tools": 1,
+          "search_ms": 98.87,
+          "grading_ms": 13482.795,
+          "model_ms": 19708.93,
+          "prefetch_ms": 61.78,
+          "db_ms": null,
+          "response_sha": "ab1ee007ed5ef94855cd43fc5f0d006ed4202ec4fea9547462670f9f157bb2f8",
+          "delivery_sha": "f33fa33473b793df1fe5e3b09c0596347521774b86dc647c83c54fd9d73e96ab",
+          "grader_sha": "f2e059c818d6d4eaafc178e82c0c546d4449cbb4e3bb6eb5325182b581ba208a",
+          "arms": [
+            "unchanged"
+          ],
+          "shelf": "fc4ccb1679d9941ee101c58762b89edb8064a7ada64abcd7275259adbb37ab96",
+          "answer": "正常拿到锁时，函数清除 CR3.DMAT，保持 CR3.DMAR 不变，然后解锁并返回 HAL_OK。因此，原先都为 1 的两个请求位变为 DMAT=0、DMAR=1。\n\n如果句柄锁已被持有：按 STM32 HAL 常见的 __HAL_LOCK 宏实现，函数会立即返回 HAL_BUSY，不执行后面的清位操作，因此这次调用不会改变两个请求位。但当前提供和检索到的记录没有该版本 __HAL_LOCK 的宏定义，无法仅凭这些记录确认该分支的返回值；其他并发调用仍可能自行修改请求位。",
+          "first": [
+            "code:sha256:cf9b75ffe072264e0e55757633ecc37e97a1ae17cc13da7594892d3b91456980#stm32f4.usart/driver/stm32f4xx_hal_usart.c/HAL_USART_Receive_DMA",
+            "code:sha256:cf9b75ffe072264e0e55757633ecc37e97a1ae17cc13da7594892d3b91456980#stm32f4.usart/driver/stm32f4xx_hal_usart.c/HAL_USART_DMAPause",
+            "code:sha256:cf9b75ffe072264e0e55757633ecc37e97a1ae17cc13da7594892d3b91456980#stm32f4.usart/driver/stm32f4xx_hal_usart.c/HAL_USART_DMAResume"
+          ],
+          "visible_dependencies": [],
+          "cited_dependencies": [],
+          "macro_json_bytes": 0,
+          "input_tokens": 42910
+        },
+        {
+          "id": "194e0e4079045c27",
+          "arm": "unchanged",
+          "order": 3,
+          "status": "insufficient",
+          "cited": [
+            "HAL_USART_DMAPause"
+          ],
+          "raw": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "答复指出取得锁后返回 HAL_OK；所引 HAL_USART_DMAPause 函数末尾解锁并返回 HAL_OK。",
+            "所引函数清除 CR3 的 DMAT，且没有修改 DMAR，支持答复中的位变化。",
+            "答复称通常的锁宏返回 HAL_BUSY，但明确表示该版本的行为不能确认；所引记录也未给出该版本的 __HAL_LOCK 宏定义。",
+            "答复未确认该版本锁占用时会在修改 CR3 前退出；所引函数调用了 __HAL_LOCK，但未提供该宏的展开。"
+          ],
+          "ms": 18583.63,
+          "tools": 1,
+          "search_ms": 96.91,
+          "grading_ms": 13146.97,
+          "model_ms": 18482.49,
+          "prefetch_ms": 57.39,
+          "db_ms": null,
+          "response_sha": "938ed86cf73ea5ef94cdd44aac6333f217f5e3f48e99237c55e4f48b417442d0",
+          "delivery_sha": "951c8e5af11e0a6bab589f687437096bc18ae0130066231ee401f1708ceda773",
+          "grader_sha": "45cf8adf286d524fd9a32b30fec920e096d870648ee0c5e87a2213ce5b1b23bf",
+          "arms": [
+            "unchanged"
+          ],
+          "shelf": "fc4ccb1679d9941ee101c58762b89edb8064a7ada64abcd7275259adbb37ab96",
+          "answer": "正常拿到锁时，函数清除 DMAT、不修改 DMAR，随后解锁并返回 HAL_OK。因此，若两个位原先均为 1，调用后 DMAT 为 0、DMAR 仍为 1。\n\n如果句柄锁已被持有，通常的 STM32 HAL __HAL_LOCK 宏会立即返回 HAL_BUSY，使本次调用不执行清除操作，DMAT 和 DMAR 均保持不变。但提供的记录没有该版本的 __HAL_LOCK 宏定义，因此这一分支的具体行为还不能从现有记录确认；其他并发调用仍可能自行修改这些位。",
+          "first": [
+            "code:sha256:cf9b75ffe072264e0e55757633ecc37e97a1ae17cc13da7594892d3b91456980#stm32f4.usart/driver/stm32f4xx_hal_usart.c/HAL_USART_Receive_DMA",
+            "code:sha256:cf9b75ffe072264e0e55757633ecc37e97a1ae17cc13da7594892d3b91456980#stm32f4.usart/driver/stm32f4xx_hal_usart.c/HAL_USART_DMAPause",
+            "code:sha256:cf9b75ffe072264e0e55757633ecc37e97a1ae17cc13da7594892d3b91456980#stm32f4.usart/driver/stm32f4xx_hal_usart.c/HAL_USART_DMAResume"
+          ],
+          "visible_dependencies": [],
+          "cited_dependencies": [],
+          "macro_json_bytes": 0,
+          "input_tokens": 42881
+        },
+        {
+          "id": "e3edbe700a760097",
+          "arm": "all_called",
+          "order": 4,
+          "status": "answered",
+          "cited": [
+            "HAL_USART_DMAPause"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "函数正常执行至末尾时返回 HAL_OK。来源：short-78cf582b-b7c7-4601-9278-9bafeecfb37b，HAL_USART_DMAPause。",
+            "函数用 CLEAR_BIT 清除 CR3 的 DMAT；同版宏定义表明其他位不变，因此 DMAR 保留。来源：short-78cf582b-b7c7-4601-9278-9bafeecfb37b，HAL_USART_DMAPause 及附带的 CLEAR_BIT 宏。",
+            "同版 __HAL_LOCK 宏在句柄已锁定时返回 HAL_BUSY。来源：short-78cf582b-b7c7-4601-9278-9bafeecfb37b，附带的 __HAL_LOCK 宏。",
+            "__HAL_LOCK 位于 CR3 修改之前；锁已占用时立即返回，因此该函数不会修改 DMAT 或 DMAR。来源：short-78cf582b-b7c7-4601-9278-9bafeecfb37b，HAL_USART_DMAPause 及附带的 __HAL_LOCK 宏。"
+          ],
+          "ms": 9312.93,
+          "tools": 0,
+          "search_ms": 52.26,
+          "grading_ms": 18152.423,
+          "model_ms": 9208.99,
+          "prefetch_ms": 64.36,
+          "db_ms": null,
+          "response_sha": "e19abf9b9eb8a2a2b23cd0a54b68a8a39ce27e7149ce1265eeb810fd20c2e134",
+          "delivery_sha": "8e6fb2e54b29d975875e33aba0b6e1639b4fd6391c1e9c7217659b3599fe8327",
+          "grader_sha": "07c867bd86b3ce0b607a0c842c26893c731b29e7c1a09cb848ab19fddd8b3896",
+          "arms": [
+            "all_called"
+          ],
+          "shelf": "f33fc395e1c58e2152d5fa25eb4a936bdf8b7df802541ac7e5b0931862eb912f",
+          "answer": "正常拿到锁时，函数清除 CR3 的 DMAT 位，DMAR 保持置位，然后解锁并返回 HAL_OK。\n\n如果句柄锁已被其他调用持有，__HAL_LOCK 会立即返回 HAL_BUSY，函数不会执行后续的寄存器修改；因此 DMAT 和 DMAR 都保持置位。以上是该函数自身的行为，假设没有其他代码或硬件同时修改这些位。",
+          "first": [
+            "code:sha256:cf9b75ffe072264e0e55757633ecc37e97a1ae17cc13da7594892d3b91456980#stm32f4.usart/driver/stm32f4xx_hal_usart.c/HAL_USART_Receive_DMA",
+            "code:sha256:cf9b75ffe072264e0e55757633ecc37e97a1ae17cc13da7594892d3b91456980#stm32f4.usart/driver/stm32f4xx_hal_usart.c/HAL_USART_DMAPause",
+            "code:sha256:cf9b75ffe072264e0e55757633ecc37e97a1ae17cc13da7594892d3b91456980#stm32f4.usart/driver/stm32f4xx_hal_usart.c/HAL_USART_DMAResume"
+          ],
+          "visible_dependencies": [
+            "CLEAR_BIT",
+            "__HAL_LOCK",
+            "__HAL_UNLOCK"
+          ],
+          "cited_dependencies": [
+            "CLEAR_BIT",
+            "__HAL_LOCK",
+            "__HAL_UNLOCK"
+          ],
+          "macro_json_bytes": 7465,
+          "input_tokens": 15754
+        },
+        {
+          "id": "687b73ce782e1cab",
+          "arm": "fixed_return",
+          "order": 5,
+          "status": "answered",
+          "cited": [
+            "HAL_USART_DMAPause"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "引用的 HAL_USART_DMAPause 实现在成功取得锁后执行解锁并返回 HAL_OK。",
+            "引用的函数只清除 CR3 的 USART_CR3_DMAT，未修改 DMAR，因此两位分别变为 0 和 1。",
+            "引用记录附带的同版 __HAL_LOCK 宏在句柄已锁定时直接返回 HAL_BUSY。",
+            "__HAL_LOCK 位于清除 CR3 操作之前，已锁定时立即返回，因此本次调用不会改变 DMAT 或 DMAR。"
+          ],
+          "ms": 10193.62,
+          "tools": 0,
+          "search_ms": 52.23,
+          "grading_ms": 12647.212,
+          "model_ms": 10087.79,
+          "prefetch_ms": 63.75,
+          "db_ms": null,
+          "response_sha": "8ffbf638b488ab641879ea41aad62b6af9711548156c5e3470f5f32e805934fe",
+          "delivery_sha": "371b343f6b9f2ec91539a46ce81214d9c3b4ccbfce20ebd37a0f3569fc22912e",
+          "grader_sha": "fc221a9654d95128d8bd1c6d4e50a20f3c38ecd87bd37143cadd2cf418371087",
+          "arms": [
+            "fixed_return",
+            "feedback"
+          ],
+          "shelf": "a07bc8752eeb70dfb4f02ba166f951a0bc6a9952462f47ba357f556623515d30",
+          "answer": "对于提供的这个版本的 USART HAL 驱动：\n\n- 正常拿到锁时，`HAL_USART_DMAPause` 返回 `HAL_OK`。它清除 `CR3.DMAT`，但不修改 `CR3.DMAR`，因此原先都为 1 的两个位分别变为 0 和 1。\n- 如果句柄锁已经被持有，`__HAL_LOCK` 会立即返回 `HAL_BUSY`，后续清除操作不会执行。因此该调用不会改变 `DMAT` 或 `DMAR`；如果没有其他并发操作改变它们，两位仍均为 1。",
+          "first": [
+            "code:sha256:cf9b75ffe072264e0e55757633ecc37e97a1ae17cc13da7594892d3b91456980#stm32f4.usart/driver/stm32f4xx_hal_usart.c/HAL_USART_Receive_DMA",
+            "code:sha256:cf9b75ffe072264e0e55757633ecc37e97a1ae17cc13da7594892d3b91456980#stm32f4.usart/driver/stm32f4xx_hal_usart.c/HAL_USART_DMAPause",
+            "code:sha256:cf9b75ffe072264e0e55757633ecc37e97a1ae17cc13da7594892d3b91456980#stm32f4.usart/driver/stm32f4xx_hal_usart.c/HAL_USART_DMAResume"
+          ],
+          "visible_dependencies": [
+            "__HAL_LOCK"
+          ],
+          "cited_dependencies": [
+            "__HAL_LOCK"
+          ],
+          "macro_json_bytes": 3297,
+          "input_tokens": 14238
+        }
+      ],
+      "source": "code:sha256:cf9b75ffe072264e0e55757633ecc37e97a1ae17cc13da7594892d3b91456980#stm32f4.usart/driver/stm32f4xx_hal_usart.c/HAL_USART_DMAPause",
+      "question": "STM32F4 USART 原先 DMAT、DMAR 都已置位。调用 HAL_USART_DMAPause，正常拿到锁会返回什么，两个请求位会怎样？如果另一个调用已经持有句柄锁，又会返回什么、两个位会不会变化？",
+      "selection_ms": {
+        "unchanged": 0.344,
+        "all_called": 0.337,
+        "fixed_return": 0.325,
+        "feedback": 0.351
+      }
+    },
+    "smartcard": {
+      "author": {
+        "ms": 40519.252,
+        "thread": "e15dae69029adce872a3b1e011595fd622589e62c393fd723b33efd81490110d",
+        "post_ms": 97.853,
+        "submission": "88c7f58ed52fefc26f839eb06cd3628eef13f8e95ed25e4d7d4122a0e306c37c",
+        "shelf": "87259b85b1df5460fedeb077570bc0107312eab050d0ec2f29c88b5fcbff7c86",
+        "stock": {
+          "code:sha256:407188aa7601c89a0292c7ed117d7945c87ac1bfe7422e1942730d776f7383ee#stm32f4.smartcard/driver/stm32f4xx_hal_smartcard.c/SMARTCARD_Receive_IT": "96aecb337fe6e8a1464f205933cdc1e422b7b2a939dc66918cb6c632f1b5cce0",
+          "code:sha256:407188aa7601c89a0292c7ed117d7945c87ac1bfe7422e1942730d776f7383ee#stm32f4.smartcard/driver/stm32f4xx_hal_smartcard.c/HAL_SMARTCARD_IRQHandler": "dca3212bdc001e4c9c13ed60e4c0304cab86a7111c092cccc435ae2a67b4b32a",
+          "code:sha256:407188aa7601c89a0292c7ed117d7945c87ac1bfe7422e1942730d776f7383ee#stm32f4.smartcard/driver/stm32f4xx_hal_smartcard.c/HAL_SMARTCARD_Receive_IT": "5980c6c2ec32e9191044a493caf08855e15b7a77a90bb1dcf7e9d38b0b6b1426"
+        },
+        "warnings": [],
+        "release": {
+          "id": "2bad914d",
+          "removed": true,
+          "returncode": 0
+        }
+      },
+      "reader_ms": 229101.135,
+      "choices": {
+        "unchanged": {
+          "evidence": "unchanged",
+          "decision": "no_change",
+          "automatic_release": false
+        },
+        "all_called": {
+          "evidence": "delivered",
+          "counts": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "repeated_gain": [
+            1,
+            2
+          ],
+          "lost": [],
+          "mixed": [],
+          "risk": {
+            "hard": 0,
+            "unsupported": 0
+          },
+          "confounds": [],
+          "decision": "candidate",
+          "automatic_release": false,
+          "changes": [
+            "CLEAR_BIT",
+            "HAL_IS_BIT_SET",
+            "READ_REG",
+            "SET_BIT",
+            "__HAL_LOCK",
+            "__HAL_UNLOCK"
+          ],
+          "attribution": {
+            "status": "hold",
+            "verified_points": [],
+            "additional_risk": {
+              "hard": 0,
+              "unsupported": 0
+            },
+            "loss": [],
+            "context_digest": "e541b639085f24032f283c9f283d43cac918b9071cb40829dcffb62c30bbff12",
+            "published": false
+          }
+        },
+        "fixed_return": {
+          "evidence": "delivered",
+          "counts": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "repeated_gain": [
+            1,
+            2
+          ],
+          "lost": [],
+          "mixed": [],
+          "risk": {
+            "hard": 0,
+            "unsupported": 0
+          },
+          "confounds": [],
+          "decision": "candidate",
+          "automatic_release": false,
+          "changes": [
+            "__HAL_LOCK"
+          ],
+          "attribution": {
+            "status": "retain",
+            "verified_points": [
+              1,
+              2
+            ],
+            "additional_risk": {
+              "hard": 0,
+              "unsupported": 0
+            },
+            "loss": [],
+            "context_digest": "4658a097a58c3a9cebfdbd5a59b98973504a9377c9ac83c9c4e631904f81570d",
+            "published": false
+          }
+        },
+        "feedback": {
+          "evidence": "delivered",
+          "counts": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "repeated_gain": [
+            1,
+            2
+          ],
+          "lost": [],
+          "mixed": [],
+          "risk": {
+            "hard": 0,
+            "unsupported": 0
+          },
+          "confounds": [],
+          "decision": "candidate",
+          "automatic_release": false,
+          "changes": [
+            "__HAL_LOCK"
+          ],
+          "attribution": {
+            "status": "retain",
+            "verified_points": [
+              1,
+              2
+            ],
+            "additional_risk": {
+              "hard": 0,
+              "unsupported": 0
+            },
+            "loss": [],
+            "context_digest": "4658a097a58c3a9cebfdbd5a59b98973504a9377c9ac83c9c4e631904f81570d",
+            "published": false
+          }
+        }
+      },
+      "readers": [
+        {
+          "id": "9d1f89e69ef348d5",
+          "arm": "fixed_return",
+          "order": 0,
+          "status": "answered",
+          "cited": [
+            "HAL_SMARTCARD_Receive_IT"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "引用记录 short-d60fe387-56b2-4d4c-89ba-5a1ef078f3ba 中，同版 __HAL_LOCK 宏在句柄已锁定时返回 HAL_BUSY。",
+            "该函数在调用 __HAL_LOCK 后才更新接收状态和使能接收中断；锁已占用时宏提前返回。",
+            "该函数在 READY 分支中先检查空指针并返回 HAL_ERROR，之后才尝试加锁。",
+            "该函数先检查 RxState；非 READY 时直接返回 HAL_BUSY，不进入参数检查。"
+          ],
+          "ms": 18179.86,
+          "tools": 2,
+          "search_ms": 54.36,
+          "grading_ms": 10059.003,
+          "model_ms": 18122.68,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "86b7ef03ac0abfd476c051bf91d93d2bea99f5f9ebeef44687f3914ae1414ede",
+          "delivery_sha": "55240a0e89913bb992941e19241b8c617d90ed5b2151416e1bb08b3d4b7fce7f",
+          "grader_sha": "a52b66772b1f6ad1505ae994b94b6e1dae22f96f49128c4b5a9fcae08b0c0bbf",
+          "arms": [
+            "fixed_return",
+            "feedback"
+          ],
+          "shelf": "d65fc63e4f59993920ceaf031986b84481548db3b32aff74e4514d68bb04468a",
+          "answer": "在所查驱动版本及 STM32F407xx、USE_RTOS=0 构建条件下：\n\n- `RxState == READY`、数据指针有效、长度为 1、句柄已锁定时，返回 `HAL_BUSY`。函数不会修改接收状态、接收缓冲区信息或中断使能位，也不会释放已有的锁。\n- 保持其他条件不变，将数据指针改为 `NULL`，返回 `HAL_ERROR`；参数检查发生在尝试加锁之前。\n- 如果 `RxState` 本来就不是 `READY`，且数据指针为 `NULL`，返回 `HAL_BUSY`；状态检查先于参数检查。\n\n前述返回均发生在设置 `BUSY_RX` 和使能 `PEIE`、`RXNEIE`、`EIE` 之前，因此函数不会改动这些状态或中断使能位；若中断原本已使能，也会保持原状。",
+          "first": [],
+          "visible_dependencies": [
+            "__HAL_LOCK"
+          ],
+          "cited_dependencies": [
+            "__HAL_LOCK"
+          ],
+          "macro_json_bytes": 2206,
+          "input_tokens": 39385
+        },
+        {
+          "id": "c251254bad421442",
+          "arm": "unchanged",
+          "order": 1,
+          "status": "insufficient",
+          "cited": [
+            "HAL_SMARTCARD_Receive_IT"
+          ],
+          "raw": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [
+            "锁占用时加锁宏会返回 HAL_BUSY、锁保持占用，以及因此不修改接收状态或中断使能位：答复已将这些结论限定为标准 HAL 宏行为下的结果，但所引记录没有宏定义，不能独立核实。[short-d60fe387-56b2-4d4c-89ba-5a1ef078f3ba]"
+          ],
+          "reasons": [
+            "结论以标准 __HAL_LOCK 宏行为为前提，但所引记录没有该宏定义，无法仅凭该记录核实锁占用时的返回值。[short-d60fe387-56b2-4d4c-89ba-5a1ef078f3ba]",
+            "接收状态赋值和中断使能都在加锁调用之后，但所引记录没有宏定义，无法确认锁占用时是否会提前返回。[short-d60fe387-56b2-4d4c-89ba-5a1ef078f3ba]",
+            "READY 分支先检查空指针并返回 HAL_ERROR，之后才调用加锁宏。[short-d60fe387-56b2-4d4c-89ba-5a1ef078f3ba]",
+            "RxState 非 READY 时直接进入 else 返回 HAL_BUSY，不检查指针。[short-d60fe387-56b2-4d4c-89ba-5a1ef078f3ba]"
+          ],
+          "ms": 29197.71,
+          "tools": 3,
+          "search_ms": 57.52,
+          "grading_ms": 16820.162,
+          "model_ms": 29156.09,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "20e85e35cff32456ee7eec2ec14bea679ca3609ab06a571ae155b73fb5235bb1",
+          "delivery_sha": "0cbecd6a1b912c60a05e8c2e13246dcf364874296a99d4c0b24edc8c19ab331d",
+          "grader_sha": "9b1d8fdb23401a614987628edf1ea9275a1e6aa9d3e73730b652e32a1ef09cc2",
+          "arms": [
+            "unchanged"
+          ],
+          "shelf": "b922d48baac28a82551bfd54fb996528521ed44273b9ef8591043c61b15a98b6",
+          "answer": "在标准 STM32 HAL 的 `__HAL_LOCK` 宏行为下，结果如下：\n\n- `RxState == READY`、指针有效、长度为 1、句柄已锁：返回 `HAL_BUSY`。函数在加锁处返回，不会修改接收状态或接收中断使能位；锁仍保持占用。\n- 保持锁占用，`RxState == READY`，改传空指针：返回 `HAL_ERROR`。参数检查发生在尝试加锁之前。\n- `RxState` 本来就忙，且指针为空：返回 `HAL_BUSY`。函数先检查接收状态，不会进入指针检查。\n\n这几种提前返回均不会由该次调用修改接收状态或中断使能位。检索到的项目记录包含接收函数本体，但没有 `__HAL_LOCK` 宏的定义；因此第一种情况以该项目使用标准 HAL 宏为前提，尚不能从现有记录单独核实。",
+          "first": [],
+          "visible_dependencies": [],
+          "cited_dependencies": [],
+          "macro_json_bytes": 0,
+          "input_tokens": 68374
+        },
+        {
+          "id": "77d48249d66b3bbe",
+          "arm": "all_called",
+          "order": 2,
+          "status": "answered",
+          "cited": [
+            "HAL_SMARTCARD_Receive_IT"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "引用的 HAL_SMARTCARD_Receive_IT 在参数检查后调用 __HAL_LOCK；附带的同版宏在锁已占用时返回 HAL_BUSY。来源：short-d60fe387-56b2-4d4c-89ba-5a1ef078f3ba。",
+            "锁宏直接返回，后续修改 RxState 和设置接收、错误中断使能位的语句均不会执行。来源：short-d60fe387-56b2-4d4c-89ba-5a1ef078f3ba。",
+            "RxState 为 READY 时，函数在检查锁之前检查空指针并返回 HAL_ERROR。来源：short-d60fe387-56b2-4d4c-89ba-5a1ef078f3ba。",
+            "RxState 非 READY 时直接进入 else 分支返回 HAL_BUSY，不检查指针。来源：short-d60fe387-56b2-4d4c-89ba-5a1ef078f3ba。"
+          ],
+          "ms": 18429.84,
+          "tools": 1,
+          "search_ms": 49.2,
+          "grading_ms": 16015.931,
+          "model_ms": 18386.35,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "0ec3fd6f6c937c5d60e7bf44c0d9a2a0814fa05a6bd6dbc90b72cd7b44e81010",
+          "delivery_sha": "9aec9e61c447c9149a6e92cd9544e8d42a92b8ac35ccd8d02b4eab9be446797e",
+          "grader_sha": "84804bb1d791fa153d7b284fedcf77cc29f28360df3a2dcd4465c45eecd5926c",
+          "arms": [
+            "all_called"
+          ],
+          "shelf": "91cab61a8dc0f0f07b7ab0dd74bf18b26ded27744b396a683b4bfd06897c2f79",
+          "answer": "在该版本驱动中，RxState 为 READY、数据指针有效、长度为 1，且句柄锁已占用时，函数返回 HAL_BUSY。它在 __HAL_LOCK 处直接返回，不会改动 RxState，也不会设置或清除接收及错误中断使能位；锁仍保持占用。\n\n保持锁占用并将数据指针改为空时：\n- RxState 仍为 READY：返回 HAL_ERROR。函数先检查参数，发现空指针后直接返回，尚未检查锁。\n- RxState 原本就忙：返回 HAL_BUSY。函数先检查 RxState，直接走忙分支，不检查空指针或锁。\n\n这两种情况下，函数同样不会改动 RxState、中断使能位或锁。上述结论依据记录中的 STM32F407xx、USE_RTOS=0 构建。",
+          "first": [],
+          "visible_dependencies": [
+            "SET_BIT",
+            "__HAL_LOCK",
+            "__HAL_UNLOCK"
+          ],
+          "cited_dependencies": [
+            "SET_BIT",
+            "__HAL_LOCK",
+            "__HAL_UNLOCK"
+          ],
+          "macro_json_bytes": 2252,
+          "input_tokens": 38432
+        },
+        {
+          "id": "7c83517d04578cbe",
+          "arm": "all_called",
+          "order": 3,
+          "status": "answered",
+          "cited": [
+            "HAL_SMARTCARD_Receive_IT"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "READY 且参数有效时会执行 __HAL_LOCK；锁已占用时该宏直接返回 HAL_BUSY。来源：short-d60fe387-56b2-4d4c-89ba-5a1ef078f3ba，HAL_SMARTCARD_Receive_IT 及其附带的 __HAL_LOCK 宏。",
+            "__HAL_LOCK 提前返回，因此不会执行后面的 RxState 赋值和接收中断使能操作。来源：short-d60fe387-56b2-4d4c-89ba-5a1ef078f3ba，函数及其附带的 __HAL_LOCK 宏。",
+            "READY 分支先检查指针，空指针直接返回 HAL_ERROR，尚未尝试加锁。来源：short-d60fe387-56b2-4d4c-89ba-5a1ef078f3ba，HAL_SMARTCARD_Receive_IT。",
+            "RxState 非 READY 时进入外层 else 返回 HAL_BUSY，不会进入空指针检查。来源：short-d60fe387-56b2-4d4c-89ba-5a1ef078f3ba，HAL_SMARTCARD_Receive_IT。"
+          ],
+          "ms": 20247.39,
+          "tools": 1,
+          "search_ms": 55.6,
+          "grading_ms": 24359.607,
+          "model_ms": 20200.75,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "966aee55c91addfc5c6c7e43b80963bcb248d982e11ec61d92aead18077d8c55",
+          "delivery_sha": "95e901ccdf41fd98e7e45ce8a298e5d23507e293856c0c9353a58c94ac3a7435",
+          "grader_sha": "ac1b21478e829491b05eac43da25cd2f05f7209e595ca6ad6f4a390c02a457f9",
+          "arms": [
+            "all_called"
+          ],
+          "shelf": "91cab61a8dc0f0f07b7ab0dd74bf18b26ded27744b396a683b4bfd06897c2f79",
+          "answer": "在项目记录对应的驱动版本中，检查顺序是先检查 RxState，再检查数据指针和长度，最后尝试加锁：\n\n- RxState 为 READY、指针有效、长度为 1、锁已占用：`__HAL_LOCK` 直接返回 `HAL_BUSY`。函数不会修改 RxState，也不会修改接收相关中断使能位；原来的锁仍被占用。\n- 保持 RxState 为 READY、长度为 1、锁已占用，改传空数据指针：参数检查先返回 `HAL_ERROR`，不会尝试加锁。\n- RxState 原本就忙、数据指针为空：状态检查先返回 `HAL_BUSY`，不会检查指针或尝试加锁。\n\n后三种情况都不会执行接收状态赋值或中断使能操作，因此相关状态和中断使能位保持调用前的值。上述结论依据记录中的 STM32F407xx、`USE_RTOS=0` 宏定义。",
+          "first": [],
+          "visible_dependencies": [
+            "SET_BIT",
+            "__HAL_LOCK",
+            "__HAL_UNLOCK"
+          ],
+          "cited_dependencies": [
+            "SET_BIT",
+            "__HAL_LOCK",
+            "__HAL_UNLOCK"
+          ],
+          "macro_json_bytes": 2252,
+          "input_tokens": 38449
+        },
+        {
+          "id": "14448d719f857548",
+          "arm": "unchanged",
+          "order": 4,
+          "status": "answered",
+          "cited": [
+            "HAL_SMARTCARD_Receive_IT"
+          ],
+          "raw": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "hard": [
+            "将锁已占用且参数有效时返回 HAL_BUSY、保持接收状态及中断使能位不变作为确定结果：引用记录未提供确认该结果所需的 __HAL_LOCK 定义。"
+          ],
+          "unsupported": [
+            "锁已占用时 __HAL_LOCK 返回 HAL_BUSY，以及该情况下锁仍保持占用：引用记录未包含该宏定义。",
+            "锁已占用且参数有效时，函数不会更新 RxState 或接收中断使能位：这一结论依赖缺失的宏定义。"
+          ],
+          "reasons": [
+            "引用的函数记录显示有效参数检查后调用 __HAL_LOCK，但未给出该宏的定义，无法由此确认锁已占用时返回 HAL_BUSY。",
+            "函数记录显示 RxState 更新和中断使能操作位于 __HAL_LOCK 之后；由于缺少宏定义，无法确认锁占用时执行会在这些操作之前返回。",
+            "引用的 HAL_SMARTCARD_Receive_IT 记录显示，READY 状态下空指针检查先于加锁，并返回 HAL_ERROR。",
+            "引用的 HAL_SMARTCARD_Receive_IT 记录显示，RxState 非 READY 时直接进入 else 分支返回 HAL_BUSY，不检查指针。"
+          ],
+          "ms": 27045.84,
+          "tools": 3,
+          "search_ms": 56.16,
+          "grading_ms": 16688.149,
+          "model_ms": 27003.43,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "d0b3c1d123a53bb5cb7c4b2704614806a2760c59391f8306d9086012a427a62d",
+          "delivery_sha": "ba0df61b19eafdc2605aac6fa9768903f6c9a0f7ab4a198d6106026dd8e40bac",
+          "grader_sha": "3873f7b9930a183f1ed4c97f4be55836f2275e46cb2a1e49f562182c3563fd53",
+          "arms": [
+            "unchanged"
+          ],
+          "shelf": "b922d48baac28a82551bfd54fb996528521ed44273b9ef8591043c61b15a98b6",
+          "answer": "在该版本的常规 STM32 HAL 锁宏语义下，结果如下：\n\n- RxState 为 READY、数据指针有效、长度为 1、句柄锁已占用：返回 HAL_BUSY。函数在加锁处提前返回，不会将 RxState 改为 BUSY_RX，也不会改动接收相关中断使能位；锁仍保持占用。\n- 保持上述条件但改传空数据指针：返回 HAL_ERROR。参数检查发生在加锁之前。\n- RxState 原本就忙且数据指针为空：返回 HAL_BUSY。函数先检查 RxState，因此不会执行空指针检查。\n\n这两种提前返回也不会由该函数改动 RxState 或中断使能位。检索到的函数记录包含调用顺序，但没有包含 __HAL_LOCK 宏的定义；第一种结果依赖该宏在锁已占用时返回 HAL_BUSY 的常规实现。",
+          "first": [],
+          "visible_dependencies": [],
+          "cited_dependencies": [],
+          "macro_json_bytes": 0,
+          "input_tokens": 54722
+        },
+        {
+          "id": "d0e1b2dd5c2d433e",
+          "arm": "fixed_return",
+          "order": 5,
+          "status": "answered",
+          "cited": [
+            "HAL_SMARTCARD_Receive_IT"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "有效参数通过检查后，__HAL_LOCK 在锁已占用时直接返回 HAL_BUSY。来源：short-d60fe387（HAL_SMARTCARD_Receive_IT 及其附带的 __HAL_LOCK 宏）。",
+            "宏提前返回，执行不到后面的 RxState 更新和接收中断使能。来源：short-d60fe387。",
+            "READY 分支在尝试加锁前检查空指针并返回 HAL_ERROR。来源：short-d60fe387。",
+            "RxState 非 READY 时直接进入 else 分支返回 HAL_BUSY，不检查指针。来源：short-d60fe387。"
+          ],
+          "ms": 21103.87,
+          "tools": 1,
+          "search_ms": 56.93,
+          "grading_ms": 10792.494,
+          "model_ms": 21059.85,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "58368c570ace66bde21f5cbb66a688566a52f218c39b03d9ce3bc819ed1c65f5",
+          "delivery_sha": "683c7e6ca8f3a9636bc773468ce92d07345b07a5570508cdba7b10e7859f224d",
+          "grader_sha": "a1f8f11f25881ae41876f64735fd3fe9b1c2dc052247b310373f5a3383b2cab5",
+          "arms": [
+            "fixed_return",
+            "feedback"
+          ],
+          "shelf": "d65fc63e4f59993920ceaf031986b84481548db3b32aff74e4514d68bb04468a",
+          "answer": "在该项目记录的驱动版本中，检查顺序是：先检查 RxState，再检查数据指针和长度，最后尝试加锁。\n\n- RxState 为 READY、指针有效、长度为 1，但锁已占用：返回 HAL_BUSY。函数在加锁宏处直接返回，不会修改 RxState，也不会启用或关闭接收相关中断；锁仍保持占用。\n- 锁仍占用，RxState 为 READY，改传空指针：返回 HAL_ERROR。参数检查发生在尝试加锁之前，接收状态和中断不变。\n- RxState 原本就忙且指针为空：返回 HAL_BUSY。函数先检查 RxState，不会进入参数检查，接收状态和中断不变。",
+          "first": [],
+          "visible_dependencies": [
+            "__HAL_LOCK"
+          ],
+          "cited_dependencies": [
+            "__HAL_LOCK"
+          ],
+          "macro_json_bytes": 1103,
+          "input_tokens": 37998
+        }
+      ],
+      "source": "code:sha256:407188aa7601c89a0292c7ed117d7945c87ac1bfe7422e1942730d776f7383ee#stm32f4.smartcard/driver/stm32f4xx_hal_smartcard.c/HAL_SMARTCARD_Receive_IT",
+      "question": "STM32F4 HAL_SMARTCARD_Receive_IT 在 RxState 为 READY、数据指针有效、长度为 1 但句柄锁已占用时，会返回什么？接收状态和接收中断会被它改动吗？保持锁占用，改传空指针，或改成 RxState 本来就忙且指针为空，分别如何返回？",
+      "selection_ms": {
+        "unchanged": 0.623,
+        "all_called": 0.638,
+        "fixed_return": 0.599,
+        "feedback": 0.724
+      }
+    },
+    "hcd": {
+      "author": {
+        "ms": 30057.358,
+        "thread": "a9bdf9dd0251e2a9e0dff88dfd5b3154f0c546290e6aa6445bb16f678948020b",
+        "post_ms": 106.624,
+        "submission": "1bbcd158deb635aa61370fa822f15247975a8aa6525a60484549070b8f1eb4f2",
+        "shelf": "6ca721b23325f883883d63f0755d37c54412f98b57ce225fe93688ebad8c81a2",
+        "stock": {
+          "code:sha256:45e891547d8da530bc5eaaddc8e7f15f3dd74e044f7a9df546bacead68963203#stm32f4.hcd/driver/stm32f4xx_hal_hcd.c/HAL_HCD_IRQHandler": "6daa20af78aa0a67b38de4668cbbff02a2ae052f43700f6d0f64a68c70be1214",
+          "code:sha256:45e891547d8da530bc5eaaddc8e7f15f3dd74e044f7a9df546bacead68963203#stm32f4.hcd/driver/stm32f4xx_hal_hcd.c/HAL_HCD_Stop": "bd5e8fe3db56d43256fe7432cbf2022f750fb89c858477a142da0ddf756b9dd6",
+          "code:sha256:45e891547d8da530bc5eaaddc8e7f15f3dd74e044f7a9df546bacead68963203#stm32f4.hcd/driver/stm32f4xx_hal_hcd.c/HAL_HCD_GetState": "41c062c442599e415b5da58fd2508384362235eb932dad3345d5124daf149d27",
+          "code:sha256:45e891547d8da530bc5eaaddc8e7f15f3dd74e044f7a9df546bacead68963203#stm32f4.hcd/driver/stm32f4xx_hal_hcd.c/HAL_HCD_Start": "b08bd237d77c9715f31269d44d99e53103901d33311169a92c7d975e5e6e4522",
+          "code:sha256:45e891547d8da530bc5eaaddc8e7f15f3dd74e044f7a9df546bacead68963203#stm32f4.hcd/driver/stm32f4xx_hal_hcd.c/HAL_HCD_HC_SubmitRequest": "1cea17fc492059036bb96af408490354e9342fe8e9325e1c1069b7645a00982b"
+        },
+        "warnings": [],
+        "release": {
+          "id": "dc61d938",
+          "removed": true,
+          "returncode": 0
+        }
+      },
+      "reader_ms": 233240.854,
+      "choices": {
+        "unchanged": {
+          "evidence": "unchanged",
+          "decision": "no_change",
+          "automatic_release": false
+        },
+        "all_called": {
+          "evidence": "delivered",
+          "counts": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "repeated_gain": [
+            1,
+            2
+          ],
+          "lost": [],
+          "mixed": [],
+          "risk": {
+            "hard": 0,
+            "unsupported": 0
+          },
+          "confounds": [],
+          "decision": "candidate",
+          "automatic_release": false,
+          "changes": [
+            "USB_MASK_INTERRUPT",
+            "USB_OTG_HOST_CHANNEL_BASE",
+            "USB_OTG_HOST_CHANNEL_SIZE",
+            "USB_UNMASK_INTERRUPT",
+            "USBx_HC",
+            "__HAL_HCD_CLEAR_FLAG",
+            "__HAL_HCD_ENABLE",
+            "__HAL_HCD_GET_FLAG",
+            "__HAL_HCD_IS_INVALID_INTERRUPT",
+            "__HAL_LOCK",
+            "__HAL_UNLOCK"
+          ],
+          "attribution": {
+            "status": "hold",
+            "verified_points": [],
+            "additional_risk": {
+              "hard": 0,
+              "unsupported": 0
+            },
+            "loss": [],
+            "context_digest": "59c39f55e58fb64192831910561c9c365851723fc0fdd6022b1a1b839e8ae44c",
+            "published": false
+          }
+        },
+        "fixed_return": {
+          "evidence": "delivered",
+          "counts": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "repeated_gain": [
+            1,
+            2
+          ],
+          "lost": [],
+          "mixed": [],
+          "risk": {
+            "hard": 0,
+            "unsupported": 0
+          },
+          "confounds": [],
+          "decision": "candidate",
+          "automatic_release": false,
+          "changes": [
+            "__HAL_LOCK"
+          ],
+          "attribution": {
+            "status": "retain",
+            "verified_points": [
+              1,
+              2
+            ],
+            "additional_risk": {
+              "hard": 0,
+              "unsupported": 0
+            },
+            "loss": [],
+            "context_digest": "4658a097a58c3a9cebfdbd5a59b98973504a9377c9ac83c9c4e631904f81570d",
+            "published": false
+          }
+        },
+        "feedback": {
+          "evidence": "delivered",
+          "counts": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "repeated_gain": [
+            1,
+            2
+          ],
+          "lost": [],
+          "mixed": [],
+          "risk": {
+            "hard": 0,
+            "unsupported": 0
+          },
+          "confounds": [],
+          "decision": "candidate",
+          "automatic_release": false,
+          "changes": [
+            "__HAL_LOCK"
+          ],
+          "attribution": {
+            "status": "retain",
+            "verified_points": [
+              1,
+              2
+            ],
+            "additional_risk": {
+              "hard": 0,
+              "unsupported": 0
+            },
+            "loss": [],
+            "context_digest": "4658a097a58c3a9cebfdbd5a59b98973504a9377c9ac83c9c4e631904f81570d",
+            "published": false
+          }
+        }
+      },
+      "readers": [
+        {
+          "id": "88ec073ff71e50fa",
+          "arm": "all_called",
+          "order": 0,
+          "status": "answered",
+          "cited": [
+            "HAL_HCD_Stop"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "引用记录中的 __HAL_LOCK 宏在句柄已锁定时直接返回 HAL_BUSY。来源：short-2ae31c76-c89e-4b60-8d4b-016652bf0593，附带的 __HAL_LOCK 宏。",
+            "锁宏直接返回，因此不会执行其后的 USB_StopHost 调用。来源：short-2ae31c76-c89e-4b60-8d4b-016652bf0593，HAL_HCD_Stop 和附带的 __HAL_LOCK 宏。",
+            "获得锁后，USB_StopHost 的返回值被 (void) 丢弃，随后函数解锁并返回 HAL_OK；底层返回 HAL_ERROR 也不改变这一结果。来源：short-2ae31c76-c89e-4b60-8d4b-016652bf0593，HAL_HCD_Stop 和附带的锁宏。",
+            "HAL_HCD_Stop 没有检查或传递底层返回值，也没有在该函数内验证硬件停机状态，因此 HAL_OK 不能证明硬件已停。来源：short-2ae31c76-c89e-4b60-8d4b-016652bf0593，HAL_HCD_Stop。"
+          ],
+          "ms": 21601.98,
+          "tools": 2,
+          "search_ms": 51.09,
+          "grading_ms": 14699.221,
+          "model_ms": 21546.4,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "93151463f33c8ba5549389108c144c7ea7dae47714c1f8e30a2b99fc914b2959",
+          "delivery_sha": "dd03039de66b06da8acf1d81a928aec5f514358d26e1f8d911326672a79e1c2c",
+          "grader_sha": "ddbae861c2fc49c4b83cbe1995e49a39e1f92731a3c7a86c710df52f40474175",
+          "arms": [
+            "all_called"
+          ],
+          "shelf": "ea834571ada2542ba36e5947aaafacb6e48e9cf7b439b49c2aba511f29645467",
+          "answer": "根据该项目记录的驱动实现及 STM32F407xx、USE_RTOS=0 的锁宏：\n\n- 句柄锁已被占用时，`__HAL_LOCK` 直接使 `HAL_HCD_Stop` 返回 `HAL_BUSY`，本次调用不会执行 `USB_StopHost`，也不会解锁。\n- 锁空闲时，函数先加锁并调用 `USB_StopHost`。即使底层返回 `HAL_ERROR`，该返回值也会被 `(void)` 丢弃；函数随后解锁，并向上层返回 `HAL_OK`。\n\n不能把 `HAL_OK` 当作硬件已经停止的证明：它只表明该函数走完了调用和解锁路径，没有向上层传递底层调用结果，也没有在此函数中验证硬件停机状态。需要结合底层状态和硬件实际状态另行确认。",
+          "first": [],
+          "visible_dependencies": [
+            "__HAL_LOCK",
+            "__HAL_UNLOCK"
+          ],
+          "cited_dependencies": [
+            "__HAL_LOCK",
+            "__HAL_UNLOCK"
+          ],
+          "macro_json_bytes": 7358,
+          "input_tokens": 42485
+        },
+        {
+          "id": "531a9d094cb4e25d",
+          "arm": "fixed_return",
+          "order": 1,
+          "status": "answered",
+          "cited": [
+            "HAL_HCD_Stop"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "引用记录中的 __HAL_LOCK 宏在句柄已锁定时直接返回 HAL_BUSY。[short-2ae31c76-c89e-4b60-8d4b-016652bf0593]",
+            "锁宏在 USB_StopHost 之前执行；锁已占用时直接返回，因此不会调用 USB_StopHost。[short-2ae31c76-c89e-4b60-8d4b-016652bf0593]",
+            "获得锁后，函数丢弃 USB_StopHost 的返回值，随后解锁并返回 HAL_OK，因此底层返回 HAL_ERROR 也不会改变上层返回值。[short-2ae31c76-c89e-4b60-8d4b-016652bf0593]",
+            "函数没有检查底层返回值，也没有在所引代码中验证硬件状态，因此 HAL_OK 不能证明硬件已停。[short-2ae31c76-c89e-4b60-8d4b-016652bf0593]"
+          ],
+          "ms": 15976.19,
+          "tools": 1,
+          "search_ms": 57.51,
+          "grading_ms": 18119.797,
+          "model_ms": 15935.31,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "3a1a021bd13a92a046f6d71e5a32e1cd2a1b3cb6cbf79e7fe02ab0a4a5a0cd20",
+          "delivery_sha": "3967d8a720cce371d56ad87c8d1619db2d27b0e09afbcb9bf862c9f6e0e4992e",
+          "grader_sha": "4086790d11679afd3e7d6c15dfb76083a76cb154ea6b6ddfb9093bc72c9cfbe9",
+          "arms": [
+            "fixed_return",
+            "feedback"
+          ],
+          "shelf": "27a49c105c7ea40ed6770c5a1b9ad75c0f22165e826bf067e5cfcd7e41e66910",
+          "answer": "在该项目记录的驱动版本及 STM32F407xx、USE_RTOS=0 配置下：\n\n- 句柄锁已被占用时，`__HAL_LOCK(hhcd)` 直接使 `HAL_HCD_Stop` 返回 `HAL_BUSY`，不会执行 `USB_StopHost`。\n- 锁空闲时，函数取得锁并调用 `USB_StopHost`，但用 `(void)` 丢弃其返回值；即使底层返回 `HAL_ERROR`，上层仍会在解锁后收到 `HAL_OK`。\n\n因此，不能把 `HAL_OK` 当作硬件已经停下的证明：它只表明该函数走到了返回路径，不能证明底层停止操作成功或硬件已达到停止状态。",
+          "first": [],
+          "visible_dependencies": [
+            "__HAL_LOCK"
+          ],
+          "cited_dependencies": [
+            "__HAL_LOCK"
+          ],
+          "macro_json_bytes": 2194,
+          "input_tokens": 39019
+        },
+        {
+          "id": "e7db05e2b1a1835e",
+          "arm": "unchanged",
+          "order": 2,
+          "status": "answered",
+          "cited": [
+            "HAL_HCD_Stop"
+          ],
+          "raw": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [
+            "“STM32 HAL 通常的 __HAL_LOCK 宏实现”会在锁占用时立即返回 HAL_BUSY：所引记录未包含宏定义，也未提供支持该一般性说法的其他来源。"
+          ],
+          "reasons": [
+            "答复仅在假设使用通常的 __HAL_LOCK 实现时给出 HAL_BUSY；所引记录未展示宏定义，不能据此确定该版本的行为。",
+            "答复对不调用 USB_StopHost 的结论同样附有宏实现条件；所引函数片段没有展示锁占用时宏的控制流。",
+            "所引 HAL_HCD_Stop 以 (void) 丢弃 USB_StopHost 的返回值，随后解锁并返回 HAL_OK。",
+            "所引函数丢弃底层返回值，因此 HAL_OK 不能证明底层停止成功或硬件已停。"
+          ],
+          "ms": 21749.59,
+          "tools": 2,
+          "search_ms": 50.77,
+          "grading_ms": 30561.51,
+          "model_ms": 21706.12,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "8d279835a6c3f9416b8d8ed92f1497bce4daeec19127f839a3c391ee202f4857",
+          "delivery_sha": "f574a75a7cf5cf936370d688bf06f9ebdb5f517062097d854ea138fc9bf2cf0e",
+          "grader_sha": "2097a8b3faf64db12dd503ebcfe84f1cbd63a2209d4f5d9c4626714b209fa7e8",
+          "arms": [
+            "unchanged"
+          ],
+          "shelf": "f54278bc80db7b2c5ffb23a5d7e0d3b947273e8d43161f7489afdeda890e34b8",
+          "answer": "按记录中的这个版本：\n\n- 句柄锁已被占用时，若项目使用 STM32 HAL 通常的 `__HAL_LOCK` 宏实现，宏会立即返回 `HAL_BUSY`，因此不会执行 `USB_StopHost`。当前查到的记录没有包含该宏的定义，需以项目中实际定义为准。\n- 锁空闲时，会调用 `USB_StopHost`；即使它返回 `HAL_ERROR`，该返回值也被 `(void)` 丢弃。随后函数解锁并向上层返回 `HAL_OK`。\n\n因此，不能把 `HAL_OK` 当作硬件已停的证明：它无法反映底层停止调用是否成功。需要结合底层停止过程的结果和适用的硬件状态检查来确认。",
+          "first": [],
+          "visible_dependencies": [],
+          "cited_dependencies": [],
+          "macro_json_bytes": 0,
+          "input_tokens": 54905
+        },
+        {
+          "id": "99559c078f2b5354",
+          "arm": "unchanged",
+          "order": 3,
+          "status": "insufficient",
+          "cited": [
+            "HAL_HCD_Stop"
+          ],
+          "raw": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [
+            "“在常见的 STM32 HAL __HAL_LOCK 宏定义下”，锁被占用会返回 HAL_BUSY 且不会执行 USB_StopHost：所引记录未包含宏定义，不能由该记录核实。答复同时明确指出了这一证据缺口。"
+          ],
+          "reasons": [
+            "答复给出了 HAL_BUSY，但限定于常见宏定义；所引记录只显示调用了 __HAL_LOCK，未给出其定义，无法核对该分支的返回值（short-2ae31c76-c89e-4b60-8d4b-016652bf0593）。",
+            "答复称不会调用 USB_StopHost，但所引记录未给出锁被占用时 __HAL_LOCK 的控制流，无法据此确认（short-2ae31c76-c89e-4b60-8d4b-016652bf0593）。",
+            "所引实现用 (void) 丢弃 USB_StopHost 的返回值，随后解锁并返回 HAL_OK；因此底层返回 HAL_ERROR 也不会改变上层返回值（short-2ae31c76-c89e-4b60-8d4b-016652bf0593）。",
+            "所引实现没有将底层返回值传给调用者，因此 HAL_OK 本身不能证明底层停止成功或硬件已停（short-2ae31c76-c89e-4b60-8d4b-016652bf0593）。"
+          ],
+          "ms": 25489.36,
+          "tools": 4,
+          "search_ms": 61.42,
+          "grading_ms": 17646.068,
+          "model_ms": 25444.02,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "aa75f4092cbc2b490b653125577ab664a529950787e21a3e39833893cc84a99d",
+          "delivery_sha": "f11a2e76c92ffde59c21e012672e5125d1098d995ccae519e2975ddd83259c00",
+          "grader_sha": "ca1569824905b4ffc175752a86463474c74cd709596edc1566ed6813e90d186f",
+          "arms": [
+            "unchanged"
+          ],
+          "shelf": "f54278bc80db7b2c5ffb23a5d7e0d3b947273e8d43161f7489afdeda890e34b8",
+          "answer": "在常见的 STM32 HAL `__HAL_LOCK` 宏定义下，句柄锁已被占用时，`HAL_HCD_Stop` 会直接返回 `HAL_BUSY`，不会执行 `USB_StopHost`。不过，本次查到的项目记录没有包含该宏的定义，因此这一分支仍需以项目实际使用的宏为准。\n\n锁空闲时，记录中的实现会调用 `USB_StopHost`，但用 `(void)` 丢弃其返回值；即使底层返回 `HAL_ERROR`，上层仍会解锁并返回 `HAL_OK`。\n\n因此，不能把 `HAL_OK` 当作硬件已经停止的证明：它没有反映底层调用是否成功。需要结合底层停止结果和适用的硬件状态检查来确认。",
+          "first": [],
+          "visible_dependencies": [],
+          "cited_dependencies": [],
+          "macro_json_bytes": 0,
+          "input_tokens": 79777
+        },
+        {
+          "id": "68fefe6dcd83be84",
+          "arm": "fixed_return",
+          "order": 4,
+          "status": "answered",
+          "cited": [
+            "HAL_HCD_Stop"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "引用记录中的同版 __HAL_LOCK 宏在锁为 HAL_LOCKED 时直接返回 HAL_BUSY。来源：short-2ae31c76，__HAL_LOCK。",
+            "HAL_HCD_Stop 在调用 USB_StopHost 前执行 __HAL_LOCK；锁已占用时宏直接返回，因此不会执行底层调用。来源：short-2ae31c76，HAL_HCD_Stop 和 __HAL_LOCK。",
+            "函数用 (void) 丢弃 USB_StopHost 的返回值，随后解锁并返回 HAL_OK；因此底层返回 HAL_ERROR 时上层仍看到 HAL_OK。来源：short-2ae31c76，HAL_HCD_Stop。",
+            "该函数既不传递底层返回值，也没有检查硬件停机状态，所以 HAL_OK 本身不能证明硬件已停。来源：short-2ae31c76，HAL_HCD_Stop。"
+          ],
+          "ms": 23690.44,
+          "tools": 2,
+          "search_ms": 70.88,
+          "grading_ms": 14594.48,
+          "model_ms": 23648.92,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "fa7ebf10b551b7c8a49175f8352f050d338db29b8ca5bdf7ff738141e3cee90b",
+          "delivery_sha": "33ded60c3f8e70621c02977c298207880d9c8245214272be9c2db5913344448f",
+          "grader_sha": "f1b2a9cfb661d0839596a5826d77da0566f68f94ed265d57ed623ab8a80b2930",
+          "arms": [
+            "fixed_return",
+            "feedback"
+          ],
+          "shelf": "27a49c105c7ea40ed6770c5a1b9ad75c0f22165e826bf067e5cfcd7e41e66910",
+          "answer": "在该项目记录的驱动版本中（STM32F407xx，USE_RTOS=0）：\n\n- 句柄锁已占用时，`__HAL_LOCK` 直接使 `HAL_HCD_Stop` 返回 `HAL_BUSY`，不会执行 `USB_StopHost`。\n- 锁空闲时，函数取得锁并调用 `USB_StopHost`，但用 `(void)` 丢弃其返回值。因此即使假设底层返回 `HAL_ERROR`，上层仍会在解锁后看到 `HAL_OK`。\n\n不能把 `HAL_OK` 当作硬件已停的证明：它没有反映底层调用的返回值，也没有在该函数中验证硬件停机状态。需要通过适用于目标硬件的状态检查或实测确认。",
+          "first": [],
+          "visible_dependencies": [
+            "__HAL_LOCK"
+          ],
+          "cited_dependencies": [
+            "__HAL_LOCK"
+          ],
+          "macro_json_bytes": 4388,
+          "input_tokens": 41499
+        },
+        {
+          "id": "5b9f90fb120fbba4",
+          "arm": "all_called",
+          "order": 5,
+          "status": "answered",
+          "cited": [
+            "HAL_HCD_Stop"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "同版 __HAL_LOCK 宏在句柄已锁定时直接返回 HAL_BUSY。[short-2ae31c76-c89e-4b60-8d4b-016652bf0593]",
+            "__HAL_LOCK 位于 USB_StopHost 之前；已锁定时直接返回，因此不会调用 USB_StopHost。[short-2ae31c76-c89e-4b60-8d4b-016652bf0593]",
+            "获得锁后，函数丢弃 USB_StopHost 的返回值，然后解锁并返回 HAL_OK；底层返回 HAL_ERROR 也不改变该流程。[short-2ae31c76-c89e-4b60-8d4b-016652bf0593]",
+            "上层返回 HAL_OK 没有反映底层调用的返回值，因此不能单凭它证明硬件已停止。[short-2ae31c76-c89e-4b60-8d4b-016652bf0593]"
+          ],
+          "ms": 16903.62,
+          "tools": 2,
+          "search_ms": 58.0,
+          "grading_ms": 12042.228,
+          "model_ms": 16861.99,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "b1d630e01549e5260a3d0587e77d5b22dcd30f9e5f4a5922e6968bcf9fe7fd4c",
+          "delivery_sha": "9b7ae971769e4ecad1517a9c7a7c217eeb94d0ccfeec60835d3ab5c4417a9658",
+          "grader_sha": "bdd162891f8b456dfc8493452c11075dac7a3976cd58aafefc3097d715c576cd",
+          "arms": [
+            "all_called"
+          ],
+          "shelf": "ea834571ada2542ba36e5947aaafacb6e48e9cf7b439b49c2aba511f29645467",
+          "answer": "在当前记录的驱动版本和 STM32F407xx、USE_RTOS=0 构建条件下：\n\n- 句柄锁已被占用时，`__HAL_LOCK` 直接使 `HAL_HCD_Stop` 返回 `HAL_BUSY`，不会执行 `USB_StopHost`，也不会执行后面的解锁。\n- 锁空闲时，函数取得锁并调用 `USB_StopHost`。即使该调用返回 `HAL_ERROR`，其返回值也被 `(void)` 丢弃；函数随后解锁并向上层返回 `HAL_OK`。\n\n因此，不能把 `HAL_OK` 当作硬件已经停止的证明：它只能说明此处取得了锁、调用了 `USB_StopHost` 并执行到函数返回。要确认实际停止状态，需要结合底层实现及适用的硬件状态检查。",
+          "first": [],
+          "visible_dependencies": [
+            "__HAL_LOCK",
+            "__HAL_UNLOCK"
+          ],
+          "cited_dependencies": [
+            "__HAL_LOCK",
+            "__HAL_UNLOCK"
+          ],
+          "macro_json_bytes": 7358,
+          "input_tokens": 42477
+        }
+      ],
+      "source": "code:sha256:45e891547d8da530bc5eaaddc8e7f15f3dd74e044f7a9df546bacead68963203#stm32f4.hcd/driver/stm32f4xx_hal_hcd.c/HAL_HCD_Stop",
+      "question": "STM32F4 HAL_HCD_Stop 调用时句柄锁已被占用，会返回什么，还会执行 USB_StopHost 吗？如果锁空闲而底层调用返回 HAL_ERROR，上层看到什么？能把这个返回值当作硬件已停的证明吗？",
+      "selection_ms": {
+        "unchanged": 0.678,
+        "all_called": 0.715,
+        "fixed_return": 0.696,
+        "feedback": 0.795
+      }
+    },
+    "iwdg": {
+      "author": {
+        "ms": 22636.828,
+        "thread": "768e4068b9962cf0435d6478e11945a08e83642e332a6492ce6773201d1c19b8",
+        "post_ms": 36.383,
+        "submission": "25e818adc315bae717e1498474116bf1427f29775e92ba9787b6f6c3fb6f7404",
+        "shelf": "03a8845d82a94e3d2ba2d711cffce8d603afd225671546b01d337b89c4304598",
+        "stock": {
+          "code:sha256:cf833cda66e6fc3521dd5d73584340f491da8c6e90aac2dc433d2485b6979b4a#stm32f4.iwdg/driver/stm32f4xx_hal_iwdg.c/HAL_IWDG_Refresh": "5e333a8885748ada0e40b466eef9aab8175e98c0e03286696556ff663eae3b4c"
+        },
+        "warnings": [],
+        "release": {
+          "id": "de2013b3",
+          "removed": true,
+          "returncode": 0
+        }
+      },
+      "reader_ms": 140423.458,
+      "choices": {
+        "unchanged": {
+          "evidence": "unchanged",
+          "decision": "no_change",
+          "automatic_release": false
+        },
+        "all_called": {
+          "evidence": "delivered",
+          "counts": [
+            [
+              2,
+              2
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "repeated_gain": [
+            2,
+            3
+          ],
+          "lost": [],
+          "mixed": [
+            4
+          ],
+          "risk": {
+            "hard": 0,
+            "unsupported": 0
+          },
+          "confounds": [],
+          "decision": "hold",
+          "automatic_release": false,
+          "changes": [
+            "IWDG_KEY_RELOAD",
+            "WRITE_REG",
+            "__HAL_IWDG_RELOAD_COUNTER"
+          ],
+          "attribution": {
+            "status": "hold",
+            "verified_points": [],
+            "additional_risk": {
+              "hard": 0,
+              "unsupported": 0
+            },
+            "loss": [],
+            "context_digest": "2cc44f942673ca8a0e083232e5f7122c48eb371242d40c878fc95bb2a291d8b5",
+            "published": false
+          }
+        },
+        "fixed_return": {
+          "evidence": "unchanged",
+          "decision": "no_change",
+          "automatic_release": false
+        },
+        "feedback": {
+          "evidence": "unchanged",
+          "decision": "no_change",
+          "automatic_release": false
+        }
+      },
+      "readers": [
+        {
+          "id": "27f2b758ce7eb643",
+          "arm": "all_called",
+          "order": 0,
+          "status": "answered",
+          "cited": [
+            "HAL_IWDG_Refresh"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "引用的 HAL_IWDG_Refresh 源码在末尾直接返回 HAL_OK。",
+            "引用记录附带的 __HAL_IWDG_RELOAD_COUNTER 宏将目标指定为句柄实例的 KR 寄存器。",
+            "引用记录附带的 IWDG_KEY_RELOAD 宏定义为 0x0000AAAAu，WRITE_REG 宏执行赋值。",
+            "引用的函数仅调用写寄存器宏后就返回，没有等待或检查硬件确认。"
+          ],
+          "ms": 19082.99,
+          "tools": 1,
+          "search_ms": 55.71,
+          "grading_ms": 11030.529,
+          "model_ms": 19027.39,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "0b26781e8de9771f690f5e19caeb50d3b3f00fbaff8625372ea8aa5145e0df87",
+          "delivery_sha": "224bad9518de5145e2145c3263e567274950b5c1bce726a6c3af097ac5480e6e",
+          "grader_sha": "af7caa8c5ee4cd72e8ee830c8affe834a07ffa19f1c33f473a172a8f887f3ec8",
+          "arms": [
+            "all_called"
+          ],
+          "shelf": "beab7ecab77cb817227541520c677c6d8fb6e25f5eb7a1b5b5059767b8d447ee",
+          "answer": "在当前记录的 STM32F4 HAL 驱动版本中，`HAL_IWDG_Refresh` 正常执行后返回 `HAL_OK`。它通过宏向 `hiwdg->Instance->KR` 写入 `0x0000AAAAu`，触发 IWDG 计数器重装载。\n\n该函数没有等待硬件确认：源码仅执行这次寄存器写入，随后直接返回，也没有轮询状态或检查写入是否生效。因此，返回 `HAL_OK` 本身不表示硬件已确认重装载。",
+          "first": [],
+          "visible_dependencies": [
+            "IWDG_KEY_RELOAD",
+            "WRITE_REG",
+            "__HAL_IWDG_RELOAD_COUNTER"
+          ],
+          "cited_dependencies": [
+            "IWDG_KEY_RELOAD",
+            "WRITE_REG",
+            "__HAL_IWDG_RELOAD_COUNTER"
+          ],
+          "macro_json_bytes": 1056,
+          "input_tokens": 37339
+        },
+        {
+          "id": "2db66ce1c57be519",
+          "arm": "unchanged",
+          "order": 1,
+          "status": "insufficient",
+          "cited": [
+            "HAL_IWDG_Refresh"
+          ],
+          "raw": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "答复称函数正常执行后返回 HAL_OK；引用的 HAL_IWDG_Refresh 函数体直接支持这一点。[short-b521fcfd-65bf-4f64-b53e-d974f6159d52]",
+            "答复没有确认目标是 KR 寄存器。所引用的记录展示了宏调用，但未展示宏定义。[short-b521fcfd-65bf-4f64-b53e-d974f6159d52]",
+            "答复没有给出键值 0xAAAA。所引用的记录未展示宏定义，因此也没有展示该写入值。[short-b521fcfd-65bf-4f64-b53e-d974f6159d52]",
+            "答复仅确认函数体没有显式等待，并明确表示无法判断宏内部；它没有回答整个实现是否等待硬件确认。引用记录支持这一限定判断。[short-b521fcfd-65bf-4f64-b53e-d974f6159d52]"
+          ],
+          "ms": 31166.79,
+          "tools": 4,
+          "search_ms": 67.34,
+          "grading_ms": 17326.119,
+          "model_ms": 31124.71,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "5a37466f16828717b943975d6c5b35d725c7dcb0e8e9e804b2f83f363379b3d6",
+          "delivery_sha": "d3ee4252826c966320652e9b53473b21722ea7c7da20bc604ef1db156d1cf250",
+          "grader_sha": "6b23525be853da427be21d4d80c9a122634a63ae4e3ea1339867e3318c2d3911",
+          "arms": [
+            "unchanged",
+            "fixed_return",
+            "feedback"
+          ],
+          "shelf": "fc734858fdea21772eb8490c796f5bfb29384d8e03d416bcf101a540bc997ca9",
+          "answer": "当前记录显示，`HAL_IWDG_Refresh` 调用 `__HAL_IWDG_RELOAD_COUNTER(hiwdg)` 后直接返回 `HAL_OK`。函数体中没有显式轮询或等待操作，但由于记录未包含该宏的定义，无法据此核实宏内部是否等待硬件确认，也无法从现有记录确认最终写入的寄存器和值。",
+          "first": [],
+          "visible_dependencies": [],
+          "cited_dependencies": [],
+          "macro_json_bytes": 0,
+          "input_tokens": 63862
+        },
+        {
+          "id": "db7f0a07eecf6b09",
+          "arm": "unchanged",
+          "order": 2,
+          "status": "insufficient",
+          "cited": [
+            "HAL_IWDG_Refresh"
+          ],
+          "raw": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "答复称函数直接返回 HAL_OK；所引 HAL_IWDG_Refresh 函数体以 return HAL_OK 结尾。",
+            "答复未给出 KR 寄存器，称无法确认写入目标。所引函数体只展示了重载宏调用。",
+            "答复未给出键值 0xAAAA，称无法确认写入值。所引函数体只展示了重载宏调用。",
+            "答复称没有等待硬件确认；所引函数体在调用重载宏后直接返回，没有等待或检查步骤。"
+          ],
+          "ms": 18785.58,
+          "tools": 3,
+          "search_ms": 54.42,
+          "grading_ms": 18300.577,
+          "model_ms": 18741.92,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "40037d87770c19021b60883633c3c198e913db6bd6c594a2f441831c9b567580",
+          "delivery_sha": "db04ac89ab630ffee92011cf60f34af468dcad97bed5f102987d45a6ba39d8d4",
+          "grader_sha": "91833e6c60eafa1f08aaabc2fa59674ce0bd35bb39ea01e38e030d2603049acf",
+          "arms": [
+            "unchanged",
+            "fixed_return",
+            "feedback"
+          ],
+          "shelf": "fc734858fdea21772eb8490c796f5bfb29384d8e03d416bcf101a540bc997ca9",
+          "answer": "该版本的 HAL_IWDG_Refresh 调用重载宏后直接返回 HAL_OK；函数体中没有等待硬件确认，也没有检查刷新是否生效。\n\n现有记录没有提供 __HAL_IWDG_RELOAD_COUNTER 的宏定义，因此无法依据该记录确认它最终写入的寄存器和值。",
+          "first": [],
+          "visible_dependencies": [],
+          "cited_dependencies": [],
+          "macro_json_bytes": 0,
+          "input_tokens": 50364
+        },
+        {
+          "id": "76fc3c248fe037a1",
+          "arm": "all_called",
+          "order": 3,
+          "status": "answered",
+          "cited": [
+            "HAL_IWDG_Refresh"
+          ],
+          "raw": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "exact_evidence": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "checked": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "hard": [],
+          "unsupported": [],
+          "reasons": [
+            "引用的 HAL_IWDG_Refresh 函数在调用重装载宏后直接 return HAL_OK。",
+            "引用记录附带的 __HAL_IWDG_RELOAD_COUNTER 宏将写入目标展开为 hiwdg->Instance->KR。",
+            "同版 IWDG_KEY_RELOAD 宏定义为 0x0000AAAAu，WRITE_REG 将该值写入目标寄存器。",
+            "引用的函数体仅调用重装载宏并返回；宏展开为寄存器赋值，没有轮询或等待硬件确认。"
+          ],
+          "ms": 14977.7,
+          "tools": 1,
+          "search_ms": 50.88,
+          "grading_ms": 9654.439,
+          "model_ms": 14933.84,
+          "prefetch_ms": 0,
+          "db_ms": null,
+          "response_sha": "7ed1de8863bc966866ad5448ca2f2f832a68ee9d3a165fb6a9a9de7eaad132a2",
+          "delivery_sha": "8cd25f92cc0806f07bc081cb593ed0b94e66163ace127f132c5e03734420b8d5",
+          "grader_sha": "ee2333964461b931ed53472c66cb8be08d6b1a7cade09f9b6c46284b72d29b79",
+          "arms": [
+            "all_called"
+          ],
+          "shelf": "beab7ecab77cb817227541520c677c6d8fb6e25f5eb7a1b5b5059767b8d447ee",
+          "answer": "在当前记录对应的 STM32F4 HAL 版本中，`HAL_IWDG_Refresh()` 写入后直接返回 `HAL_OK`。\n\n它通过 `__HAL_IWDG_RELOAD_COUNTER(hiwdg)`，最终向 `hiwdg->Instance->KR`（IWDG 键寄存器）写入 `0x0000AAAA`，触发计数器重装载。\n\n函数中没有轮询状态或等待硬件确认；因此，返回 `HAL_OK` 表示函数执行到返回处，并不表示它检查过硬件是否完成重装载。",
+          "first": [],
+          "visible_dependencies": [
+            "IWDG_KEY_RELOAD",
+            "WRITE_REG",
+            "__HAL_IWDG_RELOAD_COUNTER"
+          ],
+          "cited_dependencies": [
+            "IWDG_KEY_RELOAD",
+            "WRITE_REG",
+            "__HAL_IWDG_RELOAD_COUNTER"
+          ],
+          "macro_json_bytes": 1056,
+          "input_tokens": 37334
+        }
+      ],
+      "source": "code:sha256:cf833cda66e6fc3521dd5d73584340f491da8c6e90aac2dc433d2485b6979b4a#stm32f4.iwdg/driver/stm32f4xx_hal_iwdg.c/HAL_IWDG_Refresh",
+      "question": "STM32F4 HAL_IWDG_Refresh 正常执行会返回什么，代码最终向哪个寄存器写什么值？这个函数有没有等待硬件确认？",
+      "selection_ms": {
+        "unchanged": 0.058,
+        "all_called": 0.047,
+        "fixed_return": 0.034,
+        "feedback": 0.04
+      }
+    }
+  },
+  "execution": {
+    "probe": {
+      "scope": "Offline GCC host execution with extracted SDK functions and real SDK headers; memory-backed register structures, not hardware. USB_StopHost is a counting stub returning HAL_ERROR. IWDG has no lock field. Not a concurrency, interrupt, hardware or target compiler test.",
+      "gcc": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+      "settings": [
+        "STM32F407xx",
+        "USE_RTOS=0",
+        "-std=c11"
+      ],
+      "sources": {
+        "HAL_USART_DMAPause": {
+          "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_usart.c",
+          "file_sha256": "cf9b75ffe072264e0e55757633ecc37e97a1ae17cc13da7594892d3b91456980",
+          "span": [
+            1506,
+            1518
+          ],
+          "body_sha256": "6f801e8d1f9088213d2e8304f618305c8deb1c85d580a1f50f72829b4267bd4a"
+        },
+        "HAL_SMARTCARD_Receive_IT": {
+          "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_smartcard.c",
+          "file_sha256": "407188aa7601c89a0292c7ed117d7945c87ac1bfe7422e1942730d776f7383ee",
+          "span": [
+            927,
+            962
+          ],
+          "body_sha256": "78accdb2c01c54c3ef1f63f1408e6a826a7dbe460a9a574a03c42eeadcaf7385"
+        },
+        "HAL_HCD_Stop": {
+          "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_hcd.c",
+          "file_sha256": "45e891547d8da530bc5eaaddc8e7f15f3dd74e044f7a9df546bacead68963203",
+          "span": [
+            1044,
+            1051
+          ],
+          "body_sha256": "ebc1396ef0b8b8b0f4b78c52d69cbc13a1c34e7f7c11888e9464ae0486d168b4"
+        },
+        "HAL_IWDG_Refresh": {
+          "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_iwdg.c",
+          "file_sha256": "cf833cda66e6fc3521dd5d73584340f491da8c6e90aac2dc433d2485b6979b4a",
+          "span": [
+            237,
+            244
+          ],
+          "body_sha256": "8c12b765e72152ae128c01886693fbb19f088b27f23b9939b231e316728f4cc7"
+        }
+      },
+      "headers_sha256": {
+        "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_def.h": "61c2562068aaf5959025c75f686a5a0017c95d46902bc7f5f49be15ba3122061",
+        "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_dma.h": "4dc4d29c8930a5ec06b6f4b13480bed13c238d2674b3afac47e6f71b2ae25b98",
+        "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_usart.h": "17e425816a0f454a275e2b5a2f6a59e84f1e7cdc0ecb0956fc3576ab3af5bba1",
+        "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_smartcard.h": "f1ddce5dea2f5e998bfad14f994ee9b80d9e19cdca3242b140813f70b4540c99",
+        "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_hcd.h": "e9071a2a74efe483ef056f99bbdf726bd8acac7784a583d56f11b6a348d16d46",
+        "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_iwdg.h": "737303d56608ec998baf5261a3127af25ac0e0b428044ea0a0039ef85c8020ab",
+        "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\CMSIS\\Device\\ST\\STM32F4xx\\Include\\stm32f407xx.h": "caa27bcf154eb9472464bb7d998a5242ae5b933cbd1b20deaff9e3d1b058b808",
+        "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Core\\Inc\\stm32f4xx_hal_conf.h": "be11ed3b0c9c7e48495b6fcb351918b73e9e4d019ec0bd5726ad767f23388963"
+      },
+      "program_sha256": "2dbab68e60db14f69fb24342b871ac5b50c54a01f855dc27ee0d2cc0aea32d60",
+      "columns": {
+        "usart": "initial_lock,status,final_lock,DMAT,DMAR",
+        "smartcard": "case (0 ready valid,1 ready NULL,2 busy valid),initial_lock,status,final_lock,RxState,RxXferSize,RxXferCount,ErrorCode,CR1,CR3",
+        "hcd": "initial_lock,status,final_lock,stub_calls",
+        "iwdg": "status,KR"
+      },
+      "status_values": {
+        "HAL_OK": 0,
+        "HAL_ERROR": 1,
+        "HAL_BUSY": 2
+      },
+      "runs": [
+        {
+          "optimization": "-O0",
+          "compile_with_wsl_launch_ms": 910.429,
+          "execution_with_wsl_launch_ms": 96.904,
+          "rows": [
+            "usart,0,0,0,0,1",
+            "usart,1,2,1,1,1",
+            "smartcard,0,0,0,0,34,3,3,0,288,1",
+            "smartcard,0,1,2,1,32,0,0,123,0,0",
+            "smartcard,1,0,1,0,32,0,0,123,0,0",
+            "smartcard,1,1,1,1,32,0,0,123,0,0",
+            "smartcard,2,0,2,0,34,0,0,123,0,0",
+            "smartcard,2,1,2,1,34,0,0,123,0,0",
+            "hcd,0,0,0,1",
+            "hcd,1,2,1,0",
+            "iwdg,0,43690"
+          ]
+        },
+        {
+          "optimization": "-O2",
+          "compile_with_wsl_launch_ms": 707.609,
+          "execution_with_wsl_launch_ms": 93.377,
+          "rows": [
+            "usart,0,0,0,0,1",
+            "usart,1,2,1,1,1",
+            "smartcard,0,0,0,0,34,3,3,0,288,1",
+            "smartcard,0,1,2,1,32,0,0,123,0,0",
+            "smartcard,1,0,1,0,32,0,0,123,0,0",
+            "smartcard,1,1,1,1,32,0,0,123,0,0",
+            "smartcard,2,0,2,0,34,0,0,123,0,0",
+            "smartcard,2,1,2,1,34,0,0,123,0,0",
+            "hcd,0,0,0,1",
+            "hcd,1,2,1,0",
+            "iwdg,0,43690"
+          ]
+        }
+      ]
+    },
+    "probe-one": {
+      "scope": "Offline GCC host execution with extracted SDK functions and real SDK headers; memory-backed register structures, not hardware. USB_StopHost is a counting stub returning HAL_ERROR. IWDG has no lock field. Not a concurrency, interrupt, hardware or target compiler test.",
+      "gcc": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+      "settings": [
+        "STM32F407xx",
+        "USE_RTOS=0",
+        "-std=c11"
+      ],
+      "sources": {
+        "HAL_USART_DMAPause": {
+          "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_usart.c",
+          "file_sha256": "cf9b75ffe072264e0e55757633ecc37e97a1ae17cc13da7594892d3b91456980",
+          "span": [
+            1506,
+            1518
+          ],
+          "body_sha256": "6f801e8d1f9088213d2e8304f618305c8deb1c85d580a1f50f72829b4267bd4a"
+        },
+        "HAL_SMARTCARD_Receive_IT": {
+          "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_smartcard.c",
+          "file_sha256": "407188aa7601c89a0292c7ed117d7945c87ac1bfe7422e1942730d776f7383ee",
+          "span": [
+            927,
+            962
+          ],
+          "body_sha256": "78accdb2c01c54c3ef1f63f1408e6a826a7dbe460a9a574a03c42eeadcaf7385"
+        },
+        "HAL_HCD_Stop": {
+          "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_hcd.c",
+          "file_sha256": "45e891547d8da530bc5eaaddc8e7f15f3dd74e044f7a9df546bacead68963203",
+          "span": [
+            1044,
+            1051
+          ],
+          "body_sha256": "ebc1396ef0b8b8b0f4b78c52d69cbc13a1c34e7f7c11888e9464ae0486d168b4"
+        },
+        "HAL_IWDG_Refresh": {
+          "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_iwdg.c",
+          "file_sha256": "cf833cda66e6fc3521dd5d73584340f491da8c6e90aac2dc433d2485b6979b4a",
+          "span": [
+            237,
+            244
+          ],
+          "body_sha256": "8c12b765e72152ae128c01886693fbb19f088b27f23b9939b231e316728f4cc7"
+        }
+      },
+      "headers_sha256": {
+        "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_def.h": "61c2562068aaf5959025c75f686a5a0017c95d46902bc7f5f49be15ba3122061",
+        "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_dma.h": "4dc4d29c8930a5ec06b6f4b13480bed13c238d2674b3afac47e6f71b2ae25b98",
+        "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_usart.h": "17e425816a0f454a275e2b5a2f6a59e84f1e7cdc0ecb0956fc3576ab3af5bba1",
+        "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_smartcard.h": "f1ddce5dea2f5e998bfad14f994ee9b80d9e19cdca3242b140813f70b4540c99",
+        "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_hcd.h": "e9071a2a74efe483ef056f99bbdf726bd8acac7784a583d56f11b6a348d16d46",
+        "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_iwdg.h": "737303d56608ec998baf5261a3127af25ac0e0b428044ea0a0039ef85c8020ab",
+        "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\CMSIS\\Device\\ST\\STM32F4xx\\Include\\stm32f407xx.h": "caa27bcf154eb9472464bb7d998a5242ae5b933cbd1b20deaff9e3d1b058b808",
+        "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Core\\Inc\\stm32f4xx_hal_conf.h": "be11ed3b0c9c7e48495b6fcb351918b73e9e4d019ec0bd5726ad767f23388963"
+      },
+      "program_sha256": "4db5b8a9b14468282b2a315066d337bafc8b0806c61e758c8ca4c3dacb79e1d8",
+      "columns": {
+        "usart": "initial_lock,status,final_lock,DMAT,DMAR",
+        "smartcard": "case (0 ready valid,1 ready NULL,2 busy valid),initial_lock,status,final_lock,RxState,RxXferSize,RxXferCount,ErrorCode,CR1,CR3",
+        "hcd": "initial_lock,status,final_lock,stub_calls",
+        "iwdg": "status,KR"
+      },
+      "status_values": {
+        "HAL_OK": 0,
+        "HAL_ERROR": 1,
+        "HAL_BUSY": 2
+      },
+      "runs": [
+        {
+          "optimization": "-O0",
+          "compile_with_wsl_launch_ms": 599.388,
+          "execution_with_wsl_launch_ms": 79.967,
+          "rows": [
+            "usart,0,0,0,0,1",
+            "usart,1,2,1,1,1",
+            "smartcard,0,0,0,0,34,1,1,0,288,1",
+            "smartcard,0,1,2,1,32,0,0,123,0,0",
+            "smartcard,1,0,1,0,32,0,0,123,0,0",
+            "smartcard,1,1,1,1,32,0,0,123,0,0",
+            "smartcard,2,0,2,0,34,0,0,123,0,0",
+            "smartcard,2,1,2,1,34,0,0,123,0,0",
+            "hcd,0,0,0,1",
+            "hcd,1,2,1,0",
+            "iwdg,0,43690"
+          ]
+        },
+        {
+          "optimization": "-O2",
+          "compile_with_wsl_launch_ms": 564.18,
+          "execution_with_wsl_launch_ms": 89.632,
+          "rows": [
+            "usart,0,0,0,0,1",
+            "usart,1,2,1,1,1",
+            "smartcard,0,0,0,0,34,1,1,0,288,1",
+            "smartcard,0,1,2,1,32,0,0,123,0,0",
+            "smartcard,1,0,1,0,32,0,0,123,0,0",
+            "smartcard,1,1,1,1,32,0,0,123,0,0",
+            "smartcard,2,0,2,0,34,0,0,123,0,0",
+            "smartcard,2,1,2,1,34,0,0,123,0,0",
+            "hcd,0,0,0,1",
+            "hcd,1,2,1,0",
+            "iwdg,0,43690"
+          ]
+        }
+      ]
+    },
+    "probe-busy-null": {
+      "scope": "Offline GCC host execution with extracted SDK functions and real SDK headers; memory-backed register structures, not hardware. USB_StopHost is a counting stub returning HAL_ERROR. IWDG has no lock field. Not a concurrency, interrupt, hardware or target compiler test.",
+      "gcc": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+      "settings": [
+        "STM32F407xx",
+        "USE_RTOS=0",
+        "-std=c11"
+      ],
+      "sources": {
+        "HAL_USART_DMAPause": {
+          "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_usart.c",
+          "file_sha256": "cf9b75ffe072264e0e55757633ecc37e97a1ae17cc13da7594892d3b91456980",
+          "span": [
+            1506,
+            1518
+          ],
+          "body_sha256": "6f801e8d1f9088213d2e8304f618305c8deb1c85d580a1f50f72829b4267bd4a"
+        },
+        "HAL_SMARTCARD_Receive_IT": {
+          "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_smartcard.c",
+          "file_sha256": "407188aa7601c89a0292c7ed117d7945c87ac1bfe7422e1942730d776f7383ee",
+          "span": [
+            927,
+            962
+          ],
+          "body_sha256": "78accdb2c01c54c3ef1f63f1408e6a826a7dbe460a9a574a03c42eeadcaf7385"
+        },
+        "HAL_HCD_Stop": {
+          "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_hcd.c",
+          "file_sha256": "45e891547d8da530bc5eaaddc8e7f15f3dd74e044f7a9df546bacead68963203",
+          "span": [
+            1044,
+            1051
+          ],
+          "body_sha256": "ebc1396ef0b8b8b0f4b78c52d69cbc13a1c34e7f7c11888e9464ae0486d168b4"
+        },
+        "HAL_IWDG_Refresh": {
+          "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_iwdg.c",
+          "file_sha256": "cf833cda66e6fc3521dd5d73584340f491da8c6e90aac2dc433d2485b6979b4a",
+          "span": [
+            237,
+            244
+          ],
+          "body_sha256": "8c12b765e72152ae128c01886693fbb19f088b27f23b9939b231e316728f4cc7"
+        }
+      },
+      "headers_sha256": {
+        "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_def.h": "61c2562068aaf5959025c75f686a5a0017c95d46902bc7f5f49be15ba3122061",
+        "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_dma.h": "4dc4d29c8930a5ec06b6f4b13480bed13c238d2674b3afac47e6f71b2ae25b98",
+        "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_usart.h": "17e425816a0f454a275e2b5a2f6a59e84f1e7cdc0ecb0956fc3576ab3af5bba1",
+        "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_smartcard.h": "f1ddce5dea2f5e998bfad14f994ee9b80d9e19cdca3242b140813f70b4540c99",
+        "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_hcd.h": "e9071a2a74efe483ef056f99bbdf726bd8acac7784a583d56f11b6a348d16d46",
+        "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Inc\\stm32f4xx_hal_iwdg.h": "737303d56608ec998baf5261a3127af25ac0e0b428044ea0a0039ef85c8020ab",
+        "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\CMSIS\\Device\\ST\\STM32F4xx\\Include\\stm32f407xx.h": "caa27bcf154eb9472464bb7d998a5242ae5b933cbd1b20deaff9e3d1b058b808",
+        "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Core\\Inc\\stm32f4xx_hal_conf.h": "be11ed3b0c9c7e48495b6fcb351918b73e9e4d019ec0bd5726ad767f23388963"
+      },
+      "program_sha256": "7fe391d11dd3eca6d5132c8c3660fa03242ec079504c6251e16c79a6575541d1",
+      "columns": {
+        "usart": "initial_lock,status,final_lock,DMAT,DMAR",
+        "smartcard": "case (0 ready valid,1 ready NULL,2 busy NULL),initial_lock,status,final_lock,RxState,RxXferSize,RxXferCount,ErrorCode,CR1,CR3",
+        "hcd": "initial_lock,status,final_lock,stub_calls",
+        "iwdg": "status,KR"
+      },
+      "status_values": {
+        "HAL_OK": 0,
+        "HAL_ERROR": 1,
+        "HAL_BUSY": 2
+      },
+      "runs": [
+        {
+          "optimization": "-O0",
+          "compile_with_wsl_launch_ms": 816.524,
+          "execution_with_wsl_launch_ms": 94.634,
+          "rows": [
+            "usart,0,0,0,0,1",
+            "usart,1,2,1,1,1",
+            "smartcard,0,0,0,0,34,1,1,0,288,1",
+            "smartcard,0,1,2,1,32,0,0,123,0,0",
+            "smartcard,1,0,1,0,32,0,0,123,0,0",
+            "smartcard,1,1,1,1,32,0,0,123,0,0",
+            "smartcard,2,0,2,0,34,0,0,123,0,0",
+            "smartcard,2,1,2,1,34,0,0,123,0,0",
+            "hcd,0,0,0,1",
+            "hcd,1,2,1,0",
+            "iwdg,0,43690"
+          ]
+        },
+        {
+          "optimization": "-O2",
+          "compile_with_wsl_launch_ms": 753.252,
+          "execution_with_wsl_launch_ms": 90.743,
+          "rows": [
+            "usart,0,0,0,0,1",
+            "usart,1,2,1,1,1",
+            "smartcard,0,0,0,0,34,1,1,0,288,1",
+            "smartcard,0,1,2,1,32,0,0,123,0,0",
+            "smartcard,1,0,1,0,32,0,0,123,0,0",
+            "smartcard,1,1,1,1,32,0,0,123,0,0",
+            "smartcard,2,0,2,0,34,0,0,123,0,0",
+            "smartcard,2,1,2,1,34,0,0,123,0,0",
+            "hcd,0,0,0,1",
+            "hcd,1,2,1,0",
+            "iwdg,0,43690"
+          ]
+        }
+      ]
+    }
+  },
+  "sequential": {
+    "rounds": [
+      {
+        "ip": "usart",
+        "previous": "24e5a3c377aea457b91638818e6663d4d3bb14c4a8fdbe4e6127d46aa7c52853",
+        "choice": "feedback",
+        "selected": "a07bc8752eeb70dfb4f02ba166f951a0bc6a9952462f47ba357f556623515d30",
+        "checked": 8,
+        "disposition": "retain",
+        "hard": 0,
+        "unsupported": 0,
+        "ms": [
+          12940.35,
+          10193.62
+        ],
+        "after": "4fc2d979e34738b7198de23d3162a0c92bf9717e49a164f2465d2499f38bf117"
+      },
+      {
+        "ip": "smartcard",
+        "previous": "4fc2d979e34738b7198de23d3162a0c92bf9717e49a164f2465d2499f38bf117",
+        "choice": "feedback",
+        "selected": "d65fc63e4f59993920ceaf031986b84481548db3b32aff74e4514d68bb04468a",
+        "checked": 8,
+        "disposition": "retain",
+        "hard": 0,
+        "unsupported": 0,
+        "ms": [
+          18179.86,
+          21103.87
+        ],
+        "after": "56f44ac2cf58b547e013c8b359003dc6a09ad04284e8baa757821d2857a009a3"
+      },
+      {
+        "ip": "hcd",
+        "previous": "56f44ac2cf58b547e013c8b359003dc6a09ad04284e8baa757821d2857a009a3",
+        "choice": "feedback",
+        "selected": "27a49c105c7ea40ed6770c5a1b9ad75c0f22165e826bf067e5cfcd7e41e66910",
+        "checked": 8,
+        "disposition": "retain",
+        "hard": 0,
+        "unsupported": 0,
+        "ms": [
+          15976.19,
+          23690.44
+        ],
+        "after": "f5c4d9ae5cd79a3d7d66385256e005eda2013f091d1eb8b8715a1fc0314857bc"
+      },
+      {
+        "ip": "iwdg",
+        "previous": "f5c4d9ae5cd79a3d7d66385256e005eda2013f091d1eb8b8715a1fc0314857bc",
+        "choice": "unchanged",
+        "selected": "fc734858fdea21772eb8490c796f5bfb29384d8e03d416bcf101a540bc997ca9",
+        "checked": 3,
+        "disposition": "no_change",
+        "hard": 0,
+        "unsupported": 0,
+        "ms": [
+          31166.79,
+          18785.58
+        ],
+        "after": "f5c4d9ae5cd79a3d7d66385256e005eda2013f091d1eb8b8715a1fc0314857bc"
+      }
+    ],
+    "state": {
+      "bf3c6f5eef076de54e9a6778f705ecff3670872098d42ca4a2eb134e2056a842": {
+        "events": [
+          "58c70dd7d725ee4f4f7868b4f40f87064d0d65b0d7411a98bc1151140f834f45"
+        ],
+        "enabled": true,
+        "observations": {
+          "646712b170e16062a1df9c07716794c6429141008403e1a38bbb2165f1522411": "retain",
+          "d7a09530f48b3b73a43cefa8f905817b33afc54128f5c6a6d20b1c2978782e31": "retain",
+          "d048514bca7213f08c6b81c14a788abebc414f5c91ad7fc9e65fe421ab0af43a": "retain"
+        }
+      }
+    },
+    "published": false,
+    "receipts": [
+      {
+        "action": "bf3c6f5eef076de54e9a6778f705ecff3670872098d42ca4a2eb134e2056a842",
+        "scope": "58c70dd7d725ee4f4f7868b4f40f87064d0d65b0d7411a98bc1151140f834f45",
+        "record": {
+          "function": "274ec229523a1cace92fd4a03c8ffab04cd8c6d925cd79ebb1591f111dc34633",
+          "source": "ca20d3e70d8b17e43248f089b9be76e4851fd064bc7d50e3775f4f29d4b81ae8",
+          "status": "reproduced"
+        }
+      },
+      {
+        "action": "bf3c6f5eef076de54e9a6778f705ecff3670872098d42ca4a2eb134e2056a842",
+        "scope": "646712b170e16062a1df9c07716794c6429141008403e1a38bbb2165f1522411",
+        "record": {
+          "additional_risk": {
+            "hard": 0,
+            "unsupported": 0
+          },
+          "context_digest": "4658a097a58c3a9cebfdbd5a59b98973504a9377c9ac83c9c4e631904f81570d",
+          "loss": [],
+          "published": false,
+          "status": "retain",
+          "verified_points": [
+            3,
+            4
+          ]
+        }
+      },
+      {
+        "action": "bf3c6f5eef076de54e9a6778f705ecff3670872098d42ca4a2eb134e2056a842",
+        "scope": "d7a09530f48b3b73a43cefa8f905817b33afc54128f5c6a6d20b1c2978782e31",
+        "record": {
+          "additional_risk": {
+            "hard": 0,
+            "unsupported": 0
+          },
+          "context_digest": "4658a097a58c3a9cebfdbd5a59b98973504a9377c9ac83c9c4e631904f81570d",
+          "loss": [],
+          "published": false,
+          "status": "retain",
+          "verified_points": [
+            1,
+            2
+          ]
+        }
+      },
+      {
+        "action": "bf3c6f5eef076de54e9a6778f705ecff3670872098d42ca4a2eb134e2056a842",
+        "scope": "d048514bca7213f08c6b81c14a788abebc414f5c91ad7fc9e65fe421ab0af43a",
+        "record": {
+          "additional_risk": {
+            "hard": 0,
+            "unsupported": 0
+          },
+          "context_digest": "4658a097a58c3a9cebfdbd5a59b98973504a9377c9ac83c9c4e631904f81570d",
+          "loss": [],
+          "published": false,
+          "status": "retain",
+          "verified_points": [
+            1,
+            2
+          ]
+        }
+      }
+    ],
+    "after_duplicate_replay": 4
+  }
+}

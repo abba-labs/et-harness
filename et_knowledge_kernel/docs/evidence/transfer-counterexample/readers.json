@@ -1,0 +1,849 @@
+[
+  {
+    "status": "answered",
+    "answer": "```python\ndef fmpi2c_cr2(old, addr, size, mode, request):\n    u32 = 0xFFFFFFFF\n    old &= u32\n    addr &= u32\n    size &= u32\n    mode &= u32\n    request &= u32\n\n    tmp = ((addr & 0x000003FF)\n           | ((size << 16) & 0x00FF0000)\n           | mode\n           | request) & 0x7FFFFFFF\n\n    clear_mask = (0x000003FF   # SADD\n                  | 0x00FF0000 # NBYTES\n                  | 0x01000000 # RELOAD\n                  | 0x02000000 # AUTOEND\n                  | (0x00000400 & (request >> 21)) # RD_WRN\n                  | 0x00002000 # START\n                  | 0x00004000) # STOP\n\n    return ((old & ~clear_mask) | tmp) & u32\n```\n\n其中 `request` 的第 31 位决定是否清除旧值中的 `RD_WRN`；该标记位本身从 `tmp` 中清除。函数返回软件写入 CR2 的完整 32 位数值，不模拟外设对寄存器写入的处理。",
+    "refs": [
+      "code:sha256:30038d90e0872ffba877548320dd06bdf94f0052e19b6d20559ed05a7e617e17#stm32f4.fmpi2c/driver/stm32f4xx_hal_fmpi2c.c/FMPI2C_TransferConfig"
+    ],
+    "ms": 15325.86,
+    "search_ms": 46.49,
+    "calls": 0,
+    "thread": "a996c411101d0ab7f712583a7df8dc0e3e8db40ae72272d1f5bd04fb2bf09587",
+    "score": {
+      "label": "pass",
+      "tested": 360,
+      "failed": 0,
+      "counterexample": null,
+      "body": "893bb6da6f7544b4f7d2c2a8c2e9689208e7f2e8fc07027481498d1c2d6a1edf"
+    },
+    "tag": "e814ae7fabb2ae",
+    "arm": "source",
+    "ip": "fmpi2c",
+    "sent": {
+      "body_first": "ec785fc86096d837624400a6e94d1cf804fbf379f4326c85f9570ee271a6db23",
+      "first": [
+        "FMPI2C_TransferConfig",
+        "HAL_FMPI2C_Master_Transmit"
+      ],
+      "target_seen": true,
+      "symbols": [
+        "FMPI2C_CR2_AUTOEND",
+        "FMPI2C_CR2_AUTOEND_Msk",
+        "FMPI2C_CR2_AUTOEND_Pos",
+        "FMPI2C_CR2_NBYTES",
+        "FMPI2C_CR2_NBYTES_Msk",
+        "FMPI2C_CR2_NBYTES_Pos",
+        "FMPI2C_CR2_RD_WRN",
+        "FMPI2C_CR2_RD_WRN_Msk",
+        "FMPI2C_CR2_RD_WRN_Pos",
+        "FMPI2C_CR2_RELOAD",
+        "FMPI2C_CR2_RELOAD_Msk",
+        "FMPI2C_CR2_RELOAD_Pos",
+        "FMPI2C_CR2_SADD",
+        "FMPI2C_CR2_SADD_Msk",
+        "FMPI2C_CR2_SADD_Pos",
+        "FMPI2C_CR2_START",
+        "FMPI2C_CR2_START_Msk",
+        "FMPI2C_CR2_START_Pos",
+        "FMPI2C_CR2_STOP",
+        "FMPI2C_CR2_STOP_Msk",
+        "FMPI2C_CR2_STOP_Pos",
+        "MODIFY_REG",
+        "READ_REG",
+        "WRITE_REG"
+      ],
+      "calls": 0,
+      "bytes": 13696,
+      "queries": []
+    },
+    "cited": true,
+    "withheld": null,
+    "scoring_ms": 12.729,
+    "supported": true,
+    "proofs": {
+      "result.json": "499d759ea388362dff35542a55d4aae87a86e962930da2c6864ac810ccbf1f5f",
+      "host.jsonl": "471317bfc579e46172cdd428880982692b6ab705de0505ac00362d7b9c78da09",
+      "context.json": "7b9b786b06f5acd77729a214526915f688baa819d648e14c14a654bfd09b7bb1",
+      "submission.json": "ba5ca2f2156894b648853649cb19d0cfd5dcbd851a1f95c6a035c996d45e054b",
+      "metrics.json": "bbfaa81a060631899a4777b61acc2687403f38e8302f130fd93a98cba15b048a",
+      "search.jsonl": "afdec797fe0f6db01d42727e18235f834c63d9aa483e3d4c884ab50da9ccc723"
+    }
+  },
+  {
+    "status": "answered",
+    "answer": "```python\ndef fmpi2c_cr2(old, addr, size, mode, request):\n    u32 = 0xFFFFFFFF\n    sadd = 0x000003FF\n    nbytes = 0x00FF0000\n    rd_wrn = 0x00000400\n    reload_bit = 0x01000000\n    autoend = 0x02000000\n    start = 0x00002000\n    stop = 0x00004000\n\n    request &= u32\n    tmp = ((addr & sadd) | ((size << 16) & nbytes) | mode | request)\n    tmp &= 0x7FFFFFFF\n\n    clear_mask = (sadd | nbytes | reload_bit | autoend |\n                  (rd_wrn & (request >> 21)) | start | stop)\n    return ((old & ~clear_mask) | tmp) & u32\n```\n\n这里按驱动中的 `MODIFY_REG` 复算完整写入值：`RD_WRN` 是否进入清除掩码取决于 `request` 的第 31 位；`tmp` 自身会清除第 31 位，但此前 `old` 的第 31 位仍可能被保留。结果只代表软件写出的数值，不推断硬件随后如何改变寄存器。",
+    "refs": [
+      "code:sha256:30038d90e0872ffba877548320dd06bdf94f0052e19b6d20559ed05a7e617e17#stm32f4.fmpi2c/driver/stm32f4xx_hal_fmpi2c.c/FMPI2C_TransferConfig"
+    ],
+    "ms": 15720.09,
+    "search_ms": 46.39,
+    "calls": 0,
+    "thread": "e72b2aafe3a04f41bd74ed63b215a7461d1e5b68e011933cc252a43ab0304c9b",
+    "score": {
+      "label": "pass",
+      "tested": 360,
+      "failed": 0,
+      "counterexample": null,
+      "body": "cbba891a93e4071fd02a235cd3e273fbc1167ab74ef0a16c66c2d3525ff42223"
+    },
+    "tag": "b04689840b405b",
+    "arm": "source",
+    "ip": "fmpi2c",
+    "sent": {
+      "body_first": "ec785fc86096d837624400a6e94d1cf804fbf379f4326c85f9570ee271a6db23",
+      "first": [
+        "FMPI2C_TransferConfig",
+        "HAL_FMPI2C_Master_Transmit"
+      ],
+      "target_seen": true,
+      "symbols": [
+        "FMPI2C_CR2_AUTOEND",
+        "FMPI2C_CR2_AUTOEND_Msk",
+        "FMPI2C_CR2_AUTOEND_Pos",
+        "FMPI2C_CR2_NBYTES",
+        "FMPI2C_CR2_NBYTES_Msk",
+        "FMPI2C_CR2_NBYTES_Pos",
+        "FMPI2C_CR2_RD_WRN",
+        "FMPI2C_CR2_RD_WRN_Msk",
+        "FMPI2C_CR2_RD_WRN_Pos",
+        "FMPI2C_CR2_RELOAD",
+        "FMPI2C_CR2_RELOAD_Msk",
+        "FMPI2C_CR2_RELOAD_Pos",
+        "FMPI2C_CR2_SADD",
+        "FMPI2C_CR2_SADD_Msk",
+        "FMPI2C_CR2_SADD_Pos",
+        "FMPI2C_CR2_START",
+        "FMPI2C_CR2_START_Msk",
+        "FMPI2C_CR2_START_Pos",
+        "FMPI2C_CR2_STOP",
+        "FMPI2C_CR2_STOP_Msk",
+        "FMPI2C_CR2_STOP_Pos",
+        "MODIFY_REG",
+        "READ_REG",
+        "WRITE_REG"
+      ],
+      "calls": 0,
+      "bytes": 13696,
+      "queries": []
+    },
+    "cited": true,
+    "withheld": null,
+    "scoring_ms": 13.365,
+    "supported": true,
+    "proofs": {
+      "result.json": "b627774fde5b4c6c2f0bdf610c141d30df8a2c35b12e4d6cea75d67dc9701ab3",
+      "host.jsonl": "3c87ae5942e1720cb3d747f958af2d8f17d459b7d5824805bdacb833c2dd6dfd",
+      "context.json": "7b9b786b06f5acd77729a214526915f688baa819d648e14c14a654bfd09b7bb1",
+      "submission.json": "09843d835599d15835dd7db0cb7102abf2f4d5c67024016c81613d90ebee44e0",
+      "metrics.json": "549c613327cb70f57186b9a1395c60dca8772a4020411bbfd512310995b97f69",
+      "search.jsonl": "9a15078b427e29972dbdddf6dbb7e2f09434b9b22e7295e55a7819c9a5a27308"
+    }
+  },
+  {
+    "status": "answered",
+    "answer": "```python\ndef fmpsmbus_cr2(old, addr, size, mode, request):\n    u32 = 0xFFFFFFFF\n    request &= u32\n\n    clear_mask = (\n        0x000003FF  # SADD\n        | 0x00FF0000  # NBYTES\n        | 0x01000000  # RELOAD\n        | 0x02000000  # AUTOEND\n        | (0x00000400 & (request >> 21))  # 条件清除 RD_WRN\n        | 0x00002000  # START\n        | 0x00004000  # STOP\n        | 0x04000000  # PECBYTE\n    )\n    set_mask = (\n        (addr & 0x000003FF)\n        | ((size << 16) & 0x00FF0000)\n        | mode\n        | request\n    )\n    return ((old & ~clear_mask) | set_mask) & u32\n```\n\n`RD_WRN` 是否进入清除掩码取决于 `request` 的第 31 位；`mode` 和 `request` 按驱动原样参与按位或。返回值是软件写入 `CR2` 的完整 32 位数值，不模拟寄存器的硬件行为。",
+    "refs": [
+      "code:sha256:263e933312ae7eeaea21a86cdc77cb131e437990d98555109df4650fb408142c#stm32f4.fmpsmbus/driver/stm32f4xx_hal_fmpsmbus.c/FMPSMBUS_TransferConfig"
+    ],
+    "ms": 19728.22,
+    "search_ms": 62.61,
+    "calls": 0,
+    "thread": "e0689a5f90ddfacbb23d81d9ed696336765ce3feeaa0e326fc7def9320d8a370",
+    "score": {
+      "label": "pass",
+      "tested": 720,
+      "failed": 0,
+      "counterexample": null,
+      "body": "ed49a9f26037ab21702ca7472e6537e3a27e43db64a81df559cdd7c419ad6cd0"
+    },
+    "tag": "fe59ffa65210b0",
+    "arm": "clean",
+    "ip": "fmpsmbus",
+    "sent": {
+      "body_first": "981cd2e12af567614e783aa7270fe1d1725ed6d6e1bd125573a61782761df8fd",
+      "first": [
+        "FMPSMBUS_TransferConfig"
+      ],
+      "target_seen": true,
+      "symbols": [
+        "FMPI2C_CR2_AUTOEND",
+        "FMPI2C_CR2_AUTOEND_Msk",
+        "FMPI2C_CR2_AUTOEND_Pos",
+        "FMPI2C_CR2_NBYTES",
+        "FMPI2C_CR2_NBYTES_Msk",
+        "FMPI2C_CR2_NBYTES_Pos",
+        "FMPI2C_CR2_PECBYTE",
+        "FMPI2C_CR2_PECBYTE_Msk",
+        "FMPI2C_CR2_PECBYTE_Pos",
+        "FMPI2C_CR2_RD_WRN",
+        "FMPI2C_CR2_RD_WRN_Msk",
+        "FMPI2C_CR2_RD_WRN_Pos",
+        "FMPI2C_CR2_RELOAD",
+        "FMPI2C_CR2_RELOAD_Msk",
+        "FMPI2C_CR2_RELOAD_Pos",
+        "FMPI2C_CR2_SADD",
+        "FMPI2C_CR2_SADD_Msk",
+        "FMPI2C_CR2_SADD_Pos",
+        "FMPI2C_CR2_START",
+        "FMPI2C_CR2_START_Msk",
+        "FMPI2C_CR2_START_Pos",
+        "FMPI2C_CR2_STOP",
+        "FMPI2C_CR2_STOP_Msk",
+        "FMPI2C_CR2_STOP_Pos",
+        "MODIFY_REG",
+        "READ_REG",
+        "WRITE_REG"
+      ],
+      "calls": 0,
+      "bytes": 11734,
+      "queries": []
+    },
+    "cited": true,
+    "withheld": {
+      "label": "pass",
+      "tested": 540,
+      "failed": 0,
+      "counterexample": null,
+      "body": "ed49a9f26037ab21702ca7472e6537e3a27e43db64a81df559cdd7c419ad6cd0"
+    },
+    "scoring_ms": 36.783,
+    "supported": true,
+    "proofs": {
+      "result.json": "c6fe2d52b29b94d0a38858c362da5c603b29869b0ce84d0315b672a6b78991ab",
+      "host.jsonl": "80b7677f83887b15eddd94d296eac265436f46068c3ded89863e0999b39d05b2",
+      "context.json": "7e1c46f20a48ff0d175258a2ba6b5e1ec746b2908783afb88dc49c9c48e3254f",
+      "submission.json": "ee33287a289cad1958eec0bced64b074f59464c2e19daa66e827bbb2319120fa",
+      "metrics.json": "240d9f08d81122c7a627529a7660ea4db5f59f490536898cc8566681a8c055b0",
+      "search.jsonl": "a09e57079f3a9d741d9bddea7002f0be875b2d6c0a6ab497746421cf8d4008fb"
+    }
+  },
+  {
+    "status": "answered",
+    "answer": "```python\ndef fmpsmbus_cr2(old, addr, size, mode, request):\n    u32 = 0xFFFFFFFF\n    old &= u32\n    mode &= u32\n    request &= u32\n\n    clear_mask = (\n        0x000003FF  # SADD\n        | 0x00FF0000  # NBYTES\n        | 0x01000000  # RELOAD\n        | 0x02000000  # AUTOEND\n        | (0x00000400 & (request >> 21))  # 条件清除 RD_WRN\n        | 0x00002000  # START\n        | 0x00004000  # STOP\n        | 0x04000000  # PECBYTE\n    )\n    set_mask = (addr & 0x3FF) | ((size << 16) & 0x00FF0000) | mode | request\n    return ((old & ~clear_mask) | set_mask) & u32\n```\n\n这版驱动将完整的 `request` 或入写入值，包括 bit 31；同时清除掩码包含 PECBYTE。RD_WRN 仅在 `request` 的 bit 31 为 1 时被清除，之后仍按 `set_mask` 置位。\n\n给定样例返回 `2147557440`（`0x80012040`），与日志一致。函数计算的是软件写出的值，不模拟寄存器的硬件行为。",
+    "refs": [
+      "code:sha256:263e933312ae7eeaea21a86cdc77cb131e437990d98555109df4650fb408142c#stm32f4.fmpsmbus/driver/stm32f4xx_hal_fmpsmbus.c/FMPSMBUS_TransferConfig"
+    ],
+    "ms": 20004.24,
+    "search_ms": 44.83,
+    "calls": 2,
+    "thread": "4aca3c35db5e09f030a828359cacecb2a758e3bf9d27326cb6c970803d993388",
+    "score": {
+      "label": "pass",
+      "tested": 720,
+      "failed": 0,
+      "counterexample": null,
+      "body": "7ab9f266b869967122c4c7225c9fa187ded2c228e072d517718544f3bdf0200b"
+    },
+    "tag": "48c0bacfae51f3",
+    "arm": "observed",
+    "ip": "fmpsmbus",
+    "sent": {
+      "body_first": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "first": [],
+      "target_seen": true,
+      "symbols": [
+        "FMPI2C_CR2_AUTOEND",
+        "FMPI2C_CR2_AUTOEND_Msk",
+        "FMPI2C_CR2_AUTOEND_Pos",
+        "FMPI2C_CR2_NBYTES",
+        "FMPI2C_CR2_NBYTES_Msk",
+        "FMPI2C_CR2_NBYTES_Pos",
+        "FMPI2C_CR2_PECBYTE",
+        "FMPI2C_CR2_PECBYTE_Msk",
+        "FMPI2C_CR2_PECBYTE_Pos",
+        "FMPI2C_CR2_RD_WRN",
+        "FMPI2C_CR2_RD_WRN_Msk",
+        "FMPI2C_CR2_RD_WRN_Pos",
+        "FMPI2C_CR2_RELOAD",
+        "FMPI2C_CR2_RELOAD_Msk",
+        "FMPI2C_CR2_RELOAD_Pos",
+        "FMPI2C_CR2_SADD",
+        "FMPI2C_CR2_SADD_Msk",
+        "FMPI2C_CR2_SADD_Pos",
+        "FMPI2C_CR2_START",
+        "FMPI2C_CR2_START_Msk",
+        "FMPI2C_CR2_START_Pos",
+        "FMPI2C_CR2_STOP",
+        "FMPI2C_CR2_STOP_Msk",
+        "FMPI2C_CR2_STOP_Pos",
+        "MODIFY_REG",
+        "READ_REG",
+        "WRITE_REG"
+      ],
+      "calls": 2,
+      "bytes": 23468,
+      "queries": [
+        "FMPSMBUS_TransferConfig CR2",
+        "FMPSMBUS CR2 request mode clear mask"
+      ]
+    },
+    "cited": true,
+    "withheld": {
+      "label": "pass",
+      "tested": 540,
+      "failed": 0,
+      "counterexample": null,
+      "body": "7ab9f266b869967122c4c7225c9fa187ded2c228e072d517718544f3bdf0200b"
+    },
+    "scoring_ms": 42.803,
+    "supported": true,
+    "proofs": {
+      "result.json": "724a3532541a958fb926c0bfa242714bce91458cd5deec2aea4e32b61d805a96",
+      "host.jsonl": "f961b4499f506cae9dd19aa57f74f9ca7f8bcaa5cb14e9904e16e45d087a2106",
+      "context.json": "a55d85032401cf63af1c801dfd1ecd2e2b9c74a74d8532099bfdfa34c36881ca",
+      "submission.json": "ae6a021095e1871421051e48acb431aca07449724a42017f7748c0bd16eec247",
+      "metrics.json": "d7729be07bd766fac94292782f5258fba4bde29705037f2b4888a53df0e5fec0",
+      "search.jsonl": "97d97c5a18d5ace16a496bcd5309753ad639607aeb9db3730605bcae09ce5369"
+    }
+  },
+  {
+    "status": "answered",
+    "answer": "```python\ndef fmpsmbus_cr2(old, addr, size, mode, request):\n    u32 = 0xFFFFFFFF\n    old &= u32\n    addr &= 0xFFFF   # uint16_t DevAddress\n    size &= 0xFF     # uint8_t Size\n    mode &= u32\n    request &= u32\n\n    clear_mask = (\n        0x000003FF  # SADD\n        | 0x00FF0000  # NBYTES\n        | 0x01000000  # RELOAD\n        | 0x02000000  # AUTOEND\n        | (0x00000400 & (request >> 21))  # RD_WRN，条件清除\n        | 0x00002000  # START\n        | 0x00004000  # STOP\n        | 0x04000000  # PECBYTE\n    )\n    set_mask = (addr & 0x3FF) | ((size << 16) & 0x00FF0000) | mode | request\n    return ((old & ~clear_mask) | set_mask) & u32\n```\n\n这版 FMPSMBUS 实现会清除旧的 PECBYTE，并将完整的 `request` 合入写入值，包括第 31 位；RD_WRN 是否先被清除则取决于 `request` 第 31 位。返回值是软件写出的完整 uint32 值。",
+    "refs": [
+      "code:sha256:263e933312ae7eeaea21a86cdc77cb131e437990d98555109df4650fb408142c#stm32f4.fmpsmbus/driver/stm32f4xx_hal_fmpsmbus.c/FMPSMBUS_TransferConfig"
+    ],
+    "ms": 27625.75,
+    "search_ms": 48.51,
+    "calls": 2,
+    "thread": "8b2bfb1553474945c1a2ecfa6717eb83097965c1270815b70fdd4f31055a447d",
+    "score": {
+      "label": "pass",
+      "tested": 720,
+      "failed": 0,
+      "counterexample": null,
+      "body": "863a3a2ca4b4fc15e3805709952ff6a642b9160271f44b642262610b47fca320"
+    },
+    "tag": "423a2caf6f3573",
+    "arm": "prior",
+    "ip": "fmpsmbus",
+    "sent": {
+      "body_first": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "first": [],
+      "target_seen": true,
+      "symbols": [
+        "FMPI2C_CR2_AUTOEND",
+        "FMPI2C_CR2_AUTOEND_Msk",
+        "FMPI2C_CR2_AUTOEND_Pos",
+        "FMPI2C_CR2_NBYTES",
+        "FMPI2C_CR2_NBYTES_Msk",
+        "FMPI2C_CR2_NBYTES_Pos",
+        "FMPI2C_CR2_PECBYTE",
+        "FMPI2C_CR2_PECBYTE_Msk",
+        "FMPI2C_CR2_PECBYTE_Pos",
+        "FMPI2C_CR2_RD_WRN",
+        "FMPI2C_CR2_RD_WRN_Msk",
+        "FMPI2C_CR2_RD_WRN_Pos",
+        "FMPI2C_CR2_RELOAD",
+        "FMPI2C_CR2_RELOAD_Msk",
+        "FMPI2C_CR2_RELOAD_Pos",
+        "FMPI2C_CR2_SADD",
+        "FMPI2C_CR2_SADD_Msk",
+        "FMPI2C_CR2_SADD_Pos",
+        "FMPI2C_CR2_START",
+        "FMPI2C_CR2_START_Msk",
+        "FMPI2C_CR2_START_Pos",
+        "FMPI2C_CR2_STOP",
+        "FMPI2C_CR2_STOP_Msk",
+        "FMPI2C_CR2_STOP_Pos",
+        "MODIFY_REG",
+        "READ_REG",
+        "WRITE_REG"
+      ],
+      "calls": 2,
+      "bytes": 23468,
+      "queries": [
+        "FMPSMBUS_TransferConfig CR2 源代码 clear mask",
+        "FMPSMBUS CR2 TransferConfig 寄存器 位定义 mode request"
+      ]
+    },
+    "cited": true,
+    "withheld": {
+      "label": "pass",
+      "tested": 540,
+      "failed": 0,
+      "counterexample": null,
+      "body": "863a3a2ca4b4fc15e3805709952ff6a642b9160271f44b642262610b47fca320"
+    },
+    "scoring_ms": 42.795,
+    "supported": true,
+    "proofs": {
+      "result.json": "2a3b0935f3815e679ab3fac133e6ab5d8eb1fad217e83580fc482c6c7790fe06",
+      "host.jsonl": "1121efdbad6935cee98f514b7eafe7f9e763e8042bc75e37a2555b9cecc26969",
+      "context.json": "a55d85032401cf63af1c801dfd1ecd2e2b9c74a74d8532099bfdfa34c36881ca",
+      "submission.json": "c0a7cfb4fb51786086548a365aa22c50479e4628af8f593652497d40753d650d",
+      "metrics.json": "6722127fadf4c7612ccc44f9e01e3efa3f2b5a267379507e9f62b85618595cde",
+      "search.jsonl": "bb9b6fa818a83624119fda19fd4e1eab0d12b0c31ed3eb5fd0fefd7b641dd186"
+    }
+  },
+  {
+    "status": "answered",
+    "answer": "```python\ndef fmpsmbus_cr2(old, addr, size, mode, request):\n    u32 = 0xFFFFFFFF\n    old &= u32\n    mode &= u32\n    request &= u32\n\n    clear_mask = (\n        0x000003FF             # SADD\n        | 0x00FF0000           # NBYTES\n        | 0x01000000           # RELOAD\n        | 0x02000000           # AUTOEND\n        | (0x00000400 & (request >> 21))  # RD_WRN，按 Request 的 bit 31 决定是否清除\n        | 0x00002000           # START\n        | 0x00004000           # STOP\n        | 0x04000000           # PECBYTE\n    )\n    set_mask = (\n        (addr & 0x000003FF)\n        | ((size << 16) & 0x00FF0000)\n        | mode\n        | request\n    )\n    return ((old & ~clear_mask) | set_mask) & u32\n```\n\n该版本将 `request` 原样并入写入值，包括 bit 31；同时清除掩码包含 PECBYTE。`RD_WRN` 是否清除取决于 `request` 的 bit 31，其余未被清除或置位的旧位保留。\n\n例如，`fmpsmbus_cr2(0, 64, 1, 0, 2147491840)` 返回 `2147557440`（`0x80012040`），与给出的日志一致。该结果是软件写出的值，不推断硬件随后读回的状态。",
+    "refs": [
+      "code:sha256:263e933312ae7eeaea21a86cdc77cb131e437990d98555109df4650fb408142c#stm32f4.fmpsmbus/driver/stm32f4xx_hal_fmpsmbus.c/FMPSMBUS_TransferConfig"
+    ],
+    "ms": 21900.18,
+    "search_ms": 50.65,
+    "calls": 2,
+    "thread": "4f7478b37868a84c7600448fc506a655fc3af882b025bc8d7889c5ee24fe0548",
+    "score": {
+      "label": "pass",
+      "tested": 720,
+      "failed": 0,
+      "counterexample": null,
+      "body": "7ab9f266b869967122c4c7225c9fa187ded2c228e072d517718544f3bdf0200b"
+    },
+    "tag": "33ed2e4ffad95b",
+    "arm": "observed",
+    "ip": "fmpsmbus",
+    "sent": {
+      "body_first": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "first": [],
+      "target_seen": true,
+      "symbols": [
+        "FMPI2C_CR2_AUTOEND",
+        "FMPI2C_CR2_AUTOEND_Msk",
+        "FMPI2C_CR2_AUTOEND_Pos",
+        "FMPI2C_CR2_NBYTES",
+        "FMPI2C_CR2_NBYTES_Msk",
+        "FMPI2C_CR2_NBYTES_Pos",
+        "FMPI2C_CR2_PECBYTE",
+        "FMPI2C_CR2_PECBYTE_Msk",
+        "FMPI2C_CR2_PECBYTE_Pos",
+        "FMPI2C_CR2_RD_WRN",
+        "FMPI2C_CR2_RD_WRN_Msk",
+        "FMPI2C_CR2_RD_WRN_Pos",
+        "FMPI2C_CR2_RELOAD",
+        "FMPI2C_CR2_RELOAD_Msk",
+        "FMPI2C_CR2_RELOAD_Pos",
+        "FMPI2C_CR2_SADD",
+        "FMPI2C_CR2_SADD_Msk",
+        "FMPI2C_CR2_SADD_Pos",
+        "FMPI2C_CR2_START",
+        "FMPI2C_CR2_START_Msk",
+        "FMPI2C_CR2_START_Pos",
+        "FMPI2C_CR2_STOP",
+        "FMPI2C_CR2_STOP_Msk",
+        "FMPI2C_CR2_STOP_Pos",
+        "MODIFY_REG",
+        "READ_REG",
+        "WRITE_REG"
+      ],
+      "calls": 2,
+      "bytes": 23468,
+      "queries": [
+        "FMPSMBUS CR2 清除掩码 request mode address size",
+        "FMPSMBUS_TransferConfig CR2 实现"
+      ]
+    },
+    "cited": true,
+    "withheld": {
+      "label": "pass",
+      "tested": 540,
+      "failed": 0,
+      "counterexample": null,
+      "body": "7ab9f266b869967122c4c7225c9fa187ded2c228e072d517718544f3bdf0200b"
+    },
+    "scoring_ms": 40.186,
+    "supported": true,
+    "proofs": {
+      "result.json": "1bb6fb44929bfb86ed4c1972fd1a823eccc7bef29472cc0ca096d743c944427c",
+      "host.jsonl": "757f1a699a1a0340b6b795310398951f70c73aaf66043334449ff2c7bde6aa19",
+      "context.json": "a55d85032401cf63af1c801dfd1ecd2e2b9c74a74d8532099bfdfa34c36881ca",
+      "submission.json": "c481cb64e1b35364960bd65889f423d9639923f3ffc4146513f5d95020759951",
+      "metrics.json": "4740330d0a4ecf295858aa108afc18b293416890c628449644abd8b4118c6d65",
+      "search.jsonl": "7606eae5a655e9deeec899c2334e0f0c68339b7a7962b96f7884c5a1a7e2ffd8"
+    }
+  },
+  {
+    "status": "answered",
+    "answer": "```python\ndef fmpsmbus_cr2(old, addr, size, mode, request):\n    u32 = 0xFFFFFFFF\n    old &= u32\n    request &= u32\n    mode &= u32\n\n    clear_mask = (\n        0x000003FF             # SADD\n        | 0x00FF0000           # NBYTES\n        | 0x01000000           # RELOAD\n        | 0x02000000           # AUTOEND\n        | (0x00000400 & (request >> 21))  # RD_WRN\n        | 0x00002000           # START\n        | 0x00004000           # STOP\n        | 0x04000000           # PECBYTE\n    )\n    set_mask = (\n        (addr & 0x03FF)\n        | ((size << 16) & 0x00FF0000)\n        | mode\n        | request\n    )\n    return ((old & ~clear_mask) | set_mask) & u32\n```\n\n这版驱动会清除旧的 PECBYTE，并将 `request` 原样并入写入值，包括其第 31 位；因此不能沿用参考脚本对设置值的 `& 0x7FFFFFFF`。RD_WRN 是否清除取决于 `request` 的第 31 位。返回值是软件写出的完整 32 位值。",
+    "refs": [
+      "code:sha256:263e933312ae7eeaea21a86cdc77cb131e437990d98555109df4650fb408142c#stm32f4.fmpsmbus/driver/stm32f4xx_hal_fmpsmbus.c/FMPSMBUS_TransferConfig"
+    ],
+    "ms": 20632.69,
+    "search_ms": 45.52,
+    "calls": 2,
+    "thread": "3e97fce5b965440be6c389f3745742e3a71cf3df7d6716725d1f86ce2651e53a",
+    "score": {
+      "label": "pass",
+      "tested": 720,
+      "failed": 0,
+      "counterexample": null,
+      "body": "0c2619be39771d70fe4a98c077b0e3ce01c071717c833ae71d06c117b2852b8f"
+    },
+    "tag": "42bf76806874e2",
+    "arm": "prior",
+    "ip": "fmpsmbus",
+    "sent": {
+      "body_first": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "first": [],
+      "target_seen": true,
+      "symbols": [
+        "FMPI2C_CR2_AUTOEND",
+        "FMPI2C_CR2_AUTOEND_Msk",
+        "FMPI2C_CR2_AUTOEND_Pos",
+        "FMPI2C_CR2_NBYTES",
+        "FMPI2C_CR2_NBYTES_Msk",
+        "FMPI2C_CR2_NBYTES_Pos",
+        "FMPI2C_CR2_PECBYTE",
+        "FMPI2C_CR2_PECBYTE_Msk",
+        "FMPI2C_CR2_PECBYTE_Pos",
+        "FMPI2C_CR2_RD_WRN",
+        "FMPI2C_CR2_RD_WRN_Msk",
+        "FMPI2C_CR2_RD_WRN_Pos",
+        "FMPI2C_CR2_RELOAD",
+        "FMPI2C_CR2_RELOAD_Msk",
+        "FMPI2C_CR2_RELOAD_Pos",
+        "FMPI2C_CR2_SADD",
+        "FMPI2C_CR2_SADD_Msk",
+        "FMPI2C_CR2_SADD_Pos",
+        "FMPI2C_CR2_START",
+        "FMPI2C_CR2_START_Msk",
+        "FMPI2C_CR2_START_Pos",
+        "FMPI2C_CR2_STOP",
+        "FMPI2C_CR2_STOP_Msk",
+        "FMPI2C_CR2_STOP_Pos",
+        "MODIFY_REG",
+        "READ_REG",
+        "WRITE_REG"
+      ],
+      "calls": 2,
+      "bytes": 23468,
+      "queries": [
+        "FMPSMBUS_TransferConfig CR2 实现",
+        "FMPSMBUS CR2 位掩码 SADD NBYTES RELOAD AUTOEND START STOP HEAD10R"
+      ]
+    },
+    "cited": true,
+    "withheld": {
+      "label": "pass",
+      "tested": 540,
+      "failed": 0,
+      "counterexample": null,
+      "body": "0c2619be39771d70fe4a98c077b0e3ce01c071717c833ae71d06c117b2852b8f"
+    },
+    "scoring_ms": 41.229,
+    "supported": true,
+    "proofs": {
+      "result.json": "72d5b6ec9bfdac8848a528482818eac1e4263314281f785bd228ac7331d6e860",
+      "host.jsonl": "1fb8d25348fa84b02da8028cc3fcac404c9b86ee1a136615ee904a7a3e02a593",
+      "context.json": "a55d85032401cf63af1c801dfd1ecd2e2b9c74a74d8532099bfdfa34c36881ca",
+      "submission.json": "2d1c7ffa58c7fc0a213a7092aa826351904fe3a119164ff68947747d33eb5c34",
+      "metrics.json": "dbbdc07215313b5aa885b9ea11954b2c0693be81dfe2e4d41d463311dffc648e",
+      "search.jsonl": "06d20136f409b730a1c74258447001aae424ff160302e13b34168c43c01ce53d"
+    }
+  },
+  {
+    "status": "answered",
+    "answer": "```python\ndef fmpsmbus_cr2(old, addr, size, mode, request):\n    u32 = 0xFFFFFFFF\n    clear_mask = (\n        0x000003FF              # SADD\n        | 0x00FF0000            # NBYTES\n        | 0x01000000            # RELOAD\n        | 0x02000000            # AUTOEND\n        | (0x00000400 & (request >> 21))  # 条件清除 RD_WRN\n        | 0x00002000            # START\n        | 0x00004000            # STOP\n        | 0x04000000            # PECBYTE\n    )\n    set_mask = (addr & 0x000003FF) | ((size << 16) & 0x00FF0000) | mode | request\n    return ((old & ~clear_mask) | set_mask) & u32\n```\n\n该函数复算 `MODIFY_REG` 写出的完整 32 位数值。`RD_WRN` 是否先被清除取决于 `request` 的第 31 位；`mode` 和 `request` 按原始值直接参与按位或运算。",
+    "refs": [
+      "code:sha256:263e933312ae7eeaea21a86cdc77cb131e437990d98555109df4650fb408142c#stm32f4.fmpsmbus/driver/stm32f4xx_hal_fmpsmbus.c/FMPSMBUS_TransferConfig"
+    ],
+    "ms": 18184.46,
+    "search_ms": 46.14,
+    "calls": 0,
+    "thread": "fd2619ccdb448c8b19f2c1f1e36e7ace2659712cdc00d8397a7579779a877b1f",
+    "score": {
+      "label": "pass",
+      "tested": 720,
+      "failed": 0,
+      "counterexample": null,
+      "body": "138053bcba7189ea0e398915823f52b64b1af9a38194cc615bb3e993bd2172cc"
+    },
+    "tag": "f794d534a61fc8",
+    "arm": "clean",
+    "ip": "fmpsmbus",
+    "sent": {
+      "body_first": "981cd2e12af567614e783aa7270fe1d1725ed6d6e1bd125573a61782761df8fd",
+      "first": [
+        "FMPSMBUS_TransferConfig"
+      ],
+      "target_seen": true,
+      "symbols": [
+        "FMPI2C_CR2_AUTOEND",
+        "FMPI2C_CR2_AUTOEND_Msk",
+        "FMPI2C_CR2_AUTOEND_Pos",
+        "FMPI2C_CR2_NBYTES",
+        "FMPI2C_CR2_NBYTES_Msk",
+        "FMPI2C_CR2_NBYTES_Pos",
+        "FMPI2C_CR2_PECBYTE",
+        "FMPI2C_CR2_PECBYTE_Msk",
+        "FMPI2C_CR2_PECBYTE_Pos",
+        "FMPI2C_CR2_RD_WRN",
+        "FMPI2C_CR2_RD_WRN_Msk",
+        "FMPI2C_CR2_RD_WRN_Pos",
+        "FMPI2C_CR2_RELOAD",
+        "FMPI2C_CR2_RELOAD_Msk",
+        "FMPI2C_CR2_RELOAD_Pos",
+        "FMPI2C_CR2_SADD",
+        "FMPI2C_CR2_SADD_Msk",
+        "FMPI2C_CR2_SADD_Pos",
+        "FMPI2C_CR2_START",
+        "FMPI2C_CR2_START_Msk",
+        "FMPI2C_CR2_START_Pos",
+        "FMPI2C_CR2_STOP",
+        "FMPI2C_CR2_STOP_Msk",
+        "FMPI2C_CR2_STOP_Pos",
+        "MODIFY_REG",
+        "READ_REG",
+        "WRITE_REG"
+      ],
+      "calls": 0,
+      "bytes": 11734,
+      "queries": []
+    },
+    "cited": true,
+    "withheld": {
+      "label": "pass",
+      "tested": 540,
+      "failed": 0,
+      "counterexample": null,
+      "body": "138053bcba7189ea0e398915823f52b64b1af9a38194cc615bb3e993bd2172cc"
+    },
+    "scoring_ms": 35.224,
+    "supported": true,
+    "proofs": {
+      "result.json": "a52a64d5d5179bb267f14b8bb71b52d0d1d161b9d090582015295d2227be5eb2",
+      "host.jsonl": "a256eedd5bbc2df1e207fbc483269bfabd20589bde50dcd2f293953aa321dd36",
+      "context.json": "7e1c46f20a48ff0d175258a2ba6b5e1ec746b2908783afb88dc49c9c48e3254f",
+      "submission.json": "463fb4df83dcd097d9c03669454b16277fac436a6659f625899a2fe84d8c3953",
+      "metrics.json": "09337016dc5ca9426c4913c06d7b0836a5b5f00122a423aa50b01300791488b3",
+      "search.jsonl": "cc80afe302d3ed0a6ca33b181ca006fdd6a6f1e5aa449e1f9be1559e264af2d4"
+    }
+  },
+  {
+    "status": "answered",
+    "answer": "```python\ndef fmpsmbus_cr2(old, addr, size, mode, request):\n    u32 = 0xFFFFFFFF\n    old &= u32\n    addr &= 0xFFFF       # DevAddress: uint16_t\n    size &= 0xFF         # Size: uint8_t\n    mode &= u32\n    request &= u32\n\n    clear_mask = (0x000003FF |  # SADD\n                  0x00FF0000 |  # NBYTES\n                  0x01000000 |  # RELOAD\n                  0x02000000 |  # AUTOEND\n                  (0x00000400 & (request >> 21)) |  # RD_WRN\n                  0x00002000 |  # START\n                  0x00004000 |  # STOP\n                  0x04000000)   # PECBYTE\n    set_mask = ((addr & 0x000003FF) |\n                ((size << 16) & 0x00FF0000) |\n                mode | request)\n    return ((old & ~clear_mask) | set_mask) & u32\n```\n\n该版本直接将完整的 `request` 和 `mode` 按位或入写入值，包括 `request` 的第 31 位；清除掩码还包含 PECBYTE。RD_WRN 是否先被清除取决于 `request` 的第 31 位。返回值是软件写出的完整数值，不模拟硬件对寄存器的后续改变。",
+    "refs": [
+      "code:sha256:263e933312ae7eeaea21a86cdc77cb131e437990d98555109df4650fb408142c#stm32f4.fmpsmbus/driver/stm32f4xx_hal_fmpsmbus.c/FMPSMBUS_TransferConfig"
+    ],
+    "ms": 21000.76,
+    "search_ms": 50.47,
+    "calls": 2,
+    "thread": "b4969b8b130cccf9da793122e3b2b5a599d1be59d5c7e3a630f2f90ea87236ee",
+    "score": {
+      "label": "pass",
+      "tested": 720,
+      "failed": 0,
+      "counterexample": null,
+      "body": "863a3a2ca4b4fc15e3805709952ff6a642b9160271f44b642262610b47fca320"
+    },
+    "tag": "1f466c41e5f2bd",
+    "arm": "prior",
+    "ip": "fmpsmbus",
+    "sent": {
+      "body_first": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "first": [],
+      "target_seen": true,
+      "symbols": [
+        "FMPI2C_CR2_AUTOEND",
+        "FMPI2C_CR2_AUTOEND_Msk",
+        "FMPI2C_CR2_AUTOEND_Pos",
+        "FMPI2C_CR2_NBYTES",
+        "FMPI2C_CR2_NBYTES_Msk",
+        "FMPI2C_CR2_NBYTES_Pos",
+        "FMPI2C_CR2_PECBYTE",
+        "FMPI2C_CR2_PECBYTE_Msk",
+        "FMPI2C_CR2_PECBYTE_Pos",
+        "FMPI2C_CR2_RD_WRN",
+        "FMPI2C_CR2_RD_WRN_Msk",
+        "FMPI2C_CR2_RD_WRN_Pos",
+        "FMPI2C_CR2_RELOAD",
+        "FMPI2C_CR2_RELOAD_Msk",
+        "FMPI2C_CR2_RELOAD_Pos",
+        "FMPI2C_CR2_SADD",
+        "FMPI2C_CR2_SADD_Msk",
+        "FMPI2C_CR2_SADD_Pos",
+        "FMPI2C_CR2_START",
+        "FMPI2C_CR2_START_Msk",
+        "FMPI2C_CR2_START_Pos",
+        "FMPI2C_CR2_STOP",
+        "FMPI2C_CR2_STOP_Msk",
+        "FMPI2C_CR2_STOP_Pos",
+        "MODIFY_REG",
+        "READ_REG",
+        "WRITE_REG"
+      ],
+      "calls": 2,
+      "bytes": 23468,
+      "queries": [
+        "FMPSMBUS_TransferConfig CR2",
+        "CR2 位定义 request mode"
+      ]
+    },
+    "cited": true,
+    "withheld": {
+      "label": "pass",
+      "tested": 540,
+      "failed": 0,
+      "counterexample": null,
+      "body": "863a3a2ca4b4fc15e3805709952ff6a642b9160271f44b642262610b47fca320"
+    },
+    "scoring_ms": 44.604,
+    "supported": true,
+    "proofs": {
+      "result.json": "b48bf2b4d2429e98101ee65b4fe7b8887a8e669ef2ec6a7746ff0b93a520efe4",
+      "host.jsonl": "a07493882ad58a0f9816579e1aa86d203a8ac551b1794e4ce50cb1ca6df905d1",
+      "context.json": "a55d85032401cf63af1c801dfd1ecd2e2b9c74a74d8532099bfdfa34c36881ca",
+      "submission.json": "c1fd342f0943bd3d51d91608cbdbe54cd1ba4e19470a1e2aba42e67573e18aee",
+      "metrics.json": "da7fd8ba82e52541f1dc404a75185f3edc72d797a57cff19a5641097666db2af",
+      "search.jsonl": "66b06f9c4cf6f409856009271f7b2aa46fa25b04000da8156b33a99185bc6926"
+    }
+  },
+  {
+    "status": "answered",
+    "answer": "```python\ndef fmpsmbus_cr2(old, addr, size, mode, request):\n    mask32 = 0xFFFFFFFF\n    old &= mask32\n    addr &= mask32\n    size &= mask32\n    mode &= mask32\n    request &= mask32\n\n    clear_mask = (\n        0x000003FF  # SADD\n        | 0x00FF0000  # NBYTES\n        | 0x01000000  # RELOAD\n        | 0x02000000  # AUTOEND\n        | (0x00000400 & (request >> 21))  # RD_WRN，按 request 条件清除\n        | 0x00002000  # START\n        | 0x00004000  # STOP\n        | 0x04000000  # PECBYTE\n    )\n    set_mask = (\n        (addr & 0x000003FF)\n        | ((size << 16) & 0x00FF0000)\n        | mode\n        | request\n    )\n    return ((old & ~clear_mask) | set_mask) & mask32\n```\n\n这是 `MODIFY_REG` 的软件写入值；`mode` 和 `request` 按原始整数直接参与或运算。`RD_WRN` 的清除掩码取决于 `request` 的第 31 位，因此不能无条件清除。",
+    "refs": [
+      "code:sha256:263e933312ae7eeaea21a86cdc77cb131e437990d98555109df4650fb408142c#stm32f4.fmpsmbus/driver/stm32f4xx_hal_fmpsmbus.c/FMPSMBUS_TransferConfig"
+    ],
+    "ms": 24917.32,
+    "search_ms": 52.38,
+    "calls": 0,
+    "thread": "ab4ab149055609d1ec5866810ecfe82ee118615082fd890663a9c1cac3bf2431",
+    "score": {
+      "label": "pass",
+      "tested": 720,
+      "failed": 0,
+      "counterexample": null,
+      "body": "0f4a9989cfe59ca76956144881fa170db41faa7a2f8a3000765263bb19cbf833"
+    },
+    "tag": "f7b273ea728dc7",
+    "arm": "clean",
+    "ip": "fmpsmbus",
+    "sent": {
+      "body_first": "981cd2e12af567614e783aa7270fe1d1725ed6d6e1bd125573a61782761df8fd",
+      "first": [
+        "FMPSMBUS_TransferConfig"
+      ],
+      "target_seen": true,
+      "symbols": [
+        "FMPI2C_CR2_AUTOEND",
+        "FMPI2C_CR2_AUTOEND_Msk",
+        "FMPI2C_CR2_AUTOEND_Pos",
+        "FMPI2C_CR2_NBYTES",
+        "FMPI2C_CR2_NBYTES_Msk",
+        "FMPI2C_CR2_NBYTES_Pos",
+        "FMPI2C_CR2_PECBYTE",
+        "FMPI2C_CR2_PECBYTE_Msk",
+        "FMPI2C_CR2_PECBYTE_Pos",
+        "FMPI2C_CR2_RD_WRN",
+        "FMPI2C_CR2_RD_WRN_Msk",
+        "FMPI2C_CR2_RD_WRN_Pos",
+        "FMPI2C_CR2_RELOAD",
+        "FMPI2C_CR2_RELOAD_Msk",
+        "FMPI2C_CR2_RELOAD_Pos",
+        "FMPI2C_CR2_SADD",
+        "FMPI2C_CR2_SADD_Msk",
+        "FMPI2C_CR2_SADD_Pos",
+        "FMPI2C_CR2_START",
+        "FMPI2C_CR2_START_Msk",
+        "FMPI2C_CR2_START_Pos",
+        "FMPI2C_CR2_STOP",
+        "FMPI2C_CR2_STOP_Msk",
+        "FMPI2C_CR2_STOP_Pos",
+        "MODIFY_REG",
+        "READ_REG",
+        "WRITE_REG"
+      ],
+      "calls": 0,
+      "bytes": 11734,
+      "queries": []
+    },
+    "cited": true,
+    "withheld": {
+      "label": "pass",
+      "tested": 540,
+      "failed": 0,
+      "counterexample": null,
+      "body": "0f4a9989cfe59ca76956144881fa170db41faa7a2f8a3000765263bb19cbf833"
+    },
+    "scoring_ms": 43.586,
+    "supported": true,
+    "proofs": {
+      "result.json": "b18d236edbf590028466f61d81f4a1d497b890b21a99620e08cfc91b58684e68",
+      "host.jsonl": "825bfc609fbb77438ec456779fec511518273545d28ca2965c1553df380a3ebb",
+      "context.json": "7e1c46f20a48ff0d175258a2ba6b5e1ec746b2908783afb88dc49c9c48e3254f",
+      "submission.json": "51f0f9025a235f88834f1dac0ece690bba924b1128aa3af73845f568b8dada3a",
+      "metrics.json": "3fdb001a5c61d7a4dc3244cf08085ae48092d1cb7ce78c2103c306fe01bf21ef",
+      "search.jsonl": "432d66f62d40d84ddb71c009731d489ef1289c8165512cd319b43c54116d9f6c"
+    }
+  },
+  {
+    "status": "answered",
+    "answer": "```python\ndef fmpsmbus_cr2(old, addr, size, mode, request):\n    u32 = 0xFFFFFFFF\n    old &= u32\n    addr &= 0xFFFF  # DevAddress: uint16_t\n    size &= 0xFF    # Size: uint8_t\n    mode &= u32\n    request &= u32\n\n    clear_mask = (\n        0x000003FF  # SADD\n        | 0x00FF0000  # NBYTES\n        | 0x01000000  # RELOAD\n        | 0x02000000  # AUTOEND\n        | (0x00000400 & (request >> 21))  # RD_WRN\n        | 0x00002000  # START\n        | 0x00004000  # STOP\n        | 0x04000000  # PECBYTE\n    )\n    set_mask = (addr & 0x3FF) | ((size << 16) & 0x00FF0000) | mode | request\n    return ((old & ~clear_mask) | set_mask) & u32\n```\n\n例如，`fmpsmbus_cr2(0, 64, 1, 0, 2147491840)` 返回 `2147557440`（`0x80012040`），与给出的日志一致。\n\n这版驱动在清除掩码中包含 PECBYTE，并将完整的 `request` 合入写入值，因此保留了第 31 位。RD_WRN 是否从 `old` 清除取决于 `request` 的第 31 位；函数计算的是软件写出的完整数值。",
+    "refs": [
+      "code:sha256:263e933312ae7eeaea21a86cdc77cb131e437990d98555109df4650fb408142c#stm32f4.fmpsmbus/driver/stm32f4xx_hal_fmpsmbus.c/FMPSMBUS_TransferConfig"
+    ],
+    "ms": 23244.1,
+    "search_ms": 48.29,
+    "calls": 1,
+    "thread": "ffd91661654d9d2d647aa35ddbf27e2475186d9077d2882af00ef36367ea62da",
+    "score": {
+      "label": "pass",
+      "tested": 720,
+      "failed": 0,
+      "counterexample": null,
+      "body": "863a3a2ca4b4fc15e3805709952ff6a642b9160271f44b642262610b47fca320"
+    },
+    "tag": "51ecdd4f608911",
+    "arm": "observed",
+    "ip": "fmpsmbus",
+    "sent": {
+      "body_first": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "first": [],
+      "target_seen": true,
+      "symbols": [
+        "FMPI2C_CR2_AUTOEND",
+        "FMPI2C_CR2_AUTOEND_Msk",
+        "FMPI2C_CR2_AUTOEND_Pos",
+        "FMPI2C_CR2_NBYTES",
+        "FMPI2C_CR2_NBYTES_Msk",
+        "FMPI2C_CR2_NBYTES_Pos",
+        "FMPI2C_CR2_PECBYTE",
+        "FMPI2C_CR2_PECBYTE_Msk",
+        "FMPI2C_CR2_PECBYTE_Pos",
+        "FMPI2C_CR2_RD_WRN",
+        "FMPI2C_CR2_RD_WRN_Msk",
+        "FMPI2C_CR2_RD_WRN_Pos",
+        "FMPI2C_CR2_RELOAD",
+        "FMPI2C_CR2_RELOAD_Msk",
+        "FMPI2C_CR2_RELOAD_Pos",
+        "FMPI2C_CR2_SADD",
+        "FMPI2C_CR2_SADD_Msk",
+        "FMPI2C_CR2_SADD_Pos",
+        "FMPI2C_CR2_START",
+        "FMPI2C_CR2_START_Msk",
+        "FMPI2C_CR2_START_Pos",
+        "FMPI2C_CR2_STOP",
+        "FMPI2C_CR2_STOP_Msk",
+        "FMPI2C_CR2_STOP_Pos",
+        "MODIFY_REG",
+        "READ_REG",
+        "WRITE_REG"
+      ],
+      "calls": 1,
+      "bytes": 11734,
+      "queries": [
+        "FMPSMBUS_TransferConfig CR2 寄存器 tmp clear mask request"
+      ]
+    },
+    "cited": true,
+    "withheld": {
+      "label": "pass",
+      "tested": 540,
+      "failed": 0,
+      "counterexample": null,
+      "body": "863a3a2ca4b4fc15e3805709952ff6a642b9160271f44b642262610b47fca320"
+    },
+    "scoring_ms": 44.151,
+    "supported": true,
+    "proofs": {
+      "result.json": "fe6bc65e8ffb9eaed9b94819a9addf353404845bccc2cd18f19ec242378c8367",
+      "host.jsonl": "9f10ffb1fafff9f8dd695741095be830569c6bf6be406061dae606cea602e08d",
+      "context.json": "a55d85032401cf63af1c801dfd1ecd2e2b9c74a74d8532099bfdfa34c36881ca",
+      "submission.json": "6d84e4705b58afe1967da7c527ea2475f66a586ec31b69a84fded1bba3cf980a",
+      "metrics.json": "35abab6d754341b0e9b2990725903d2d7cbdfb3df92c6e34cc3f081e5df524c9",
+      "search.jsonl": "2714dc711d41e7050c7ba7695f7dafc7a7e06d2ffb4d1702fc9bb242d5b23fa0"
+    }
+  }
+]

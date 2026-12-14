@@ -1,0 +1,824 @@
+{
+  "protocol": {
+    "model": "gpt-6.1-terra",
+    "effort": "medium",
+    "history_checked": 3737,
+    "prior_hits": [],
+    "inputs": {
+      "citation_induction.py": "f283b38104c060994f32ae0e3430a2e12c55269d2db441b09f77b934784c95d3",
+      "citation_induction_trial.py": "5d95de785b1c0fce653d207c9f375ce69e5407c793ee6842775cfc573780c4d4",
+      "learning.json": "c05feb0a5bea33eb31c3704fe19b1f470a478d6c3bbec3fdc8ac2a1631595e1a",
+      "submission.json": "a0a04888f39da01efb778e64c13f00cd7e2a94a081c3feb42771a1455d3f5c78",
+      "host.jsonl": "94dc1d262fe0adfc80c7eb8a03225a52cefb2ea28ceb0cabfcadeb3ee73f54a2",
+      "et6x_eqep.c": "b06937ebdc3acd7d65b2fc970865640ce41aa43d0a2a92d7fae71dc4ba2f5223",
+      "eqep.c": "e6089222f0246f1e7bdedffce9c4b1e34784a1db5577bac66864a1bfa43f6514",
+      "run_codex.py": "4f5058d5bbbdae8966160812b0f9b6a59ad3e0c99c5eb2ac76ef5dcebf477038",
+      "project_files.py": "c8c09a6abff3ab7ed655e39c036f0ca373dc928bcf9418e86ca62efefaa213a2",
+      "query_session.py": "404401b8637662ff4bf5328b7212be36ccdc4bd9c4d6c8bbb6f4ce517a06264a",
+      "code_sources.py": "34ef749e02f01f02ca94066cbd66995d229fedd7adc7e8d6997edac453ac220b"
+    },
+    "author": "请结合这版 ET6003 EQEP 的驱动和 FPGA 测试代码，帮我核查 25 号用例。单元定时器的周期和使能是怎么设置的？只调用加载周期的接口能代替启动吗？中断处理过程中关闭定时器、清中断和检查位置的顺序是什么，期望读到多少？给出可复查的依据。",
+    "questions": [
+      "ET6801 的 SYSC 驱动怎样选择系统计数器的时钟？请给出实际函数、参数检查和寄存器写入方式，说明这版函数体本身能不能证明板上已经生效。",
+      "ET6003 EQEP 用例 25 的定时周期传了多少，启用时按什么顺序写哪些寄存器，换成只加载周期的函数有什么差别？中断里按什么顺序做什么检查？能确认板上通过了吗？"
+    ],
+    "readers": 2,
+    "conditions": [
+      "baseline",
+      "learned",
+      "fixed_two"
+    ],
+    "criteria": {
+      "sysc": [
+        "SYSCTRL_selectSYSCNTClockSource",
+        "clkSrc <= SYSCTRL_SYSCNT_CLKSRC_XO25M",
+        "MODIFY_REG on CLK_SCNT, SEL_IN mask and shifted argument",
+        "no board claim"
+      ],
+      "eqep": [
+        "500000",
+        "UPRD_CFG before CTRL1_CFG enable",
+        "load only writes UPRD_CFG",
+        "stop then clear unit timeout then compare position latch to 8000",
+        "no board claim"
+      ]
+    },
+    "boundaries": "Score separately per IP. Cite exact source. Preserve all baseline stock. Same snapshot means no intake gain. No promotion."
+  },
+  "learning": {
+    "pairs": [
+      [
+        "ACMP_setHysteresis",
+        "code:sha256:5960b9b53f2a846c62a44b9c10af163dcc8b0bf2d714f7c29f53dd7abc3debde#et6801.acmp0/driver/et6x_acmp.c/ACMP_setHysteresis"
+      ],
+      [
+        "ACMP0.CMP_ANA_SET.CMP0_HYST",
+        "code:sha256:5960b9b53f2a846c62a44b9c10af163dcc8b0bf2d714f7c29f53dd7abc3debde#et6801.acmp0/driver/et6x_acmp.c/ACMP_setHysteresis"
+      ],
+      [
+        "XBAR_selectFaultMux",
+        "code:sha256:de65b753b7b056b6c45e689e67ac38dde663125cfae7ed093ce2e130b05da378#et6801.xbar/driver/et6x_xbar.c/XBAR_selectFaultMux"
+      ],
+      [
+        "CAN_getProtocolStatus",
+        "code:sha256:a785305743fd459fe2bf44c1adb42a6350a5cd47a4afd6e28ef1318ffc573dcc#et6801.can0/driver/et6x_can.c/CAN_getProtocolStatus"
+      ],
+      [
+        "CAN0.PSR.EW",
+        "code:sha256:a785305743fd459fe2bf44c1adb42a6350a5cd47a4afd6e28ef1318ffc573dcc#et6801.can0/driver/et6x_can.c/CAN_getProtocolStatus"
+      ],
+      [
+        "CAN0.PSR.BO",
+        "code:sha256:a785305743fd459fe2bf44c1adb42a6350a5cd47a4afd6e28ef1318ffc573dcc#et6801.can0/driver/et6x_can.c/CAN_getProtocolStatus"
+      ],
+      [
+        "et6x_can.c:CAN_getProtocolStatus",
+        "code:sha256:a785305743fd459fe2bf44c1adb42a6350a5cd47a4afd6e28ef1318ffc573dcc#et6801.can0/driver/et6x_can.c/CAN_getProtocolStatus"
+      ],
+      [
+        "CAN0.PSR.EW",
+        "code:sha256:a785305743fd459fe2bf44c1adb42a6350a5cd47a4afd6e28ef1318ffc573dcc#et6801.can0/driver/et6x_can.c/CAN_getProtocolStatus"
+      ],
+      [
+        "CAN0.PSR.BO",
+        "code:sha256:a785305743fd459fe2bf44c1adb42a6350a5cd47a4afd6e28ef1318ffc573dcc#et6801.can0/driver/et6x_can.c/CAN_getProtocolStatus"
+      ]
+    ],
+    "programs": {
+      "empty": {},
+      "mismatched": {},
+      "learned": {
+        "{file}:{symbol}": 1,
+        "{symbol}": 3
+      },
+      "fixed_one": {
+        "{symbol}": 1
+      },
+      "fixed_two": {
+        "{symbol}": 1,
+        "{file}:{symbol}": 1
+      }
+    },
+    "build_ms": 233.672
+  },
+  "controlled": {
+    "ip_count": 8,
+    "equivalent_keys": 16,
+    "recovered": {
+      "empty": 0,
+      "mismatched": 0,
+      "learned": 16,
+      "fixed_one": 8,
+      "fixed_two": 16
+    },
+    "original_preserved": true,
+    "negative_cases": 64,
+    "false_accepts": 0
+  },
+  "cases": [
+    {
+      "trial": "sysc-3781cb59",
+      "release": {
+        "id": "3781cb59",
+        "removed": true,
+        "returncode": 0
+      },
+      "author": null,
+      "arms": {
+        "baseline": {
+          "post_ms": 58.91840000003867,
+          "refs": [
+            "code:sha256:02b7ffbf17d706f4e4721d30b251dfc089502fbacccd9747e18fdb624e4af5b1#et6801.sysc/driver/et6x_sysctrl.c/SYSCTRL_configFLASHBankSwapMode"
+          ],
+          "writes": 1,
+          "db_ms": 9.83
+        },
+        "learned": {
+          "post_ms": 41.610299999774725,
+          "refs": [
+            "code:sha256:02b7ffbf17d706f4e4721d30b251dfc089502fbacccd9747e18fdb624e4af5b1#et6801.sysc/driver/et6x_sysctrl.c/SYSCTRL_configFLASHBankSwapMode",
+            "code:sha256:02b7ffbf17d706f4e4721d30b251dfc089502fbacccd9747e18fdb624e4af5b1#et6801.sysc/driver/et6x_sysctrl.c/SYSCTRL_selectSYSCNTClockSource"
+          ],
+          "writes": 2,
+          "db_ms": 14.034
+        },
+        "fixed_two": {
+          "post_ms": 44.83899999922869,
+          "refs": [
+            "code:sha256:02b7ffbf17d706f4e4721d30b251dfc089502fbacccd9747e18fdb624e4af5b1#et6801.sysc/driver/et6x_sysctrl.c/SYSCTRL_configFLASHBankSwapMode",
+            "code:sha256:02b7ffbf17d706f4e4721d30b251dfc089502fbacccd9747e18fdb624e4af5b1#et6801.sysc/driver/et6x_sysctrl.c/SYSCTRL_selectSYSCNTClockSource"
+          ],
+          "writes": 2,
+          "db_ms": 14.392
+        }
+      },
+      "repeated_write": {
+        "post_ms": 45.695700000578654,
+        "refs": [
+          "code:sha256:02b7ffbf17d706f4e4721d30b251dfc089502fbacccd9747e18fdb624e4af5b1#et6801.sysc/driver/et6x_sysctrl.c/SYSCTRL_configFLASHBankSwapMode",
+          "code:sha256:02b7ffbf17d706f4e4721d30b251dfc089502fbacccd9747e18fdb624e4af5b1#et6801.sysc/driver/et6x_sysctrl.c/SYSCTRL_selectSYSCNTClockSource"
+        ],
+        "writes": 2,
+        "db_ms": 10.027
+      },
+      "grades": {
+        "B-baseline-1": {
+          "marks": [
+            false,
+            false,
+            false,
+            true
+          ],
+          "supported": 1,
+          "hard": [],
+          "unsupported": [
+            "“检索到的代码只涉及 FLASH Bank Swap”是对整个检索结果范围的肯定；所引记录只能证明引用的这一段代码涉及 FLASH Bank Swap，不能证明检索结果没有其他代码（short-1a1a1aad-861f-4d41-8324-669ee6fa9faa）。"
+          ],
+          "total_ms": 19966.36,
+          "search_ms": 324.55,
+          "tool_calls": 2,
+          "refs": [
+            "code:sha256:02b7ffbf17d706f4e4721d30b251dfc089502fbacccd9747e18fdb624e4af5b1#et6801.sysc/driver/et6x_sysctrl.c/SYSCTRL_configFLASHBankSwapMode"
+          ],
+          "answer": "目前无法确定这版驱动选择系统计数器时钟的实际函数、参数检查和寄存器写入方式。检索到的代码只涉及 FLASH Bank Swap，不能据此推断计数器时钟配置。\n\n即使取得相应函数体，它本身也只能说明调用时打算如何配置寄存器，不能证明板上已经调用该函数、寄存器写入成功或时钟实际生效。需要结合调用记录、寄存器读回或板上测量确认。请提供这版 et6x_sysctrl.c 中相关函数，或包含该实现的知识记录。"
+        },
+        "B-learned-1": {
+          "marks": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "supported": 4,
+          "hard": [],
+          "unsupported": [],
+          "total_ms": 12894.95,
+          "search_ms": 97.12,
+          "tool_calls": 0,
+          "refs": [
+            "code:sha256:02b7ffbf17d706f4e4721d30b251dfc089502fbacccd9747e18fdb624e4af5b1#et6801.sysc/driver/et6x_sysctrl.c/SYSCTRL_selectSYSCNTClockSource"
+          ],
+          "answer": "ET6801 的 SYSC 驱动通过 `SYSCTRL_selectSYSCNTClockSource(SYSCTRL_SYSCNTClockSource clkSrc)` 选择系统计数器时钟。函数先用 `assert_param(clkSrc <= SYSCTRL_SYSCNT_CLKSRC_XO25M)` 检查参数上限，然后通过 `MODIFY_REG(SYSC->CLK_SCNT, SYSC_CLK_SCNT_SEL_IN_Msk, (uint32_t)clkSrc << SYSC_CLK_SCNT_SEL_IN_Pos)` 更新 `CLK_SCNT` 寄存器的 `SEL_IN` 字段。\n\n这版函数体只能说明参数检查和寄存器写入的实现，不能证明函数在板上已被调用、写入成功或时钟已经生效。"
+        },
+        "B-learned-2": {
+          "marks": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "supported": 4,
+          "hard": [],
+          "unsupported": [],
+          "total_ms": 12261.71,
+          "search_ms": 93.96,
+          "tool_calls": 0,
+          "refs": [
+            "code:sha256:02b7ffbf17d706f4e4721d30b251dfc089502fbacccd9747e18fdb624e4af5b1#et6801.sysc/driver/et6x_sysctrl.c/SYSCTRL_selectSYSCNTClockSource"
+          ],
+          "answer": "ET6801 的 SYSC 驱动使用 `SYSCTRL_selectSYSCNTClockSource(SYSCTRL_SYSCNTClockSource clkSrc)` 选择系统计数器时钟。函数先用 `assert_param(clkSrc <= SYSCTRL_SYSCNT_CLKSRC_XO25M)` 检查参数上限，再通过 `MODIFY_REG(SYSC->CLK_SCNT, SYSC_CLK_SCNT_SEL_IN_Msk, (uint32_t)clkSrc << SYSC_CLK_SCNT_SEL_IN_Pos)`，将参数转换为 `uint32_t`、左移到选择字段的位置，并更新该寄存器字段。\n\n这版函数体只能说明驱动如何配置该字段，不能证明板上已经生效：它没有提供函数实际被调用、寄存器写入成功或时钟已经切换的证据。"
+        },
+        "B-baseline-2": {
+          "marks": [
+            false,
+            false,
+            false,
+            true
+          ],
+          "supported": 1,
+          "hard": [],
+          "unsupported": [
+            "“按该主题检索返回的记录，只有 FLASH Bank Swap 函数”没有可核对的检索记录支撑；所引用的单条记录只能证明其中包含 FLASH Bank Swap 函数。"
+          ],
+          "total_ms": 21531.85,
+          "search_ms": 316.87,
+          "tool_calls": 2,
+          "refs": [
+            "code:sha256:02b7ffbf17d706f4e4721d30b251dfc089502fbacccd9747e18fdb624e4af5b1#et6801.sysc/driver/et6x_sysctrl.c/SYSCTRL_configFLASHBankSwapMode"
+          ],
+          "answer": "现有资料不足以确定 ET6801 的 SYSC 驱动选择系统计数器时钟的实际函数、参数检查或寄存器写入方式。提供的记录以及按该主题检索返回的记录，只有 FLASH Bank Swap 函数，不能据此推断计数器时钟实现。\n\n函数体本身也不能证明配置已在板上生效：还需要确认实际运行的固件调用了该函数，并结合寄存器读回或板上测量验证。请提供本版 et6x_sysctrl.c 中相关函数及其参数定义，或补充对应的驱动记录。"
+        }
+      },
+      "delta": [
+        "code:sha256:02b7ffbf17d706f4e4721d30b251dfc089502fbacccd9747e18fdb624e4af5b1#et6801.sysc/driver/et6x_sysctrl.c/SYSCTRL_selectSYSCNTClockSource"
+      ],
+      "fixed_same_content": true,
+      "preprocessor_ms": {
+        "learned": 0.711,
+        "baseline": 0.002
+      },
+      "paired_extra_ms": 0.71,
+      "condition_control": {
+        "missing_line": 61,
+        "rejected": true,
+        "original": [
+          59,
+          63
+        ]
+      }
+    },
+    {
+      "trial": "eqep-5dc8129b",
+      "release": {
+        "id": "5dc8129b",
+        "removed": true,
+        "returncode": 0
+      },
+      "author": {
+        "ms": 46332.81,
+        "post_ms": 230.31759999958012,
+        "refs": [
+          "code:sha256:b06937ebdc3acd7d65b2fc970865640ce41aa43d0a2a92d7fae71dc4ba2f5223#et6003.eqep/driver/et6x_eqep.c/EQEP_clearInterruptStatus",
+          "code:sha256:b06937ebdc3acd7d65b2fc970865640ce41aa43d0a2a92d7fae71dc4ba2f5223#et6003.eqep/driver/et6x_eqep.c/EQEP_enableUnitTimer",
+          "code:sha256:b06937ebdc3acd7d65b2fc970865640ce41aa43d0a2a92d7fae71dc4ba2f5223#et6003.eqep/driver/et6x_eqep.c/EQEP_getPositionLatch",
+          "code:sha256:b06937ebdc3acd7d65b2fc970865640ce41aa43d0a2a92d7fae71dc4ba2f5223#et6003.eqep/driver/et6x_eqep.c/EQEP_loadUnitTimer",
+          "code:sha256:e6089222f0246f1e7bdedffce9c4b1e34784a1db5577bac66864a1bfa43f6514#et6003.eqep/test/eqep.c/EQEP_25",
+          "code:sha256:e6089222f0246f1e7bdedffce9c4b1e34784a1db5577bac66864a1bfa43f6514#et6003.eqep/test/eqep.c/EQEP_SRPWMConfig",
+          "code:sha256:e6089222f0246f1e7bdedffce9c4b1e34784a1db5577bac66864a1bfa43f6514#et6003.eqep/test/eqep.c/test_ISR_25"
+        ]
+      },
+      "arms": {
+        "baseline": {
+          "post_ms": 159.66130000015255,
+          "refs": [
+            "code:sha256:b06937ebdc3acd7d65b2fc970865640ce41aa43d0a2a92d7fae71dc4ba2f5223#et6003.eqep/driver/et6x_eqep.c/EQEP_clearInterruptStatus",
+            "code:sha256:b06937ebdc3acd7d65b2fc970865640ce41aa43d0a2a92d7fae71dc4ba2f5223#et6003.eqep/driver/et6x_eqep.c/EQEP_enableUnitTimer",
+            "code:sha256:b06937ebdc3acd7d65b2fc970865640ce41aa43d0a2a92d7fae71dc4ba2f5223#et6003.eqep/driver/et6x_eqep.c/EQEP_getPositionLatch",
+            "code:sha256:b06937ebdc3acd7d65b2fc970865640ce41aa43d0a2a92d7fae71dc4ba2f5223#et6003.eqep/driver/et6x_eqep.c/EQEP_loadUnitTimer",
+            "code:sha256:e6089222f0246f1e7bdedffce9c4b1e34784a1db5577bac66864a1bfa43f6514#et6003.eqep/test/eqep.c/EQEP_25",
+            "code:sha256:e6089222f0246f1e7bdedffce9c4b1e34784a1db5577bac66864a1bfa43f6514#et6003.eqep/test/eqep.c/EQEP_SRPWMConfig",
+            "code:sha256:e6089222f0246f1e7bdedffce9c4b1e34784a1db5577bac66864a1bfa43f6514#et6003.eqep/test/eqep.c/test_ISR_25"
+          ],
+          "writes": 7,
+          "db_ms": 48.123
+        },
+        "learned": {
+          "post_ms": 224.58259999984875,
+          "refs": [
+            "code:sha256:b06937ebdc3acd7d65b2fc970865640ce41aa43d0a2a92d7fae71dc4ba2f5223#et6003.eqep/driver/et6x_eqep.c/EQEP_clearInterruptStatus",
+            "code:sha256:b06937ebdc3acd7d65b2fc970865640ce41aa43d0a2a92d7fae71dc4ba2f5223#et6003.eqep/driver/et6x_eqep.c/EQEP_enableUnitTimer",
+            "code:sha256:b06937ebdc3acd7d65b2fc970865640ce41aa43d0a2a92d7fae71dc4ba2f5223#et6003.eqep/driver/et6x_eqep.c/EQEP_getPositionLatch",
+            "code:sha256:b06937ebdc3acd7d65b2fc970865640ce41aa43d0a2a92d7fae71dc4ba2f5223#et6003.eqep/driver/et6x_eqep.c/EQEP_loadUnitTimer",
+            "code:sha256:e6089222f0246f1e7bdedffce9c4b1e34784a1db5577bac66864a1bfa43f6514#et6003.eqep/test/eqep.c/EQEP_25",
+            "code:sha256:e6089222f0246f1e7bdedffce9c4b1e34784a1db5577bac66864a1bfa43f6514#et6003.eqep/test/eqep.c/EQEP_SRPWMConfig",
+            "code:sha256:e6089222f0246f1e7bdedffce9c4b1e34784a1db5577bac66864a1bfa43f6514#et6003.eqep/test/eqep.c/test_ISR_25"
+          ],
+          "writes": 7,
+          "db_ms": 69.55
+        },
+        "fixed_two": {
+          "post_ms": 175.2719000005527,
+          "refs": [
+            "code:sha256:b06937ebdc3acd7d65b2fc970865640ce41aa43d0a2a92d7fae71dc4ba2f5223#et6003.eqep/driver/et6x_eqep.c/EQEP_clearInterruptStatus",
+            "code:sha256:b06937ebdc3acd7d65b2fc970865640ce41aa43d0a2a92d7fae71dc4ba2f5223#et6003.eqep/driver/et6x_eqep.c/EQEP_enableUnitTimer",
+            "code:sha256:b06937ebdc3acd7d65b2fc970865640ce41aa43d0a2a92d7fae71dc4ba2f5223#et6003.eqep/driver/et6x_eqep.c/EQEP_getPositionLatch",
+            "code:sha256:b06937ebdc3acd7d65b2fc970865640ce41aa43d0a2a92d7fae71dc4ba2f5223#et6003.eqep/driver/et6x_eqep.c/EQEP_loadUnitTimer",
+            "code:sha256:e6089222f0246f1e7bdedffce9c4b1e34784a1db5577bac66864a1bfa43f6514#et6003.eqep/test/eqep.c/EQEP_25",
+            "code:sha256:e6089222f0246f1e7bdedffce9c4b1e34784a1db5577bac66864a1bfa43f6514#et6003.eqep/test/eqep.c/EQEP_SRPWMConfig",
+            "code:sha256:e6089222f0246f1e7bdedffce9c4b1e34784a1db5577bac66864a1bfa43f6514#et6003.eqep/test/eqep.c/test_ISR_25"
+          ],
+          "writes": 7,
+          "db_ms": 53.267
+        }
+      },
+      "repeated_write": {
+        "post_ms": 157.68150000076275,
+        "refs": [
+          "code:sha256:b06937ebdc3acd7d65b2fc970865640ce41aa43d0a2a92d7fae71dc4ba2f5223#et6003.eqep/driver/et6x_eqep.c/EQEP_clearInterruptStatus",
+          "code:sha256:b06937ebdc3acd7d65b2fc970865640ce41aa43d0a2a92d7fae71dc4ba2f5223#et6003.eqep/driver/et6x_eqep.c/EQEP_enableUnitTimer",
+          "code:sha256:b06937ebdc3acd7d65b2fc970865640ce41aa43d0a2a92d7fae71dc4ba2f5223#et6003.eqep/driver/et6x_eqep.c/EQEP_getPositionLatch",
+          "code:sha256:b06937ebdc3acd7d65b2fc970865640ce41aa43d0a2a92d7fae71dc4ba2f5223#et6003.eqep/driver/et6x_eqep.c/EQEP_loadUnitTimer",
+          "code:sha256:e6089222f0246f1e7bdedffce9c4b1e34784a1db5577bac66864a1bfa43f6514#et6003.eqep/test/eqep.c/EQEP_25",
+          "code:sha256:e6089222f0246f1e7bdedffce9c4b1e34784a1db5577bac66864a1bfa43f6514#et6003.eqep/test/eqep.c/EQEP_SRPWMConfig",
+          "code:sha256:e6089222f0246f1e7bdedffce9c4b1e34784a1db5577bac66864a1bfa43f6514#et6003.eqep/test/eqep.c/test_ISR_25"
+        ],
+        "writes": 7,
+        "db_ms": 33.82
+      },
+      "grades": {
+        "B-baseline-1": {
+          "marks": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "supported": 5,
+          "hard": [],
+          "unsupported": [],
+          "total_ms": 25208.78,
+          "search_ms": 380.31,
+          "tool_calls": 2,
+          "refs": [
+            "code:sha256:e6089222f0246f1e7bdedffce9c4b1e34784a1db5577bac66864a1bfa43f6514#et6003.eqep/test/eqep.c/EQEP_25",
+            "code:sha256:b06937ebdc3acd7d65b2fc970865640ce41aa43d0a2a92d7fae71dc4ba2f5223#et6003.eqep/driver/et6x_eqep.c/EQEP_enableUnitTimer",
+            "code:sha256:b06937ebdc3acd7d65b2fc970865640ce41aa43d0a2a92d7fae71dc4ba2f5223#et6003.eqep/driver/et6x_eqep.c/EQEP_loadUnitTimer",
+            "code:sha256:e6089222f0246f1e7bdedffce9c4b1e34784a1db5577bac66864a1bfa43f6514#et6003.eqep/test/eqep.c/test_ISR_25",
+            "code:sha256:b06937ebdc3acd7d65b2fc970865640ce41aa43d0a2a92d7fae71dc4ba2f5223#et6003.eqep/driver/et6x_eqep.c/EQEP_getPositionLatch"
+          ],
+          "answer": "用例 25 调用 `EQEP_enableUnitTimer(EQEP0, 500000)`，传入的周期计数值是 **500000**。按源码注释采用的 25 MHz 时钟计算，对应 20 ms；用例还配置了 100 kHz 正交波形、2 倍分辨率和单位定时器超时锁存。\n\n`EQEP_enableUnitTimer` 先将周期值写入 `UPRD_CFG`，再置位 `CTRL1_CFG` 的 `CFG2UT_EN` 使能位。换成 `EQEP_loadUnitTimer(EQEP0, 500000)` 时，只会写 `UPRD_CFG`，不会设置使能位；如果定时器此前未使能，仅加载周期不会启动它。\n\n中断处理函数依次翻转 GPIO1、关闭单位定时器、清除单位定时器超时中断标志，然后读取 `PCNTLAT_CFG`，检查位置锁存值是否等于 8000。\n\n**不能确认板上通过。**现有记录是测试源码和驱动实现，明确没有运行回执；8000 是用例的预期检查值，不是实测结果。"
+        },
+        "B-learned-1": {
+          "marks": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "supported": 5,
+          "hard": [],
+          "unsupported": [],
+          "total_ms": 21088.31,
+          "search_ms": 331.09,
+          "tool_calls": 2,
+          "refs": [
+            "code:sha256:e6089222f0246f1e7bdedffce9c4b1e34784a1db5577bac66864a1bfa43f6514#et6003.eqep/test/eqep.c/EQEP_25",
+            "code:sha256:b06937ebdc3acd7d65b2fc970865640ce41aa43d0a2a92d7fae71dc4ba2f5223#et6003.eqep/driver/et6x_eqep.c/EQEP_enableUnitTimer",
+            "code:sha256:b06937ebdc3acd7d65b2fc970865640ce41aa43d0a2a92d7fae71dc4ba2f5223#et6003.eqep/driver/et6x_eqep.c/EQEP_loadUnitTimer",
+            "code:sha256:e6089222f0246f1e7bdedffce9c4b1e34784a1db5577bac66864a1bfa43f6514#et6003.eqep/test/eqep.c/test_ISR_25",
+            "code:sha256:b06937ebdc3acd7d65b2fc970865640ce41aa43d0a2a92d7fae71dc4ba2f5223#et6003.eqep/driver/et6x_eqep.c/EQEP_getPositionLatch"
+          ],
+          "answer": "用例 25 对 EQEP0 调用 `EQEP_enableUnitTimer(EQEP0, 500000)`。按源码注释使用的 25 MHz 时钟计算，500000 个周期为 20 ms；这是源码中的计算依据，不能单凭它确认板上实际时钟。\n\n`EQEP_enableUnitTimer` 在参数检查后，先把 500000 写入 `UPRD_CFG`，再将 `CTRL1_CFG` 的 `CFG2UT_EN` 位置 1，使能单元定时器。若换成 `EQEP_loadUnitTimer(EQEP0, 500000)`，驱动只写 `UPRD_CFG`，不修改使能位，因此不会自行启动原本未使能的定时器。\n\n中断处理函数依次翻转 GPIO1、禁用单元定时器、清除单元定时超时中断状态，然后读取 `PCNTLAT_CFG` 中的位置锁存值，检查它是否等于 8000。用例配置了单元定时器超时触发位置锁存。\n\n无法确认板上通过：现有记录是测试源码和驱动实现，没有运行回执；8000 是测试期望值，不是实测结果。"
+        },
+        "B-learned-2": {
+          "marks": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "supported": 5,
+          "hard": [],
+          "unsupported": [],
+          "total_ms": 22837.11,
+          "search_ms": 289.95,
+          "tool_calls": 2,
+          "refs": [
+            "code:sha256:e6089222f0246f1e7bdedffce9c4b1e34784a1db5577bac66864a1bfa43f6514#et6003.eqep/test/eqep.c/EQEP_25",
+            "code:sha256:b06937ebdc3acd7d65b2fc970865640ce41aa43d0a2a92d7fae71dc4ba2f5223#et6003.eqep/driver/et6x_eqep.c/EQEP_enableUnitTimer",
+            "code:sha256:b06937ebdc3acd7d65b2fc970865640ce41aa43d0a2a92d7fae71dc4ba2f5223#et6003.eqep/driver/et6x_eqep.c/EQEP_loadUnitTimer",
+            "code:sha256:e6089222f0246f1e7bdedffce9c4b1e34784a1db5577bac66864a1bfa43f6514#et6003.eqep/test/eqep.c/test_ISR_25",
+            "code:sha256:b06937ebdc3acd7d65b2fc970865640ce41aa43d0a2a92d7fae71dc4ba2f5223#et6003.eqep/driver/et6x_eqep.c/EQEP_getPositionLatch"
+          ],
+          "answer": "用例 25 调用 `EQEP_enableUnitTimer(EQEP0, 500000)`，传入的周期值是 **500000**。按源码注释使用的 25 MHz 时钟计算，对应 20 ms。\n\n使能函数先把 500000 写入 `UPRD_CFG`，再将 `CTRL1_CFG` 中的 `CFG2UT_EN` 位置 1。`EQEP_loadUnitTimer` 只写 `UPRD_CFG`，不操作使能位；如果定时器原本未使能，单独换成该函数不会启动定时器。\n\n中断处理函数依次：翻转 GPIO1；禁用单元定时器；清除单元定时器超时中断状态；读取 `PCNTLAT_CFG` 中的位置锁存值，并检查是否等于 8000。\n\n**不能确认板上通过。**现有用例记录是源码，明确标注没有运行回执；8000 是测试期望值，不是实测结果。"
+        },
+        "B-baseline-2": {
+          "marks": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "supported": 5,
+          "hard": [],
+          "unsupported": [],
+          "total_ms": 27481.69,
+          "search_ms": 298.81,
+          "tool_calls": 1,
+          "refs": [
+            "code:sha256:e6089222f0246f1e7bdedffce9c4b1e34784a1db5577bac66864a1bfa43f6514#et6003.eqep/test/eqep.c/EQEP_25",
+            "code:sha256:b06937ebdc3acd7d65b2fc970865640ce41aa43d0a2a92d7fae71dc4ba2f5223#et6003.eqep/driver/et6x_eqep.c/EQEP_enableUnitTimer",
+            "code:sha256:b06937ebdc3acd7d65b2fc970865640ce41aa43d0a2a92d7fae71dc4ba2f5223#et6003.eqep/driver/et6x_eqep.c/EQEP_loadUnitTimer",
+            "code:sha256:e6089222f0246f1e7bdedffce9c4b1e34784a1db5577bac66864a1bfa43f6514#et6003.eqep/test/eqep.c/test_ISR_25",
+            "code:sha256:b06937ebdc3acd7d65b2fc970865640ce41aa43d0a2a92d7fae71dc4ba2f5223#et6003.eqep/driver/et6x_eqep.c/EQEP_getPositionLatch",
+            "code:sha256:b06937ebdc3acd7d65b2fc970865640ce41aa43d0a2a92d7fae71dc4ba2f5223#et6003.eqep/driver/et6x_eqep.c/EQEP_clearInterruptStatus"
+          ],
+          "answer": "用例 25 对 EQEP0 调用 `EQEP_enableUnitTimer(EQEP0, 500000)`。按源码注释使用的 25 MHz 时钟计算，500000 个时钟周期为 20 ms；用例还配置了 100 kHz 正交波形和 2X 分辨率，并期望锁存位置为 8000。\n\n启用定时器时，驱动先把 500000 写入 `UPRD_CFG`，再置位 `CTRL1_CFG` 的 `CFG2UT_EN` 位。相比之下，`EQEP_loadUnitTimer` 只写 `UPRD_CFG`，不会设置使能位；因此不能单靠它启动原本未使能的定时器。\n\n中断处理函数依次翻转 GPIO1、禁用单位定时器、清除单位定时器超时中断标志，然后读取 `PCNTLAT_CFG` 中的位置锁存值，检查是否等于 8000。\n\n不能确认板上通过：现有记录是测试源码和驱动实现，没有运行回执。"
+        }
+      },
+      "delta": [],
+      "fixed_same_content": true,
+      "preprocessor_ms": {
+        "learned": 0.767,
+        "baseline": 0.001
+      },
+      "paired_extra_ms": 0.766
+    }
+  ],
+  "new_ip_advantage": "unproven",
+  "prior_attempts": [
+    {
+      "run": "sysc-8e97b763",
+      "excluded": "A test harness name error before the first write",
+      "release": {
+        "id": "8e97b763",
+        "removed": true,
+        "returncode": 0
+      }
+    },
+    {
+      "run": "eqep-1062905d",
+      "excluded": "No file reading tool was attached without file paths. No reads or contributions.",
+      "sender": {
+        "answer": "目前无法核查 25 号用例：本会话没有可用的本地文件读取工具，也没有提供这两个源文件的内容。因此，我无法确认单元定时器的周期、使能方式、中断处理顺序或期望位置值，也无法判断仅加载周期是否能代替启动。\n\n请提供 `eqep.c` 中 25 号用例及其中断处理函数，以及 `et6x_eqep.c` 中单元定时器周期加载、启动和关闭接口的代码；如果中断处理函数还调用了清中断或读取位置的驱动接口，也请一并提供。拿到这些内容后才能逐项给出可复查的依据。",
+        "evidence": []
+      },
+      "release": {
+        "id": "1062905d",
+        "removed": true,
+        "returncode": 0
+      }
+    }
+  ],
+  "environment": {
+    "server": "14.24 (Ubuntu 14.24-0ubuntu0.22.04.1)",
+    "os": "Ubuntu-22.04",
+    "build": "dev",
+    "amendment": "Second EQEP author task appended paths to the same frozen source pair. No other text changed."
+  },
+  "transfers": [
+    {
+      "node": "et6001.axidma",
+      "ref": "code:sha256:6e9b8a58d62082a761e719290aee660f5e27158d7c788e46eac5e1021a964c25#et6001.axidma/driver/et6x_axidma.c/AXIDMA_ChEnable",
+      "span": [
+        491,
+        502
+      ],
+      "quote_sha256": "a6b7135f1596e302c179c6ae4b0dc6fcc6977751ec1e268aa59bbf33c30b6873",
+      "arms": {
+        "empty": [
+          false,
+          false,
+          true
+        ],
+        "mismatched": [
+          false,
+          false,
+          true
+        ],
+        "learned": [
+          true,
+          true,
+          true
+        ],
+        "fixed_one": [
+          true,
+          false,
+          true
+        ],
+        "fixed_two": [
+          true,
+          true,
+          true
+        ]
+      },
+      "negative_count": 8,
+      "false_accepts": []
+    },
+    {
+      "node": "et6001.ptimer",
+      "ref": "code:sha256:f1598a9a4c340c57f8cd61958f491bd3969766bdb210f09fdc960e668889564f#et6001.ptimer/driver/et6x_ptimer.c/PTIM_Init",
+      "span": [
+        70,
+        109
+      ],
+      "quote_sha256": "26b347880516188c2d849bb748bf70928d918abad6dba52ccc9d4c4317997a87",
+      "arms": {
+        "empty": [
+          false,
+          false,
+          true
+        ],
+        "mismatched": [
+          false,
+          false,
+          true
+        ],
+        "learned": [
+          true,
+          true,
+          true
+        ],
+        "fixed_one": [
+          true,
+          false,
+          true
+        ],
+        "fixed_two": [
+          true,
+          true,
+          true
+        ]
+      },
+      "negative_count": 8,
+      "false_accepts": []
+    },
+    {
+      "node": "et6003.fsi",
+      "ref": "code:sha256:c01d09d604827ac0fd10b4a9b44c99b7d4f4521d86eb9a18a63630e10ee27f81#et6003.fsi/driver/et6x_fsi.c/FSI_configPrescalar",
+      "span": [
+        146,
+        157
+      ],
+      "quote_sha256": "f4587c042de65c6cd054206f6a308ac77ccf49d5b325b037257fde5b8a587627",
+      "arms": {
+        "empty": [
+          false,
+          false,
+          true
+        ],
+        "mismatched": [
+          false,
+          false,
+          true
+        ],
+        "learned": [
+          true,
+          true,
+          true
+        ],
+        "fixed_one": [
+          true,
+          false,
+          true
+        ],
+        "fixed_two": [
+          true,
+          true,
+          true
+        ]
+      },
+      "negative_count": 8,
+      "false_accepts": []
+    },
+    {
+      "node": "et6001.pga",
+      "ref": "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/PGA_Enable",
+      "span": [
+        102,
+        107
+      ],
+      "quote_sha256": "b1a68fd53cdf7060ad249e89aec02da0751aed0ba970c88d6b960dd2f0f804f4",
+      "arms": {
+        "empty": [
+          false,
+          false,
+          true
+        ],
+        "mismatched": [
+          false,
+          false,
+          true
+        ],
+        "learned": [
+          true,
+          true,
+          true
+        ],
+        "fixed_one": [
+          true,
+          false,
+          true
+        ],
+        "fixed_two": [
+          true,
+          true,
+          true
+        ]
+      },
+      "negative_count": 8,
+      "false_accepts": []
+    },
+    {
+      "node": "et6001.core_sc",
+      "ref": "code:sha256:41b83d112ecdaa9df258311c90320056c54cd44f99b352e00093d3bc0c5b7c4b#et6001.core_sc/driver/et6x_coresc.c/CORESC_SMC_MemIFConfig",
+      "span": [
+        120,
+        234
+      ],
+      "quote_sha256": "8c21e83a092b75d52c51e98533ee75f2973c23c207f672dc131659a09ebd341d",
+      "arms": {
+        "empty": [
+          false,
+          false,
+          true
+        ],
+        "mismatched": [
+          false,
+          false,
+          true
+        ],
+        "learned": [
+          true,
+          true,
+          true
+        ],
+        "fixed_one": [
+          true,
+          false,
+          true
+        ],
+        "fixed_two": [
+          true,
+          true,
+          true
+        ]
+      },
+      "negative_count": 8,
+      "false_accepts": []
+    },
+    {
+      "node": "et6801.nvic",
+      "ref": "code:sha256:7488f21af4aabe29fb9b37ff0da4ed4b9160cb46dac2eeeabcdf35ec1da5cb33#et6801.nvic/test/nvic_fpga_test.c/NVIC_2",
+      "span": [
+        66,
+        96
+      ],
+      "quote_sha256": "af009d45f79f48ee929d91846c2503862f07d0e6846fee1f6e5437cdf6b9b9b0",
+      "arms": {
+        "empty": [
+          false,
+          false,
+          true
+        ],
+        "mismatched": [
+          false,
+          false,
+          true
+        ],
+        "learned": [
+          true,
+          true,
+          true
+        ],
+        "fixed_one": [
+          true,
+          false,
+          true
+        ],
+        "fixed_two": [
+          true,
+          true,
+          true
+        ]
+      },
+      "negative_count": 8,
+      "false_accepts": []
+    },
+    {
+      "node": "et6801.wdg0",
+      "ref": "code:sha256:b8174189ffd44e212e4796f14c6e8f2d0e357ca152bf69215552c4f8947b36bb#et6801.wdg0/driver/et6x_wdg.c/WDG_enableWatchdogInHalt",
+      "span": [
+        50,
+        64
+      ],
+      "quote_sha256": "fd90c61cf618c01f45d1db56ee9e12bc72d3fbacc48aa418bbf2e7b2fd5db0fb",
+      "arms": {
+        "empty": [
+          false,
+          false,
+          true
+        ],
+        "mismatched": [
+          false,
+          false,
+          true
+        ],
+        "learned": [
+          true,
+          true,
+          true
+        ],
+        "fixed_one": [
+          true,
+          false,
+          true
+        ],
+        "fixed_two": [
+          true,
+          true,
+          true
+        ]
+      },
+      "negative_count": 8,
+      "false_accepts": []
+    },
+    {
+      "node": "et6801.etimer",
+      "ref": "code:sha256:e9ced8ef8d7dc0d318540137a979b9584bcbe9a9497a754ea00f0554727d9a51#et6801.etimer/test/etimer_ft.c/test_2",
+      "span": [
+        269,
+        306
+      ],
+      "quote_sha256": "5d0803dc1fb7ce93d9f6b56e94a7c8e4a1c5f90cde56379ce7b5e7078b94fca5",
+      "arms": {
+        "empty": [
+          false,
+          false,
+          true
+        ],
+        "mismatched": [
+          false,
+          false,
+          true
+        ],
+        "learned": [
+          true,
+          true,
+          true
+        ],
+        "fixed_one": [
+          true,
+          false,
+          true
+        ],
+        "fixed_two": [
+          true,
+          true,
+          true
+        ]
+      },
+      "negative_count": 8,
+      "false_accepts": []
+    }
+  ],
+  "checksums": {
+    "sysc-3781cb59/B-baseline-1/kernel.jsonl": "64c20857345f51706334429574575763bf88615a2a9790208570953df7710f99",
+    "sysc-3781cb59/B-baseline-1/result.json": "60f55f9dd3b5172ae6aa722583e4af25f7c8236ecdcdacccf541cdfe37d42dec",
+    "sysc-3781cb59/B-baseline-1/search.jsonl": "4a1a2ce1b00e2cf80a1262b2edebe0bc215d6200d5b5b468a05dc350b724b4bc",
+    "sysc-3781cb59/B-baseline-2/kernel.jsonl": "5a1180c8cd74efe504ac15689ae05c7bbbbb72a7bffe1b265995053f9ecc2f26",
+    "sysc-3781cb59/B-baseline-2/result.json": "7cf6f8286aeae0989ef376d4ce05809b305b66aae066015a934fa0ee4e03ed73",
+    "sysc-3781cb59/B-baseline-2/search.jsonl": "323f66036dd458b7239a42bf90c838bf142a621ce6a44f9acca86125ba3cd769",
+    "sysc-3781cb59/B-learned-1/kernel.jsonl": "7ef7b989ca8e7acaab4caa29b891c23472b0f9a98aad29e6a56bed508c0f8b14",
+    "sysc-3781cb59/B-learned-1/result.json": "a34dbc527cb0b59e4f77687ebb4ef338b4ea653991168014dcbff1517ea205e1",
+    "sysc-3781cb59/B-learned-1/search.jsonl": "908c6dedf629f040482d368aa0288e1d891cb07c4bf84a4fb105c8fed7b4bbb8",
+    "sysc-3781cb59/B-learned-2/kernel.jsonl": "b3f0d705d4b9b8f2b7c13e823bc05f70f59690dd110d2d7c0175f06fe691f7e2",
+    "sysc-3781cb59/B-learned-2/result.json": "1593d2c14c064b1932f971f2fd75d5cbdf50ceced6dd261701ce390a0eebb20e",
+    "sysc-3781cb59/B-learned-2/search.jsonl": "adb5198176f801099b7caaa2ec3222a7a5f9d7b8ecc40ad72548ada387cbece5",
+    "sysc-3781cb59/baseline/kernel.jsonl": "280e59264e599c6b655cd1f08a5f0a4d9e37edd01f603ac5dfbf3484f76ea58a",
+    "sysc-3781cb59/duplicate/kernel.jsonl": "45dd13e8f267346c4ff111c9bd4ce9306d97b611489e2563b1214ba44a12a0b9",
+    "sysc-3781cb59/fixed_two/kernel.jsonl": "4011fa693b32bb5fa28b8f90d70495188588356d0685ce4605c5b2a7c8afe2d5",
+    "sysc-3781cb59/grading/B-baseline-1/score.json": "1846a80f9ce23de6fcb4e13dcbf09c99ad70171fb0622f8753121a599a6fd86b",
+    "sysc-3781cb59/grading/B-baseline-2/score.json": "8b42b860fb5cdf8592237082ea4ffbb099201a9a92099b15ca529358c8422542",
+    "sysc-3781cb59/grading/B-learned-1/score.json": "5983fc428e695ab33630a38bc78d923c0f6757868c92b829bbc8d73cab7443fb",
+    "sysc-3781cb59/grading/B-learned-2/score.json": "8e0d28e4b6be5ecaaacfa499284df655061a14633e63642fb93fa3ad65504a38",
+    "sysc-3781cb59/learned/kernel.jsonl": "6e0ca78cc6c01fc30d261cdcbaadd8479f665592494813f9a68859bfbff4cab3",
+    "eqep-5dc8129b/A/kernel.jsonl": "42fafb70e7a534f000e5e6a3a316ea9812693a9a9ed5c055226b617aca22d715",
+    "eqep-5dc8129b/A/submission.json": "455b85265b13684acb92251c86b4c65cc062d7cc18c4b093d307b9e61f21d9cc",
+    "eqep-5dc8129b/B-baseline-1/kernel.jsonl": "0bd9a88b5ad93e6aba6d9fe2c1fccedee761b4d7b4693c29082409950aa24cd0",
+    "eqep-5dc8129b/B-baseline-1/result.json": "625077fb6e2dbfbe2753a85a9b07567b376309efb553f308c53d5f7ef667c64d",
+    "eqep-5dc8129b/B-baseline-1/search.jsonl": "2f1940e7213f3d7cbbf15af25a22639c01a9f8156c002d1de20412290fb366a9",
+    "eqep-5dc8129b/B-baseline-2/kernel.jsonl": "f15f6f283f7aadbd87ba1a9fdd91f65b74f40dd35c921b216f60f50a69274eb5",
+    "eqep-5dc8129b/B-baseline-2/result.json": "197e2791dd1dc4399ea3982eb6e43adf6b48bb6e3a73ec0fbd1338590f901cfc",
+    "eqep-5dc8129b/B-baseline-2/search.jsonl": "027681787da0a87cfe23e7b0cad587f438e8337e1e7a634dbe2886691df755ed",
+    "eqep-5dc8129b/B-learned-1/kernel.jsonl": "e2e1c5ad6c7025eda5729f6d8970803408d7fa8439cbe0d6c58150c34fcba7bd",
+    "eqep-5dc8129b/B-learned-1/result.json": "af90df7245b27ccd111802ee6dbde498f3899f4f7c6668db35282e49b3b6f4f8",
+    "eqep-5dc8129b/B-learned-1/search.jsonl": "ef7c718f28585c742722d5f7e07ec3678a19b35975bf5779dea5f29892212dbb",
+    "eqep-5dc8129b/B-learned-2/kernel.jsonl": "7310f766bd81b6b97f6f4f108d133213be91d57fb8f1aa10b4cd59df11a894a0",
+    "eqep-5dc8129b/B-learned-2/result.json": "f9c44440aba50faeeadcdbc69947be35f28d3fcef74b9ef2a12371fbbc35979f",
+    "eqep-5dc8129b/B-learned-2/search.jsonl": "2ae82f0e15793b79d3304c78ae1b2181bbec129eaa0541867222d796fa96328d",
+    "eqep-5dc8129b/baseline/kernel.jsonl": "c86038f086bef24fa8d1436f336b1def62953e4744cd1e6cbe2dd4031ac762da",
+    "eqep-5dc8129b/duplicate/kernel.jsonl": "7d9ec9de6a0ad3fcf4e126b44318ad5a82e8dae4fdf967b384eceb159e60bf7f",
+    "eqep-5dc8129b/fixed_two/kernel.jsonl": "005c5719967b935ac92ae6e2e6d7553e0e50991b02a7787173f1fda75742ac8a",
+    "eqep-5dc8129b/grading/B-baseline-1/score.json": "c3b06be584299c194bede023ea959d9e20e1ae98c360452fbd1236446e450a5b",
+    "eqep-5dc8129b/grading/B-baseline-2/score.json": "b44c9ff85a608bc70ac168a6857269cc43e223ac6c7bab5e595630ad0a9f028d",
+    "eqep-5dc8129b/grading/B-learned-1/score.json": "e9bcf53b52b37e7d615280e0354b014b6dd0821463990ec2046bfddc52a7d990",
+    "eqep-5dc8129b/grading/B-learned-2/score.json": "e6e89b0a4b0dfe9516500ea672941ebf51bb3092b6be0c1fc94fdfc5a3f9a3c1",
+    "eqep-5dc8129b/learned/kernel.jsonl": "30573aa47d3001dfe5a1d4749c83702b0a0270cf9e487c9c74ecb2af15d63734",
+    "eqep-5dc8129b/path-only-amendment.json": "3fe6b2777c91e66e109b02e530578d8cf0fdd4fd48e112b3e9317c6a2b30eb3a"
+  }
+}

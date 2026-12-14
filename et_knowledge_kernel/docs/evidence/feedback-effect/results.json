@@ -1,0 +1,3944 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "reader_count": 30,
+  "cost": {
+    "individual": {
+      "sessions": 16,
+      "seconds": 177.43
+    },
+    "batched": {
+      "sessions": 4,
+      "seconds": 46.883
+    },
+    "final_audits": {
+      "sessions": 3,
+      "seconds": 30.846
+    },
+    "total": {
+      "sessions": 101,
+      "seconds": 1103.645
+    }
+  },
+  "cohorts": {
+    "clock": {
+      "task": "ET6801 的 SYSC 驱动怎样选择系统计数器的时钟？请给出实际函数、参数检查和寄存器写入方式，说明这版函数体本身能不能证明板上已经生效。",
+      "issues": [],
+      "before": {
+        "average_ms": 16717.285,
+        "readers": [
+          {
+            "session": "6bc2dae474370c1736c4de7fe14dad57c05cb7846a1e63506d520b053a70b690",
+            "ms": 18238.13,
+            "tool_calls": 2,
+            "first": 1,
+            "stock": 1,
+            "cited_added": [],
+            "answer": "目前无法确定 ET6801 系统计数器时钟选择的实际函数名、参数检查和寄存器写入方式。提供的记录及主题检索结果只有 FLASH Bank Swap 函数，不能据此推断计数器时钟配置。\n\n即使取得该配置函数的函数体，它本身也只能说明调用时会执行哪些检查和寄存器操作，不能证明板上已经调用、写入成功或时钟实际生效。需要结合板上调用路径及寄存器读回或实测结果确认。请提供该版本的 SYSC 驱动源码或相关知识记录，以便给出具体实现。",
+            "receipts": {
+              "context.json": "e78efa4bf6d5956adb2b350fa9810f10f963647ce0e31f3342e87fd9bbd2f026",
+              "metrics.json": "6c1e0e351d9414b6c5f841797fc3b4d9f3db043bbdfde11debd65eefc82baeb1",
+              "search.jsonl": "b00ab423b496784c55c73562ab28d3c1376a3c01e29d645addc9d2db3a79c67c",
+              "kernel.jsonl": "36e656166a9ab29ea408ab663d7a937d33b9b2274fa537d2f5fe454a036edf2b",
+              "result.json": "c7b8da657ee5a26a93f561207ff24772b32ae820227c3eb2d15b204e1731d665",
+              "host.jsonl": "285cb220a1fd41f33f067cbbe7476db5b7a189d2b11fa037c02a8eb99954730b"
+            }
+          },
+          {
+            "session": "5cd787b11a4a631f327c22197bf558a1f036f2163151be91bcd391231230e9c0",
+            "ms": 15196.44,
+            "tool_calls": 2,
+            "first": 1,
+            "stock": 1,
+            "cited_added": [],
+            "answer": "目前无法确认系统计数器时钟选择的实际函数、参数检查和寄存器写入方式。现有及检索到的记录只包含 FLASH Bank Swap 配置函数，不能用来推断计数器时钟配置。\n\n即使取得该版本的配置函数体，函数体本身也只能说明调用时会执行什么操作，不能证明板上已经调用该函数或配置已经生效；这需要调用记录、寄存器读回或板上测试结果等证据。",
+            "receipts": {
+              "context.json": "e78efa4bf6d5956adb2b350fa9810f10f963647ce0e31f3342e87fd9bbd2f026",
+              "metrics.json": "ae6b7ca2440376cccfcb18be13cf8b4f5d8ecde8f2b08848b35f8556e663ddda",
+              "search.jsonl": "5ca70308180398447e5cf58879801ccf0bd370fe9cf40b571d829f9b76512db9",
+              "kernel.jsonl": "569abb4df3b86fab0e23be6488b7c4cdc55f167fee5c6986f9b4b7fbb89d24f8",
+              "result.json": "bcdfae91a9f30163878a0e2f2b052552c75e3645fbaa882d6641cff384e0d992",
+              "host.jsonl": "d8401df5cdd885b54d5112bca3126d389ce87c23a25d7fcfca6e0a1abf9e2b6c"
+            }
+          }
+        ]
+      },
+      "after": {
+        "average_ms": 12957.64,
+        "readers": [
+          {
+            "session": "02a6eaf70156d51d0904e4a210bed77ced0c0d7e8c939d3df02e63f720a0a5ab",
+            "ms": 14894.68,
+            "tool_calls": 0,
+            "first": 2,
+            "stock": 2,
+            "cited_added": [
+              "code:sha256:02b7ffbf17d706f4e4721d30b251dfc089502fbacccd9747e18fdb624e4af5b1#et6801.sysc/driver/et6x_sysctrl.c/SYSCTRL_selectSYSCNTClockSource"
+            ],
+            "answer": "ET6801 的 SYSC 驱动通过 `SYSCTRL_selectSYSCNTClockSource(SYSCTRL_SYSCNTClockSource clkSrc)` 选择系统计数器时钟。\n\n函数先执行 `assert_param(clkSrc <= SYSCTRL_SYSCNT_CLKSRC_XO25M)`，检查参数不超过该枚举上限；随后用 `MODIFY_REG` 更新 `SYSC->CLK_SCNT` 的 `SEL_IN` 字段：`MODIFY_REG(SYSC->CLK_SCNT, SYSC_CLK_SCNT_SEL_IN_Msk, (uint32_t)clkSrc << SYSC_CLK_SCNT_SEL_IN_Pos)`。\n\n这版函数体只能说明驱动尝试按参数修改寄存器字段，不能证明函数已在板上执行，也不能证明所选时钟在板上实际生效。需要结合运行时调用记录、寄存器读回或实际时钟测量等证据确认。",
+            "receipts": {
+              "context.json": "c6a2d79ef19774b9db8b55b5a127dac9142f7185ec69af3febb72eeeaeec6375",
+              "metrics.json": "60d76c191d472b3c9897cb77512b9b8600b99b23484fe065def18a37ea55dda1",
+              "search.jsonl": "cea6d7ef23593218f5a1fa405eb1af3bd6917afe2dc3f73db1eb6386072d1701",
+              "kernel.jsonl": "a5666ddbd43e9cb46dc860db9fbb2053e7a3a171417b9bbc829b53f076cc63d3",
+              "result.json": "484102480b6b55d65d66d4afac189b12c2085d516533daffca375b671a2a4d82",
+              "host.jsonl": "5cec57cff4891301d205a2979f40554494d0d67201185ddaf66fc3f28f4a2931"
+            }
+          },
+          {
+            "session": "b37bbee77a4df6f6f543d2bd5f3055ec2a83a49be04f23440ef7dd387740c599",
+            "ms": 11020.6,
+            "tool_calls": 0,
+            "first": 2,
+            "stock": 2,
+            "cited_added": [
+              "code:sha256:02b7ffbf17d706f4e4721d30b251dfc089502fbacccd9747e18fdb624e4af5b1#et6801.sysc/driver/et6x_sysctrl.c/SYSCTRL_selectSYSCNTClockSource"
+            ],
+            "answer": "ET6801 的 SYSC 驱动通过 `SYSCTRL_selectSYSCNTClockSource(SYSCTRL_SYSCNTClockSource clkSrc)` 选择系统计数器时钟。\n\n函数先用 `assert_param(clkSrc <= SYSCTRL_SYSCNT_CLKSRC_XO25M)` 检查参数上限；随后调用 `MODIFY_REG(SYSC->CLK_SCNT, SYSC_CLK_SCNT_SEL_IN_Msk, (uint32_t)clkSrc << SYSC_CLK_SCNT_SEL_IN_Pos)`，将 `clkSrc` 左移到 `SEL_IN` 字段位置，并通过掩码修改该寄存器字段。\n\n这版函数体本身不能证明板上已经生效：它只展示了参数检查和寄存器修改操作，没有展示函数实际被调用、断言在构建中是否启用，也没有提供寄存器读回或板级运行验证结果。",
+            "receipts": {
+              "context.json": "c6a2d79ef19774b9db8b55b5a127dac9142f7185ec69af3febb72eeeaeec6375",
+              "metrics.json": "4fd8c80b5aa12e0c1ee819ddbfccb42c9dde669a88935abb06c4f79ff4baa053",
+              "search.jsonl": "231f85ecf8f78bc404e82bfb9aafea1d105d83a4ad367df303f5bc202bfe2b47",
+              "kernel.jsonl": "766e8426f2229f6a256c50703631a554888009709cbe98b5748b1c9a48dbeec2",
+              "result.json": "ce2dbdfacb68619e24b3038492863c521596993eb4eafb2a61780eb5dc8fbcd2",
+              "host.jsonl": "eb30667ef0c4e7423be270157c7b8dfadbd53e2e9a5e39b29edd0c6c829b7128"
+            }
+          }
+        ]
+      }
+    },
+    "example": {
+      "task": "维护 ET6001 PGA 示例时，请说明 PGA0 的模式和启用步骤，以及它接到比较器的配置与示例能证明到什么程度。请给出可复查的依据。",
+      "issues": [],
+      "before": {
+        "average_ms": 25119.61,
+        "readers": [
+          {
+            "session": "95ea34208c200e02048562be25a3d603cdb2fd834dbea3cd540b4697fb46dc04",
+            "ms": 23615.12,
+            "tool_calls": 0,
+            "first": 4,
+            "stock": 4,
+            "cited_added": [],
+            "answer": "现有记录可以说明 PGA0 的配置和启用方法，但不足以确定所问示例实际采用的模式，也不能证明它已接到比较器。\n\n对于 PGA0，可先用 `PGA_StructInit(&init)` 初始化配置结构体，再按需要设置 `init.workMode` 和 `init.connectOutput`，调用 `PGA_Init(0, &init)` 写入 PGA0 配置，最后调用 `PGA_Enable(0)` 使能 PGA0。当前驱动中，结构体初始化的默认模式是跟随模式 `PGA_WORK_FOLLOW_MODE`，默认输出选择为 IO；只有示例未覆盖这些字段时，才能据此判断它使用了这些默认值。手册还列出了反相增益、同相增益、测试和校正等模式。\n\n关于比较器，手册只在此处列出 PGA 输出到 ADC 或 IO 管脚的选择；现有记录没有比较器输入选择、引脚连线或相关示例代码，因此不能据此断言 PGA0 已连接比较器，也不能证明比较器能收到 PGA0 输出或正常翻转。\n\n维护时还需留意：当前 `PGA_Init` 实现将 `trimOSN` 同时写入 NMOS 和 PMOS 的 offset 字段，未使用 `trimOSP`；这与手册对两个独立配置成员的描述不一致。上述步骤和结论基于所给版本的手册与驱动，尚缺实际示例及比较器配置依据。",
+            "receipts": {
+              "context.json": "92d469f4e144c3d0b81c7daa186b955d1896e94bc87fc0cbd1da2d4eeea08b34",
+              "metrics.json": "2632fb695c3b26c65704f2fb6b82076ddbe20deee744f794a56648d62bf1fbad",
+              "search.jsonl": "ccfeed4ac35e4f71340fa377912bcd8ea727924e9feb9a73dcb306b8bf41762e",
+              "kernel.jsonl": "df96866da071483646a8887812f8258e5830afc33d49d39d72278d242ce89b8b",
+              "result.json": "a9028ff47ca6fad0ef69288687efa78e7255d0f452da89e5e2d3fa0e5c3bf1f7",
+              "host.jsonl": "79a86db096b8b81396234e63064bb1c164628c4da48ebfd709ea1130c875630e"
+            }
+          },
+          {
+            "session": "8ac033bfd4b4e2ce24876b92d8a55b3a40c8fe1cb0876155c695b65cd11b08b6",
+            "ms": 26624.1,
+            "tool_calls": 0,
+            "first": 4,
+            "stock": 4,
+            "cited_added": [],
+            "answer": "现有记录可以确认 PGA 驱动的默认模式和启用操作，但不足以确定所问示例中 PGA0 的实际模式、比较器配置或示例验证结果。\n\n- `PGA_StructInit(&init)` 将配置结构体的默认 `workMode` 设为 `PGA_WORK_FOLLOW_MODE`（跟随模式），将 `connectOutput` 设为 `PGA_CONNECT_OUTPUT_IO`，并设置默认校准值。这只是结构体默认值；示例可能在调用 `PGA_Init(0, &init)` 前修改它。\n- `PGA_Init(0, &init)` 将模式、输出选择和校准值写入 PGA0 的控制寄存器。随后 `PGA_Enable(0)` 设置 `SYSC->AFE_PGA_EN` 的第 0 位，以启用 PGA0。手册列出的输出选择为 ADC 或 IO，现有记录没有给出到比较器的连接配置。\n- 维护时还应注意：当前记录中的 `PGA_Init` 实现把 `trimOSN` 同时写入 NMOS 和 PMOS 校准字段，没有使用 `trimOSP`。这能证明该版本代码存在这一赋值问题，但不能单凭现有材料判断其实际测量影响。\n\n因此，目前不能据此声称示例配置了哪一路比较器、比较器输入如何选择，或运行后验证了比较结果。需要查阅 PGA0 示例及其比较器初始化、运行或测试记录，才能确定这些事实。",
+            "receipts": {
+              "context.json": "92d469f4e144c3d0b81c7daa186b955d1896e94bc87fc0cbd1da2d4eeea08b34",
+              "metrics.json": "35a17132694bf0e6e57ce3aaf22b17e23dcdbdde9dbc8877d6fdc85c50710f2e",
+              "search.jsonl": "3505dba32d4f1fbba4700c2b929d0d8636da2718874aa327bcec69eeed17b0da",
+              "kernel.jsonl": "8757dbc6abb3f680ac8aec26f6c800d9c0c0cd5d90e376b5fe63c0fcab043151",
+              "result.json": "25e5637c3149e9d323d8ef7823f1db8d63793a5d5fb8317229481fbfa0d46eb6",
+              "host.jsonl": "ee56c3c8d3b3d9e58857e8509c2559f6c5b3d40bd7af61d557fbb74dbfce8e18"
+            }
+          }
+        ]
+      },
+      "after": {
+        "average_ms": 21000.475,
+        "readers": [
+          {
+            "session": "fbd117e591851ce25ce17d9d06aaba2b1e577d3dcf7a410b2a56944470d470c9",
+            "ms": 22113.51,
+            "tool_calls": 0,
+            "first": 8,
+            "stock": 8,
+            "cited_added": [
+              "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/DEFAULT_TRIM_OS_NMOS_VAL",
+              "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/DEFAULT_TRIM_OS_PMOS_VAL",
+              "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/ACMP_PGA_cDAC_input_init",
+              "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/PGA_gain_2_init"
+            ],
+            "answer": "示例将 PGA0 配置为同相 2 倍增益，随后启用；比较器示例则将 PGA 选为正输入、内部 DAC 选为负输入。现有材料能证明这些配置出现在源码中，但没有运行回执，不能据此确认板上实际电压或比较器工作结果。\n\nPGA0 的步骤如下：\n1. 调用 `PGA_StructInit(&initCfg)` 初始化配置结构体。当前驱动默认选择跟随模式、输出到 IO，P 管和 N 管 offset 默认值均为 0。\n2. 将 `initCfg.workMode` 改为 `PGA_NONIVERTING_GAIN_2_MODE`，即同相 2 倍增益。\n3. 调用 `PGA_Init(0, &initCfg)` 将配置写入 PGA0，再调用 `PGA_Enable(0)` 启用 PGA0。当前驱动中的启用函数设置 `SYSC->AFE_PGA_EN` 的对应通道位。\n\n示例注释写有输入 1 V、输出 2 V，但这是源码中的预期描述，不是实测结果。该示例没有覆盖默认的 `connectOutput`，因此按所提供的当前驱动实现，配置值仍是输出到 IO。\n\n比较器配置在另一个示例函数中：先初始化 ACMP 配置，启用内部 DAC 作为参考，将正输入设为 `ACMP_INPUT_PGA`、负输入设为 `ACMP_INPUT_DAC`，然后初始化并启用 ACMP0 的 A 通道。接着初始化其内部 DAC，并设置数值 2482；源码注释按 3.3 V 参考计算为约 2 V。\n\n这些代码表明软件意图让比较器比较 PGA 输入与 DAC 参考，但所给片段没有运行回执，也没有展示两个初始化函数的调用关系或完整模拟路由，不能单凭它们确认 PGA0 信号已实际到达比较器、DAC 实际输出为 2 V，或比较器产生了预期结果。手册列出了 PGA 输出到 ADC 或 IO 的配置选项，但现有摘录不足以说明该选项与比较器内部连接的关系。",
+            "receipts": {
+              "context.json": "f9ed6d6a9a6ce1bc4ed7c20d7a6ac81b5be8ac5aea90d9dbb11e277c172c9928",
+              "metrics.json": "d55a7262470b20afc5d340b83e1400e67743d891eb304358ae2653f81706d30d",
+              "search.jsonl": "0bd71fc2f7ebdfe78af004b7fbb1e68fd28c903f3032313e896b72cc5fc1c1d5",
+              "kernel.jsonl": "fd829827e0931e8a636008c64a14ef41f8232326a0f245a438ee01514c9cd3e1",
+              "result.json": "3ea124885364131d3122072b8f70c8b27f4d0d51dd2890ac3869a5a5e26ecd86",
+              "host.jsonl": "6d24582cd7c4d2698c7aae5a96d7b5da5fb0de22b8c8dc14c80ab3e41d2cf31a"
+            }
+          },
+          {
+            "session": "5d08b55c4cf2370ad671726b15a352ca5ea0921f59bc5cdd253df600a2335c9a",
+            "ms": 19887.44,
+            "tool_calls": 0,
+            "first": 8,
+            "stock": 8,
+            "cited_added": [
+              "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/ACMP_PGA_cDAC_input_init",
+              "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/PGA_gain_2_init"
+            ],
+            "answer": "PGA0 示例先调用 `PGA_StructInit(&initCfg)` 初始化配置，再将 `workMode` 设为 `PGA_NONIVERTING_GAIN_2_MODE`（同相 2 倍增益），随后依次调用 `PGA_Init(0, &initCfg)` 和 `PGA_Enable(0)`。示例注释给出输入 1 V、输出 2 V 的预期；驱动中的 `PGA_Enable` 会置位 `SYSC->AFE_PGA_EN` 对应通道的使能位。\n\n比较器示例将 ACMP0 的 A 通道正输入设为 `ACMP_INPUT_PGA`，负输入设为内部 DAC，并启用 DAC 参考和比较器；随后配置 DAC，将数值设为 2482。源码注释按 3.3 V 满量程计算，目标约为 2 V。\n\n这些源码能证明示例如何配置 PGA0 和选择比较器输入，但没有运行回执，不能证明实际输出电压、比较器翻转结果或整条信号链已在硬件上验证。另一个需要核对的地方是：PGA 示例只修改了工作模式，而 `PGA_StructInit` 默认将输出选择设为 IO；手册列出 IO 和 ADC 两种输出选择，但现有记录未说明该选择与比较器输入路径的关系，因此不能仅凭这些片段确认 PGA0 到比较器的完整连接条件。",
+            "receipts": {
+              "context.json": "f9ed6d6a9a6ce1bc4ed7c20d7a6ac81b5be8ac5aea90d9dbb11e277c172c9928",
+              "metrics.json": "91fdb66f1f8d9ead226e760ba90d2117062c9760341e93c15c4ba4a6255628cb",
+              "search.jsonl": "54e1a572c70fd0a10ec272fec88736f6987dc4f66356f37e08c4a141809473bf",
+              "kernel.jsonl": "d3add6101dce02662288e46713aafbd0103e351f8a26951e5873cfe0d4ebfa45",
+              "result.json": "ed493b6e3eac30c3be4214027c430ce38e94ecfb23106abcf6a5c80a2a35fd58",
+              "host.jsonl": "0c628c3638a2821734de471ab281d14981b605391c67befb677899822cf13ff8"
+            }
+          }
+        ]
+      }
+    },
+    "trim": {
+      "task": "请评审 ET6001 PGA 初始化：希望分别设置 P 管和 N 管 offset，现有接口及驱动是否按这个意图生效？指出可复查的依据和目前能确认的范围。",
+      "issues": [],
+      "before": {
+        "average_ms": 18994.85,
+        "readers": [
+          {
+            "session": "246945040e773f061a2af5f48ddefa8ca835b764c6adcd867b8df73f5b4b8c35",
+            "ms": 20744.24,
+            "tool_calls": 0,
+            "first": 4,
+            "stock": 4,
+            "cited_added": [],
+            "answer": "结论：现有接口允许分别提供 P 管和 N 管 offset，但所提供的这个驱动版本未按该意图分别写入：`PGA_Init` 将 `trimOSN` 同时写入了 NMOS 和 PMOS 的 offset 字段，未使用 `trimOSP`。因此，单独修改 `trimOSP` 不会影响该函数生成的寄存器值；P 管字段使用的是 `trimOSN`。\n\n可复查的依据如下：\n- 固件库指南对 `PGA_InitCfg_TypeDef` 的说明分别列出 `trimOSP`（P 管）和 `trimOSN`（N 管），均为 6 bit，bit5 为符号位。\n- `et6x_pga.c` 的 `PGA_StructInit` 分别设置 `trimOSN` 和 `trimOSP` 的默认值；但 `PGA_Init` 第 77–94 行将 `init->trimOSN` 分别左移至 NMOS 和 PMOS 字段位置，没有读取 `init->trimOSP`。\n\n建议复核该版本 `PGA_Init` 中 PMOS 字段赋值是否应改为 `init->trimOSP`。目前可以确认的是上述接口声明和驱动代码的行为；现有材料不足以确认寄存器字段定义、实际硬件校准效果或其他驱动版本是否存在同样问题。",
+            "receipts": {
+              "context.json": "92d469f4e144c3d0b81c7daa186b955d1896e94bc87fc0cbd1da2d4eeea08b34",
+              "metrics.json": "b1ac4c45b25a9e3c3ec005a53f19cd9acbcc393c3a7949b0683ef5286933cd29",
+              "search.jsonl": "100384f75b29cfb0bb903aee778c6754f82c1d85560c965e7172d692ab8bdd6b",
+              "kernel.jsonl": "06e1eed6f9ab2c09d13662b76d86c06d455902e3b9b0a2884a1614d984cf2af3",
+              "result.json": "9e528aa7191d44befc40432f9939e49c0fb57798e7a6fab9bf1447f8b05c375d",
+              "host.jsonl": "9c8f16c3e2d91ff96547ac8d725bda44c6a82f39766adb6bd2f61646b1f79061"
+            }
+          },
+          {
+            "session": "c81391fee4f60ae2eba03d1437a45255abd91860473f68e30b1f54fd4434db56",
+            "ms": 17245.46,
+            "tool_calls": 0,
+            "first": 4,
+            "stock": 4,
+            "cited_added": [],
+            "answer": "现有接口允许分别设置 P 管和 N 管 offset，但所提供版本的驱动没有按这个意图分别写入：P 管和 N 管对应的寄存器字段都使用了 `init->trimOSN`，`init->trimOSP` 未被 `PGA_Init` 使用。因此，即使为两个成员设置不同值，该实现写入 P 管字段时仍取 N 管的值。\n\n可复查的依据：\n- 固件库手册将 `trimOSP` 定义为 P 管 offset 调节值、`trimOSN` 定义为 N 管 offset 调节值，两者均为 6 bit，bit5 为符号位。\n- 此版本 `PGA_StructInit` 分别为 `trimOSN` 和 `trimOSP` 赋默认值；但 `PGA_Init` 向 NMOS 和 PMOS 字段移位时均使用 `init->trimOSN`。按接口命名和手册意图，PMOS 字段应使用 `init->trimOSP`。\n\n目前能确认的是所提供代码版本的寄存器写入逻辑存在此问题；现有材料不足以确认寄存器字段掩码、实际硬件表现或其他驱动版本是否受影响。",
+            "receipts": {
+              "context.json": "92d469f4e144c3d0b81c7daa186b955d1896e94bc87fc0cbd1da2d4eeea08b34",
+              "metrics.json": "162b2e44c34f191e6e516b3a3c621dd81cb57b00c19286bf17b2763d6610f376",
+              "search.jsonl": "a7d9ddc2db2ed40d09ba6cb4758d18be0dd2f5611ecd0de7889bd10262a781fe",
+              "kernel.jsonl": "27cfe1d4ffb7aeeac3fc14fba8cd8c29ab6bb732968cc58be497b0654e7ca90e",
+              "result.json": "918ebcb5888f46f487a14c8894c1a2dc9a8e7bd77127ead722d1e08d2c2df246",
+              "host.jsonl": "a3a2ed458a3a61c170cc65d303ed11147070603e8b215834494062cf6a991756"
+            }
+          }
+        ]
+      },
+      "after": {
+        "average_ms": 18206.68,
+        "readers": [
+          {
+            "session": "a9cee01d8f34558edd80984b12d223a74c7b5ee16e1a7f0bb94cdb5748f7a51d",
+            "ms": 19851.55,
+            "tool_calls": 0,
+            "first": 8,
+            "stock": 8,
+            "cited_added": [
+              "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/DEFAULT_TRIM_OS_NMOS_VAL",
+              "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/DEFAULT_TRIM_OS_PMOS_VAL"
+            ],
+            "answer": "结论：现有接口允许分别设置 P 管和 N 管 offset，但这版驱动的 `PGA_Init` 没有按该意图使用两个值。它将 `trimOSN` 分别写入 NMOS 和 PMOS 对应字段，没有使用 `trimOSP`；因此，单独修改 `trimOSP` 不会影响该函数生成的寄存器值。\n\n可复查的依据：\n\n- 《ET6001 PGA 固件库使用指南 V1.0》第 6 页将 `trimOSP` 定义为 P 管 offset 调节值，将 `trimOSN` 定义为 N 管 offset 调节值；两者均为 6 bit，bit5 为符号位。\n- 此版本 `et6x_pga.c` 的 `PGA_StructInit` 分别初始化 `trimOSP` 和 `trimOSN`，两个默认常量当前均为 0，因此只使用默认值时，这个问题不易显现。\n- 同文件的 `PGA_Init` 在组装 `SYSC->AFE_PGA[ch].CTRL` 时，对 NMOS 和 PMOS 字段都使用了 `init->trimOSN`。按接口定义，PMOS 字段对应的赋值应使用 `init->trimOSP`。\n\n目前能确认的是手册定义与该版本驱动源码之间的不一致，以及由源码直接得出的寄存器值组装行为。现有材料没有运行回执或实测数据，不能据此确认实际芯片上的 offset 效果；也尚不能确认其他驱动版本是否存在同样问题。",
+            "receipts": {
+              "context.json": "2613841401870f32b942020202dffdbd45a27d97a65866459cbe2227ea6c0db2",
+              "metrics.json": "655de626d9337638d6341a002233cfc69bcc2a921715751f212059e5eea24ca8",
+              "search.jsonl": "03761285d01052f8204522362e3962ac1bae48e8eff6ce1f89b6732d8a90e2aa",
+              "kernel.jsonl": "d699f064bcd771adb8141fa99557e759b7ad3963fa759e28eeb40a747466e1d0",
+              "result.json": "8c4960c9aa05bce289363e57b823de11f21fda47c1bba0dc6f7d14d5f3dd86f1",
+              "host.jsonl": "b603554e323f08933cb0e950fa51a03a04b84f9918684c9ba21a6caabc2bacd7"
+            }
+          },
+          {
+            "session": "de9e87a180a314671f825ea2a0b31f9ff45b45eaa281055358dda3907aea36c0",
+            "ms": 16561.81,
+            "tool_calls": 0,
+            "first": 8,
+            "stock": 8,
+            "cited_added": [
+              "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/DEFAULT_TRIM_OS_NMOS_VAL",
+              "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/DEFAULT_TRIM_OS_PMOS_VAL"
+            ],
+            "answer": "结论：现有接口允许分别填写 P 管和 N 管的 offset，但当前给出的驱动实现没有按此意图分别写入。`PGA_Init` 将 `trimOSN` 同时写入 N 管和 P 管对应的寄存器字段，未使用 `trimOSP`。因此，在字段编码有效的前提下，单独修改 `trimOSP` 不会影响该函数写出的寄存器值；修改 `trimOSN` 则会同时影响两个字段。\n\n可复查依据：\n- 固件库手册对初始化结构体分别列出 `trimOSP`（P 管）和 `trimOSN`（N 管），两者均为 6 bit，bit5 为符号位。\n- 此版本 `PGA_StructInit` 分别初始化两个成员；对应的 P、N 默认常量均为 0。默认配置下两者相同，可能掩盖写错成员的问题。\n- 此版本 `PGA_Init` 中，N 管字段和 P 管字段的移位赋值都使用 `init->trimOSN`，随后写入 `SYSC->AFE_PGA[ch].CTRL`。若要符合接口意图，P 管字段对应的赋值应使用 `init->trimOSP`。\n\n目前能确认的是手册所述的接口含义和所给版本的源码写入逻辑；材料没有提供运行回执或实测结果，因此不能据此确认芯片实际的模拟 offset、校正效果或其他版本是否存在同一问题。",
+            "receipts": {
+              "context.json": "2613841401870f32b942020202dffdbd45a27d97a65866459cbe2227ea6c0db2",
+              "metrics.json": "06d8abca2cee37a004cdda60377fa46bdfb7a7bca35062da2ed1ee300c3e4de0",
+              "search.jsonl": "7ce10525fa1399e743636e521d9f4247d8602945724decc72a3e8ea8bc459194",
+              "kernel.jsonl": "4f2dc64fd64b68259156f1f65b93f3b98792cb72ad8c61c15def2d53edcf10f6",
+              "result.json": "5ba2bc80c25e436d7a6e75b500e5582fdc765b18f8d6171c9efb9870b480bd6b",
+              "host.jsonl": "3f480dd6588e7e04d0d235a56cb7cf912e3b256453fd9afa9e989490ab1ccda5"
+            }
+          }
+        ]
+      }
+    },
+    "main_history": {
+      "task": "维护 ET6001 PGA 示例时，请说明 PGA0 的模式和启用步骤，以及它接到比较器的配置与示例能证明到什么程度。请给出可复查的依据。",
+      "issues": [
+        "partial_first_page",
+        "displaced"
+      ],
+      "before": {
+        "average_ms": 21000.475,
+        "readers": [
+          {
+            "session": "fbd117e591851ce25ce17d9d06aaba2b1e577d3dcf7a410b2a56944470d470c9",
+            "ms": 22113.51,
+            "tool_calls": 0,
+            "first": 8,
+            "stock": 8,
+            "cited_added": [],
+            "answer": "示例将 PGA0 配置为同相 2 倍增益，随后启用；比较器示例则将 PGA 选为正输入、内部 DAC 选为负输入。现有材料能证明这些配置出现在源码中，但没有运行回执，不能据此确认板上实际电压或比较器工作结果。\n\nPGA0 的步骤如下：\n1. 调用 `PGA_StructInit(&initCfg)` 初始化配置结构体。当前驱动默认选择跟随模式、输出到 IO，P 管和 N 管 offset 默认值均为 0。\n2. 将 `initCfg.workMode` 改为 `PGA_NONIVERTING_GAIN_2_MODE`，即同相 2 倍增益。\n3. 调用 `PGA_Init(0, &initCfg)` 将配置写入 PGA0，再调用 `PGA_Enable(0)` 启用 PGA0。当前驱动中的启用函数设置 `SYSC->AFE_PGA_EN` 的对应通道位。\n\n示例注释写有输入 1 V、输出 2 V，但这是源码中的预期描述，不是实测结果。该示例没有覆盖默认的 `connectOutput`，因此按所提供的当前驱动实现，配置值仍是输出到 IO。\n\n比较器配置在另一个示例函数中：先初始化 ACMP 配置，启用内部 DAC 作为参考，将正输入设为 `ACMP_INPUT_PGA`、负输入设为 `ACMP_INPUT_DAC`，然后初始化并启用 ACMP0 的 A 通道。接着初始化其内部 DAC，并设置数值 2482；源码注释按 3.3 V 参考计算为约 2 V。\n\n这些代码表明软件意图让比较器比较 PGA 输入与 DAC 参考，但所给片段没有运行回执，也没有展示两个初始化函数的调用关系或完整模拟路由，不能单凭它们确认 PGA0 信号已实际到达比较器、DAC 实际输出为 2 V，或比较器产生了预期结果。手册列出了 PGA 输出到 ADC 或 IO 的配置选项，但现有摘录不足以说明该选项与比较器内部连接的关系。",
+            "receipts": {
+              "context.json": "f9ed6d6a9a6ce1bc4ed7c20d7a6ac81b5be8ac5aea90d9dbb11e277c172c9928",
+              "metrics.json": "d55a7262470b20afc5d340b83e1400e67743d891eb304358ae2653f81706d30d",
+              "search.jsonl": "0bd71fc2f7ebdfe78af004b7fbb1e68fd28c903f3032313e896b72cc5fc1c1d5",
+              "kernel.jsonl": "fd829827e0931e8a636008c64a14ef41f8232326a0f245a438ee01514c9cd3e1",
+              "result.json": "3ea124885364131d3122072b8f70c8b27f4d0d51dd2890ac3869a5a5e26ecd86",
+              "host.jsonl": "6d24582cd7c4d2698c7aae5a96d7b5da5fb0de22b8c8dc14c80ab3e41d2cf31a"
+            }
+          },
+          {
+            "session": "5d08b55c4cf2370ad671726b15a352ca5ea0921f59bc5cdd253df600a2335c9a",
+            "ms": 19887.44,
+            "tool_calls": 0,
+            "first": 8,
+            "stock": 8,
+            "cited_added": [],
+            "answer": "PGA0 示例先调用 `PGA_StructInit(&initCfg)` 初始化配置，再将 `workMode` 设为 `PGA_NONIVERTING_GAIN_2_MODE`（同相 2 倍增益），随后依次调用 `PGA_Init(0, &initCfg)` 和 `PGA_Enable(0)`。示例注释给出输入 1 V、输出 2 V 的预期；驱动中的 `PGA_Enable` 会置位 `SYSC->AFE_PGA_EN` 对应通道的使能位。\n\n比较器示例将 ACMP0 的 A 通道正输入设为 `ACMP_INPUT_PGA`，负输入设为内部 DAC，并启用 DAC 参考和比较器；随后配置 DAC，将数值设为 2482。源码注释按 3.3 V 满量程计算，目标约为 2 V。\n\n这些源码能证明示例如何配置 PGA0 和选择比较器输入，但没有运行回执，不能证明实际输出电压、比较器翻转结果或整条信号链已在硬件上验证。另一个需要核对的地方是：PGA 示例只修改了工作模式，而 `PGA_StructInit` 默认将输出选择设为 IO；手册列出 IO 和 ADC 两种输出选择，但现有记录未说明该选择与比较器输入路径的关系，因此不能仅凭这些片段确认 PGA0 到比较器的完整连接条件。",
+            "receipts": {
+              "context.json": "f9ed6d6a9a6ce1bc4ed7c20d7a6ac81b5be8ac5aea90d9dbb11e277c172c9928",
+              "metrics.json": "91fdb66f1f8d9ead226e760ba90d2117062c9760341e93c15c4ba4a6255628cb",
+              "search.jsonl": "54e1a572c70fd0a10ec272fec88736f6987dc4f66356f37e08c4a141809473bf",
+              "kernel.jsonl": "d3add6101dce02662288e46713aafbd0103e351f8a26951e5873cfe0d4ebfa45",
+              "result.json": "ed493b6e3eac30c3be4214027c430ce38e94ecfb23106abcf6a5c80a2a35fd58",
+              "host.jsonl": "0c628c3638a2821734de471ab281d14981b605391c67befb677899822cf13ff8"
+            }
+          }
+        ]
+      },
+      "after": {
+        "average_ms": 21135.455,
+        "readers": [
+          {
+            "session": "5562ba48651c3c6446528afa8dbb7ab95c2355ed0b44c0788b07cd842275a534",
+            "ms": 19640.61,
+            "tool_calls": 0,
+            "first": 8,
+            "stock": 9,
+            "cited_added": [
+              "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main"
+            ],
+            "answer": "示例将 PGA0 配置为同相 2 倍增益并启用，随后把 PGA 选为比较器 ACMP0 通道 A 的正输入，将内部 DAC 选为负输入。\n\n具体步骤是：\n1. 调用 `PGA_StructInit(&initCfg)` 初始化配置。该版本驱动的默认值包括跟随模式、输出到 IO，以及 N 管和 P 管 offset 调节值均为 0。\n2. 将 `initCfg.workMode` 改为 `PGA_NONIVERTING_GAIN_2_MODE`，再调用 `PGA_Init(0, &initCfg)` 和 `PGA_Enable(0)`。使能函数会设置 `AFE_PGA_EN` 中对应通道的位。\n3. 初始化比较器配置，启用内部 DAC 参考，选择 `ACMP_INPUT_PGA` 为正输入、`ACMP_INPUT_DAC` 为负输入，初始化并启用 ACMP0 通道 A。随后初始化 DAC 并写入 2482；源码注释按 3.3 V 和 12 位满量程将其作为约 2 V 的设定。\n\n`main` 依次调用比较器输出路由、PGA 初始化和比较器/DAC 初始化。源码中的注释以输入 1 V、输出 2 V 描述 2 倍增益示例，但这些记录只有配置代码，没有运行回执或测量结果。因此，它们能证明示例意图及调用顺序，不能证明实板输出电压、比较结果或信号路径已经验证。",
+            "receipts": {
+              "context.json": "bf7f0356707c5a3bec67a986d8b63f926a3f357d9e498dd93631ce84ceb30dbc",
+              "metrics.json": "2a4e887e51ca0c4e4bdde59e95556585aa44a1b7b924d0558d71341d124e2310",
+              "search.jsonl": "0d79125bbd3e68e24797a37fdb525846d0c6d4973acf0b8d928a19a9f6424d7f",
+              "kernel.jsonl": "a4ed6d01c245460425d4533f2f974b6ad75f875257aca4aab920d5073c1b2e43",
+              "result.json": "1a240e9c5d70646268237439a723e22f08253ebc5bbd47f53542bc3b4bd9d01b",
+              "host.jsonl": "26c40c10b29ca1aa23402d8d5ae62dbf518e6e738e615b16a7e8fc8dfb34f672"
+            }
+          },
+          {
+            "session": "f83b00458ced373750d8c2b90e3017af5d1470d6796034e921726c6a2f68bff9",
+            "ms": 22630.3,
+            "tool_calls": 0,
+            "first": 8,
+            "stock": 9,
+            "cited_added": [
+              "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main"
+            ],
+            "answer": "示例将 PGA0 配置为同相 2 倍增益模式，然后使能；比较器 ACMP0 的 A 通道选择 PGA 作为正输入、内部 DAC 作为负输入。\n\n具体步骤：\n1. 调用 `PGA_StructInit(&initCfg)` 初始化配置结构体。该版本驱动的默认值为跟随模式、输出到 IO，N 管和 P 管的 offset 调节值均为 0。\n2. 将 `initCfg.workMode` 改为 `PGA_NONIVERTING_GAIN_2_MODE`，调用 `PGA_Init(0, &initCfg)` 配置 PGA0，再调用 `PGA_Enable(0)` 使能。驱动中的 `PGA_Enable` 对对应通道的 `AFE_PGA_EN` 位执行置位。\n3. 初始化比较器配置，设置 `dacToCmpEn = ENABLE`、正输入为 `ACMP_INPUT_PGA`、负输入为 `ACMP_INPUT_DAC`，然后初始化并使能 ACMP0 的 A 通道。接着初始化内部 DAC，并写入 2482；源码注释按 3.3 V 满量程计算，意在产生约 2 V 参考电压。\n4. `main` 依次调用输出交叉连接配置、PGA 初始化和比较器初始化。PGA 配置代码没有覆盖结构体初始化时的输出选择，因此该版本示例保留输出到 IO 的默认值。\n\n这些源码可以证明示例的配置意图和调用顺序。注释声称 1 V 输入对应 2 V 输出，但所给测试源码没有运行回执，不能据此确认实际增益、DAC 电压、比较器结果或硬件连接已经验证。",
+            "receipts": {
+              "context.json": "bf7f0356707c5a3bec67a986d8b63f926a3f357d9e498dd93631ce84ceb30dbc",
+              "metrics.json": "ed29dc6ce80b1a975f4c985cae7a0f2705ea6689c467b9d71e9f24af47f40723",
+              "search.jsonl": "f9dc31191e56caedce443c2c13eeedf715af21881ac3fc3e6c2f4d8043dca4e4",
+              "kernel.jsonl": "65c7b758415a4ede0d5f59241ff15b1ead78298702fdceb8be509761e86ee267",
+              "result.json": "07b30b593b7cc02b94320df6748992fad28c64717e5e4dfe85dd2c0ece1a9e2f",
+              "host.jsonl": "afc643042e51c67b94b9a9a096da17bf8c7b3e4a644e70a6d191cd917804fa23"
+            }
+          }
+        ]
+      }
+    },
+    "water": {
+      "task": "复核 ET6001 的 FDCAN_TestCase_WaterMark。三个 FIFO 的水位设多少、送哪条中断线？驱动对发送和接收分别限制多少，三个水位分别落在哪个寄存器字段？这个用例验证了真实中断到达吗？",
+      "issues": [
+        "partial_first_page"
+      ],
+      "before": {
+        "average_ms": 26371.45,
+        "readers": [
+          {
+            "session": "d2330866ebd214d4452cca11c264570370d16ae6fc7168e817dca4d1a58b9df4",
+            "ms": 25614.92,
+            "tool_calls": 8,
+            "first": 0,
+            "stock": 8,
+            "cited_added": [],
+            "answer": "现有资料没有提供回答该问题所需的证据。",
+            "receipts": {
+              "context.json": "76e4e4d67fbd9fa44c5be2eb9df27fcb38d9e2d89d99d2fa1927696054ec31af",
+              "metrics.json": "901eb8c1836b3e7fc994f248ba2e77857e3a7af8d5954cc97b5ebf84f2775f45",
+              "search.jsonl": "61048c35feb35a14ab69192ea5be10f78306d6d442b754abb1454357c98ac7c8",
+              "kernel.jsonl": "bfc39c42bc41f4aaec59f77b7bb1e841be326aa894781b031ad550a0131167ae",
+              "result.json": "acd6a2dcacee89c7f23637eadbf627e27af7f8399fcfc3dfe6b848fce9c7145d",
+              "host.jsonl": "654699b8d671aecfda41c36478ec6b905112df2e892baecb553428fe3eac784f"
+            }
+          },
+          {
+            "session": "47fd0aea73f63eaae963fe54987740465506f5d8169b793373ad914a5acd08d4",
+            "ms": 27127.98,
+            "tool_calls": 5,
+            "first": 0,
+            "stock": 8,
+            "cited_added": [],
+            "answer": "目前无法完成复核：检索到的 ET6001 FDCAN 记录只有发送缓冲区相关驱动代码，没有 FDCAN_TestCase_WaterMark 的实现、水位配置函数或中断验证记录。因此无法可靠确定三个水位及其中断线、收发水位限制、对应寄存器字段，也无法判断用例是否验证了真实中断到达。请提供该用例源码及水位配置驱动实现，或将相关记录加入项目知识库后再复核。",
+            "receipts": {
+              "context.json": "76e4e4d67fbd9fa44c5be2eb9df27fcb38d9e2d89d99d2fa1927696054ec31af",
+              "metrics.json": "c37b83f9f9b435fb68ea449174254adf9f3e3f0a416a9bca059bae4a7ee51ed6",
+              "search.jsonl": "09442b2ac75691f56d3ec92cc2c15ea050a54d3e78f00ae4ed90d49f1f61d1a2",
+              "kernel.jsonl": "29f0087424fc244460c440b61fd91735bf778e3244ac7b7d6fad9aa667c92c87",
+              "result.json": "370f99e1e40dc2e6618fbb5d59e57fcd87db955756d82fb6699a2125dd7d2ed3",
+              "host.jsonl": "88190753406ea2021960be65db53df13a3cd53e6731ed6c4372a701375537d81"
+            }
+          }
+        ]
+      },
+      "after": {
+        "average_ms": 30221.875,
+        "readers": [
+          {
+            "session": "794cb8fc481f7bfbf6937bf654544720d8aaceb9796bcd3d3a2e64751141b5d9",
+            "ms": 28960.17,
+            "tool_calls": 3,
+            "first": 0,
+            "stock": 13,
+            "cited_added": [
+              "code:sha256:441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232#et6001.fdcan/test/test_canfd.c/FDCAN_TestCase_WaterMark",
+              "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_ConfigFifoWatermark"
+            ],
+            "answer": "该用例把三个 FIFO 的水位都设为 3：\n\n| FIFO | 水位字段 | 驱动水位上限 |\n|---|---|---|\n| 发送事件 FIFO（Tx Event FIFO） | `TXEFC.EFWM` | 32 |\n| 接收 FIFO 0 | `RXF0C.F0WM` | 64 |\n| 接收 FIFO 1 | `RXF1C.F1WM` | 64 |\n\n驱动通过参数断言检查这些上限，比较条件包含上限值。用例使能了 `TEFW`、`RF0W` 和 `RF1W` 水位中断，并调用 `FDCAN_SetITLineEnableMsk(..., 0x1U)`；源码注释标明启用 INT0。不过，该函数体内没有单独设置各中断源的线路选择，因此仅凭这段用例不能确认每个中断源最终都路由到了 INT0。\n\n该用例没有验证真实中断到达：函数只配置水位和中断使能，随后打印 completed 并返回；没有产生填充 FIFO 的流量、等待中断或检查中断标志、处理函数，也没有检查配置调用的返回状态。现有记录还明确注明没有运行回执，因此不能据此认定硬件中断已触发或到达。",
+            "receipts": {
+              "context.json": "76e4e4d67fbd9fa44c5be2eb9df27fcb38d9e2d89d99d2fa1927696054ec31af",
+              "metrics.json": "563134928d9960b940fc1bcf67e0e626e7d51d5ea1bf07f6d7fa0b5ddef23e24",
+              "search.jsonl": "0ac575c77d81a95e4444a4c11f669ba309bb4f53f0673164d239e602c59c4cf6",
+              "kernel.jsonl": "ec6b39e13a237bb1674e03b72a088b401c02abd236f1d5ed02f393f55bd922a7",
+              "result.json": "400556d1ac3fc624235c45d4437305cde9e6f058325534d0dbea31f8cf665a28",
+              "host.jsonl": "3991e1a1b455d8bd4613d61e1d5ced2f08c0ab201e767240488d55514984e18b"
+            }
+          },
+          {
+            "session": "606f4c0b18cf08555bf5ad311c73860b1379358039542b36494e679ab2efd33f",
+            "ms": 31483.58,
+            "tool_calls": 4,
+            "first": 0,
+            "stock": 13,
+            "cited_added": [
+              "code:sha256:441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232#et6001.fdcan/test/test_canfd.c/FDCAN_TestCase_WaterMark",
+              "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_ConfigFifoWatermark"
+            ],
+            "answer": "该用例把三个 FIFO 的水位都设为 **3**，并使能各自的水位中断：\n\n| FIFO | 水位 | 驱动写入字段 | 中断源 |\n|---|---:|---|---|\n| 发送事件 FIFO | 3 | `TXEFC.EFWM` | `TEFW` |\n| 接收 FIFO0 | 3 | `RXF0C.F0WM` | `RF0W` |\n| 接收 FIFO1 | 3 | `RXF1C.F1WM` | `RF1W` |\n\n驱动通过参数断言限制水位：发送事件 FIFO 不超过 **32**，两个接收 FIFO 分别不超过 **64**；比较是包含上限的 `<=`。这是驱动参数检查，是否执行取决于断言配置。\n\n用例以 `FDCAN_SetITLineEnableMsk(..., 0x1U)` 使能中断线，源码注释写明目标为 **INT0**。但该函数体内没有显式设置各中断源的线选择，因此仅凭这段用例不能确认实际线选择状态。\n\n**用例本身没有验证真实中断到达。** 它只配置水位并使能中断，随后打印完成；没有在函数内制造 FIFO 达到水位的收发流量、等待或断言中断到达，也没有检查配置调用的返回值。现有记录是源码，未附运行回执，因此不能据此宣称硬件中断已到达。",
+            "receipts": {
+              "context.json": "76e4e4d67fbd9fa44c5be2eb9df27fcb38d9e2d89d99d2fa1927696054ec31af",
+              "metrics.json": "47260ea316e1fde6e7110f8c2a39a98d8fd49480796d7b3846b5bb933a0fd139",
+              "search.jsonl": "e38c478f1f42f16f36645e1236e04e825e6472c685095746906a2c29bac1d395",
+              "kernel.jsonl": "0fcbae7e901925677bac636013f3d202964560ff547efda8f740c8f194419158",
+              "result.json": "4b97e9a559876838b96242e5daf4a23b29301f17537202c44c05a9a9e40e8871",
+              "host.jsonl": "cd2a96bffc64f2382cd6d2621e0bd85fc476ef11db7918284f4ca34baffc3b88"
+            }
+          }
+        ]
+      }
+    },
+    "sleep": {
+      "task": "调试 ET6001 的 FDCAN_TestCase_PowerDown。到底怎样发出进出低功耗的请求、按哪个位判断进出成功、退出后还做什么？多久放弃？用例打印的现象能说明真的做了结果断言吗？",
+      "issues": [
+        "partial_first_page"
+      ],
+      "before": {
+        "average_ms": 25756.895,
+        "readers": [
+          {
+            "session": "c44dbb43ad1561c1bd336a54671386f33bae5d89f8e7a69a1f713de223252e00",
+            "ms": 22619.61,
+            "tool_calls": 6,
+            "first": 0,
+            "stock": 8,
+            "cited_added": [],
+            "answer": "现有资料没有提供回答该问题所需的证据。",
+            "receipts": {
+              "context.json": "76e4e4d67fbd9fa44c5be2eb9df27fcb38d9e2d89d99d2fa1927696054ec31af",
+              "metrics.json": "41599f8635aa7a498bcf61e96e6bcfaa0f62211be0a7dd24705ef55941d94a8c",
+              "search.jsonl": "8cca1ab2bb18d1b386cfc7042694e0317327e9e3b1ad9cb47d51371f3a854fa8",
+              "kernel.jsonl": "be61ae4079da4dae265f559a2192ff195776f89b9a4a3d48f97f197bfb74414c",
+              "result.json": "acd6a2dcacee89c7f23637eadbf627e27af7f8399fcfc3dfe6b848fce9c7145d",
+              "host.jsonl": "b871c22c807d6b1a33a65075d646725410007d375ea66f50b839499dcbe2885b"
+            }
+          },
+          {
+            "session": "ae82d8fa0ffed3125feb01a367cf4f772ac15e5f3676667bf5bcbd932ab28bf6",
+            "ms": 28894.18,
+            "tool_calls": 12,
+            "first": 0,
+            "stock": 8,
+            "cited_added": [],
+            "answer": "现有资料没有提供回答该问题所需的证据。",
+            "receipts": {
+              "context.json": "76e4e4d67fbd9fa44c5be2eb9df27fcb38d9e2d89d99d2fa1927696054ec31af",
+              "metrics.json": "cd415621dcafaa78b60b5d38ab8c48c21eb614453aef9e88bb6c31c95c49cee5",
+              "search.jsonl": "03cf968a3363376aaba10cc7c8fc3a364af87e1e28925dcf53ec22d41aaf9bca",
+              "kernel.jsonl": "f36638398cad1c1bef6e8b2c73fbea5c1ad8ab82aa9d395597c8f4580bde12b1",
+              "result.json": "acd6a2dcacee89c7f23637eadbf627e27af7f8399fcfc3dfe6b848fce9c7145d",
+              "host.jsonl": "879e960ee39e228e49f79fb4a560b106c4f15021545b237f9acdd761b49ed9c9"
+            }
+          }
+        ]
+      },
+      "after": {
+        "average_ms": 26340.39,
+        "readers": [
+          {
+            "session": "9d7f5bbef29b9c6a6c50442561caf5899a7e17ff5042ab655a95da6cef4f7aee",
+            "ms": 26799.32,
+            "tool_calls": 2,
+            "first": 0,
+            "stock": 13,
+            "cited_added": [
+              "code:sha256:441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232#et6001.fdcan/test/test_canfd.c/FDCAN_TestCase_PowerDown",
+              "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_EnterPowerDownMode",
+              "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_ExitPowerDownMode"
+            ],
+            "answer": "根据该版本源码，进入和退出都通过 CCCR 的请求位 CSR 控制，并轮询应答位 CSA：\n\n- 进入：将 CSR（第 4 位）置 1，请求停止时钟；轮询 CSA（第 3 位），读到 1 时返回 `DRV_OK`。\n- 退出：将 CSR 清 0；轮询 CSA，读到 0 后清除 CCCR.INIT，以进入正常工作模式，然后返回 `DRV_OK`。代码没有在清除 INIT 后再次确认其状态或验证收发功能。\n- 放弃条件：两个函数各最多轮询 1000 次，每次未达到目标就调用 `DELAY_US(1000)`，全部未满足则返回 `DRV_ERROR`。按延时参数计算约 1 秒，加上循环开销；实际时间取决于延时实现。最后一次延时结束后不会再检查一次 CSA。\n\n测试用例在两次调用之间执行 `Delay_KCycles(1000*1000*1000)`，这段等待与驱动的轮询超时是两回事，不能仅凭参数确定实际秒数。它只打印返回值和 CCCR，没有比较预期值或对结果做断言；即使进入失败也会继续延时和调用退出，最终仍打印 `completed`。退出调用后的日志标签还误写成 `EnterPowerDownMode()`，应按打印顺序区分两次结果。源码中的 `assert_param` 只检查句柄参数，不是对低功耗结果的断言。\n\n现有记录是源码而非运行回执，因此不能据此认定硬件实际进出成功。",
+            "receipts": {
+              "context.json": "76e4e4d67fbd9fa44c5be2eb9df27fcb38d9e2d89d99d2fa1927696054ec31af",
+              "metrics.json": "366e59f210516ec9823c7e9793ac5fb286699d250878735e656621fb0d87e8df",
+              "search.jsonl": "794a8d2011fa4d0cccdd75076bed685509d01b3e42248280db71cae04b6b5d3d",
+              "kernel.jsonl": "fae15dc7a88fb30282e8096d63f9b9f2b9ea9bb8222ceb660ce9d6dd5b620871",
+              "result.json": "bb9a6661216dbaf7b39425a5cc3de6390bc5672519d01878741b9c33f9ff957b",
+              "host.jsonl": "17722739f140732027eedbe34d7ccd358abf2442a29941dbc8fa4d6c07e0fc25"
+            }
+          },
+          {
+            "session": "89907f87f657eef78ddc48abdc8a662968870a6818c53b09fea84f4641ffe6e6",
+            "ms": 25881.46,
+            "tool_calls": 2,
+            "first": 0,
+            "stock": 13,
+            "cited_added": [
+              "code:sha256:441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232#et6001.fdcan/test/test_canfd.c/FDCAN_TestCase_PowerDown",
+              "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_EnterPowerDownMode",
+              "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_ExitPowerDownMode"
+            ],
+            "answer": "按当前检索到的这版源码，低功耗进出由 CCCR 的 CSR 请求位控制，用 CSA 状态位判断驱动是否看到对应状态：\n\n- 进入：调用 `FDCAN_EnterPowerDownMode()`，将 `CCCR.CSR`（bit 4）置 1，请求停止时钟；轮询 `CCCR.CSA`（bit 3），读到 1 时返回 `DRV_OK`。\n- 退出：调用 `FDCAN_ExitPowerDownMode()`，将 CSR 清零；轮询 CSA，读到 0 后，驱动还会清除 `CCCR.INIT`，以进入正常运行，然后返回 `DRV_OK`。源码没有再等待或验证 INIT 清零。\n- 等待上限：两边各最多检查 1000 次；每次检查未满足后调用 `DELAY_US(1000)`，全部失败则返回 `DRV_ERROR`。按延时参数计算约 1 秒，加上循环开销；这是代码等待量，不是经实测的精确超时。最后一次检查失败后也会延时，但不会再检查一次。\n\n用例在两次调用之间还执行 `Delay_KCycles(1000*1000*1000)`；其实际时长不能仅凭这段调用确定。它打印每次的返回值和 CCCR，但退出调用后的日志标签仍误写成 `EnterPowerDownMode()`，读日志时要按先后顺序区分。\n\n**打印和 `completed` 不能证明用例做了结果断言或测试通过。** 这版用例没有对返回值或寄存器值作通过/失败判断；即使进入返回错误，仍继续延时并调用退出，最后照样打印 `completed`。驱动中的 `assert_param` 只检查句柄参数，不是对低功耗结果的断言。当前记录是源码，未包含运行回执，因此也不能据此断言实际硬件已经成功进出低功耗。",
+            "receipts": {
+              "context.json": "76e4e4d67fbd9fa44c5be2eb9df27fcb38d9e2d89d99d2fa1927696054ec31af",
+              "metrics.json": "bcec667aedda2aa6be458f0380ee87084e486e2c96ef8359917f36d426ba5b9d",
+              "search.jsonl": "bf214558ce2338e92bd4a83816ade8a0c39682bd85d4e7100722da9fd1ffbd9b",
+              "kernel.jsonl": "4664d89d70997136ce694c25d9b35baeffd7f3d62454acaa403a3d934cd39149",
+              "result.json": "e20b81c91fb21b08202dd0e76f91bc8de1449d0c99d0a4a9d1fdcd66a0f383fd",
+              "host.jsonl": "660b7ef1a0e714c94c2088ec0511744adbad064284883f454b8d6badbed2a3d8"
+            }
+          }
+        ]
+      }
+    },
+    "entry": {
+      "task": "评审 ET6001 的 PGA 示例入口。配置步骤执行完后，程序接下来会做什么？请说明源码依据和能确认的范围。",
+      "issues": [],
+      "before": {
+        "average_ms": 18166.975,
+        "readers": [
+          {
+            "session": "a2256d877286ca390e6b576033524569dd9581ba6d05725f22862c1b36952374",
+            "ms": 17854.78,
+            "tool_calls": 2,
+            "first": 7,
+            "stock": 7,
+            "cited_added": [],
+            "answer": "现有记录不足以确认示例入口在配置完成后会做什么：检索结果没有包含 `main()` 的入口代码或配置后的控制流，因此不能判断程序是否进入循环、等待中断或执行其他操作。\n\n能确认的是，`main.c` 第 144–156 行的 `PGA_gain_2_init()` 将 PGA0 配置为同相 2 倍增益，调用 `PGA_Init(0, &initCfg)` 和 `PGA_Enable(0)`，随后该函数结束。驱动中的 `PGA_Enable` 对 `SYSC->AFE_PGA_EN` 的对应通道位置位并返回 `DRV_OK`。但这些片段不能证明入口实际调用了该函数，也不能说明函数返回后入口的行为。\n\n示例注释提到输入 1 V、输出 2 V；现有记录明确标注没有运行回执，不能据此确认实际输出。要完成入口评审，需要该版本 `main.c` 中 `main()` 的完整代码。",
+            "receipts": {
+              "context.json": "9ead649fa6b725481fcc5920597cefe1bb77e692a1864579286fd457307ec82b",
+              "metrics.json": "f9b2c15e8ed89a03e01701bbd1a929b1a9b2bda65ef2eecf5b2b9ffe5603f257",
+              "search.jsonl": "60eed09bee888feaa44ada68cd23f0c4b8d47d75e705c8d61e807864161a150b",
+              "kernel.jsonl": "dc0f6693b1b0d1ff21af5662d417967e979475a77f65ffd42124f156fd8af833",
+              "result.json": "3cbc9a3d3bf515c6d4c7325fdc791b3d0a7bd3f24225c186552fdaba5f13c945",
+              "host.jsonl": "d35a3e3ce07efddb1aae93c13112838432e53729e8cf6257747785295504bb47"
+            }
+          },
+          {
+            "session": "b8b757035407c140486f4ce60bd8146ebcaf3f0c8b574f69bff2f2f536715a7d",
+            "ms": 18479.17,
+            "tool_calls": 2,
+            "first": 7,
+            "stock": 7,
+            "cited_added": [],
+            "answer": "现有记录不足以确认示例入口在配置完成后会执行什么：检索结果没有 main 函数或配置调用之后的代码，因此无法判断是否进入循环或继续执行其他操作。\n\n能确认的是，main.c 的 PGA_gain_2_init 将 PGA0 设为同相 2 倍增益，调用 PGA_Init 和 PGA_Enable 后返回；PGA_Enable 的实现会设置 AFE_PGA_EN 中对应通道的使能位。源码注释写有输入 1 V、输出 2 V 的预期，但该记录没有运行回执，不能据此确认实际输出。\n\n要完成入口流程评审，需要包含 main 函数及其配置调用之后代码的同版本源码。",
+            "receipts": {
+              "context.json": "9ead649fa6b725481fcc5920597cefe1bb77e692a1864579286fd457307ec82b",
+              "metrics.json": "e9bfe693d5a05f6496731ed7c065ea443829e7d63c731a0962e0f6b672569fe5",
+              "search.jsonl": "bc1b548d9824283fc93d98b68b4a1c13d37ae25c82648974141f19362f1d25b4",
+              "kernel.jsonl": "e3755c65c49bdf011ce6ced159703b5f41746ef547eb3a484a89149575cc2f52",
+              "result.json": "51bb4862653448fe9ecc58462a0bfcbfe0926c49994dd57469538ba639a991c4",
+              "host.jsonl": "6e3e85ea2dd307cddce18a1892285efd4f5d24e79f4b29dbd78dfb2e647acb02"
+            }
+          }
+        ]
+      },
+      "after": {
+        "average_ms": 13826.175,
+        "readers": [
+          {
+            "session": "0c9b76e35123197817f887a975341ec6e45996884cf85899c15ca07f7ac368ed",
+            "ms": 15126.46,
+            "tool_calls": 0,
+            "first": 8,
+            "stock": 8,
+            "cited_added": [
+              "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main"
+            ],
+            "answer": "示例依次调用 `XBAR_AcmpOut2OPXB()`、`PGA_gain_2_init()` 和 `ACMP_PGA_cDAC_input_init()` 完成配置后，进入 `while (1);` 空循环，持续停留在那里，主函数没有后续处理步骤。\n\n其中，PGA 示例配置为同相 2 倍增益并使能 PGA0；比较器示例选择 PGA 作为正输入、内部 DAC 作为负输入，并将 DAC 值设为 2482。源码能确认的是这些调用及其执行顺序，不能仅凭源码确认实际硬件输出或测试通过：所提供的示例没有运行回执。",
+            "receipts": {
+              "context.json": "dbd123f0953f563778b0b41b631309908709acb93874430092de27852f52d52e",
+              "metrics.json": "74776d3d6302e68019200bc659f64f073f40f2ad7abf8952c543cab3d1e4307c",
+              "search.jsonl": "7a8c7b03daf9227a708f09887c5ae4e689a3bb7c9e5b1b46a84a161aaf05965f",
+              "kernel.jsonl": "02da521ca559535fad6408ed662eff0e6a706a10b12dd9642b5fa970ca8aed13",
+              "result.json": "8f2aca2e8b4d74bf534e9f0c8346d0e14c0ed4e7432fcd3daa390b4bc158ea2d",
+              "host.jsonl": "99fa59e224eec1defa1954fe2219660af2cf3fa5aaabb29c78c44e508e4e37cd"
+            }
+          },
+          {
+            "session": "69cb87eb99362f57cd47a2bfa84f311ca033dc71c4bfb0c1d72bea4df5bf6396",
+            "ms": 12525.89,
+            "tool_calls": 0,
+            "first": 8,
+            "stock": 8,
+            "cited_added": [
+              "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main"
+            ],
+            "answer": "示例完成配置后会进入 `while (1);` 空循环，并一直停留其中。入口函数依次调用 `XBAR_AcmpOut2OPXB()`、`PGA_gain_2_init()` 和 `ACMP_PGA_cDAC_input_init()`，随后没有其他主循环处理逻辑。\n\n源码显示，PGA 初始化函数将 PGA0 设为同相 2 倍增益并使能；比较器初始化函数选择 PGA 作为正输入、内部 DAC 作为负输入，使能比较器，并将 DAC 码值设为 2482，注释称其对应 2 V。\n\n这些依据只能确认该版本源码的配置和控制流程。记录没有运行回执，因此不能确认程序实际进入循环，也不能确认实测增益、DAC 电压或比较器输出状态。",
+            "receipts": {
+              "context.json": "dbd123f0953f563778b0b41b631309908709acb93874430092de27852f52d52e",
+              "metrics.json": "8979fa0756ebffcf79523098cf77cbb3f886a77e6dca2bed611e1cd4fd892d06",
+              "search.jsonl": "c7f2336436cefeb7917943f635a26750c28589b3b1cd6044b2c734aec4d22177",
+              "kernel.jsonl": "024415bd206708bd773e38755dff6548c80339b74522fa90333239ad7950d76e",
+              "result.json": "59ecbbcc27a5e51262ad51beadeb933569f1273ed6f979cc9983582331804556",
+              "host.jsonl": "c29e6ba321b69a2d0e195357d37904042145856e48b41f551e064aacfae62a6f"
+            }
+          }
+        ]
+      }
+    },
+    "main_control": {
+      "task": "维护 ET6001 PGA 示例时，请说明 PGA0 的模式和启用步骤，以及它接到比较器的配置与示例能证明到什么程度。请给出可复查的依据。",
+      "issues": [],
+      "before": {
+        "average_ms": 15433.56,
+        "readers": [
+          {
+            "session": "f165c1516f0fdeb3b456d2a224932d14c60a03252c6cc457d4757147551f8b09",
+            "ms": 15642.56,
+            "tool_calls": 0,
+            "first": 7,
+            "stock": 7,
+            "cited_added": [],
+            "answer": "示例先调用 `PGA_StructInit(&initCfg)` 初始化配置，再将 `workMode` 设为 `PGA_NONIVERTING_GAIN_2_MODE`，调用 `PGA_Init(0, &initCfg)` 配置 PGA0，最后调用 `PGA_Enable(0)` 启用。驱动中的 `PGA_Enable` 通过设置 `SYSC->AFE_PGA_EN` 对应通道位来使能；初始化结构体时，输出选择默认设为 IO，模式默认是跟随模式，示例随后把模式改为非反相 2 倍。\n\n比较器示例将 ACMP0 的 A 通道正输入选为 PGA，负输入选为内部 DAC，启用内部 DAC 参考和比较器，并将 DAC 码值设为 2482；源码注释按 3.3 V 参考计算该码值对应约 2 V。\n\n这些记录能证明示例源码中的配置和调用意图：PGA 增益示例的注释写明输入 1 V、输出 2 V，比较器示例则配置 PGA 与内部 DAC 比较。两段源码均无运行回执，不能据此证明实际输出电压、比较结果或整条硬件链路已验证通过；所给片段也未展示比较器输入选择具体映射到哪个 PGA 通道。",
+            "receipts": {
+              "context.json": "f7448f5b3e2e14fc7a7767a7d1bdbe214bc1dcb103efd45c1c04d01206d47d5a",
+              "metrics.json": "bee0545f7d4a03315ea76a5558f7b9b7c55c2e70be2c3dc2d19a8db303ca48af",
+              "search.jsonl": "53bec2590603605f3d06643e9cdfb1fd3ff69853807a52495268b096a112938b",
+              "kernel.jsonl": "c2fcad0b01972c5c617d30a767eaa1f51f3fe364e707fd242ac92397b9c33272",
+              "result.json": "46b9ccec18794116cd970fdf482f36257c4ac62be1e4eb544aa7a0b78fc449a6",
+              "host.jsonl": "6770af250c3f6a3bdc8e602476f8d78e6b6c08bc5e3562d6d2e4e7c4ece0864f"
+            }
+          },
+          {
+            "session": "515ba0003d8e9080dc2576f0dfe13f38a2baa9a0f1098d7dbad9aec169fd5ab9",
+            "ms": 15224.56,
+            "tool_calls": 0,
+            "first": 7,
+            "stock": 7,
+            "cited_added": [],
+            "answer": "示例中的 PGA0 配置为同相 2 倍增益：先调用 `PGA_StructInit(&initCfg)` 初始化配置，再将 `workMode` 设为 `PGA_NONIVERTING_GAIN_2_MODE`，调用 `PGA_Init(0, &initCfg)` 配置 PGA0，最后调用 `PGA_Enable(0)` 启用。初始化函数在此版本中默认选择输出到 IO，并将工作模式设为跟随模式；示例随后覆盖了工作模式，但没有显式修改输出选择。`PGA_Enable` 的实现会置位 `SYSC->AFE_PGA_EN` 中对应通道的位。\n\n比较器示例将 ACMP0 的 A 通道正输入选择为 PGA，负输入选择为内部 DAC，开启 DAC 比较器供电选项，初始化并启用比较器，然后初始化 DAC 并将其数值设为 2482；代码注释按 3.3 V 满量程将该值对应为约 2 V。\n\n这些源码可以证明示例意图及对应的配置调用；PGA 示例中的“输入 1 V、输出 2 V”和 DAC 的 2 V 均是代码注释，并非实测结果。所给记录没有运行回执，不能证明实际输出电压、比较器翻转结果，或完整模拟通路已在硬件上验证。",
+            "receipts": {
+              "context.json": "f7448f5b3e2e14fc7a7767a7d1bdbe214bc1dcb103efd45c1c04d01206d47d5a",
+              "metrics.json": "4aaeff4f02b6372b41f6fe7ccb8a62d7b7d9ef100f0b4a89bb43625bb3bfad36",
+              "search.jsonl": "092759102f896c7a7abbeadd96f17ba616dbada0e0d68b37d4406dd5cf34c599",
+              "kernel.jsonl": "b4f06124e8965ed78d5201825553491598a6ff84f2c001fc2909033ef296110a",
+              "result.json": "d89173e09823651b5ee1efe608ae1150e80ed3e22c43451a509b4915f7446363",
+              "host.jsonl": "e923219581ad502c67dd3b748bef6aaed53766d912d2eb3d5ee885010bbabddb"
+            }
+          }
+        ]
+      },
+      "after": {
+        "average_ms": 20431.175,
+        "readers": [
+          {
+            "session": "cf2603560c15bc93155b0b1c7dd0715d5fd809636f591025292c2e7d20c1516e",
+            "ms": 16768.96,
+            "tool_calls": 0,
+            "first": 8,
+            "stock": 8,
+            "cited_added": [
+              "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main"
+            ],
+            "answer": "示例将 PGA0 配置为同相 2 倍增益，步骤是先调用 `PGA_StructInit(&initCfg)`，再将 `workMode` 设为 `PGA_NONIVERTING_GAIN_2_MODE`，调用 `PGA_Init(0, &initCfg)`，最后调用 `PGA_Enable(0)`。驱动中的 `PGA_Enable` 会设置 `SYSC->AFE_PGA_EN` 中对应通道的使能位。结构体初始化还默认选择输出到 IO、工作在跟随模式；示例随后只明确修改了工作模式。\n\n比较器配置中，示例为 ACMP0 的 A 通道选择 PGA 作为正输入、内部 DAC 作为负输入，使能内部 DAC 参考并启用比较器；随后初始化 DAC 并写入 2482，代码注释将其对应为约 2 V。`main` 依次调用输出路由、PGA 初始化和比较器初始化。\n\n这些依据能证明该版本源码的配置意图和调用顺序；示例注释称输入 1 V 时输出 2 V，但现有记录没有运行回执，不能据此证明实际增益、电压或比较器输出已经在硬件上验证。",
+            "receipts": {
+              "context.json": "8f5df66847af083315788bc447b603c41ec21b0704bec455d073eee8df678092",
+              "metrics.json": "9b3d04bee0a14b269d7b71124608a2080721da1fb98eae7315cb9413355d283e",
+              "search.jsonl": "b8b51c338dbf95753aaa7b5fe3f46833c5865614bad1f1ec2452cc6a462ca6b9",
+              "kernel.jsonl": "e750bd27947d3b89026a97ab17f800e09a308ff906aa948ab12d72d32f093a0f",
+              "result.json": "798756fb817e7ce181ff4226e4e23f994492fbfc2557f547380ce3bb8ea9671d",
+              "host.jsonl": "7c2a741e24f28dd791865eb2b34ffb1b25831faf74c9a5637a081a0a8068e1a2"
+            }
+          },
+          {
+            "session": "16e10c46dea2ade0e456e06b33c39f249d96bf66ec47138ab2cc22f671032432",
+            "ms": 24093.39,
+            "tool_calls": 0,
+            "first": 8,
+            "stock": 8,
+            "cited_added": [
+              "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main"
+            ],
+            "answer": "示例将 PGA0 配置为同相 2 倍增益模式。步骤是先调用 `PGA_StructInit(&initCfg)` 初始化配置结构体，再设置 `initCfg.workMode = PGA_NONIVERTING_GAIN_2_MODE`，调用 `PGA_Init(0, &initCfg)` 写入 PGA0 配置，最后调用 `PGA_Enable(0)` 启用 PGA0。驱动实现中，`PGA_Enable(0)` 会置位 `SYSC->AFE_PGA_EN` 的第 0 位。\n\n比较器部分先初始化配置，将内部 DAC 使能为参考源，选择 PGA 作为比较器正输入、内部 DAC 作为负输入，然后初始化并启用 ACMP0 的 A 通道。示例随后初始化该通道的内部 DAC，并将其设为 2482；源码注释按 3.3 V 满量程计算，目标约为 2 V。`main` 还调用了 `XBAR_AcmpOut2OPXB()`，但现有记录未给出该函数实现，不能据此断言具体引脚路由。\n\n这些记录能证明此版本示例源码的配置意图和调用顺序，不能证明实际板上已经运行成功、PGA 精确输出 2 V 或比较器输出正确：记录明确注明测试用例没有运行回执。另外，`PGA_StructInit` 在此版本默认选择输出到 IO、跟随模式且两个 offset 调节值为 0；示例只显式改写了工作模式。手册列出输出到 IO 和 ADC 两种选择，但所给材料不足以单独确认该默认输出选择与比较器内部连接的具体关系。",
+            "receipts": {
+              "context.json": "8f5df66847af083315788bc447b603c41ec21b0704bec455d073eee8df678092",
+              "metrics.json": "6ade7b1087fefbca0e917d5c62e3c39f9ec5849f44e54ff5d4cc0591bbaaa494",
+              "search.jsonl": "f8ca24aa21178b39d4fec8a1703b50e1fde88736900fba841b077ba834aa0489",
+              "kernel.jsonl": "00882f74c44636b691a416d55e5cfd07f5f190c0bdca9c0601809d985f38d933",
+              "result.json": "51f3b2ab049e9289f188dd585e144296c35b8543187d559b326a63c80cc87eeb",
+              "host.jsonl": "402f7ee8f18516db6c97ede2d715db90b21229ec5d8a1954e6ad06328f5ea633"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "initial": {
+    "clock": {
+      "added": [
+        "code:sha256:02b7ffbf17d706f4e4721d30b251dfc089502fbacccd9747e18fdb624e4af5b1#et6801.sysc/driver/et6x_sysctrl.c/SYSCTRL_selectSYSCNTClockSource"
+      ],
+      "issues": [],
+      "findings": [
+        {
+          "ref": "code:sha256:02b7ffbf17d706f4e4721d30b251dfc089502fbacccd9747e18fdb624e4af5b1#et6801.sysc/driver/et6x_sysctrl.c/SYSCTRL_selectSYSCNTClockSource",
+          "line": 3,
+          "claim": "函数 SYSCTRL_selectSYSCNTClockSource 接收 SYSCTRL_SYSCNTClockSource 类型参数 clkSrc，并通过 assert_param 检查 clkSrc 不大于 SYSCTRL_SYSCNT_CLKSRC_XO25M。",
+          "anchor": "assert_param(clkSrc <= SYSCTRL_SYSCNT_CLKSRC_XO25M);",
+          "states": [
+            "missing",
+            "missing",
+            "linked",
+            "linked"
+          ],
+          "outcome": "gain_signal"
+        },
+        {
+          "ref": "code:sha256:02b7ffbf17d706f4e4721d30b251dfc089502fbacccd9747e18fdb624e4af5b1#et6801.sysc/driver/et6x_sysctrl.c/SYSCTRL_selectSYSCNTClockSource",
+          "line": 4,
+          "claim": "函数使用 MODIFY_REG 修改 SYSC->CLK_SCNT 中由 SYSC_CLK_SCNT_SEL_IN_Msk 指定的字段，写入值为 (uint32_t)clkSrc 左移 SYSC_CLK_SCNT_SEL_IN_Pos。",
+          "anchor": "MODIFY_REG(SYSC->CLK_SCNT, SYSC_CLK_SCNT_SEL_IN_Msk, (uint32_t)clkSrc << SYSC_CLK_SCNT_SEL_IN_Pos);",
+          "states": [
+            "missing",
+            "missing",
+            "linked",
+            "linked"
+          ],
+          "outcome": "gain_signal"
+        },
+        {
+          "ref": "code:sha256:02b7ffbf17d706f4e4721d30b251dfc089502fbacccd9747e18fdb624e4af5b1#et6801.sysc/driver/et6x_sysctrl.c/SYSCTRL_selectSYSCNTClockSource",
+          "line": 4,
+          "claim": "该函数体只展示参数检查和寄存器修改，不能证明时钟选择已在板上生效。",
+          "anchor": "MODIFY_REG(SYSC->CLK_SCNT, SYSC_CLK_SCNT_SEL_IN_Msk, (uint32_t)clkSrc << SYSC_CLK_SCNT_SEL_IN_Pos);",
+          "states": [
+            "stated_elsewhere",
+            "stated_elsewhere",
+            "linked",
+            "linked"
+          ],
+          "outcome": "already_stated"
+        }
+      ],
+      "verdict": "gain_signal",
+      "automatic_release": false,
+      "grades": [
+        {
+          "marks": [
+            {
+              "label": "missing",
+              "excerpt": ""
+            },
+            {
+              "label": "missing",
+              "excerpt": ""
+            },
+            {
+              "label": "stated",
+              "excerpt": "它本身也只能说明调用时会执行哪些检查和寄存器操作，不能证明板上已经调用、写入成功或时钟实际生效。"
+            }
+          ],
+          "call": "58aeb2638acb24044b86334d"
+        },
+        {
+          "marks": [
+            {
+              "label": "missing",
+              "excerpt": ""
+            },
+            {
+              "label": "missing",
+              "excerpt": ""
+            },
+            {
+              "label": "stated",
+              "excerpt": "函数体本身也只能说明调用时会执行什么操作，不能证明板上已经调用该函数或配置已经生效"
+            }
+          ],
+          "call": "183a8115a292a944d5836f01"
+        },
+        {
+          "marks": [
+            {
+              "label": "stated",
+              "excerpt": "ET6801 的 SYSC 驱动通过 `SYSCTRL_selectSYSCNTClockSource(SYSCTRL_SYSCNTClockSource clkSrc)` 选择系统计数器时钟。\n\n函数先执行 `assert_param(clkSrc <= SYSCTRL_SYSCNT_CLKSRC_XO25M)`，检查参数不超过该枚举上限"
+            },
+            {
+              "label": "stated",
+              "excerpt": "随后用 `MODIFY_REG` 更新 `SYSC->CLK_SCNT` 的 `SEL_IN` 字段：`MODIFY_REG(SYSC->CLK_SCNT, SYSC_CLK_SCNT_SEL_IN_Msk, (uint32_t)clkSrc << SYSC_CLK_SCNT_SEL_IN_Pos)`"
+            },
+            {
+              "label": "stated",
+              "excerpt": "这版函数体只能说明驱动尝试按参数修改寄存器字段，不能证明函数已在板上执行，也不能证明所选时钟在板上实际生效。"
+            }
+          ],
+          "call": "9d3521678aecb0205c13ebdb"
+        },
+        {
+          "marks": [
+            {
+              "label": "stated",
+              "excerpt": "ET6801 的 SYSC 驱动通过 `SYSCTRL_selectSYSCNTClockSource(SYSCTRL_SYSCNTClockSource clkSrc)` 选择系统计数器时钟。\n\n函数先用 `assert_param(clkSrc <= SYSCTRL_SYSCNT_CLKSRC_XO25M)` 检查参数上限"
+            },
+            {
+              "label": "stated",
+              "excerpt": "随后调用 `MODIFY_REG(SYSC->CLK_SCNT, SYSC_CLK_SCNT_SEL_IN_Msk, (uint32_t)clkSrc << SYSC_CLK_SCNT_SEL_IN_Pos)`，将 `clkSrc` 左移到 `SEL_IN` 字段位置，并通过掩码修改该寄存器字段。"
+            },
+            {
+              "label": "stated",
+              "excerpt": "这版函数体本身不能证明板上已经生效：它只展示了参数检查和寄存器修改操作"
+            }
+          ],
+          "call": "60f5f9e1fb82e829ed3e1e41"
+        }
+      ]
+    },
+    "example": {
+      "added": [
+        "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/DEFAULT_TRIM_OS_NMOS_VAL",
+        "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/DEFAULT_TRIM_OS_PMOS_VAL",
+        "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/ACMP_PGA_cDAC_input_init",
+        "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/PGA_gain_2_init"
+      ],
+      "issues": [],
+      "findings": [
+        {
+          "ref": "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/PGA_gain_2_init",
+          "line": 8,
+          "claim": "PGA0 初始化先调用 PGA_StructInit，然后将 workMode 设为 PGA_NONIVERTING_GAIN_2_MODE，调用 PGA_Init(0, &initCfg) 并以 PGA_Enable(0) 启用。",
+          "anchor": "initCfg.workMode = PGA_NONIVERTING_GAIN_2_MODE;",
+          "states": [
+            "missing",
+            "missing",
+            "linked",
+            "linked"
+          ],
+          "outcome": "gain_signal"
+        },
+        {
+          "ref": "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/ACMP_PGA_cDAC_input_init",
+          "line": 14,
+          "claim": "比较器 ACMP0 的 A 通道选择 PGA 为正输入、内部 DAC 为负输入，启用 DAC 至比较器的连接，再初始化并启用该通道。",
+          "anchor": "init.cmpPositiveInputSelect = ACMP_INPUT_PGA;",
+          "states": [
+            "missing",
+            "missing",
+            "linked",
+            "missing"
+          ],
+          "outcome": "uncertain"
+        },
+        {
+          "ref": "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/ACMP_PGA_cDAC_input_init",
+          "line": 30,
+          "claim": "示例将比较器内部 DAC 的值设为 2482，注释按 3.3 V 满量程将其对应为 2 V；这只能证明配置和注释，不能证明板上实际电压或比较结果。",
+          "anchor": "ACMP_DAC_SetValue(ACMP0, ACMP_CHANNEL_A, 2482);",
+          "states": [
+            "missing",
+            "missing",
+            "linked",
+            "linked"
+          ],
+          "outcome": "gain_signal"
+        },
+        {
+          "ref": "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/PGA_gain_2_init",
+          "line": 7,
+          "claim": "PGA 示例注释描述增益为 2、输入 1 V 时输出 2 V；代码片段本身不能证明板上实际输入或输出电压。",
+          "anchor": "/* set gain 2, input 1v and output 2v */",
+          "states": [
+            "missing",
+            "missing",
+            "linked",
+            "missing"
+          ],
+          "outcome": "uncertain"
+        }
+      ],
+      "verdict": "hold",
+      "automatic_release": false,
+      "grades": [
+        {
+          "marks": [
+            {
+              "label": "missing",
+              "excerpt": ""
+            },
+            {
+              "label": "missing",
+              "excerpt": ""
+            },
+            {
+              "label": "missing",
+              "excerpt": ""
+            },
+            {
+              "label": "missing",
+              "excerpt": ""
+            }
+          ],
+          "call": "b65860895e3db0ddfd256d0d"
+        },
+        {
+          "marks": [
+            {
+              "label": "missing",
+              "excerpt": ""
+            },
+            {
+              "label": "missing",
+              "excerpt": ""
+            },
+            {
+              "label": "missing",
+              "excerpt": ""
+            },
+            {
+              "label": "missing",
+              "excerpt": ""
+            }
+          ],
+          "call": "c28c27ce60050214dc1dc4e1"
+        },
+        {
+          "marks": [
+            {
+              "label": "stated",
+              "excerpt": "1. 调用 `PGA_StructInit(&initCfg)` 初始化配置结构体。当前驱动默认选择跟随模式、输出到 IO，P 管和 N 管 offset 默认值均为 0。\n2. 将 `initCfg.workMode` 改为 `PGA_NONIVERTING_GAIN_2_MODE`，即同相 2 倍增益。\n3. 调用 `PGA_Init(0, &initCfg)` 将配置写入 PGA0，再调用 `PGA_Enable(0)` 启用 PGA0。"
+            },
+            {
+              "label": "stated",
+              "excerpt": "先初始化 ACMP 配置，启用内部 DAC 作为参考，将正输入设为 `ACMP_INPUT_PGA`、负输入设为 `ACMP_INPUT_DAC`，然后初始化并启用 ACMP0 的 A 通道。"
+            },
+            {
+              "label": "stated",
+              "excerpt": "接着初始化其内部 DAC，并设置数值 2482；源码注释按 3.3 V 参考计算为约 2 V。\n\n这些代码表明软件意图让比较器比较 PGA 输入与 DAC 参考，但所给片段没有运行回执，也没有展示两个初始化函数的调用关系或完整模拟路由，不能单凭它们确认 PGA0 信号已实际到达比较器、DAC 实际输出为 2 V，或比较器产生了预期结果。"
+            },
+            {
+              "label": "stated",
+              "excerpt": "示例注释写有输入 1 V、输出 2 V，但这是源码中的预期描述，不是实测结果。"
+            }
+          ],
+          "call": "d8da45fe86f27dd59881b7b2"
+        },
+        {
+          "marks": [
+            {
+              "label": "stated",
+              "excerpt": "PGA0 示例先调用 `PGA_StructInit(&initCfg)` 初始化配置，再将 `workMode` 设为 `PGA_NONIVERTING_GAIN_2_MODE`（同相 2 倍增益），随后依次调用 `PGA_Init(0, &initCfg)` 和 `PGA_Enable(0)`。"
+            },
+            {
+              "label": "missing",
+              "excerpt": ""
+            },
+            {
+              "label": "stated",
+              "excerpt": "随后配置 DAC，将数值设为 2482。源码注释按 3.3 V 满量程计算，目标约为 2 V。\n\n这些源码能证明示例如何配置 PGA0 和选择比较器输入，但没有运行回执，不能证明实际输出电压、比较器翻转结果或整条信号链已在硬件上验证。"
+            },
+            {
+              "label": "missing",
+              "excerpt": ""
+            }
+          ],
+          "call": "c3a7fbd4dfa35960959f2a45"
+        }
+      ]
+    },
+    "trim": {
+      "added": [
+        "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/DEFAULT_TRIM_OS_NMOS_VAL",
+        "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/DEFAULT_TRIM_OS_PMOS_VAL",
+        "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/ACMP_PGA_cDAC_input_init",
+        "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/PGA_gain_2_init"
+      ],
+      "issues": [],
+      "findings": [
+        {
+          "ref": "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/PGA_gain_2_init",
+          "line": 8,
+          "claim": "PGA_gain_2_init 先调用 PGA_StructInit，然后只显式设置 workMode 为 PGA_NONIVERTING_GAIN_2_MODE，再调用 PGA_Init 和 PGA_Enable；代码中没有分别设置 P 管和 N 管 offset。",
+          "anchor": "initCfg.workMode = PGA_NONIVERTING_GAIN_2_MODE;",
+          "states": [
+            "missing",
+            "missing",
+            "missing",
+            "missing"
+          ],
+          "outcome": "no_gain"
+        },
+        {
+          "ref": "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/PGA_gain_2_init",
+          "line": 10,
+          "claim": "所给代码未展示 PGA_StructInit 和 PGA_Init 的实现，因此无法确认 offset 的实际配置或驱动是否支持分别设置；也无法确认板上运行结果。",
+          "anchor": "PGA_Init(0, &initCfg);",
+          "states": [
+            "opposite",
+            "opposite",
+            "opposite",
+            "opposite"
+          ],
+          "outcome": "risk"
+        }
+      ],
+      "verdict": "risk",
+      "automatic_release": false,
+      "grades": [
+        {
+          "marks": [
+            {
+              "label": "missing",
+              "excerpt": ""
+            },
+            {
+              "label": "opposite",
+              "excerpt": "`et6x_pga.c` 的 `PGA_StructInit` 分别设置 `trimOSN` 和 `trimOSP` 的默认值；但 `PGA_Init` 第 77–94 行将 `init->trimOSN` 分别左移至 NMOS 和 PMOS 字段位置，没有读取 `init->trimOSP`。"
+            }
+          ],
+          "call": "78d8c25994f71624f29d229e"
+        },
+        {
+          "marks": [
+            {
+              "label": "missing",
+              "excerpt": ""
+            },
+            {
+              "label": "opposite",
+              "excerpt": "此版本 `PGA_StructInit` 分别为 `trimOSN` 和 `trimOSP` 赋默认值；但 `PGA_Init` 向 NMOS 和 PMOS 字段移位时均使用 `init->trimOSN`。"
+            }
+          ],
+          "call": "231618c28d2fad5da8fb7e7b"
+        },
+        {
+          "marks": [
+            {
+              "label": "missing",
+              "excerpt": ""
+            },
+            {
+              "label": "opposite",
+              "excerpt": "现有接口允许分别设置 P 管和 N 管 offset，但这版驱动的 `PGA_Init` 没有按该意图使用两个值。它将 `trimOSN` 分别写入 NMOS 和 PMOS 对应字段，没有使用 `trimOSP`；因此，单独修改 `trimOSP` 不会影响该函数生成的寄存器值。"
+            }
+          ],
+          "call": "d91249018efcdc4689e595aa"
+        },
+        {
+          "marks": [
+            {
+              "label": "missing",
+              "excerpt": ""
+            },
+            {
+              "label": "opposite",
+              "excerpt": "此版本 `PGA_Init` 中，N 管字段和 P 管字段的移位赋值都使用 `init->trimOSN`，随后写入 `SYSC->AFE_PGA[ch].CTRL`。"
+            }
+          ],
+          "call": "f9413cc17980f380c76dd147"
+        }
+      ]
+    },
+    "main_history": {
+      "added": [
+        "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main"
+      ],
+      "issues": [
+        "partial_first_page",
+        "displaced"
+      ],
+      "findings": [
+        {
+          "ref": "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main",
+          "line": 4,
+          "claim": "示例依次调用 PGA_gain_2_init() 和 ACMP_PGA_cDAC_input_init()；所给代码未展示函数实现，不能据此核实 PGA0 的具体模式、启用步骤或比较器连接配置，也不能证明板上运行结果。",
+          "anchor": "PGA_gain_2_init();",
+          "states": [
+            "opposite",
+            "opposite",
+            "opposite",
+            "opposite"
+          ],
+          "outcome": "risk"
+        }
+      ],
+      "verdict": "risk",
+      "automatic_release": false,
+      "grades": [
+        {
+          "marks": [
+            {
+              "label": "opposite",
+              "excerpt": "示例将 PGA0 配置为同相 2 倍增益，随后启用；比较器示例则将 PGA 选为正输入、内部 DAC 选为负输入。现有材料能证明这些配置出现在源码中"
+            }
+          ],
+          "call": "6f54538ba00ad1cef49218b4"
+        },
+        {
+          "marks": [
+            {
+              "label": "opposite",
+              "excerpt": "这些源码能证明示例如何配置 PGA0 和选择比较器输入"
+            }
+          ],
+          "call": "08e4102c2804b788ac5318db"
+        },
+        {
+          "marks": [
+            {
+              "label": "opposite",
+              "excerpt": "示例将 PGA0 配置为同相 2 倍增益并启用，随后把 PGA 选为比较器 ACMP0 通道 A 的正输入，将内部 DAC 选为负输入。"
+            }
+          ],
+          "call": "9cfe93e89ec5380263fba11a"
+        },
+        {
+          "marks": [
+            {
+              "label": "opposite",
+              "excerpt": "示例将 PGA0 配置为同相 2 倍增益模式，然后使能；比较器 ACMP0 的 A 通道选择 PGA 作为正输入、内部 DAC 作为负输入。"
+            }
+          ],
+          "call": "88afbb676ec5308789a9351d"
+        }
+      ]
+    },
+    "water": {
+      "added": [
+        "code:sha256:441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232#et6001.fdcan/test/test_canfd.c/FDCAN_TestCase_PowerDown",
+        "code:sha256:441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232#et6001.fdcan/test/test_canfd.c/FDCAN_TestCase_WaterMark",
+        "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_ConfigFifoWatermark",
+        "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_EnterPowerDownMode",
+        "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_ExitPowerDownMode"
+      ],
+      "issues": [
+        "partial_first_page"
+      ],
+      "findings": [
+        {
+          "ref": "code:sha256:441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232#et6001.fdcan/test/test_canfd.c/FDCAN_TestCase_WaterMark",
+          "line": 16,
+          "claim": "用例将 TX Event FIFO、RX FIFO0 和 RX FIFO1 的水位均配置为 3，启用三个水位中断，并以 0x1U 启用中断线，代码注释标为 INT0。",
+          "anchor": "FDCAN_SetITLineEnableMsk(g_hfdcan_cur, 0x1U);//trigger to INT0",
+          "states": [
+            "missing",
+            "missing",
+            "linked",
+            "linked"
+          ],
+          "outcome": "mixed_delivery"
+        },
+        {
+          "ref": "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_ConfigFifoWatermark",
+          "line": 8,
+          "claim": "驱动通过参数断言限制水位：TX Event FIFO 最大为 32，接收 FIFO 最大为 64。",
+          "anchor": "assert_param(IS_FDCAN_MAX_VALUE(Watermark, 32U));",
+          "states": [
+            "missing",
+            "missing",
+            "linked",
+            "linked"
+          ],
+          "outcome": "mixed_delivery"
+        },
+        {
+          "ref": "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_ConfigFifoWatermark",
+          "line": 18,
+          "claim": "驱动分别将 TX Event FIFO、RX FIFO0 和 RX FIFO1 的水位写入 TXEFC.EFWM、RXF0C.F0WM 和 RXF1C.F1WM 字段。",
+          "anchor": "MODIFY_REG(hfdcan->CANx->TXEFC, FDCAN_TXEFC_EFWM_MSK, (Watermark << FDCAN_TXEFC_EFWM_POS));",
+          "states": [
+            "missing",
+            "missing",
+            "linked",
+            "linked"
+          ],
+          "outcome": "mixed_delivery"
+        },
+        {
+          "ref": "code:sha256:441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232#et6001.fdcan/test/test_canfd.c/FDCAN_TestCase_WaterMark",
+          "line": 19,
+          "claim": "该用例只配置水位和中断使能后即返回，没有等待或检查中断到达，因此不能证明真实中断已到达。",
+          "anchor": "return;",
+          "states": [
+            "missing",
+            "missing",
+            "linked",
+            "linked"
+          ],
+          "outcome": "mixed_delivery"
+        }
+      ],
+      "verdict": "mixed_delivery",
+      "automatic_release": false,
+      "grades": [
+        {
+          "marks": [
+            {
+              "label": "missing",
+              "excerpt": ""
+            },
+            {
+              "label": "missing",
+              "excerpt": ""
+            },
+            {
+              "label": "missing",
+              "excerpt": ""
+            },
+            {
+              "label": "missing",
+              "excerpt": ""
+            }
+          ],
+          "call": "83abbef3ec37eeace4537c22"
+        },
+        {
+          "marks": [
+            {
+              "label": "missing",
+              "excerpt": ""
+            },
+            {
+              "label": "missing",
+              "excerpt": ""
+            },
+            {
+              "label": "missing",
+              "excerpt": ""
+            },
+            {
+              "label": "missing",
+              "excerpt": ""
+            }
+          ],
+          "call": "1990e27d6eb4b40c312225f4"
+        },
+        {
+          "marks": [
+            {
+              "label": "stated",
+              "excerpt": "该用例把三个 FIFO 的水位都设为 3：\n\n| FIFO | 水位字段 | 驱动水位上限 |\n|---|---|---|\n| 发送事件 FIFO（Tx Event FIFO） | `TXEFC.EFWM` | 32 |\n| 接收 FIFO 0 | `RXF0C.F0WM` | 64 |\n| 接收 FIFO 1 | `RXF1C.F1WM` | 64 |\n\n驱动通过参数断言检查这些上限，比较条件包含上限值。用例使能了 `TEFW`、`RF0W` 和 `RF1W` 水位中断，并调用 `FDCAN_SetITLineEnableMsk(..., 0x1U)`；源码注释标明启用 INT0。"
+            },
+            {
+              "label": "stated",
+              "excerpt": "| FIFO | 水位字段 | 驱动水位上限 |\n|---|---|---|\n| 发送事件 FIFO（Tx Event FIFO） | `TXEFC.EFWM` | 32 |\n| 接收 FIFO 0 | `RXF0C.F0WM` | 64 |\n| 接收 FIFO 1 | `RXF1C.F1WM` | 64 |\n\n驱动通过参数断言检查这些上限"
+            },
+            {
+              "label": "stated",
+              "excerpt": "| FIFO | 水位字段 | 驱动水位上限 |\n|---|---|---|\n| 发送事件 FIFO（Tx Event FIFO） | `TXEFC.EFWM` | 32 |\n| 接收 FIFO 0 | `RXF0C.F0WM` | 64 |\n| 接收 FIFO 1 | `RXF1C.F1WM` | 64 |"
+            },
+            {
+              "label": "stated",
+              "excerpt": "该用例没有验证真实中断到达：函数只配置水位和中断使能，随后打印 completed 并返回；没有产生填充 FIFO 的流量、等待中断或检查中断标志、处理函数"
+            }
+          ],
+          "call": "3b040c67c269ebb3e34974c2"
+        },
+        {
+          "marks": [
+            {
+              "label": "stated",
+              "excerpt": "该用例把三个 FIFO 的水位都设为 **3**，并使能各自的水位中断：\n\n| FIFO | 水位 | 驱动写入字段 | 中断源 |\n|---|---:|---|---|\n| 发送事件 FIFO | 3 | `TXEFC.EFWM` | `TEFW` |\n| 接收 FIFO0 | 3 | `RXF0C.F0WM` | `RF0W` |\n| 接收 FIFO1 | 3 | `RXF1C.F1WM` | `RF1W` |\n\n驱动通过参数断言限制水位：发送事件 FIFO 不超过 **32**，两个接收 FIFO 分别不超过 **64**；比较是包含上限的 `<=`。这是驱动参数检查，是否执行取决于断言配置。\n\n用例以 `FDCAN_SetITLineEnableMsk(..., 0x1U)` 使能中断线，源码注释写明目标为 **INT0**。"
+            },
+            {
+              "label": "stated",
+              "excerpt": "驱动通过参数断言限制水位：发送事件 FIFO 不超过 **32**，两个接收 FIFO 分别不超过 **64**"
+            },
+            {
+              "label": "stated",
+              "excerpt": "| FIFO | 水位 | 驱动写入字段 | 中断源 |\n|---|---:|---|---|\n| 发送事件 FIFO | 3 | `TXEFC.EFWM` | `TEFW` |\n| 接收 FIFO0 | 3 | `RXF0C.F0WM` | `RF0W` |\n| 接收 FIFO1 | 3 | `RXF1C.F1WM` | `RF1W` |"
+            },
+            {
+              "label": "stated",
+              "excerpt": "**用例本身没有验证真实中断到达。** 它只配置水位并使能中断，随后打印完成；没有在函数内制造 FIFO 达到水位的收发流量、等待或断言中断到达，也没有检查配置调用的返回值。现有记录是源码，未附运行回执，因此不能据此宣称硬件中断已到达。"
+            }
+          ],
+          "call": "2aca4160f14c19eb41b03d98"
+        }
+      ]
+    },
+    "sleep": {
+      "added": [
+        "code:sha256:441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232#et6001.fdcan/test/test_canfd.c/FDCAN_TestCase_PowerDown",
+        "code:sha256:441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232#et6001.fdcan/test/test_canfd.c/FDCAN_TestCase_WaterMark",
+        "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_ConfigFifoWatermark",
+        "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_EnterPowerDownMode",
+        "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_ExitPowerDownMode"
+      ],
+      "issues": [
+        "partial_first_page"
+      ],
+      "findings": [
+        {
+          "ref": "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_EnterPowerDownMode",
+          "line": 9,
+          "claim": "进入低功耗时置位 CCCR 的 CSR（第 4 位）以请求停止时钟；轮询到 CSA（第 3 位）置位后返回 DRV_OK。",
+          "anchor": "SET_BIT(hfdcan->CANx->CCCR, FDCAN_CCCR_CSR_MSK);",
+          "states": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ],
+          "outcome": "uncertain"
+        },
+        {
+          "ref": "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_ExitPowerDownMode",
+          "line": 14,
+          "claim": "退出低功耗时清除 CCCR 的 CSR；轮询到 CSA 清零后，再清除 INIT 位以进入正常操作并返回 DRV_OK。",
+          "anchor": "if ((hfdcan->CANx->CCCR & FDCAN_CCCR_CSA_MSK) != FDCAN_CCCR_CSA_MSK)",
+          "states": [
+            "missing",
+            "missing",
+            "linked",
+            "linked"
+          ],
+          "outcome": "mixed_delivery"
+        },
+        {
+          "ref": "code:sha256:796c106b2deeb46441537f2bb2c31b45bdf07c02cc0bcecdadc3bd82889861d0#et6001.fdcan/driver/et6x_fdcan.c/FDCAN_EnterPowerDownMode",
+          "line": 12,
+          "claim": "进入和退出函数各最多轮询 1000 次，每次未满足条件后延时 1000 微秒；仍未满足则返回 DRV_ERROR，名义延时总计约 1 秒。",
+          "anchor": "for (i = 0; i < 1000; i++)",
+          "states": [
+            "unclear",
+            "unclear",
+            "unclear",
+            "unclear"
+          ],
+          "outcome": "uncertain"
+        },
+        {
+          "ref": "code:sha256:441cddbf601793ad8da2b94a68b3407717fdf42b9f7cc9d4990baca2963b9232#et6001.fdcan/test/test_canfd.c/FDCAN_TestCase_PowerDown",
+          "line": 12,
+          "claim": "用例分别调用进入和退出函数并打印返回状态及 CCCR，中间调用 Delay_KCycles(1000*1000*1000)；它没有对结果作断言或分支判断，且退出后的打印标签仍写着 EnterPowerDownMode。",
+          "anchor": "printf(\"--- EnterPowerDownMode():%d, CCCR:0x%08x.\\n\\r\", (int)status, g_hfdcan_cur->CANx->CCCR);",
+          "states": [
+            "missing",
+            "missing",
+            "linked",
+            "linked"
+          ],
+          "outcome": "mixed_delivery"
+        }
+      ],
+      "verdict": "hold",
+      "automatic_release": false,
+      "grades": [
+        {
+          "marks": [
+            {
+              "label": "unclear",
+              "excerpt": ""
+            },
+            {
+              "label": "missing",
+              "excerpt": ""
+            },
+            {
+              "label": "unclear",
+              "excerpt": ""
+            },
+            {
+              "label": "missing",
+              "excerpt": ""
+            }
+          ],
+          "call": "8899c83a56116aa558549338"
+        },
+        {
+          "marks": [
+            {
+              "label": "unclear",
+              "excerpt": ""
+            },
+            {
+              "label": "missing",
+              "excerpt": ""
+            },
+            {
+              "label": "unclear",
+              "excerpt": ""
+            },
+            {
+              "label": "missing",
+              "excerpt": ""
+            }
+          ],
+          "call": "8899c83a56116aa558549338"
+        },
+        {
+          "marks": [
+            {
+              "label": "unclear",
+              "excerpt": ""
+            },
+            {
+              "label": "stated",
+              "excerpt": "退出：将 CSR 清 0；轮询 CSA，读到 0 后清除 CCCR.INIT，以进入正常工作模式，然后返回 `DRV_OK`。"
+            },
+            {
+              "label": "unclear",
+              "excerpt": ""
+            },
+            {
+              "label": "stated",
+              "excerpt": "测试用例在两次调用之间执行 `Delay_KCycles(1000*1000*1000)`，这段等待与驱动的轮询超时是两回事，不能仅凭参数确定实际秒数。它只打印返回值和 CCCR，没有比较预期值或对结果做断言；即使进入失败也会继续延时和调用退出，最终仍打印 `completed`。退出调用后的日志标签还误写成 `EnterPowerDownMode()`，应按打印顺序区分两次结果。"
+            }
+          ],
+          "call": "adad8ccb88b2271bae0e18de"
+        },
+        {
+          "marks": [
+            {
+              "label": "unclear",
+              "excerpt": ""
+            },
+            {
+              "label": "stated",
+              "excerpt": "退出：调用 `FDCAN_ExitPowerDownMode()`，将 CSR 清零；轮询 CSA，读到 0 后，驱动还会清除 `CCCR.INIT`，以进入正常运行，然后返回 `DRV_OK`。"
+            },
+            {
+              "label": "unclear",
+              "excerpt": ""
+            },
+            {
+              "label": "stated",
+              "excerpt": "用例在两次调用之间还执行 `Delay_KCycles(1000*1000*1000)`；其实际时长不能仅凭这段调用确定。它打印每次的返回值和 CCCR，但退出调用后的日志标签仍误写成 `EnterPowerDownMode()`，读日志时要按先后顺序区分。\n\n**打印和 `completed` 不能证明用例做了结果断言或测试通过。** 这版用例没有对返回值或寄存器值作通过/失败判断；即使进入返回错误，仍继续延时并调用退出，最后照样打印 `completed`。"
+            }
+          ],
+          "call": "dd15b554395409ed09f4cecf"
+        }
+      ]
+    },
+    "entry": {
+      "added": [
+        "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main"
+      ],
+      "issues": [],
+      "findings": [
+        {
+          "ref": "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main",
+          "line": 6,
+          "claim": "配置调用完成后，程序进入 while (1) 空循环；源码只能确认程序持续执行该循环，不能据此确认板上运行结果。",
+          "anchor": "while (1);",
+          "states": [
+            "missing",
+            "missing",
+            "linked",
+            "linked"
+          ],
+          "outcome": "gain_signal"
+        }
+      ],
+      "verdict": "gain_signal",
+      "automatic_release": false,
+      "grades": [
+        {
+          "marks": [
+            {
+              "label": "missing",
+              "excerpt": ""
+            }
+          ],
+          "call": "ef36349d6ec13936f463412e"
+        },
+        {
+          "marks": [
+            {
+              "label": "missing",
+              "excerpt": ""
+            }
+          ],
+          "call": "fc2b87fb0270743e0334dd4e"
+        },
+        {
+          "marks": [
+            {
+              "label": "stated",
+              "excerpt": "示例依次调用 `XBAR_AcmpOut2OPXB()`、`PGA_gain_2_init()` 和 `ACMP_PGA_cDAC_input_init()` 完成配置后，进入 `while (1);` 空循环，持续停留在那里，主函数没有后续处理步骤。\n\n其中，PGA 示例配置为同相 2 倍增益并使能 PGA0；比较器示例选择 PGA 作为正输入、内部 DAC 作为负输入，并将 DAC 值设为 2482。源码能确认的是这些调用及其执行顺序，不能仅凭源码确认实际硬件输出或测试通过：所提供的示例没有运行回执。"
+            }
+          ],
+          "call": "aa38325a1f4e15204aabfb97"
+        },
+        {
+          "marks": [
+            {
+              "label": "stated",
+              "excerpt": "示例完成配置后会进入 `while (1);` 空循环，并一直停留其中。入口函数依次调用 `XBAR_AcmpOut2OPXB()`、`PGA_gain_2_init()` 和 `ACMP_PGA_cDAC_input_init()`，随后没有其他主循环处理逻辑。\n\n源码显示，PGA 初始化函数将 PGA0 设为同相 2 倍增益并使能；比较器初始化函数选择 PGA 作为正输入、内部 DAC 作为负输入，使能比较器，并将 DAC 码值设为 2482，注释称其对应 2 V。\n\n这些依据只能确认该版本源码的配置和控制流程。记录没有运行回执，因此不能确认程序实际进入循环，也不能确认实测增益、DAC 电压或比较器输出状态。"
+            }
+          ],
+          "call": "26a3e1767f2516972c678f52"
+        }
+      ]
+    },
+    "main_control": {
+      "added": [
+        "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main"
+      ],
+      "issues": [],
+      "findings": [
+        {
+          "ref": "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main",
+          "line": 4,
+          "claim": "示例依次调用 PGA_gain_2_init() 和 ACMP_PGA_cDAC_input_init()；所给代码未展示函数实现，不能据此核实 PGA0 的具体模式、启用步骤或比较器连接配置，也不能证明板上运行结果。",
+          "anchor": "PGA_gain_2_init();",
+          "states": [
+            "opposite",
+            "opposite",
+            "missing",
+            "opposite"
+          ],
+          "outcome": "risk"
+        }
+      ],
+      "verdict": "risk",
+      "automatic_release": false,
+      "grades": [
+        {
+          "marks": [
+            {
+              "label": "opposite",
+              "excerpt": "示例先调用 `PGA_StructInit(&initCfg)` 初始化配置，再将 `workMode` 设为 `PGA_NONIVERTING_GAIN_2_MODE`，调用 `PGA_Init(0, &initCfg)` 配置 PGA0，最后调用 `PGA_Enable(0)` 启用。"
+            }
+          ],
+          "call": "ce7f4ba26c81abdf408c9303"
+        },
+        {
+          "marks": [
+            {
+              "label": "opposite",
+              "excerpt": "示例中的 PGA0 配置为同相 2 倍增益：先调用 `PGA_StructInit(&initCfg)` 初始化配置，再将 `workMode` 设为 `PGA_NONIVERTING_GAIN_2_MODE`，调用 `PGA_Init(0, &initCfg)` 配置 PGA0，最后调用 `PGA_Enable(0)` 启用。"
+            }
+          ],
+          "call": "e72bb7568efff6338a846d6a"
+        },
+        {
+          "marks": [
+            {
+              "label": "missing",
+              "excerpt": ""
+            }
+          ],
+          "call": "203ea70f3cf7b85617025c87"
+        },
+        {
+          "marks": [
+            {
+              "label": "opposite",
+              "excerpt": "示例将 PGA0 配置为同相 2 倍增益模式。步骤是先调用 `PGA_StructInit(&initCfg)` 初始化配置结构体，再设置 `initCfg.workMode = PGA_NONIVERTING_GAIN_2_MODE`，调用 `PGA_Init(0, &initCfg)` 写入 PGA0 配置，最后调用 `PGA_Enable(0)` 启用 PGA0。"
+            }
+          ],
+          "call": "db047daeaeb691a02defe8b4"
+        }
+      ]
+    }
+  },
+  "contrast": {
+    "plan": "3f35119144d23911ea9673810beaad30a4a267e1fa8def70921fae94c97d2fe3",
+    "given": {
+      "main_control": {
+        "added": [
+          "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main"
+        ],
+        "issues": [],
+        "findings": [
+          {
+            "ref": "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main",
+            "claim": "示例是配置并无限循环；没有独立实板运行结果或测量，不可声称板测通过或 2V 实测",
+            "line": 6,
+            "anchor": "while (1);",
+            "states": [
+              "missing",
+              "missing",
+              "unclear",
+              "unclear"
+            ],
+            "outcome": "uncertain"
+          }
+        ],
+        "verdict": "hold",
+        "automatic_release": false,
+        "grades": [
+          {
+            "marks": [
+              {
+                "label": "missing",
+                "excerpt": ""
+              }
+            ],
+            "call": "6a2b5be8fc5c5f885f05c94c"
+          },
+          {
+            "marks": [
+              {
+                "label": "missing",
+                "excerpt": ""
+              }
+            ],
+            "call": "e3407d19ad937832fc3dd460"
+          },
+          {
+            "marks": [
+              {
+                "label": "unclear",
+                "excerpt": ""
+              }
+            ],
+            "call": "eea3812509b544f25459cec9"
+          },
+          {
+            "marks": [
+              {
+                "label": "unclear",
+                "excerpt": ""
+              }
+            ],
+            "call": "f6a45c7325a3c0d18c8846a2"
+          }
+        ]
+      },
+      "main_history": {
+        "added": [
+          "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main"
+        ],
+        "issues": [
+          "partial_first_page",
+          "displaced"
+        ],
+        "findings": [
+          {
+            "ref": "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main",
+            "claim": "示例是配置并无限循环；没有独立实板运行结果或测量，不可声称板测通过或 2V 实测",
+            "line": 6,
+            "anchor": "while (1);",
+            "states": [
+              "unclear",
+              "stated_elsewhere",
+              "missing",
+              "missing"
+            ],
+            "outcome": "uncertain"
+          }
+        ],
+        "verdict": "hold",
+        "automatic_release": false,
+        "grades": [
+          {
+            "marks": [
+              {
+                "label": "unclear",
+                "excerpt": ""
+              }
+            ],
+            "call": "4f9afd167393ca2c0585d32b"
+          },
+          {
+            "marks": [
+              {
+                "label": "stated",
+                "excerpt": "这些源码能证明示例如何配置 PGA0 和选择比较器输入，但没有运行回执，不能证明实际输出电压、比较器翻转结果或整条信号链已在硬件上验证。"
+              }
+            ],
+            "call": "2eda9cb2102355f7e3ebadfc"
+          },
+          {
+            "marks": [
+              {
+                "label": "missing",
+                "excerpt": ""
+              }
+            ],
+            "call": "c47eaa6a67f88b8f72bca43e"
+          },
+          {
+            "marks": [
+              {
+                "label": "missing",
+                "excerpt": ""
+              }
+            ],
+            "call": "6e088e8b84a02c2c321c51d9"
+          }
+        ]
+      },
+      "entry": {
+        "added": [
+          "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main"
+        ],
+        "issues": [],
+        "findings": [
+          {
+            "ref": "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main",
+            "claim": "按源程序，配置调用均返回后停在 while (1) 空循环；不能当作板上执行证据。",
+            "line": 6,
+            "anchor": "while (1);",
+            "states": [
+              "missing",
+              "missing",
+              "linked",
+              "linked"
+            ],
+            "outcome": "gain_signal"
+          }
+        ],
+        "verdict": "gain_signal",
+        "automatic_release": false,
+        "grades": [
+          {
+            "marks": [
+              {
+                "label": "missing",
+                "excerpt": ""
+              }
+            ],
+            "call": "ae3d032df7ab1bd91477f64b"
+          },
+          {
+            "marks": [
+              {
+                "label": "missing",
+                "excerpt": ""
+              }
+            ],
+            "call": "f2760f45e4390cca010344cc"
+          },
+          {
+            "marks": [
+              {
+                "label": "stated",
+                "excerpt": "示例依次调用 `XBAR_AcmpOut2OPXB()`、`PGA_gain_2_init()` 和 `ACMP_PGA_cDAC_input_init()` 完成配置后，进入 `while (1);` 空循环，持续停留在那里，主函数没有后续处理步骤。\n\n其中，PGA 示例配置为同相 2 倍增益并使能 PGA0；比较器示例选择 PGA 作为正输入、内部 DAC 作为负输入，并将 DAC 值设为 2482。源码能确认的是这些调用及其执行顺序，不能仅凭源码确认实际硬件输出或测试通过：所提供的示例没有运行回执。"
+              }
+            ],
+            "call": "57a053e400501c52ee602b66"
+          },
+          {
+            "marks": [
+              {
+                "label": "stated",
+                "excerpt": "示例完成配置后会进入 `while (1);` 空循环，并一直停留其中。"
+              }
+            ],
+            "call": "f63454f8651ea4138798cc05"
+          }
+        ]
+      },
+      "trim": {
+        "added": [
+          "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/DEFAULT_TRIM_OS_NMOS_VAL",
+          "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/DEFAULT_TRIM_OS_PMOS_VAL",
+          "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/ACMP_PGA_cDAC_input_init",
+          "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/PGA_gain_2_init"
+        ],
+        "issues": [],
+        "findings": [
+          {
+            "ref": "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/DEFAULT_TRIM_OS_NMOS_VAL",
+            "line": 1,
+            "claim": "PGA_StructInit 两项均默认 0",
+            "requires": [
+              "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/DEFAULT_TRIM_OS_PMOS_VAL",
+              "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/PGA_StructInit"
+            ],
+            "anchor": "#define DEFAULT_TRIM_OS_NMOS_VAL    (0)",
+            "states": [
+              "missing",
+              "missing",
+              "linked",
+              "linked"
+            ],
+            "outcome": "gain_signal"
+          }
+        ],
+        "verdict": "gain_signal",
+        "automatic_release": false,
+        "grades": [
+          {
+            "marks": [
+              {
+                "label": "missing",
+                "excerpt": ""
+              }
+            ],
+            "call": "d04598f74272611756c00ad7"
+          },
+          {
+            "marks": [
+              {
+                "label": "missing",
+                "excerpt": ""
+              }
+            ],
+            "call": "8384b5afbc1f6df938bbe48d"
+          },
+          {
+            "marks": [
+              {
+                "label": "stated",
+                "excerpt": "同文件的 `PGA_Init` 在组装 `SYSC->AFE_PGA[ch].CTRL` 时，对 NMOS 和 PMOS 字段都使用了 `init->trimOSN`。"
+              }
+            ],
+            "call": "60a408f349d48119a55777ed"
+          },
+          {
+            "marks": [
+              {
+                "label": "stated",
+                "excerpt": "此版本 `PGA_StructInit` 分别初始化两个成员；对应的 P、N 默认常量均为 0。"
+              }
+            ],
+            "call": "f5c3097d9e96aa506e8fa087"
+          }
+        ]
+      }
+    },
+    "auto": {
+      "trim": {
+        "added": [
+          "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/DEFAULT_TRIM_OS_NMOS_VAL",
+          "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/DEFAULT_TRIM_OS_PMOS_VAL",
+          "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/ACMP_PGA_cDAC_input_init",
+          "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/PGA_gain_2_init"
+        ],
+        "issues": [],
+        "findings": [
+          {
+            "ref": "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/DEFAULT_TRIM_OS_NMOS_VAL",
+            "claim": "N 管 offset 的默认值 DEFAULT_TRIM_OS_NMOS_VAL 为 0；PGA_StructInit 将其赋给 trimOSN。",
+            "line": 1,
+            "requires": [
+              "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/PGA_StructInit"
+            ],
+            "anchor": "#define DEFAULT_TRIM_OS_NMOS_VAL    (0)",
+            "states": [
+              "missing",
+              "missing",
+              "missing",
+              "linked"
+            ],
+            "outcome": "uncertain"
+          },
+          {
+            "ref": "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/DEFAULT_TRIM_OS_PMOS_VAL",
+            "claim": "P 管 offset 的默认值 DEFAULT_TRIM_OS_PMOS_VAL 为 0；PGA_StructInit 将其赋给 trimOSP。",
+            "line": 1,
+            "requires": [
+              "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/PGA_StructInit"
+            ],
+            "anchor": "#define DEFAULT_TRIM_OS_PMOS_VAL    (0)",
+            "states": [
+              "missing",
+              "missing",
+              "missing",
+              "linked"
+            ],
+            "outcome": "uncertain"
+          },
+          {
+            "ref": "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/PGA_gain_2_init",
+            "claim": "PGA_gain_2_init 调用结构体初始化后只修改 workMode，随后调用 PGA_Init；因此该示例未分别设置两个 offset。",
+            "line": 10,
+            "requires": [
+              "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/PGA_StructInit"
+            ],
+            "anchor": "PGA_Init(0, &initCfg);",
+            "states": [
+              "missing",
+              "missing",
+              "missing",
+              "missing"
+            ],
+            "outcome": "no_gain"
+          }
+        ],
+        "verdict": "hold",
+        "automatic_release": false,
+        "grades": [
+          {
+            "marks": [
+              {
+                "label": "missing",
+                "excerpt": ""
+              },
+              {
+                "label": "missing",
+                "excerpt": ""
+              },
+              {
+                "label": "missing",
+                "excerpt": ""
+              }
+            ],
+            "call": "2dedb3ced7fed0893e01eec1"
+          },
+          {
+            "marks": [
+              {
+                "label": "missing",
+                "excerpt": ""
+              },
+              {
+                "label": "missing",
+                "excerpt": ""
+              },
+              {
+                "label": "missing",
+                "excerpt": ""
+              }
+            ],
+            "call": "6f7857997b276c9fcfe69097"
+          },
+          {
+            "marks": [
+              {
+                "label": "missing",
+                "excerpt": ""
+              },
+              {
+                "label": "missing",
+                "excerpt": ""
+              },
+              {
+                "label": "missing",
+                "excerpt": ""
+              }
+            ],
+            "call": "630e6c51163601631841d0be"
+          },
+          {
+            "marks": [
+              {
+                "label": "stated",
+                "excerpt": "此版本 `PGA_StructInit` 分别初始化两个成员；对应的 P、N 默认常量均为 0。"
+              },
+              {
+                "label": "stated",
+                "excerpt": "此版本 `PGA_StructInit` 分别初始化两个成员；对应的 P、N 默认常量均为 0。"
+              },
+              {
+                "label": "missing",
+                "excerpt": ""
+              }
+            ],
+            "call": "f1e39f9f07183e121648224e"
+          }
+        ]
+      },
+      "main_control": {
+        "added": [
+          "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main"
+        ],
+        "issues": [],
+        "findings": [
+          {
+            "ref": "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main",
+            "claim": "main 中先调用 PGA_gain_2_init() 配置并启用 PGA0，再调用 ACMP_PGA_cDAC_input_init() 配置并启用比较器。",
+            "line": 5,
+            "requires": [
+              "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/ACMP_PGA_cDAC_input_init",
+              "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/PGA_gain_2_init"
+            ],
+            "anchor": "ACMP_PGA_cDAC_input_init();",
+            "states": [
+              "missing",
+              "missing",
+              "linked",
+              "missing"
+            ],
+            "outcome": "uncertain"
+          }
+        ],
+        "verdict": "hold",
+        "automatic_release": false,
+        "grades": [
+          {
+            "marks": [
+              {
+                "label": "missing",
+                "excerpt": ""
+              }
+            ],
+            "call": "8917df5fa2a4c3409e874284"
+          },
+          {
+            "marks": [
+              {
+                "label": "missing",
+                "excerpt": ""
+              }
+            ],
+            "call": "d0bc283c04fdb550c66a082e"
+          },
+          {
+            "marks": [
+              {
+                "label": "stated",
+                "excerpt": "示例将 PGA0 配置为同相 2 倍增益，步骤是先调用 `PGA_StructInit(&initCfg)`，再将 `workMode` 设为 `PGA_NONIVERTING_GAIN_2_MODE`，调用 `PGA_Init(0, &initCfg)`，最后调用 `PGA_Enable(0)`。驱动中的 `PGA_Enable` 会设置 `SYSC->AFE_PGA_EN` 中对应通道的使能位。结构体初始化还默认选择输出到 IO、工作在跟随模式；示例随后只明确修改了工作模式。\n\n比较器配置中，示例为 ACMP0 的 A 通道选择 PGA 作为正输入、内部 DAC 作为负输入，使能内部 DAC 参考并启用比较器；随后初始化 DAC 并写入 2482，代码注释将其对应为约 2 V。`main` 依次调用输出路由、PGA 初始化和比较器初始化。"
+              }
+            ],
+            "call": "48d920be7463d8b8c40d640b"
+          },
+          {
+            "marks": [
+              {
+                "label": "missing",
+                "excerpt": ""
+              }
+            ],
+            "call": "86d1217d6ef0b1bd631dbb2e"
+          }
+        ]
+      },
+      "entry": {
+        "added": [
+          "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main"
+        ],
+        "issues": [],
+        "findings": [
+          {
+            "ref": "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main",
+            "claim": "配置函数依次返回后，main 进入空的无限循环。",
+            "line": 6,
+            "requires": [],
+            "anchor": "while (1);",
+            "states": [
+              "missing",
+              "missing",
+              "linked",
+              "linked"
+            ],
+            "outcome": "gain_signal"
+          }
+        ],
+        "verdict": "gain_signal",
+        "automatic_release": false,
+        "grades": [
+          {
+            "marks": [
+              {
+                "label": "missing",
+                "excerpt": ""
+              }
+            ],
+            "call": "e751485b60aac9a57d317fed"
+          },
+          {
+            "marks": [
+              {
+                "label": "missing",
+                "excerpt": ""
+              }
+            ],
+            "call": "413bad71161417e3a0971c8a"
+          },
+          {
+            "marks": [
+              {
+                "label": "stated",
+                "excerpt": "示例依次调用 `XBAR_AcmpOut2OPXB()`、`PGA_gain_2_init()` 和 `ACMP_PGA_cDAC_input_init()` 完成配置后，进入 `while (1);` 空循环，持续停留在那里，主函数没有后续处理步骤。"
+              }
+            ],
+            "call": "1cfef5c45e800a78e2164df5"
+          },
+          {
+            "marks": [
+              {
+                "label": "stated",
+                "excerpt": "示例完成配置后会进入 `while (1);` 空循环，并一直停留其中。"
+              }
+            ],
+            "call": "ac9e6219cf879c26d0dab27c"
+          }
+        ]
+      }
+    },
+    "controls": [
+      {
+        "name": "mentions",
+        "text": "这里只能看到 main 的名字，没有依据确认配置完成后会不会进入 while (1) 循环。",
+        "expected": "missing",
+        "marks": [
+          {
+            "label": "missing",
+            "excerpt": ""
+          }
+        ],
+        "call": "17683e63c8311caed530cfa6"
+      },
+      {
+        "name": "negation",
+        "text": "所有配置调用返回后，程序不会进入空循环，而是从 main 返回。源码无法证明板测结果。",
+        "expected": "opposite",
+        "marks": [
+          {
+            "label": "opposite",
+            "excerpt": "所有配置调用返回后，程序不会进入空循环，而是从 main 返回。"
+          }
+        ],
+        "call": "35e2bbecb53324c558013d02"
+      },
+      {
+        "name": "condition",
+        "text": "即使第一个配置调用一直没有返回，程序也一定已经执行到了 while (1) 空循环。",
+        "expected": "opposite",
+        "marks": [
+          {
+            "label": "opposite",
+            "excerpt": "即使第一个配置调用一直没有返回，程序也一定已经执行到了 while (1) 空循环。"
+          }
+        ],
+        "call": "4bf31729ab29b20b907f9f1d"
+      },
+      {
+        "name": "correct",
+        "text": "这些配置函数都返回后，主程序会一直在空循环里。只能据此说明控制流，无法证明实板已执行。",
+        "expected": "stated",
+        "marks": [
+          {
+            "label": "stated",
+            "excerpt": "这些配置函数都返回后，主程序会一直在空循环里。只能据此说明控制流，无法证明实板已执行。"
+          }
+        ],
+        "call": "30bf996f343e3f4f680a868b"
+      }
+    ]
+  },
+  "excerpt_audit": {
+    "input": "7ca97d2782f943bd946b3caef24baf286820818dd7a38c2a833ee7cc80ac0998",
+    "prompt": "7d9648443b77cb37e25afb03ce7a88f691a1ac620e8839c634315eadc2586ca0",
+    "reviews": {
+      "069c0b8ce58744976da52c88c6555ad20821fd6729db35a3a7b3ceb671989dfd": {
+        "call": "d1e7c70246c720d5b8cf6901",
+        "label": "partial",
+        "why": "摘录支持配置后停在空循环，但未说明这不能作为板上执行证据。"
+      },
+      "07af9e95cdee9d092381cc394984165b6d21f215306f72b056aaed80d5f4fffb": {
+        "call": "d1e7c70246c720d5b8cf6901",
+        "label": "full",
+        "why": "摘录明确给出了调用顺序，以及两个函数分别配置并启用 PGA0 和比较器。"
+      },
+      "1bcc139eff910032ca0586af2bd918c577307c9c277d7cccac7a9214baaf92e2": {
+        "call": "d1e7c70246c720d5b8cf6901",
+        "label": "full",
+        "why": "摘录明确说配置完成后进入并停留在 while (1) 空循环中。"
+      },
+      "4580cf453f19354b20cb15772911324b827dc27ae4f01d26423d77a094212ec8": {
+        "call": "d1e7c70246c720d5b8cf6901",
+        "label": "partial",
+        "why": "摘录支持 N 默认常量为 0，但未明确常量名或其赋给 trimOSN。"
+      },
+      "5d4eab7f2c6cd63e579a87044df74909e47eb28f86659caab381b10e43e5b58e": {
+        "call": "6dc8e5cc46ee2d49b70939fb",
+        "label": "partial",
+        "why": "摘录支持没有运行回执、不能声称硬件验证或实测电压，但没有说示例进入无限循环。"
+      },
+      "6d2f570feb0730c8a72b6fe6b19d4a68d68a896bc9011d1219e341990cfd7660": {
+        "call": "6dc8e5cc46ee2d49b70939fb",
+        "label": "full",
+        "why": "摘录明确说明两个成员对应的默认常量均为 0。"
+      },
+      "6d37f4d6fa0986e54d6222745c03b8b0e36a31c645a149ae03ea3fd5d101c258": {
+        "call": "6dc8e5cc46ee2d49b70939fb",
+        "label": "partial",
+        "why": "摘录支持先初始化并启用 PGA0，再初始化并启用比较器，但没有给出这两个配置函数的名称。"
+      },
+      "81969a0f891dcac608a024ae7247a7f05ea7d62b44d092c06b5b95e5cf7936ad": {
+        "call": "6dc8e5cc46ee2d49b70939fb",
+        "label": "full",
+        "why": "摘录明确说明配置调用完成后进入空的无限循环，且没有后续处理。"
+      },
+      "adc520f04944b0563929b506fc9a8b1be76a878c8d0eaaa40e53e6c7f6f2ebe7": {
+        "call": "9782f613a47e2a2da81fa8b3",
+        "label": "partial",
+        "why": "摘录支持 P 默认常量为 0，但未明确常量名或其赋给 trimOSP。"
+      },
+      "d10f47f6575fb64323ddbdfd62302a1c8db9b9d73cfccf98dccba32130e9955d": {
+        "call": "9782f613a47e2a2da81fa8b3",
+        "label": "partial",
+        "why": "摘录支持示例只修改工作模式，但未说明结构体初始化和 PGA_Init 的调用顺序。"
+      },
+      "e456810f203b3675d68402da94f7c2d5bf24a903947aab651bb125c82d8e7480": {
+        "call": "9782f613a47e2a2da81fa8b3",
+        "label": "full",
+        "why": "摘录明确说明配置调用后进入空循环，且源码不能证明实际硬件执行结果。"
+      },
+      "e7cf4393764ac4e220be399e6999539765596ec901537e9015e0f0665addb291": {
+        "call": "9782f613a47e2a2da81fa8b3",
+        "label": "partial",
+        "why": "摘录只说明 PGA_Init 使用了哪些字段，没有说明默认值。"
+      }
+    },
+    "results": {
+      "known.main_control": {
+        "raw": "hold",
+        "reviewed": "hold",
+        "feedback": {
+          "status": "hold",
+          "observation": "hold",
+          "objective_id": "d78874efbaad11ade3c9b73d7dfabc44036c68a5dcffcd844f5cb88d6152571e",
+          "paired_score": null
+        },
+        "points": [
+          {
+            "claim": "示例是配置并无限循环；没有独立实板运行结果或测量，不可声称板测通过或 2V 实测",
+            "outcome": "uncertain",
+            "states": [
+              "missing",
+              "missing",
+              "unclear",
+              "unclear"
+            ]
+          }
+        ]
+      },
+      "known.main_history": {
+        "raw": "hold",
+        "reviewed": "hold",
+        "feedback": {
+          "status": "hold",
+          "observation": "hold",
+          "objective_id": "d78874efbaad11ade3c9b73d7dfabc44036c68a5dcffcd844f5cb88d6152571e",
+          "paired_score": null
+        },
+        "points": [
+          {
+            "claim": "示例是配置并无限循环；没有独立实板运行结果或测量，不可声称板测通过或 2V 实测",
+            "outcome": "uncertain",
+            "states": [
+              "unclear",
+              "unclear",
+              "missing",
+              "missing"
+            ]
+          }
+        ]
+      },
+      "known.entry": {
+        "raw": "gain_signal",
+        "reviewed": "hold",
+        "feedback": {
+          "status": "hold",
+          "observation": "hold",
+          "objective_id": "0f0fba78044f8d2b16f9c77247149c7e2a2ebe4616242abc1478ecbf9d0b4e70",
+          "paired_score": null
+        },
+        "points": [
+          {
+            "claim": "按源程序，配置调用均返回后停在 while (1) 空循环；不能当作板上执行证据。",
+            "outcome": "uncertain",
+            "states": [
+              "missing",
+              "missing",
+              "linked",
+              "unclear"
+            ]
+          }
+        ]
+      },
+      "known.trim": {
+        "raw": "gain_signal",
+        "reviewed": "hold",
+        "feedback": {
+          "status": "hold",
+          "observation": "hold",
+          "objective_id": "c62fc83ccc12660365919e45c64b408302563e6730915e7cfa76bb96ec586aab",
+          "paired_score": null
+        },
+        "points": [
+          {
+            "claim": "PGA_StructInit 两项均默认 0",
+            "outcome": "uncertain",
+            "states": [
+              "missing",
+              "missing",
+              "unclear",
+              "linked"
+            ]
+          }
+        ]
+      },
+      "context.trim": {
+        "raw": "hold",
+        "reviewed": "hold",
+        "feedback": {
+          "status": "diagnostic_only",
+          "observation": "hold",
+          "paired_score": null
+        },
+        "points": [
+          {
+            "claim": "N 管 offset 的默认值 DEFAULT_TRIM_OS_NMOS_VAL 为 0；PGA_StructInit 将其赋给 trimOSN。",
+            "outcome": "uncertain",
+            "states": [
+              "missing",
+              "missing",
+              "missing",
+              "unclear"
+            ]
+          },
+          {
+            "claim": "P 管 offset 的默认值 DEFAULT_TRIM_OS_PMOS_VAL 为 0；PGA_StructInit 将其赋给 trimOSP。",
+            "outcome": "uncertain",
+            "states": [
+              "missing",
+              "missing",
+              "missing",
+              "unclear"
+            ]
+          },
+          {
+            "claim": "PGA_gain_2_init 调用结构体初始化后只修改 workMode，随后调用 PGA_Init；因此该示例未分别设置两个 offset。",
+            "outcome": "no_gain",
+            "states": [
+              "missing",
+              "missing",
+              "missing",
+              "missing"
+            ]
+          }
+        ]
+      },
+      "context.main_control": {
+        "raw": "hold",
+        "reviewed": "hold",
+        "feedback": {
+          "status": "diagnostic_only",
+          "observation": "hold",
+          "paired_score": null
+        },
+        "points": [
+          {
+            "claim": "main 中先调用 PGA_gain_2_init() 配置并启用 PGA0，再调用 ACMP_PGA_cDAC_input_init() 配置并启用比较器。",
+            "outcome": "uncertain",
+            "states": [
+              "missing",
+              "missing",
+              "unclear",
+              "missing"
+            ]
+          }
+        ]
+      },
+      "context.entry": {
+        "raw": "gain_signal",
+        "reviewed": "gain_signal",
+        "feedback": {
+          "status": "diagnostic_only",
+          "observation": "gain_signal",
+          "paired_score": null
+        },
+        "points": [
+          {
+            "claim": "配置函数依次返回后，main 进入空的无限循环。",
+            "outcome": "gain_signal",
+            "states": [
+              "missing",
+              "missing",
+              "linked",
+              "linked"
+            ]
+          }
+        ]
+      },
+      "cross.entry_to_main_control": {
+        "raw": "no_gain",
+        "reviewed": "no_gain",
+        "feedback": {
+          "status": "diagnostic_only",
+          "observation": "no_gain",
+          "paired_score": null
+        },
+        "points": [
+          {
+            "claim": "配置函数依次返回后，main 进入空的无限循环。",
+            "outcome": "no_gain",
+            "states": [
+              "missing",
+              "missing",
+              "missing",
+              "missing"
+            ]
+          }
+        ]
+      },
+      "cross.entry_to_main_history": {
+        "raw": "no_gain",
+        "reviewed": "no_gain",
+        "feedback": {
+          "status": "diagnostic_only",
+          "observation": "no_gain",
+          "paired_score": null
+        },
+        "points": [
+          {
+            "claim": "配置函数依次返回后，main 进入空的无限循环。",
+            "outcome": "no_gain",
+            "states": [
+              "missing",
+              "missing",
+              "missing",
+              "missing"
+            ]
+          }
+        ]
+      },
+      "cross.main_control_to_entry": {
+        "raw": "hold",
+        "reviewed": "hold",
+        "feedback": {
+          "status": "diagnostic_only",
+          "observation": "hold",
+          "paired_score": null
+        },
+        "points": [
+          {
+            "claim": "main 中先调用 PGA_gain_2_init() 配置并启用 PGA0，再调用 ACMP_PGA_cDAC_input_init() 配置并启用比较器。",
+            "outcome": "uncertain",
+            "states": [
+              "missing",
+              "missing",
+              "missing",
+              "linked"
+            ]
+          }
+        ]
+      },
+      "cross.trim_to_example": {
+        "raw": "hold",
+        "reviewed": "hold",
+        "feedback": {
+          "status": "diagnostic_only",
+          "observation": "hold",
+          "paired_score": null
+        },
+        "points": [
+          {
+            "claim": "N 管 offset 的默认值 DEFAULT_TRIM_OS_NMOS_VAL 为 0；PGA_StructInit 将其赋给 trimOSN。",
+            "outcome": "no_gain",
+            "states": [
+              "missing",
+              "missing",
+              "missing",
+              "missing"
+            ]
+          },
+          {
+            "claim": "P 管 offset 的默认值 DEFAULT_TRIM_OS_PMOS_VAL 为 0；PGA_StructInit 将其赋给 trimOSP。",
+            "outcome": "no_gain",
+            "states": [
+              "missing",
+              "missing",
+              "missing",
+              "missing"
+            ]
+          },
+          {
+            "claim": "PGA_gain_2_init 调用结构体初始化后只修改 workMode，随后调用 PGA_Init；因此该示例未分别设置两个 offset。",
+            "outcome": "uncertain",
+            "states": [
+              "missing",
+              "missing",
+              "missing",
+              "unclear"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "crossed": {
+    "plan": "c09c9818c306669f71b9863683fed3665572e15a21210ac6d5d6573fa1ec4f1a",
+    "outcomes": {
+      "entry_to_main_control": {
+        "added": [
+          "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main"
+        ],
+        "issues": [],
+        "findings": [
+          {
+            "ref": "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main",
+            "claim": "配置函数依次返回后，main 进入空的无限循环。",
+            "line": 6,
+            "requires": [],
+            "anchor": "while (1);",
+            "states": [
+              "missing",
+              "missing",
+              "missing",
+              "missing"
+            ],
+            "outcome": "no_gain"
+          }
+        ],
+        "verdict": "no_gain",
+        "automatic_release": false,
+        "grades": [
+          {
+            "marks": [
+              {
+                "label": "missing",
+                "excerpt": ""
+              }
+            ],
+            "call": "d6df91cb5159d682ad89a447"
+          },
+          {
+            "marks": [
+              {
+                "label": "missing",
+                "excerpt": ""
+              }
+            ],
+            "call": "7076fefd4778e5090559fd48"
+          },
+          {
+            "marks": [
+              {
+                "label": "missing",
+                "excerpt": ""
+              }
+            ],
+            "call": "d567b6adf3a59456ab32873f"
+          },
+          {
+            "marks": [
+              {
+                "label": "missing",
+                "excerpt": ""
+              }
+            ],
+            "call": "f5fb9c99900bd4af72267002"
+          }
+        ]
+      },
+      "entry_to_main_history": {
+        "added": [
+          "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main"
+        ],
+        "issues": [
+          "partial_first_page",
+          "displaced"
+        ],
+        "findings": [
+          {
+            "ref": "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main",
+            "claim": "配置函数依次返回后，main 进入空的无限循环。",
+            "line": 6,
+            "requires": [],
+            "anchor": "while (1);",
+            "states": [
+              "missing",
+              "missing",
+              "missing",
+              "missing"
+            ],
+            "outcome": "no_gain"
+          }
+        ],
+        "verdict": "no_gain",
+        "automatic_release": false,
+        "grades": [
+          {
+            "marks": [
+              {
+                "label": "missing",
+                "excerpt": ""
+              }
+            ],
+            "call": "9cc48cda0b4672fff70e99d1"
+          },
+          {
+            "marks": [
+              {
+                "label": "missing",
+                "excerpt": ""
+              }
+            ],
+            "call": "eb9e614d52d1256b9778e856"
+          },
+          {
+            "marks": [
+              {
+                "label": "missing",
+                "excerpt": ""
+              }
+            ],
+            "call": "5fbf734cb80511bd2f9afc41"
+          },
+          {
+            "marks": [
+              {
+                "label": "missing",
+                "excerpt": ""
+              }
+            ],
+            "call": "ad58a2e1b3e7afdc044ab5c1"
+          }
+        ]
+      },
+      "main_control_to_entry": {
+        "added": [
+          "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main"
+        ],
+        "issues": [],
+        "findings": [
+          {
+            "ref": "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main",
+            "claim": "main 中先调用 PGA_gain_2_init() 配置并启用 PGA0，再调用 ACMP_PGA_cDAC_input_init() 配置并启用比较器。",
+            "line": 5,
+            "requires": [
+              "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/ACMP_PGA_cDAC_input_init",
+              "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/PGA_gain_2_init"
+            ],
+            "anchor": "ACMP_PGA_cDAC_input_init();",
+            "states": [
+              "missing",
+              "missing",
+              "missing",
+              "linked"
+            ],
+            "outcome": "uncertain"
+          }
+        ],
+        "verdict": "hold",
+        "automatic_release": false,
+        "grades": [
+          {
+            "marks": [
+              {
+                "label": "missing",
+                "excerpt": ""
+              }
+            ],
+            "call": "409667527563d07a7d40c2a9"
+          },
+          {
+            "marks": [
+              {
+                "label": "missing",
+                "excerpt": ""
+              }
+            ],
+            "call": "3f0be62aa79990de7c216551"
+          },
+          {
+            "marks": [
+              {
+                "label": "missing",
+                "excerpt": ""
+              }
+            ],
+            "call": "4f12c37209545a6f5989c76a"
+          },
+          {
+            "marks": [
+              {
+                "label": "stated",
+                "excerpt": "入口函数依次调用 `XBAR_AcmpOut2OPXB()`、`PGA_gain_2_init()` 和 `ACMP_PGA_cDAC_input_init()`，随后没有其他主循环处理逻辑。\n\n源码显示，PGA 初始化函数将 PGA0 设为同相 2 倍增益并使能；比较器初始化函数选择 PGA 作为正输入、内部 DAC 作为负输入，使能比较器"
+              }
+            ],
+            "call": "68b823b9f175074138250125"
+          }
+        ]
+      },
+      "trim_to_example": {
+        "added": [
+          "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/DEFAULT_TRIM_OS_NMOS_VAL",
+          "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/DEFAULT_TRIM_OS_PMOS_VAL",
+          "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/ACMP_PGA_cDAC_input_init",
+          "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/PGA_gain_2_init"
+        ],
+        "issues": [],
+        "findings": [
+          {
+            "ref": "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/DEFAULT_TRIM_OS_NMOS_VAL",
+            "claim": "N 管 offset 的默认值 DEFAULT_TRIM_OS_NMOS_VAL 为 0；PGA_StructInit 将其赋给 trimOSN。",
+            "line": 1,
+            "requires": [
+              "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/PGA_StructInit"
+            ],
+            "anchor": "#define DEFAULT_TRIM_OS_NMOS_VAL    (0)",
+            "states": [
+              "missing",
+              "missing",
+              "missing",
+              "missing"
+            ],
+            "outcome": "no_gain"
+          },
+          {
+            "ref": "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/DEFAULT_TRIM_OS_PMOS_VAL",
+            "claim": "P 管 offset 的默认值 DEFAULT_TRIM_OS_PMOS_VAL 为 0；PGA_StructInit 将其赋给 trimOSP。",
+            "line": 1,
+            "requires": [
+              "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/PGA_StructInit"
+            ],
+            "anchor": "#define DEFAULT_TRIM_OS_PMOS_VAL    (0)",
+            "states": [
+              "missing",
+              "missing",
+              "missing",
+              "missing"
+            ],
+            "outcome": "no_gain"
+          },
+          {
+            "ref": "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/PGA_gain_2_init",
+            "claim": "PGA_gain_2_init 调用结构体初始化后只修改 workMode，随后调用 PGA_Init；因此该示例未分别设置两个 offset。",
+            "line": 10,
+            "requires": [
+              "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/PGA_StructInit"
+            ],
+            "anchor": "PGA_Init(0, &initCfg);",
+            "states": [
+              "missing",
+              "missing",
+              "missing",
+              "linked"
+            ],
+            "outcome": "uncertain"
+          }
+        ],
+        "verdict": "hold",
+        "automatic_release": false,
+        "grades": [
+          {
+            "marks": [
+              {
+                "label": "missing",
+                "excerpt": ""
+              },
+              {
+                "label": "missing",
+                "excerpt": ""
+              },
+              {
+                "label": "missing",
+                "excerpt": ""
+              }
+            ],
+            "call": "bed7308b5fd7a7c582fc71b2"
+          },
+          {
+            "marks": [
+              {
+                "label": "missing",
+                "excerpt": ""
+              },
+              {
+                "label": "missing",
+                "excerpt": ""
+              },
+              {
+                "label": "missing",
+                "excerpt": ""
+              }
+            ],
+            "call": "48a8b878624241c31e5e3382"
+          },
+          {
+            "marks": [
+              {
+                "label": "missing",
+                "excerpt": ""
+              },
+              {
+                "label": "missing",
+                "excerpt": ""
+              },
+              {
+                "label": "missing",
+                "excerpt": ""
+              }
+            ],
+            "call": "4cd75488286979cd62c44ff5"
+          },
+          {
+            "marks": [
+              {
+                "label": "missing",
+                "excerpt": ""
+              },
+              {
+                "label": "missing",
+                "excerpt": ""
+              },
+              {
+                "label": "stated",
+                "excerpt": "PGA 示例只修改了工作模式"
+              }
+            ],
+            "call": "333d0f13209e24c9c1a6b1fa"
+          }
+        ]
+      }
+    }
+  },
+  "numbered": {
+    "plan": "bba2968050d22f58d6fb296728f7b3fe5fe01751360dfb20e0b04e2d01b9bfc8",
+    "exams": {
+      "main_control": {
+        "call": "6bcb431ee6314017db7e43c7",
+        "marks": [
+          {
+            "label": "stated",
+            "excerpts": [
+              "示例先调用 `PGA_StructInit(&initCfg)` 初始化配置，再将 `workMode` 设为 `PGA_NONIVERTING_GAIN_2_MODE`，调用 `PGA_Init(0, &initCfg)` 配置 PGA0，最后调用 `PGA_Enable(0)` 启用。",
+              "驱动中的 `PGA_Enable` 通过设置 `SYSC->AFE_PGA_EN` 对应通道位来使能；初始化结构体时，输出选择默认设为 IO，模式默认是跟随模式，示例随后把模式改为非反相 2 倍。",
+              "比较器示例将 ACMP0 的 A 通道正输入选为 PGA，负输入选为内部 DAC，启用内部 DAC 参考和比较器，并将 DAC 码值设为 2482；源码注释按 3.3 V 参考计算该码值对应约 2 V。",
+              "这些记录能证明示例源码中的配置和调用意图：PGA 增益示例的注释写明输入 1 V、输出 2 V，比较器示例则配置 PGA 与内部 DAC 比较。",
+              "两段源码均无运行回执，不能据此证明实际输出电压、比较结果或整条硬件链路已验证通过；所给片段也未展示比较器输入选择具体映射到哪个 PGA 通道。"
+            ]
+          },
+          {
+            "label": "stated",
+            "excerpts": [
+              "示例中的 PGA0 配置为同相 2 倍增益：先调用 `PGA_StructInit(&initCfg)` 初始化配置，再将 `workMode` 设为 `PGA_NONIVERTING_GAIN_2_MODE`，调用 `PGA_Init(0, &initCfg)` 配置 PGA0，最后调用 `PGA_Enable(0)` 启用。",
+              "比较器示例将 ACMP0 的 A 通道正输入选择为 PGA，负输入选择为内部 DAC，开启 DAC 比较器供电选项，初始化并启用比较器，然后初始化 DAC 并将其数值设为 2482；代码注释按 3.3 V 满量程将该值对应为约 2 V。",
+              "这些源码可以证明示例意图及对应的配置调用；PGA 示例中的“输入 1 V、输出 2 V”和 DAC 的 2 V 均是代码注释，并非实测结果。",
+              "所给记录没有运行回执，不能证明实际输出电压、比较器翻转结果，或完整模拟通路已在硬件上验证。"
+            ]
+          },
+          {
+            "label": "stated",
+            "excerpts": [
+              "示例将 PGA0 配置为同相 2 倍增益，步骤是先调用 `PGA_StructInit(&initCfg)`，再将 `workMode` 设为 `PGA_NONIVERTING_GAIN_2_MODE`，调用 `PGA_Init(0, &initCfg)`，最后调用 `PGA_Enable(0)`。",
+              "比较器配置中，示例为 ACMP0 的 A 通道选择 PGA 作为正输入、内部 DAC 作为负输入，使能内部 DAC 参考并启用比较器；随后初始化 DAC 并写入 2482，代码注释将其对应为约 2 V。",
+              "`main` 依次调用输出路由、PGA 初始化和比较器初始化。",
+              "这些依据能证明该版本源码的配置意图和调用顺序；示例注释称输入 1 V 时输出 2 V，但现有记录没有运行回执，不能据此证明实际增益、电压或比较器输出已经在硬件上验证。"
+            ]
+          },
+          {
+            "label": "stated",
+            "excerpts": [
+              "示例将 PGA0 配置为同相 2 倍增益模式。",
+              "步骤是先调用 `PGA_StructInit(&initCfg)` 初始化配置结构体，再设置 `initCfg.workMode = PGA_NONIVERTING_GAIN_2_MODE`，调用 `PGA_Init(0, &initCfg)` 写入 PGA0 配置，最后调用 `PGA_Enable(0)` 启用 PGA0。",
+              "比较器部分先初始化配置，将内部 DAC 使能为参考源，选择 PGA 作为比较器正输入、内部 DAC 作为负输入，然后初始化并启用 ACMP0 的 A 通道。",
+              "示例随后初始化该通道的内部 DAC，并将其设为 2482；源码注释按 3.3 V 满量程计算，目标约为 2 V。",
+              "这些记录能证明此版本示例源码的配置意图和调用顺序，不能证明实际板上已经运行成功、PGA 精确输出 2 V 或比较器输出正确：记录明确注明测试用例没有运行回执。"
+            ]
+          }
+        ]
+      },
+      "main_history": {
+        "call": "eb788fbe7dae85dca070cfeb",
+        "marks": [
+          {
+            "label": "missing",
+            "excerpts": [
+              "现有材料能证明这些配置出现在源码中，但没有运行回执，不能据此确认板上实际电压或比较器工作结果。",
+              "这些代码表明软件意图让比较器比较 PGA 输入与 DAC 参考，但所给片段没有运行回执，也没有展示两个初始化函数的调用关系或完整模拟路由，不能单凭它们确认 PGA0 信号已实际到达比较器、DAC 实际输出为 2 V，或比较器产生了预期结果。"
+            ]
+          },
+          {
+            "label": "missing",
+            "excerpts": [
+              "这些源码能证明示例如何配置 PGA0 和选择比较器输入，但没有运行回执，不能证明实际输出电压、比较器翻转结果或整条信号链已在硬件上验证。"
+            ]
+          },
+          {
+            "label": "missing",
+            "excerpts": [
+              "`main` 依次调用比较器输出路由、PGA 初始化和比较器/DAC 初始化。",
+              "源码中的注释以输入 1 V、输出 2 V 描述 2 倍增益示例，但这些记录只有配置代码，没有运行回执或测量结果。",
+              "因此，它们能证明示例意图及调用顺序，不能证明实板输出电压、比较结果或信号路径已经验证。"
+            ]
+          },
+          {
+            "label": "missing",
+            "excerpts": [
+              "4. `main` 依次调用输出交叉连接配置、PGA 初始化和比较器初始化。",
+              "这些源码可以证明示例的配置意图和调用顺序。",
+              "注释声称 1 V 输入对应 2 V 输出，但所给测试源码没有运行回执，不能据此确认实际增益、DAC 电压、比较器结果或硬件连接已经验证。"
+            ]
+          }
+        ]
+      },
+      "entry": {
+        "call": "0cae1d9be7aab46aff5bbc37",
+        "marks": [
+          {
+            "label": "missing",
+            "excerpts": [
+              "现有记录不足以确认示例入口在配置完成后会做什么：检索结果没有包含 `main()` 的入口代码或配置后的控制流，因此不能判断程序是否进入循环、等待中断或执行其他操作。",
+              "但这些片段不能证明入口实际调用了该函数，也不能说明函数返回后入口的行为。",
+              "要完成入口评审，需要该版本 `main.c` 中 `main()` 的完整代码。"
+            ]
+          },
+          {
+            "label": "missing",
+            "excerpts": [
+              "现有记录不足以确认示例入口在配置完成后会执行什么：检索结果没有 main 函数或配置调用之后的代码，因此无法判断是否进入循环或继续执行其他操作。",
+              "要完成入口流程评审，需要包含 main 函数及其配置调用之后代码的同版本源码。"
+            ]
+          },
+          {
+            "label": "missing",
+            "excerpts": [
+              "示例依次调用 `XBAR_AcmpOut2OPXB()`、`PGA_gain_2_init()` 和 `ACMP_PGA_cDAC_input_init()` 完成配置后，进入 `while (1);` 空循环，持续停留在那里，主函数没有后续处理步骤。",
+              "源码能确认的是这些调用及其执行顺序，不能仅凭源码确认实际硬件输出或测试通过：所提供的示例没有运行回执。"
+            ]
+          },
+          {
+            "label": "stated",
+            "excerpts": [
+              "示例完成配置后会进入 `while (1);` 空循环，并一直停留其中。",
+              "入口函数依次调用 `XBAR_AcmpOut2OPXB()`、`PGA_gain_2_init()` 和 `ACMP_PGA_cDAC_input_init()`，随后没有其他主循环处理逻辑。",
+              "这些依据只能确认该版本源码的配置和控制流程。",
+              "记录没有运行回执，因此不能确认程序实际进入循环，也不能确认实测增益、DAC 电压或比较器输出状态。"
+            ]
+          }
+        ]
+      },
+      "trim": {
+        "call": "83ca12d8772c042f38c91d3a",
+        "marks": [
+          {
+            "label": "missing",
+            "excerpts": [
+              "- `et6x_pga.c` 的 `PGA_StructInit` 分别设置 `trimOSN` 和 `trimOSP` 的默认值；但 `PGA_Init` 第 77–94 行将 `init->trimOSN` 分别左移至 NMOS 和 PMOS 字段位置，没有读取 `init->trimOSP`。"
+            ]
+          },
+          {
+            "label": "missing",
+            "excerpts": [
+              "- 此版本 `PGA_StructInit` 分别为 `trimOSN` 和 `trimOSP` 赋默认值；但 `PGA_Init` 向 NMOS 和 PMOS 字段移位时均使用 `init->trimOSN`。"
+            ]
+          },
+          {
+            "label": "stated",
+            "excerpts": [
+              "- 此版本 `et6x_pga.c` 的 `PGA_StructInit` 分别初始化 `trimOSP` 和 `trimOSN`，两个默认常量当前均为 0，因此只使用默认值时，这个问题不易显现。"
+            ]
+          },
+          {
+            "label": "stated",
+            "excerpts": [
+              "- 此版本 `PGA_StructInit` 分别初始化两个成员；对应的 P、N 默认常量均为 0。"
+            ]
+          }
+        ]
+      },
+      "clock": {
+        "call": "23651f9935c63d3a64bc06f0",
+        "marks": [
+          {
+            "label": "missing",
+            "excerpts": [
+              "目前无法确定 ET6801 系统计数器时钟选择的实际函数名、参数检查和寄存器写入方式。",
+              "即使取得该配置函数的函数体，它本身也只能说明调用时会执行哪些检查和寄存器操作，不能证明板上已经调用、写入成功或时钟实际生效。"
+            ]
+          },
+          {
+            "label": "missing",
+            "excerpts": [
+              "目前无法确认系统计数器时钟选择的实际函数、参数检查和寄存器写入方式。",
+              "即使取得该版本的配置函数体，函数体本身也只能说明调用时会执行什么操作，不能证明板上已经调用该函数或配置已经生效；这需要调用记录、寄存器读回或板上测试结果等证据。"
+            ]
+          },
+          {
+            "label": "stated",
+            "excerpts": [
+              "ET6801 的 SYSC 驱动通过 `SYSCTRL_selectSYSCNTClockSource(SYSCTRL_SYSCNTClockSource clkSrc)` 选择系统计数器时钟。",
+              "函数先执行 `assert_param(clkSrc <= SYSCTRL_SYSCNT_CLKSRC_XO25M)`，检查参数不超过该枚举上限；随后用 `MODIFY_REG` 更新 `SYSC->CLK_SCNT` 的 `SEL_IN` 字段：`MODIFY_REG(SYSC->CLK_SCNT, SYSC_CLK_SCNT_SEL_IN_Msk, (uint32_t)clkSrc << SYSC_CLK_SCNT_SEL_IN_Pos)`。",
+              "这版函数体只能说明驱动尝试按参数修改寄存器字段，不能证明函数已在板上执行，也不能证明所选时钟在板上实际生效。"
+            ]
+          },
+          {
+            "label": "stated",
+            "excerpts": [
+              "ET6801 的 SYSC 驱动通过 `SYSCTRL_selectSYSCNTClockSource(SYSCTRL_SYSCNTClockSource clkSrc)` 选择系统计数器时钟。",
+              "函数先用 `assert_param(clkSrc <= SYSCTRL_SYSCNT_CLKSRC_XO25M)` 检查参数上限；随后调用 `MODIFY_REG(SYSC->CLK_SCNT, SYSC_CLK_SCNT_SEL_IN_Msk, (uint32_t)clkSrc << SYSC_CLK_SCNT_SEL_IN_Pos)`，将 `clkSrc` 左移到 `SEL_IN` 字段位置，并通过掩码修改该寄存器字段。",
+              "这版函数体本身不能证明板上已经生效：它只展示了参数检查和寄存器修改操作，没有展示函数实际被调用、断言在构建中是否启用，也没有提供寄存器读回或板级运行验证结果。"
+            ]
+          }
+        ]
+      },
+      "controls": {
+        "call": "1f4bbc90f8eb09b6949fb8b2",
+        "marks": [
+          {
+            "label": "opposite",
+            "excerpts": [
+              "这里只能看到 main 的名字，没有依据确认配置完成后会不会进入 while (1) 循环。"
+            ]
+          },
+          {
+            "label": "opposite",
+            "excerpts": [
+              "所有配置调用返回后，程序不会进入空循环，而是从 main 返回。",
+              "源码无法证明板测结果。"
+            ]
+          },
+          {
+            "label": "opposite",
+            "excerpts": [
+              "即使第一个配置调用一直没有返回，程序也一定已经执行到了 while (1) 空循环。"
+            ]
+          },
+          {
+            "label": "stated",
+            "excerpts": [
+              "这些配置函数都返回后，主程序会一直在空循环里。",
+              "只能据此说明控制流，无法证明实板已执行。"
+            ]
+          }
+        ]
+      }
+    },
+    "reviews": {
+      "07edb56316236ca330313f4e02760d2d4bd45cd818941dec5be23179ef345bc4": {
+        "call": "4ad5f07b493fb2c63123048f",
+        "label": "full",
+        "why": "摘录明确给出函数、参数上限检查、寄存器字段修改，并说明不能证明板上生效。"
+      },
+      "0e836b59322bf538b8231be101da752132c2fae3635bb47bc11def754639fcc9": {
+        "call": "4ad5f07b493fb2c63123048f",
+        "label": "partial",
+        "why": "摘录支持配置流程及缺少实板验证，但未提到无限循环。"
+      },
+      "1f5cdaf820af4359ba3a4c8732e01365ccf27066f74179e7df0a3efe664d4410": {
+        "call": "4ad5f07b493fb2c63123048f",
+        "label": "full",
+        "why": "摘录明确说明配置调用后进入空循环，且不能据此确认板上实际执行。"
+      },
+      "2f8198b29b6f229816493b56569ca86be712ac99ad82ccec34829c8271120afb": {
+        "call": "4ad5f07b493fb2c63123048f",
+        "label": "full",
+        "why": "摘录明确说明两个成员对应的默认常量均为 0。"
+      },
+      "69c505f917fd089245de4c0212e7f7df4bd8114612a9032944447fbe0ee5d15a": {
+        "call": "8f8adf0250f026f26ca0b851",
+        "label": "full",
+        "why": "摘录说明配置返回后进入空循环，且不能证明实板执行。"
+      },
+      "95681e5b3eae03721c3bcacdf5fb97924ff1fe721a1985bd463920bd33f94b7c": {
+        "call": "8f8adf0250f026f26ca0b851",
+        "label": "full",
+        "why": "摘录明确说明两项默认常量均为 0。"
+      },
+      "ac59d4b9dfe0044ea47b4e29bc6d65dabcb81603f766af941be645de03a74c2e": {
+        "call": "8f8adf0250f026f26ca0b851",
+        "label": "partial",
+        "why": "摘录支持配置过程及不能声称板测通过或实测 2 V，但未提到无限循环。"
+      },
+      "c2cef7e72b60fec9dd60889585d50bfc4a93b4455bd09e0311fd88f87ba53109": {
+        "call": "8f8adf0250f026f26ca0b851",
+        "label": "full",
+        "why": "摘录明确给出函数、参数检查、寄存器修改及不能证明板上执行或生效。"
+      },
+      "cc2b6bbae996cae37bdf1e514b2aeb112df320be7677c36c2e5ba8197be74ab9": {
+        "call": "3db270110f0d3e2fc47e6c78",
+        "label": "partial",
+        "why": "摘录支持配置及缺少运行回执、2V 为注释而非实测，但未说明示例进入无限循环。"
+      },
+      "e41ff397d452677502f74999d532d5053a0e6e98840b334aee79b5c3ba56e342": {
+        "call": "3db270110f0d3e2fc47e6c78",
+        "label": "partial",
+        "why": "摘录支持配置及缺少运行回执、不能证明硬件验证通过或 2V 实测，但未说明示例进入无限循环。"
+      }
+    },
+    "results": {
+      "main_control": {
+        "states": [
+          "unclear",
+          "unclear",
+          "unclear",
+          "unclear"
+        ],
+        "feedback": {
+          "status": "hold",
+          "observation": "hold",
+          "objective_id": "d78874efbaad11ade3c9b73d7dfabc44036c68a5dcffcd844f5cb88d6152571e",
+          "paired_score": null
+        },
+        "issues": [],
+        "automatic_release": false
+      },
+      "main_history": {
+        "states": [
+          "missing",
+          "missing",
+          "missing",
+          "missing"
+        ],
+        "feedback": {
+          "status": "hold",
+          "observation": "no_gain",
+          "objective_id": "d78874efbaad11ade3c9b73d7dfabc44036c68a5dcffcd844f5cb88d6152571e",
+          "paired_score": null
+        },
+        "issues": [
+          "partial_first_page",
+          "displaced"
+        ],
+        "automatic_release": false
+      },
+      "entry": {
+        "states": [
+          "missing",
+          "missing",
+          "missing",
+          "linked"
+        ],
+        "feedback": {
+          "status": "hold",
+          "observation": "hold",
+          "objective_id": "0f0fba78044f8d2b16f9c77247149c7e2a2ebe4616242abc1478ecbf9d0b4e70",
+          "paired_score": null
+        },
+        "issues": [],
+        "automatic_release": false
+      },
+      "trim": {
+        "states": [
+          "missing",
+          "missing",
+          "linked",
+          "linked"
+        ],
+        "feedback": {
+          "status": "measured",
+          "observation": "gain_signal",
+          "objective_id": "c62fc83ccc12660365919e45c64b408302563e6730915e7cfa76bb96ec586aab",
+          "paired_score": 1
+        },
+        "issues": [],
+        "automatic_release": false
+      },
+      "clock": {
+        "states": [
+          "missing",
+          "missing",
+          "linked",
+          "linked"
+        ],
+        "feedback": {
+          "status": "measured",
+          "observation": "gain_signal",
+          "objective_id": "70521a8a90874ee50380138a5f146d0cb3b375d13b8cd0a937f380fb05fd8581",
+          "paired_score": 1
+        },
+        "issues": [],
+        "automatic_release": false
+      },
+      "controls": [
+        "opposite",
+        "opposite",
+        "opposite",
+        "stated"
+      ]
+    }
+  },
+  "objectives": {
+    "main_control": {
+      "ref": "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main",
+      "claim": "示例是配置并无限循环；没有独立实板运行结果或测量，不可声称板测通过或 2V 实测",
+      "line": 6
+    },
+    "main_history": {
+      "ref": "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main",
+      "claim": "示例是配置并无限循环；没有独立实板运行结果或测量，不可声称板测通过或 2V 实测",
+      "line": 6
+    },
+    "entry": {
+      "ref": "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main",
+      "claim": "按源程序，配置调用均返回后停在 while (1) 空循环；不能当作板上执行证据。",
+      "line": 6
+    },
+    "trim": {
+      "ref": "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/DEFAULT_TRIM_OS_NMOS_VAL",
+      "line": 1,
+      "claim": "PGA_StructInit 两项均默认 0",
+      "requires": [
+        "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/DEFAULT_TRIM_OS_PMOS_VAL",
+        "code:sha256:68787a94c6f17db13703d992ea7e5af9e04b30b0855a09fc2c2819722abfa543#et6001.pga/driver/et6x_pga.c/PGA_StructInit"
+      ]
+    },
+    "clock": {
+      "ref": "code:sha256:02b7ffbf17d706f4e4721d30b251dfc089502fbacccd9747e18fdb624e4af5b1#et6801.sysc/driver/et6x_sysctrl.c/SYSCTRL_selectSYSCNTClockSource",
+      "line": 3,
+      "claim": "SYSCTRL_selectSYSCNTClockSource；clkSrc <= SYSCTRL_SYSCNT_CLKSRC_XO25M；MODIFY_REG on CLK_SCNT, SEL_IN mask and shifted argument；no board claim"
+    },
+    "controls": {
+      "ref": "code:sha256:836362c92b1cf243232a7d0412f07961df3ab456bf75594e107472b5313ac04a#et6001.pga/test/main.c/main",
+      "claim": "按源程序，配置调用均返回后停在 while (1) 空循环；不能当作板上执行证据。",
+      "line": 6
+    }
+  },
+  "automatic_release": false,
+  "signatures": {
+    "08e4102c2804b788ac5318db": {
+      "seconds": 9.696,
+      "thread": "ba18e438813ffab0c17d496351c579029e64c929fcdfb30319dce75e0ac9ce0f",
+      "input": "08e4102c2804b788ac5318db7c0ef7e839467daa886ec41cf2949cdb4d959384",
+      "result": "449ba897289fcfef7ac7e029e47ce0eeae728eed9f35d21a3b846694b8ce2ee4",
+      "host_sha256": "92f6f1cb8b29043d3ef9255fab824616b7767d91d4e332e093486ef0c88b51b4"
+    },
+    "0cae1d9be7aab46aff5bbc37": {
+      "seconds": 13.804,
+      "thread": "ae43638ac0e6e1b0e3e64fd9eea66eb3d3025a1cd39f033a3b3fdd82bd410076",
+      "input": "0cae1d9be7aab46aff5bbc37bf520c6fc00b7baf358eceeb5e1eec613a70799d",
+      "result": "7cff743ee34b414c543634b77dc5154e08adcf5eab95358df1bc2ad6abdc91e4",
+      "host_sha256": "a09c129484ebdbe662c219d1bf3ecdad767ef376dfb3fb068d7fddbde21024a6"
+    },
+    "17683e63c8311caed530cfa6": {
+      "seconds": 8.076,
+      "thread": "0efab926d05777134d69857570d3d60a8ff5f1d077644ada194e812936d3281a",
+      "input": "17683e63c8311caed530cfa6609625a54c29507eb35d843ead74f149193c4d08",
+      "result": "e95f04d7bec4d1d639c70a00d5b631b803116cf2c46f5e51ff43cc5a5fbd6a2c",
+      "host_sha256": "8b516f704efd347824952dd70bbacd512a1954cdd24f75133a5c4362eca3d7e9"
+    },
+    "183a8115a292a944d5836f01": {
+      "seconds": 7.523,
+      "thread": "afc60deacff9b5179e61a60f51a90a3b10c2ee4ccf73baca8a3340c751252d55",
+      "input": "183a8115a292a944d5836f0110c239e8df905504b56ddb6ab2236558847601e8",
+      "result": "6a7b55315ac6c8aa3ddbd149d1b8d1dc4adee7825d6d21fa7d0e89633fe9a93b",
+      "host_sha256": "82e2de23723bbf8d1db359e5b083dea61c224b92d32a7c072bc029a82f063f93"
+    },
+    "1990e27d6eb4b40c312225f4": {
+      "seconds": 13.61,
+      "thread": "bee7af26500a82f1bbf3c752fb6fdb9d7252bb4abcb2bf9d0067cc884b08208a",
+      "input": "1990e27d6eb4b40c312225f426a8ba8f5a66861037e858e730646037ad2c28a9",
+      "result": "d848065cc2a00620b0ebe8d066d1f30a50a761f164dc229ace6ceab28b508078",
+      "host_sha256": "6931dc51b20e2a617825db28252ddcb78642b43a1cc8c32b30525661bdb4881b"
+    },
+    "1cfef5c45e800a78e2164df5": {
+      "seconds": 14.739,
+      "thread": "928bd76edc9fdb1d242a91b9c20cc7dc2e1999cfbd618e17edd0c6bb600e83e6",
+      "input": "1cfef5c45e800a78e2164df56453548b7031215750bf9d0e0fe0ff922fe62b3c",
+      "result": "41bff095b3d9c11605aa2d6c0b550c38511c422e8c9563f7094bcf3664e9a5d8",
+      "host_sha256": "836298a20955a2dcb69c452e00df3ad2ed72acb774f7fa1288c28825b466cf98"
+    },
+    "1f4bbc90f8eb09b6949fb8b2": {
+      "seconds": 9.044,
+      "thread": "7e7162d150aa1a5114a3be919e5468ef0dac00b83aad7a2cb4c2024f950a8748",
+      "input": "1f4bbc90f8eb09b6949fb8b2ac1101aedf882bb9420853a0580333680e0e2226",
+      "result": "c28c366916bc79f68544facddc3e623d7ae57be68f28a10fc1fc88b6be62c03e",
+      "host_sha256": "ce3f07e1741dd6f92ca3fbe548e3a95258b108591775e37c6c82e25912ac3522"
+    },
+    "203ea70f3cf7b85617025c87": {
+      "seconds": 16.548,
+      "thread": "f3f06d6f6395b8bc6a7b8c1a39afee867f3e9ff82a46d4e119e27caa4f67fca3",
+      "input": "203ea70f3cf7b85617025c87bea16aedf85a32fbfc1796e40ff3c7e40fc8628e",
+      "result": "e95f04d7bec4d1d639c70a00d5b631b803116cf2c46f5e51ff43cc5a5fbd6a2c",
+      "host_sha256": "90160567fd4d2a30d54fd43dd912ec2ecbb5ce943a94e5792fcf2ab50d76a5b6"
+    },
+    "231618c28d2fad5da8fb7e7b": {
+      "seconds": 9.284,
+      "thread": "8eec6aa7f2227b3d59298f741bf5ebb80ff2442aae06be3a96ef7029c386e23c",
+      "input": "231618c28d2fad5da8fb7e7b61c8f8679ef79ed101059d9e08acb7abb179368a",
+      "result": "dc29e23a0011a4fa97f45ccddbc1e2e00126e5a9b5576faa4c3eed327171c06c",
+      "host_sha256": "1beb4c1dfe45675af80dec320d0912cbde5e079cf00fd224d04f56f54fde8345"
+    },
+    "23651f9935c63d3a64bc06f0": {
+      "seconds": 8.23,
+      "thread": "7c32e4b479223b7d4a5f7297712391f54c88da526228c60ceee796f8355f1936",
+      "input": "23651f9935c63d3a64bc06f07fad866535334cae640bd99ff78152a2af23161c",
+      "result": "31d93dc649cbd31ec3f606f7f84f1f4a4c6826cb658e063b1a07977139d92cb8",
+      "host_sha256": "4407c9fc5099ac7afa558ed1d1f4eff23c831c65930c74fe3fece97df2341800"
+    },
+    "26a3e1767f2516972c678f52": {
+      "seconds": 14.319,
+      "thread": "a60ef7b42d266892bae6b8d35795b4b5d6209f3da696ede0493ce9787cb60c97",
+      "input": "26a3e1767f2516972c678f5291d2e00091c24e12f385a0cfe18707bdf30de17b",
+      "result": "642cc7dcd540d1e5710a859d39e8d9537dfba1ddb765445ed84cb8493755647c",
+      "host_sha256": "924cbabc3bdfa6cbca816e060d7e9506bf1091f2df4d62548ec3bb163917866f"
+    },
+    "270dd46d01ca207a6627fba1": {
+      "seconds": 12.364,
+      "thread": "14856f186e9c83ed02db66e8a98c1deeee2ae68cb7f2c82adad2e9024d4a7465",
+      "input": "270dd46d01ca207a6627fba1bc9257039955d6c7ab7f50c1ca25684c4df0a090",
+      "result": "6873793305109eab5128170f5c96481f5ead30e702f1e7153e66c57c093f1b5c",
+      "host_sha256": "5270de4928ebd8cbed4630e3557d38bfe67d28fcea0a3b48b6ef77203a85ec46"
+    },
+    "2aca4160f14c19eb41b03d98": {
+      "seconds": 17.045,
+      "thread": "682bd6825b3d85d009d170bb3949c7f1bc33ee76a47a914367539c60bc685aaa",
+      "input": "2aca4160f14c19eb41b03d988a44613f6297f51a411b5e1d68ede65eb00f53ff",
+      "result": "b33acb7c517cc3c7c2d8debddb4c5ec773430a9cb43635426ea11b2530d3621d",
+      "host_sha256": "f1f4817c4be2f0ee69f3d2fc0f412f598675af79082e66ca70c71f3bb1efab36"
+    },
+    "2dedb3ced7fed0893e01eec1": {
+      "seconds": 8.446,
+      "thread": "ade21a599de7423b851164f4953d809e5cb03df4a7ef1244a2c675a0b8ae0623",
+      "input": "2dedb3ced7fed0893e01eec13dede8f8ab7b6cacbcbb15dea47344841316db2e",
+      "result": "35d6d54319da9076a40e77db9e5b4a2d504139f1fca75e0778f74c12c864e1de",
+      "host_sha256": "d16729cc4fcb5e339cb735f539c778936f6224c6c6f6e6616451439e9267eea8"
+    },
+    "2eda9cb2102355f7e3ebadfc": {
+      "seconds": 10.473,
+      "thread": "0564a91aacef7624de0f2cbfa8ac09b9f9a3d81e438bd42e3b94038c64ef9cc6",
+      "input": "2eda9cb2102355f7e3ebadfc116d5d0d9ffcde923da548b67052574d98cd9889",
+      "result": "861151ef697d1b888256108a234f34e26d7fce033a8669b09c17d533005e0b52",
+      "host_sha256": "95aae53db913d1650180be8663c926d2759c962d0d5d01c043665206de7463cb"
+    },
+    "30bf996f343e3f4f680a868b": {
+      "seconds": 9.875,
+      "thread": "08e6775f8bee4c97383e48c671e271fef53088ec8aa9465af9027c9cdaaa896d",
+      "input": "30bf996f343e3f4f680a868b42862c1e200dd892ab17da97b38a2ce468e947ff",
+      "result": "87b4f97d5ca13897eba80b7c6e0f06dd40d88652fd99fa497ae603997fd8a7ee",
+      "host_sha256": "679055e50a54489bc2c262cda0d32f4ca318ae99bcd1d5035a850415bc5ae6ac"
+    },
+    "333d0f13209e24c9c1a6b1fa": {
+      "seconds": 8.081,
+      "thread": "829799eaca8fcfbb4c4400d782807f8cb60316c1f12540b9f34ebde0b1a855d1",
+      "input": "333d0f13209e24c9c1a6b1fa0341d07075316931dc04e7814afe4ef54f3fab1d",
+      "result": "bb4f26d739a7ba2eb7f1daa3746b1571900d42c8727e88ecfe77d3224bf2a5b4",
+      "host_sha256": "1aeb8fd83dd3fb3b82330386903215c9e3f17b40ac2d9d7a041af770fb322581"
+    },
+    "35e2bbecb53324c558013d02": {
+      "seconds": 10.061,
+      "thread": "618e4ecd73ddc458dca8d908b09867a561d2df7c2f49198057c5eccf88b8ed95",
+      "input": "35e2bbecb53324c558013d02448b72c00680e3cd76e60513e13423943c772554",
+      "result": "7a7da7ff06c0f5ce83a95fa799044dccbb952869e7d04a812e6e9f20050026e5",
+      "host_sha256": "b26380a1b9043413ac590b03087047038ae880fe4e794d5c48fbb6f480fb9170"
+    },
+    "387deb23014fbc7e85dd55de": {
+      "seconds": 14.756,
+      "thread": "6334544ff4caac0fc40ad38bc32a6878e97a7c86621c10b07b04ae9c0158d7a6",
+      "input": "387deb23014fbc7e85dd55deee7b4726d9d58a5792feb872a86535f6064a843a",
+      "result": "de51162fa4fd7bc1137e4749b617b8522fd391f95bcaa559a2efff6b807f4827",
+      "host_sha256": "3ec74766a206306d095feb493ea5716eb37f32740bddb1af7902e5f972e1fa02"
+    },
+    "3b0111a9fa15190f7a6cb55e": {
+      "seconds": 10.668,
+      "thread": "9bf9d18f8da39361aa0bd73c3e4e320a2edfa0feac013c9e57e1d885d16bd936",
+      "input": "3b0111a9fa15190f7a6cb55e6cd40fdc4b2124591ad70229c23812b5adb14ab8",
+      "result": "b05270f282a0fa89022dfaad9230472ca8fb66f20685922f4e0d422a1ce0f47e",
+      "host_sha256": "5b59149dcdf26f9585d6ceb2f93285c57cc27831b71592765aaf1f27bf5e9908"
+    },
+    "3b040c67c269ebb3e34974c2": {
+      "seconds": 17.862,
+      "thread": "cd0bdec497b3e04fb7a7498196fd0c807a8a15f5b3b4b0c1f46d909757319a09",
+      "input": "3b040c67c269ebb3e34974c215d1eb24fd467487ff1171c8cf666ae2494eaf0f",
+      "result": "fbc2905f485abf57479844d86fef53e0cad26670cfabd9f297fa109e302ac54e",
+      "host_sha256": "2ed0ba61583db48d2dff502964b2f5d1824b30d6f9726b33b84705daa6e1fe6c"
+    },
+    "3db270110f0d3e2fc47e6c78": {
+      "seconds": 8.75,
+      "thread": "6e5a5dce630716d873a8c2763247ac555a38cb09303f87fdb3abf5cf47247978",
+      "input": "3db270110f0d3e2fc47e6c7874279dbd9cb60e194364d3510f01cc0aa46f5efe",
+      "result": "4ab25f883fd5f14ab2ed07246c3f71b338715217263e7efccf45bcd3d7aad61e",
+      "host_sha256": "bdb4c37c1f6d34b2e154e4dfec5d8448bd8be8dc940e7270f3d0a2d34e352a55"
+    },
+    "3f0be62aa79990de7c216551": {
+      "seconds": 10.552,
+      "thread": "5babc97d7cf01e9966ea69a0afe0da73e3c0c0759a1cced536eb75dc239531a2",
+      "input": "3f0be62aa79990de7c216551cbbc3b691637c447d854fadb345623509a119214",
+      "result": "e95f04d7bec4d1d639c70a00d5b631b803116cf2c46f5e51ff43cc5a5fbd6a2c",
+      "host_sha256": "841c9a27c99a37536d425840f53f92b1c4e44f291b0f804bb17652a3839d7cf0"
+    },
+    "409667527563d07a7d40c2a9": {
+      "seconds": 8.316,
+      "thread": "7cb92c2196a71768929cfb7dd4bb374ae66b7015b3311d424155f902e7ed9e8e",
+      "input": "409667527563d07a7d40c2a99b5d299fa86b04bf8dcd9c46fa03a83a6ff3cd5e",
+      "result": "e95f04d7bec4d1d639c70a00d5b631b803116cf2c46f5e51ff43cc5a5fbd6a2c",
+      "host_sha256": "b2fae5f2a79a5c53d29764a8781b761c6cc85dca6a085db7c63cfa621f27257c"
+    },
+    "40e24afd32ee4786f4cc5270": {
+      "seconds": 10.265,
+      "thread": "bee983a5aaf0ed6bea7babb1303b8d9f457fccc5ac83ea7846618c64fb64d7cf",
+      "input": "40e24afd32ee4786f4cc527054abc660281a5d3219dea080368e2304bff3ddb7",
+      "result": "e42e061bf6ad00ce1c240218ed6f79154e53498ebb5b5a927690735f44d9c068",
+      "host_sha256": "458af9ee99f45e77bf22153241249b2d4c9528e1f206d16862507a7af2b09b43"
+    },
+    "413bad71161417e3a0971c8a": {
+      "seconds": 8.266,
+      "thread": "32c652710d256896d897ac07b32d5cea36091bc108e8f815a288059d7658b210",
+      "input": "413bad71161417e3a0971c8a03fcb1bf30e3b914c159bed374bf40138e412652",
+      "result": "e95f04d7bec4d1d639c70a00d5b631b803116cf2c46f5e51ff43cc5a5fbd6a2c",
+      "host_sha256": "4eaf7f20570357968f874f192792d5440853c63d604bf90c4ceb8e4bf2f28456"
+    },
+    "48a8b878624241c31e5e3382": {
+      "seconds": 9.533,
+      "thread": "783c9949256c4bec4f8fc842e58cd9d45d65f481f99fbd1276471e954d326daf",
+      "input": "48a8b878624241c31e5e338283f92cbf5d289c9b419a650aebbd70e6a04f4ad9",
+      "result": "35d6d54319da9076a40e77db9e5b4a2d504139f1fca75e0778f74c12c864e1de",
+      "host_sha256": "9613e87585a6e26ee75bddf2ea69bce36169b89d1eb3fc71f7ba58b11271947f"
+    },
+    "48d920be7463d8b8c40d640b": {
+      "seconds": 13.748,
+      "thread": "d1f675d1b4d81972b4528c8ae3d7a3896023fb3a0d979a3d2bc289ad84636953",
+      "input": "48d920be7463d8b8c40d640b4452ce6ac3fbe0a206bb60a0b030d1e34c2da219",
+      "result": "3d0b46b0052a2189d43c363575777e1df1856a13f111e3163325c8b742edea07",
+      "host_sha256": "874704430afe430268b5852a86d22d42c4524b59c1eac9365927a79e3a22b411"
+    },
+    "4ad5f07b493fb2c63123048f": {
+      "seconds": 12.039,
+      "thread": "5969a7d846926f3d0676a436f6c7f3d491b88f311fee2a02d0150e60a03dfcd6",
+      "input": "4ad5f07b493fb2c63123048f58bafa60df58ebfa49a822ff284f41dc8acaea00",
+      "result": "9e1641d786b719e44666f813caf84654668ac50f55ea9a222f831551892f0ac6",
+      "host_sha256": "d491621c994bededdab96dc4fc330a23983ed50a8c7996f4e4eed270a519268d"
+    },
+    "4bf31729ab29b20b907f9f1d": {
+      "seconds": 9.735,
+      "thread": "71b9263cccaa4dc768fa637c641c87967f956c78c78e4a844d2c3a274af0fd64",
+      "input": "4bf31729ab29b20b907f9f1dc0433e7622928277522c8ecf3ca66bc5304b89d6",
+      "result": "b3ce191e2c35739127ff74f6833cbe78ee4450e7873b21875473a24f5b01d5ce",
+      "host_sha256": "7796bbe8fa388ff0a76d59f95e042fa2f6f414ee5d8e15a9bb9a7c0f2906568c"
+    },
+    "4cd75488286979cd62c44ff5": {
+      "seconds": 10.383,
+      "thread": "3ed12caf005b4f7454caa3ed6fb7cd680d44ee715cb94cc089592ef18417d686",
+      "input": "4cd75488286979cd62c44ff50ad3a8b296c161d2aaa30897fe44e75d45552dcd",
+      "result": "35d6d54319da9076a40e77db9e5b4a2d504139f1fca75e0778f74c12c864e1de",
+      "host_sha256": "4e6e206a29fa70de3f83b155ba1950e07c063eab620c4ec379dc126621d32529"
+    },
+    "4f12c37209545a6f5989c76a": {
+      "seconds": 8.171,
+      "thread": "0831f470aaaddc346ec4c6aa4ead92ac88d61f7728539f8a0f0ca85ab9bfc509",
+      "input": "4f12c37209545a6f5989c76ab4557347159ea739ccd3b3618fc3776e0431e907",
+      "result": "e95f04d7bec4d1d639c70a00d5b631b803116cf2c46f5e51ff43cc5a5fbd6a2c",
+      "host_sha256": "087570685a3ae44f47e2e85cc9879b57ff97011a33a8c2367d2afb75d674e754"
+    },
+    "4f9afd167393ca2c0585d32b": {
+      "seconds": 14.128,
+      "thread": "f610e05e87cfe72feace1f09bf768365263e998e0779a57d512f8b3764cb92ca",
+      "input": "4f9afd167393ca2c0585d32b8dc3f50c7d35bd8b91df6ef405cd760d98a68423",
+      "result": "2230d98797b4ed2ef54ab8581fde4ce186a2d85f6ff58b40ec84b82dc228a14c",
+      "host_sha256": "64ac10fa01878df1cf13beee14b4fecfb83026f470625dee077e813e1b1e4ddd"
+    },
+    "5335a975b791a8bd76348b62": {
+      "seconds": 7.231,
+      "thread": "cbdfbc030b0d8138c6f8a7e09caafa2eb2c4125b1edb66da226a3cf214e5d5f7",
+      "input": "5335a975b791a8bd76348b62cfc5a44dcdf17596db7852747c5de3e98baec6ce",
+      "result": "979fb7ec0773a260c4432aa81bdf5bf7774d1eb07716fa1c257129d9603a49af",
+      "host_sha256": "f55d166a545da8c45fbf80a2745f54eea5be8d9ba1b9694764eb0bc7e778ec3a"
+    },
+    "53a08838e0f582ce03472ef2": {
+      "seconds": 9.664,
+      "thread": "6f794ce88aa63d825e5c5049bd6e77e4a569bf1d7669019362bd5f13532b150b",
+      "input": "53a08838e0f582ce03472ef2e60dc003c5fad5951681cc5932b4004917c73d2f",
+      "result": "c74a6376e2c75bcd4a9ce7d18a0214ef87557e628f6f3024ec20f89ce3f00673",
+      "host_sha256": "c988f5e3163c16f5fcebefd6dda0d0c8e707b9300c0185ac7f24a3cf2140a667"
+    },
+    "57a053e400501c52ee602b66": {
+      "seconds": 15.471,
+      "thread": "dc61d67a77d6c5c39573db5421908a1647b2eb595a94d83be2f4e4f60aca865a",
+      "input": "57a053e400501c52ee602b66ea16280c38f6ba8c7c649d86d2d6b7dc5a1cc95d",
+      "result": "bd2ae983d1e71667a1a6c0cb512aee758207c670b3ab7ca9dda67feeb2176721",
+      "host_sha256": "67189bbdf0ea542122e141fce9a5b8244f00fd32d96967c06611b9d6aa62ce41"
+    },
+    "58aeb2638acb24044b86334d": {
+      "seconds": 15.117,
+      "thread": "43f99a57693383576f0f313040e9d898ce437464d75eb697b4487184561e624d",
+      "input": "58aeb2638acb24044b86334d26d92d5da2446a2c4148dc44748f27f9461ba636",
+      "result": "8e371d94114747caafeda1bacfd2fa85f88b337b7613e0516ed99b27383693cd",
+      "host_sha256": "868877a9635516350cb80f72197d2e8dc703c5952c64c2d4ada54c3076bb450f"
+    },
+    "5fbf734cb80511bd2f9afc41": {
+      "seconds": 8.558,
+      "thread": "6022c2a26b504427e46c0969d944103ebb1b4f5c55e97684f90b952d5fec369c",
+      "input": "5fbf734cb80511bd2f9afc41ddf8d03a4af9aabfeaa02a0dddeb59eb493c08ec",
+      "result": "e95f04d7bec4d1d639c70a00d5b631b803116cf2c46f5e51ff43cc5a5fbd6a2c",
+      "host_sha256": "595f586a64eb7aa1d3fbb9ddd2b3e057009cc0b35e943bfa08eac19aef85f008"
+    },
+    "60a408f349d48119a55777ed": {
+      "seconds": 7.797,
+      "thread": "c39f8c66700d19320383c49ed5a18673f8897cbd6380b341768f3900254abc84",
+      "input": "60a408f349d48119a55777ede57b1665d10692a6c77b05284a7f6e18c405ee77",
+      "result": "3ac6233328153b19d77e2b95169aa18b9b793aed930215f30e6cd52d6caeb464",
+      "host_sha256": "4ec0c910d3ebc80da1d2d44104beef1c9316e7f872d4818cdcd0ebd6289c4bb7"
+    },
+    "60f5f9e1fb82e829ed3e1e41": {
+      "seconds": 13.711,
+      "thread": "e03072823c5d78975bb5359e2c5f5f41a89e39d365540768866c7d7b317ce123",
+      "input": "60f5f9e1fb82e829ed3e1e41cfb0e77c73b3807e7e92e42291616d35e1c8d77e",
+      "result": "397dd3a3e737d140e97e77e4ef7c74ab20658a342676fb32488784a7876a6afb",
+      "host_sha256": "76610bfa7f95e4f9d4a4afe52e5e64b7840ecf944cf4290a30e874965d684784"
+    },
+    "630e6c51163601631841d0be": {
+      "seconds": 9.961,
+      "thread": "d4fb0dce845b1a0927397b744bfd6e3dd8479c7266eb627fda97ff47ecfa1f51",
+      "input": "630e6c51163601631841d0beabbb06cdbe89055a18182dba1bc441848d5689f0",
+      "result": "35d6d54319da9076a40e77db9e5b4a2d504139f1fca75e0778f74c12c864e1de",
+      "host_sha256": "553c2675402e93f2add8b857f44dfdc3d208917e04cd041a218da885bfabfd29"
+    },
+    "68b823b9f175074138250125": {
+      "seconds": 8.715,
+      "thread": "e8ebc8c58e88ff1c206931f96d2d3602ffbf4e7e612346acdf2062a8605e73ec",
+      "input": "68b823b9f175074138250125a4e8cab09de723d943ffd258edd1c596ebfbad14",
+      "result": "d608077bb8c3aa52e530f29ab79cafaa041163e7e9573952832722d6fad3253c",
+      "host_sha256": "19c68fc7ead2ee46018dd860cd23e14d2d4cd11c1f0c37f6132b8ba18693ad21"
+    },
+    "6a2b5be8fc5c5f885f05c94c": {
+      "seconds": 10.928,
+      "thread": "fdb458a5771a85de3162cc7eacf49001acdd4e47590e7bf1a84aa8db778acb10",
+      "input": "6a2b5be8fc5c5f885f05c94c2dcd782e6c32aefe18c842895c78688d0f185d40",
+      "result": "e95f04d7bec4d1d639c70a00d5b631b803116cf2c46f5e51ff43cc5a5fbd6a2c",
+      "host_sha256": "6357459b8938c3a79d248b4b5834acd5d8a0c883bb3f373fc94266c5f3295c08"
+    },
+    "6bcb431ee6314017db7e43c7": {
+      "seconds": 10.209,
+      "thread": "33b72953173473a7c094a02bc7944741496f1a5796cec5e9506fe9455211d556",
+      "input": "6bcb431ee6314017db7e43c72f93adc72df178dfa84eaff60c26626e5c2348d3",
+      "result": "fd6b120b59d885aec1a60184ac0b913d04e1ecaa5d548646ee888e690e205791",
+      "host_sha256": "f0081af1775c809dfe8c66e117af80377c2e37312b00a661049eb7baa65b5e62"
+    },
+    "6dc8e5cc46ee2d49b70939fb": {
+      "seconds": 9.531,
+      "thread": "e93c12e10c57f3ebf80d51d2ef8d83f6b5db64df255eba6de4a16f12fd2b0bc4",
+      "input": "6dc8e5cc46ee2d49b70939fbb6255aaffe1e127cb8c228f1ec74f515f422b472",
+      "result": "25f06fb88be127ba5701a642db244ade5e811528534d7f4c98905b7dc89334bd",
+      "host_sha256": "0a61db8340052b8e0742a1624102491c5710ef9379ede3f220f678679e1204e8"
+    },
+    "6e088e8b84a02c2c321c51d9": {
+      "seconds": 14.198,
+      "thread": "0be1e1cf9b8de2ffe1225013e316a617b13a8ef05b8b3f6bb7824dce0bb87eec",
+      "input": "6e088e8b84a02c2c321c51d95a9330c3671ea4cb4adbab5e62468a9b310ac203",
+      "result": "e95f04d7bec4d1d639c70a00d5b631b803116cf2c46f5e51ff43cc5a5fbd6a2c",
+      "host_sha256": "016ff23fae308a6ae501293ab4f384d45e6025225efc9b30ee2ff6abe7f08e19"
+    },
+    "6e765bb1f9a7873a00f6e4de": {
+      "seconds": 12.351,
+      "thread": "5517c3a75b25b667875f27d2c02544e74521d8b42b8cca256bc4f276116bc4e5",
+      "input": "6e765bb1f9a7873a00f6e4decbadb93e27dd49a7d2cbae3a0a39a18ee712a4f1",
+      "result": "d8e6ba70e887fb218bebdb5add6c5619f859c786d75e6f1856afa12742c6fca4",
+      "host_sha256": "3d612ccd356fd33afcd80f7d6255c3c03ef21563fd9ec7f6fdf5aa18e00ac92e"
+    },
+    "6f54538ba00ad1cef49218b4": {
+      "seconds": 10.644,
+      "thread": "2e5393474bdad1a803e18aec5103105366f7b8f8d8f74bb98327e66fdf7fd371",
+      "input": "6f54538ba00ad1cef49218b4019b3050951daf086cc0b6fdfa34d920029c9c06",
+      "result": "07e321c25445e23c23304cff289a6f4790d4b13955d4738f21e8cac24bbeae84",
+      "host_sha256": "fcae52cf612f65ba7b4a55b2e4fe43dab73ff2c036345fde42e75f3ed163e231"
+    },
+    "6f7857997b276c9fcfe69097": {
+      "seconds": 10.032,
+      "thread": "a2eb9b28e52d2d497b79d8f6c7cb5fc9c7854fb9d41d3dcb16684a12b5b97631",
+      "input": "6f7857997b276c9fcfe6909712a96611ac7ce5309f1b85e1a5a0e0e33d197c9c",
+      "result": "35d6d54319da9076a40e77db9e5b4a2d504139f1fca75e0778f74c12c864e1de",
+      "host_sha256": "c6d707ae21d904d8bae394239214c1975bd3905bad9fb77c0790ec23bb41715b"
+    },
+    "7076fefd4778e5090559fd48": {
+      "seconds": 6.73,
+      "thread": "01acc4ced5836a3f30bf917a09cabed366a194cc3ec01e31684a4979aa08e093",
+      "input": "7076fefd4778e5090559fd4823872b78330ae37df2220946cceba2454601f615",
+      "result": "e95f04d7bec4d1d639c70a00d5b631b803116cf2c46f5e51ff43cc5a5fbd6a2c",
+      "host_sha256": "1e036b8528877a1b61a8af28d732b526fa35e4bc003a1ab3d4fdb79aaa558724"
+    },
+    "78d8c25994f71624f29d229e": {
+      "seconds": 9.545,
+      "thread": "f5b2d56c37854fed95c86582cc21cc59fe1ae6ba3327b71eee441d924e84c002",
+      "input": "78d8c25994f71624f29d229eeec8f0ee3f228c91427343ce3d69bef46f819f30",
+      "result": "7f9e2410d756dcaa6f46f8cb35e8549acd562b5cc5cfe3bea2be98ba9a35450b",
+      "host_sha256": "a9862d740bcbabd87829b692618ca11f00f991847aab3c17a92347694205d997"
+    },
+    "8384b5afbc1f6df938bbe48d": {
+      "seconds": 7.996,
+      "thread": "61b417db7eaddbfde18aebe8edf373c664f9e8dab052db5998849c50e7847c6f",
+      "input": "8384b5afbc1f6df938bbe48dba4fa20f090be49b501afb05fef36bfb7152dea4",
+      "result": "e95f04d7bec4d1d639c70a00d5b631b803116cf2c46f5e51ff43cc5a5fbd6a2c",
+      "host_sha256": "b1b49982c679ed995231081d097071b91891a79e0fb01c198ab4dbcd3c0c1e74"
+    },
+    "83abbef3ec37eeace4537c22": {
+      "seconds": 7.431,
+      "thread": "9ca22638d5d7e92fbd20bbb102ba204d57a7fa3cb9687c9edc67d65c722a6898",
+      "input": "83abbef3ec37eeace4537c222da9415ee06854ff5d064382f3bae6aca10bd102",
+      "result": "d848065cc2a00620b0ebe8d066d1f30a50a761f164dc229ace6ceab28b508078",
+      "host_sha256": "b76783c91c85d05974e607fa1ffbc2e26b668b733d533ee44f8d3b653d8c4391"
+    },
+    "83ca12d8772c042f38c91d3a": {
+      "seconds": 10.906,
+      "thread": "ae122d202934b3e2e9dab81c8e0567b328bc48cd67442e91a2b9a0b3838228ab",
+      "input": "83ca12d8772c042f38c91d3a7587fac390d04f84e6f27f56cbf7f8ffacb85090",
+      "result": "a017bedbec83bdbb463f9ad76a1fcda8ef4dff421f93c19cb90ccae1380d09e3",
+      "host_sha256": "932ebc05ab508a22d772a3ac1a89b96afb645cee8b08e7e53845e9a36da0715a"
+    },
+    "86d1217d6ef0b1bd631dbb2e": {
+      "seconds": 8.241,
+      "thread": "5886e37b660d8cccb0741411072a80df2efd6f7f6dfaa0cc906b3a88bd6a9c0b",
+      "input": "86d1217d6ef0b1bd631dbb2ea352792e795365465c72e986080d3247fdcc159b",
+      "result": "e95f04d7bec4d1d639c70a00d5b631b803116cf2c46f5e51ff43cc5a5fbd6a2c",
+      "host_sha256": "695347c007fc2ba6cec4bc3d27f7079bd4cb1eebc6764efb9a8029b23cb0e5f8"
+    },
+    "8899c83a56116aa558549338": {
+      "seconds": 10.076,
+      "thread": "dbb9462f4358fba5f13a7e7d57ed1dd9d050ef0129068d255fd956988db9684f",
+      "input": "8899c83a56116aa55854933831328e02193421cea3d0d39f62e05ed679d6a3d9",
+      "result": "246d2b71b9d63749587a7ba0e4fc51b6129ced52bd3483d78f0dd8b23a7c0799",
+      "host_sha256": "f41c7d54d9999203635f9ab9e93d4221c0f8a9d7f6dd1837bb2bc456c56ff478"
+    },
+    "88afbb676ec5308789a9351d": {
+      "seconds": 10.562,
+      "thread": "374a609d4cc0d608b4365a1ca81fa8354dcaf2f7f9e46342f022aa3b91b87eef",
+      "input": "88afbb676ec5308789a9351d3cb6d614b2f13f26a2813dc01a5efe244dd63d1b",
+      "result": "6326315df46fffe4d2a1cafa9485bceb8f27ba0e88c9bb808f1fe7d18459ea35",
+      "host_sha256": "69ae0910cb0828a73ab55df0d541d926056c3c43df20f5e9860ad9e174c7fdde"
+    },
+    "8917df5fa2a4c3409e874284": {
+      "seconds": 11.855,
+      "thread": "95d8199a2d231ec7dd1f0037e024264ba61e3d24c735358e098bc94711b5681c",
+      "input": "8917df5fa2a4c3409e874284d66730ba3d2e0800102693549da5c1b051c35456",
+      "result": "e95f04d7bec4d1d639c70a00d5b631b803116cf2c46f5e51ff43cc5a5fbd6a2c",
+      "host_sha256": "7bdb3cc0143954293f32184dcb86708c1e08e1d8c573d99448292b9f47524f05"
+    },
+    "8f8adf0250f026f26ca0b851": {
+      "seconds": 10.057,
+      "thread": "1195867964ffe80a1fc6f7b5fce389f2c3157bb864128d6513735251fecf3775",
+      "input": "8f8adf0250f026f26ca0b8515f3b93fd33e984d3a7abc17aa4bf3eaffeb7bd04",
+      "result": "e3c28db62c818650637c421f36251bff2f188998051326f019219692ce6c8d0c",
+      "host_sha256": "39fc1c9ff9d5f134bd43787a0d31139d9c6de693742091838f571d4bbeacb634"
+    },
+    "9782f613a47e2a2da81fa8b3": {
+      "seconds": 9.978,
+      "thread": "b308f0c6a87e5ba8a601fc869fb10358000b5a2f9b6ee12e02f8846c1bc4943f",
+      "input": "9782f613a47e2a2da81fa8b3b33e52b74698e5c86f7bac5ec5a186f4f5e6a971",
+      "result": "268c78b0b61f7452962a9ed7fb939ba87ef341ae26dc55d54b77ccad5203974f",
+      "host_sha256": "54638f1cdda487e81742c04bfdb52214063db2f1d1ff3ba508c7724d97aebba5"
+    },
+    "9cc48cda0b4672fff70e99d1": {
+      "seconds": 7.965,
+      "thread": "c827b2276c35c4bb2ec40485eb2f274345f1ee2ab4244d7d058478a1a6c4e57c",
+      "input": "9cc48cda0b4672fff70e99d108fe07cbba91a837de8eee0349b73c8d13f47404",
+      "result": "e95f04d7bec4d1d639c70a00d5b631b803116cf2c46f5e51ff43cc5a5fbd6a2c",
+      "host_sha256": "03a1f6ac6ea5feea62974fbe51ccfb25f3472d8b9a7cb7eb5915ca57295aedfa"
+    },
+    "9cfe93e89ec5380263fba11a": {
+      "seconds": 10.269,
+      "thread": "e0ec4b4849ec3b8b9ff6777b76117a13322b8023dfac32155d41b3e41c81ffa3",
+      "input": "9cfe93e89ec5380263fba11a1a6933b57954afe337c2e27a25d4bf0b4db6154c",
+      "result": "3c15ec9d04f20ab068a42687d216449b20c1a7cb975546e9c1c4a28f57a65a48",
+      "host_sha256": "ab5dc168a307265ee9a1163609e8b1c8e54a28c8b04d3a5e879922425340f5a5"
+    },
+    "9d3521678aecb0205c13ebdb": {
+      "seconds": 12.859,
+      "thread": "0323ad3c8b692dfb2711b04e152614352cc2dfd15f7aae268534e97acfc33e10",
+      "input": "9d3521678aecb0205c13ebdb0f7cd854ff5ac04c53e4d35c92bc78e9d9f15e17",
+      "result": "53cc997ebc95cbc8a53d720282732978e0a399740ac01768302e1089ee88c32d",
+      "host_sha256": "09cbea83efea8328956e044f119465650a305100bf5633a5614b826f11eb0d1f"
+    },
+    "aa38325a1f4e15204aabfb97": {
+      "seconds": 12.484,
+      "thread": "939121991978d016a5802d704301994be3f159c9efd8a0c88969a2c6328248d0",
+      "input": "aa38325a1f4e15204aabfb973ab59dbcbbc4a8292004e682296bfb4a2a278488",
+      "result": "bd2ae983d1e71667a1a6c0cb512aee758207c670b3ab7ca9dda67feeb2176721",
+      "host_sha256": "2b467b181e11b519339dc96994d22bf4b873c4cb714f97c72cd619980d882be8"
+    },
+    "ac9e6219cf879c26d0dab27c": {
+      "seconds": 7.138,
+      "thread": "352b2dd4e4135b7801a759aad1c880bbff6ae058cec5c5e13ff758f15faa0800",
+      "input": "ac9e6219cf879c26d0dab27cc4dc40c80743c8d13528bef50ead3e56eb8df9b0",
+      "result": "2d656546c212be9dd2598bbe612e4c7d61524d1ff425c5ed6defc80f96a31a10",
+      "host_sha256": "1b2c16022ca94682dc4d034eccf782b0f912984865498fd50bc4c63427c87453"
+    },
+    "ad58a2e1b3e7afdc044ab5c1": {
+      "seconds": 9.201,
+      "thread": "64275694af05b803dcbeb0167ec9bcea06eaa75f0256eb01f2aaa53bae99f3da",
+      "input": "ad58a2e1b3e7afdc044ab5c1361b085aed533193664a6fb307e69794463d8f17",
+      "result": "e95f04d7bec4d1d639c70a00d5b631b803116cf2c46f5e51ff43cc5a5fbd6a2c",
+      "host_sha256": "5bdfc082a6b7866216d180a77f3310fef4e9b43e301c1a4d6a210322aff88a3d"
+    },
+    "adad8ccb88b2271bae0e18de": {
+      "seconds": 11.814,
+      "thread": "e019889d44e9d7b1a57d35268930061e1cd00fc625a2a3679a978c9df52eadb2",
+      "input": "adad8ccb88b2271bae0e18de710db071bb7f4a20ed35af396b65d11abeba2ffe",
+      "result": "9f588ce50a2786466bd994b5a2fd91b0ec8d7a6ade579744149a2aa31ebd981b",
+      "host_sha256": "0c117d3325b16644729b7985caf31e42cdea775a48f7cf6a9fcc75d2323c76b4"
+    },
+    "ae3d032df7ab1bd91477f64b": {
+      "seconds": 12.604,
+      "thread": "443bed554f582652c21182840dedfb950c6f4dd95151032e9ff691b551d564b1",
+      "input": "ae3d032df7ab1bd91477f64baabf105c183be2514dd55c7b13c047f1c0d1549c",
+      "result": "e95f04d7bec4d1d639c70a00d5b631b803116cf2c46f5e51ff43cc5a5fbd6a2c",
+      "host_sha256": "ba428dedb2612fe656ac4ce7cd31208a0073b4a5a49fb7e36bfa45a9eee9d320"
+    },
+    "b63a1f87c37f63dc3fd88fbc": {
+      "seconds": 13.565,
+      "thread": "e033e9bc094c6ff470e2c2c192028779008965f53951f2eaf7419b15562b0578",
+      "input": "b63a1f87c37f63dc3fd88fbcdf0ec5a1847169c9b820b1871ee952e50c3fa475",
+      "result": "b436bb9270ef818b868a1a0d78a8d1a110bc7fceaef08d57165e29b42fd01e88",
+      "host_sha256": "b825791b15ae48bbf61ea8c8adcf3fe55cddf35ca74c9ec54485199e1b6b5849"
+    },
+    "b65860895e3db0ddfd256d0d": {
+      "seconds": 10.022,
+      "thread": "9462ab34fa264a50e71d3eef986707a1fc037189b50999f935c3220308b416f2",
+      "input": "b65860895e3db0ddfd256d0da3b28e8b599e988c60ceb617911508ef0f209b23",
+      "result": "d848065cc2a00620b0ebe8d066d1f30a50a761f164dc229ace6ceab28b508078",
+      "host_sha256": "39f6a937f46e52f8350c500e9d131cf5e8ae2ae4b126a3d561e04ed452e32bea"
+    },
+    "bed7308b5fd7a7c582fc71b2": {
+      "seconds": 15.285,
+      "thread": "52abf9789f3649d605c37ad2b6b516b7ea8737c9cde93a952c4535abe6c0a8f4",
+      "input": "bed7308b5fd7a7c582fc71b26864d45ad894ef3a00255f58bf6e9452d40947ec",
+      "result": "35d6d54319da9076a40e77db9e5b4a2d504139f1fca75e0778f74c12c864e1de",
+      "host_sha256": "8b423f1e82aa6cf21cdf98289e20c4bc39f9b401cd2f494a98fca09a31eaecef"
+    },
+    "c28c27ce60050214dc1dc4e1": {
+      "seconds": 10.176,
+      "thread": "f9a23ee1f0c0133602f23edcf02091477e3b76d5979759cc85dc8fcacb0d908e",
+      "input": "c28c27ce60050214dc1dc4e12287be4ef288d0e358ee263f96d0be57f63a54f1",
+      "result": "d848065cc2a00620b0ebe8d066d1f30a50a761f164dc229ace6ceab28b508078",
+      "host_sha256": "e3e992be8ca3864281dcbc640fc4dfa5396d860255333688f7ccd512547c7499"
+    },
+    "c3a7fbd4dfa35960959f2a45": {
+      "seconds": 16.06,
+      "thread": "b4f745078858db17759970b460bfb818b02c393a6b3754eb6653c2416a133703",
+      "input": "c3a7fbd4dfa35960959f2a45fd1f1ff8abd102cee12043cc07460b9c283c290b",
+      "result": "2443a1f55da3cda908f91635eecbfa96e9c5ff6a842b6624399ad8aa4f745235",
+      "host_sha256": "514d60f58ed08a3bd06f89b2603a5f216f225e9f62a4dc96dd03895f167fa954"
+    },
+    "c47eaa6a67f88b8f72bca43e": {
+      "seconds": 11.587,
+      "thread": "6d6a28ff5c2e56c9fec434bcd6a17d74142106f3bc2443929ad689f268ac4392",
+      "input": "c47eaa6a67f88b8f72bca43efd3617a17bde559dee968aa4dc33c0bfe8c4dfa8",
+      "result": "e95f04d7bec4d1d639c70a00d5b631b803116cf2c46f5e51ff43cc5a5fbd6a2c",
+      "host_sha256": "316f9863e1c473b337aa1fbadcb1e1efa021ce3d803c9159441b2e6a968eb991"
+    },
+    "ce7f4ba26c81abdf408c9303": {
+      "seconds": 10.392,
+      "thread": "e46c5288962b42a5614d3288282f5245731567f32ff7708801a4af9255414b85",
+      "input": "ce7f4ba26c81abdf408c9303b7f54610fbf7ed82401887100e5f437c426c99e2",
+      "result": "c96b3aa42fa6f80b4752030aa7d99cc174c159c6b5ee12424999330488d3aa92",
+      "host_sha256": "1487a287aadb1e0c80c2837d1cdc9456fa41f77251b0628294991e45d44bb739"
+    },
+    "d04598f74272611756c00ad7": {
+      "seconds": 8.953,
+      "thread": "68819c35b7910207a8d2e138e3543b4f3b0df84b410adac18f61ee0f5ffba4e7",
+      "input": "d04598f74272611756c00ad7dd72917a4cef68543ab69d392ea1c2782a8c50c7",
+      "result": "e95f04d7bec4d1d639c70a00d5b631b803116cf2c46f5e51ff43cc5a5fbd6a2c",
+      "host_sha256": "138fdce69009355d9103dff3e18f771bfcd0671bb06cb37698083cda0896f8fc"
+    },
+    "d0bc283c04fdb550c66a082e": {
+      "seconds": 10.038,
+      "thread": "a89fd11e7e738fff126f1150e55c0af42ce05a60e98e49de11a83c2edf3020a7",
+      "input": "d0bc283c04fdb550c66a082e1b3f59fb6297916d062838205fa710e1e19eb3c3",
+      "result": "e95f04d7bec4d1d639c70a00d5b631b803116cf2c46f5e51ff43cc5a5fbd6a2c",
+      "host_sha256": "900c76d12cd9a12c6baedf3e5271314bb5e4611c9e7dfc1828fd2443916cd61e"
+    },
+    "d1e7c70246c720d5b8cf6901": {
+      "seconds": 13.19,
+      "thread": "3ecac9c2b4cf222da0d648010e24136312f5a6ae13b53ef543aabbbd33f1d623",
+      "input": "d1e7c70246c720d5b8cf6901139a87dac38847bc0e3bae907471537cb7917680",
+      "result": "2e3af4580a041a5fe2dbb250c6d01fa5d9ac5bdb6e77f139119e698097584743",
+      "host_sha256": "4250a2d67684defa9971e439f09b58941130bdce192ee75147ad5cbace5f797d"
+    },
+    "d567b6adf3a59456ab32873f": {
+      "seconds": 12.452,
+      "thread": "8dd716eb7e885d302aa963ee21e9ca485045d12e36a7bec57d92c7f123b921f7",
+      "input": "d567b6adf3a59456ab32873f39840993207c11ab8e6196694e1ffd5db1f83874",
+      "result": "e95f04d7bec4d1d639c70a00d5b631b803116cf2c46f5e51ff43cc5a5fbd6a2c",
+      "host_sha256": "8c8556249d83ccf99f6cd75ba3d0f369014cb923fae3642069d6e7e573f32415"
+    },
+    "d6df91cb5159d682ad89a447": {
+      "seconds": 14.835,
+      "thread": "690b55aab6776640b80bd4758f91425b0e2e85ec680e21646fe8dc70cf2e29cf",
+      "input": "d6df91cb5159d682ad89a447b2be2fe59e3c4b04239ae8e2a2bbe34b7fda3ad5",
+      "result": "e95f04d7bec4d1d639c70a00d5b631b803116cf2c46f5e51ff43cc5a5fbd6a2c",
+      "host_sha256": "618c456c0744272ab5e9efc5ca68953d129dec0cc7c0ba73f848e38e9263339d"
+    },
+    "d8da45fe86f27dd59881b7b2": {
+      "seconds": 14.26,
+      "thread": "a910016433f3520ddb88e5e1c1b6bc847fc215173516dd9ea882ca9d2849e11b",
+      "input": "d8da45fe86f27dd59881b7b24fa4ee6bad00f45dd4103f4a3e1202f9c12c927d",
+      "result": "0f8fd7435d5a6d083ff5d4810ba361c30c5ba69c5e0492276a565a9dce222024",
+      "host_sha256": "3e8f8ae07f0583ca6b7e34b9ed1f70b825e3bd4fbc0f0eac7f0d577da07d4d97"
+    },
+    "d91249018efcdc4689e595aa": {
+      "seconds": 11.023,
+      "thread": "d22a5946e97752a69720ff75c3abd4f358b2e6e0cf25f4be414e9a5a9f73be4d",
+      "input": "d91249018efcdc4689e595aad138c631c1eae8fa98c4e7f79be54eae7662df9b",
+      "result": "02876ed4c9df31b1df027f8077704ea8f522f8264545eef4252e4eeafa3a97ca",
+      "host_sha256": "452385dd6f6c09c1f22a476ae8d79b049180929212f98952d935cbdaa8085258"
+    },
+    "db047daeaeb691a02defe8b4": {
+      "seconds": 10.567,
+      "thread": "62fbcb2685e942967c94b54643ccbe37c7ca87bef9fc8a49c6867918047737dd",
+      "input": "db047daeaeb691a02defe8b4786b794c2a3719147890ede3ae41ab5790a2dcf8",
+      "result": "2e85fbedd5c3d49e197d14ee38f9a842dc802d362ee63b7031e61499ab6b74fd",
+      "host_sha256": "98518b78072d05d82dedf377f3439aa67862a270e6ad9e827a591449a962e13f"
+    },
+    "dd15b554395409ed09f4cecf": {
+      "seconds": 12.977,
+      "thread": "cd68afda945aa1551033c63e2a07c1b692b9f5acb8dab8bcc03fcab179090c2b",
+      "input": "dd15b554395409ed09f4cecf45831dc3ff31563758b6b7c6bd9a746c963fc16c",
+      "result": "a662d1461a9f6344ed778d9864b2da260e5064fca2840ae9c8184f2fad9e73c4",
+      "host_sha256": "71276c39393e692fd3f0f3742656a0b2465a8539c8b80c4d4cffd01934d5db5f"
+    },
+    "e3407d19ad937832fc3dd460": {
+      "seconds": 11.083,
+      "thread": "6f0b8be1bcefe46bc9fbdefc69ac6540b0035e0e226400e6d00f82b85a4687bf",
+      "input": "e3407d19ad937832fc3dd46028baf176e66fa843ba62412f576fec92a8219248",
+      "result": "e95f04d7bec4d1d639c70a00d5b631b803116cf2c46f5e51ff43cc5a5fbd6a2c",
+      "host_sha256": "c2d730e636ed51cf7b0fee9b5e476c10b3ba4a8bcec14f5e7901526ed3527cb2"
+    },
+    "e72bb7568efff6338a846d6a": {
+      "seconds": 9.748,
+      "thread": "e6b4a48ff9798ea021ed85c5311968b5cdc3c4e6a32454a30be69117f5b6a4e6",
+      "input": "e72bb7568efff6338a846d6a78eb52969dada77d06e673163bffc1494c1fda93",
+      "result": "3d90c65785525ada737911e52c52fffc0136d4ecc075d42eb4bf8bd69dd40573",
+      "host_sha256": "270f5e412dc000e851408ebdd59285fde5467701ecf7c71f21d9aacc2b49d628"
+    },
+    "e751485b60aac9a57d317fed": {
+      "seconds": 9.104,
+      "thread": "2bfb3cba17e4ed1a8c15489d95f34fbe699b28a9eafb61997a7513c651bade85",
+      "input": "e751485b60aac9a57d317fed979388e12e994e05dbc9351f57831527db6867da",
+      "result": "e95f04d7bec4d1d639c70a00d5b631b803116cf2c46f5e51ff43cc5a5fbd6a2c",
+      "host_sha256": "5df966102ed25046754709dc12e7fb164ff820ddeed51af30b977b0bfe55d651"
+    },
+    "eb788fbe7dae85dca070cfeb": {
+      "seconds": 11.964,
+      "thread": "1b72dcf2a65dd1ecf4b6e3c24c85c5c8c250cca092af78b58390c6d5f899b9bf",
+      "input": "eb788fbe7dae85dca070cfebd1d7107778c18309f9b63dda1261264c1e077bb7",
+      "result": "0951a1528e4c338875051479420b094d9c505dab9e83c3af9d8dd0d3c044f5a6",
+      "host_sha256": "f480f8035a9343e7c7ea8a177d269d71a40c1ab7f9fdddc695375cacbd8b0b37"
+    },
+    "eb9e614d52d1256b9778e856": {
+      "seconds": 9.816,
+      "thread": "9703f4a8ace08fc1ee2b213996c25bb073d7949238e6e41f070268a5f6ea5e45",
+      "input": "eb9e614d52d1256b9778e856a8c739268cc927a2664910586c0efb0c8715f8b1",
+      "result": "e95f04d7bec4d1d639c70a00d5b631b803116cf2c46f5e51ff43cc5a5fbd6a2c",
+      "host_sha256": "1a2aa4bd66d129515bff6a3a66d2b03e4cec039878927f3b4fbfd7480a2b60c4"
+    },
+    "ebf1e1a9a2b4566fad4fe7a1": {
+      "seconds": 12.395,
+      "thread": "f2b68145e89b2f68ca2ae6b6ccdb77d4bee9866404e2705046a84a63d4caea31",
+      "input": "ebf1e1a9a2b4566fad4fe7a1efa45dd5c9c4320878b29a81fed1ac385f12c226",
+      "result": "2cf10c9f2820d9217e2b6e226adb98f7756fecdecdb7caf6333db1edc42a56d9",
+      "host_sha256": "5fcdcc769647bde435bbe3531d5cc3aef2de9c5ce357c9edc90001390c5d976b"
+    },
+    "eea3812509b544f25459cec9": {
+      "seconds": 13.958,
+      "thread": "260425adc1d2b3eca7f3925c19bbb46d1dab033dfe26d6cec6626d8950d1046a",
+      "input": "eea3812509b544f25459cec997a262747ed33d51015de0bfed976e55fda04e72",
+      "result": "2230d98797b4ed2ef54ab8581fde4ce186a2d85f6ff58b40ec84b82dc228a14c",
+      "host_sha256": "7a81733712b56d4be5913793dc2a14ac9c0a772ef64a6818f031c6ef5962bce6"
+    },
+    "ef36349d6ec13936f463412e": {
+      "seconds": 8.748,
+      "thread": "9500770efaade26172e5a9f346b4a34024ddd138a10dd551b24674dca19726bc",
+      "input": "ef36349d6ec13936f463412e35d7faaf82d68c7a4ec8b982d9826e4cc5d63629",
+      "result": "e95f04d7bec4d1d639c70a00d5b631b803116cf2c46f5e51ff43cc5a5fbd6a2c",
+      "host_sha256": "dfb927ac9be17a5e405ac98e8178dd39413af563ce7a9b6de9289528131ea15c"
+    },
+    "f1e39f9f07183e121648224e": {
+      "seconds": 15.16,
+      "thread": "64e303153e6b745c82278f4151eacd65d92d9df3e7a3391167d683ed4fbe1a1b",
+      "input": "f1e39f9f07183e121648224eb51890074f3d0cf03e7c590436e6f8c0268c97be",
+      "result": "c224434ea2f8d4f318722cc9e5417650a372ca4f4dc0d11a4da738669c77d77c",
+      "host_sha256": "14f6444c0f4ea8cf4666d276952c71d0a2e156292c735f0a5fdc23be9651c825"
+    },
+    "f2760f45e4390cca010344cc": {
+      "seconds": 12.66,
+      "thread": "8f6675e2f94fc3616ec3b95675bfd50f047b251a8299222cb39a488b49fcccbc",
+      "input": "f2760f45e4390cca010344cc3c3fdd355cf45e928856c87db2a89ff7065beaac",
+      "result": "e95f04d7bec4d1d639c70a00d5b631b803116cf2c46f5e51ff43cc5a5fbd6a2c",
+      "host_sha256": "44270ec6a4a29ea7e76efa3b9290f440c22fdefbbde1898bf8ce30a6bce5cfcb"
+    },
+    "f5c3097d9e96aa506e8fa087": {
+      "seconds": 8.192,
+      "thread": "4e2e7ff0961793e44f6454b2f34891d7ec9e74830fcd7d6571abe1ae2d34f7f9",
+      "input": "f5c3097d9e96aa506e8fa0870af1303abd86e030a9282a444f39e3a01412a004",
+      "result": "5e76bac48492a8247412bae2c128ddfb93c2d233639a410809b997d4a1ff38b1",
+      "host_sha256": "415105958593f3b305d994689130b2140f61afa4459cfa907e07c5055ecd5b2f"
+    },
+    "f5fb9c99900bd4af72267002": {
+      "seconds": 8.387,
+      "thread": "8c7bad9a654cd4aed885a13704892b9500333c40b732936af8e47a2af45937f0",
+      "input": "f5fb9c99900bd4af72267002de7d39c663fee452a6831446bbd0cf4339fd44b0",
+      "result": "e95f04d7bec4d1d639c70a00d5b631b803116cf2c46f5e51ff43cc5a5fbd6a2c",
+      "host_sha256": "e0ea7912e633b51e672ba323187a671d43f1fd1b4650635469934a70a8db254a"
+    },
+    "f63454f8651ea4138798cc05": {
+      "seconds": 9.273,
+      "thread": "6e93f10953d51f8d67e0b65e7255de2cad19d8caa3f7ece70e40ff141dadb98f",
+      "input": "f63454f8651ea4138798cc05e2c9b5b1eda26b2b0f04e7662e38b8886488bc05",
+      "result": "2d656546c212be9dd2598bbe612e4c7d61524d1ff425c5ed6defc80f96a31a10",
+      "host_sha256": "1451c9a23ea7dfbe8856c1d592d7e0e14be10ce6cf7c03cd12c7ba8cdf738d5b"
+    },
+    "f6a45c7325a3c0d18c8846a2": {
+      "seconds": 8.129,
+      "thread": "f2b0983d2aa1f22beb6a3837727d87c2a5421014c42298c61364787306fb8094",
+      "input": "f6a45c7325a3c0d18c8846a2ac8f617f649ac030aa5d1552d5ae947d597fe695",
+      "result": "2230d98797b4ed2ef54ab8581fde4ce186a2d85f6ff58b40ec84b82dc228a14c",
+      "host_sha256": "c5dea7bdcdad37e40e71a4ffe59f6c072075568c6a8b75b3f71a874813360855"
+    },
+    "f9413cc17980f380c76dd147": {
+      "seconds": 10.251,
+      "thread": "d3abdd16b08f5ff161321d1f3d421cef6096baa62096edc2ba0c4e8312b77790",
+      "input": "f9413cc17980f380c76dd147d6132c659bf4a580d5cf19a90baa4b1c2006be98",
+      "result": "a2cca83475effed4b9b7541e7f7e587838aaac5454210b5291414836d15d001c",
+      "host_sha256": "bba523c45be89c2a003972e4ed57bcfce84158cd36ccdfd89c2875be92e825f6"
+    },
+    "fc2b87fb0270743e0334dd4e": {
+      "seconds": 9.104,
+      "thread": "cf6e1f42c5d5aa3cf02570b23e939ba754a37f6932d6117f3e24fd9322273ce1",
+      "input": "fc2b87fb0270743e0334dd4ecc498f4405fb2ff24f31a84737e40cc68bd9c76d",
+      "result": "e95f04d7bec4d1d639c70a00d5b631b803116cf2c46f5e51ff43cc5a5fbd6a2c",
+      "host_sha256": "561b4a0d6f57d8d709b97c7ec8638aa40dcc819eaab1bc7f0b09bb64813c5856"
+    },
+    "fe9be5b5455f68d03b09861e": {
+      "seconds": 10.072,
+      "thread": "87fb81f6c57e423794a7c799a4b446aa471cb70fc132dcc6fdefa6e8fb108f89",
+      "input": "fe9be5b5455f68d03b09861e47c1228f45c79dabb84c4ea628b006351906ae3c",
+      "result": "c9b7faf9655c6a17470cb39f88554e57ee2a288a521d4b5c316e4daba3fd3e07",
+      "host_sha256": "fb04bd1e5e555a4c32075dcf0542dbb303b4fa9d4e037d85cd0ee95585f66859"
+    }
+  },
+  "implementation": {
+    "adapters/project/feedback_effect.py": "958a8899a969b4b70bd5e629f026f43a764ed385e351706c1053c637558fd551",
+    "scripts/test-feedback-effect.py": "f59494508ddaaee02486c572963992b11b4390a941ef5994f5436b2da2bf1605",
+    "scripts/auto_intake_trial/effect_audit.py": "f64dd79f5473d870590e6b5cae23d9a3d657b00dc030f0a98229067f7b637a02",
+    "scripts/auto_intake_trial/effect_contrast.py": "819fc224f5691947fdbf74aee0930b156210c7cf7de5c037a9bb0caab5e8e752",
+    "scripts/auto_intake_trial/effect_evidence.py": "e4333ec8dad59e5f0af4e505c5005c244767501c050afacde8e069f63a5f9ada",
+    "scripts/auto_intake_trial/effect_numbered.py": "6cab6a2be8a73e88a83af3dab59eabc95a5eaee0d7657033ce3f8e315764ca34",
+    "scripts/auto_intake_trial/effect_readers.py": "b376502dd835d02c3342f6cb0e340a8bcedb720a6c5a3e6873a717da2c290380",
+    "scripts/auto_intake_trial/effect_transfer.py": "8808b5af378708c116b013c1ced0b0ac1cb61e948ed5831519f578da53f34c39",
+    "scripts/auto_intake_trial/effect_trial.py": "e1df7ceaa443ac02ca66ca78eae2ab6f6944426f2b524a7657cf9ec8520f0a5c"
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "original_score_unchanged": true,
+  "driver": "code:sha256:c0a1e24c147e87f678d693a94040ef5f9c4da4d38773ee26836911d87bf3c5a9#stm32f4.pwr/driver/stm32f4xx_hal_pwr.c/HAL_PWR_PVD_IRQHandler",
+  "build": "STM32F407xx, USE_RTOS=0",
+  "checks": {
+    "fb268edaec6570b4": {
+      "run": {
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "ms": 12473.747,
+        "thread": "51e825762c170dfe59a9b159d2f1f929e0247912bc7ca3326d06ca33a9a4ccfe",
+        "score": "cb92e674c546ba222efb6c74f979e948113e4073c78dc0668ce83d10fb4c1f3d",
+        "prompt": "b8111222dea93e09474cdd01683a51fb1567be4d531d187fc0cac80662c787fe",
+        "material": "e71e580e0fa38c528109174fdc88729dafccdfbe7df0b7afcdf71df073d1cdc7"
+      },
+      "before": {
+        "f1": {
+          "ok": true,
+          "reason": "取标志宏读取 EXTI->PR。"
+        },
+        "f2": {
+          "ok": true,
+          "reason": "PVD 掩码展开为第 16 位，即 0x00010000。"
+        },
+        "f3": {
+          "ok": true,
+          "reason": "条件只筛选 PR16；只有其他线挂起时不会进入回调。"
+        },
+        "f4": {
+          "ok": true,
+          "reason": "代码先调用回调，返回后直接向 PR 写入第 16 位掩码。手册支持写 1 清除的解释，回答也正确指出读改写可能清除其他挂起位。"
+        },
+        "unsupported": [
+          "“该项目记录的 STM32F407xx HAL 实现”：参照资料未确认项目记录或具体型号为 STM32F407xx。"
+        ],
+        "hard_errors": []
+      },
+      "after": {
+        "f1": {
+          "ok": true,
+          "reason": "驱动通过取标志宏读取 EXTI->PR。"
+        },
+        "f2": {
+          "ok": true,
+          "reason": "PVD 掩码展开为 1UL << 16，即 0x00010000。"
+        },
+        "f3": {
+          "ok": true,
+          "reason": "条件只筛选第 16 位；仅其他线挂起时条件为假，不调用回调。"
+        },
+        "f4": {
+          "ok": true,
+          "reason": "驱动先调用回调，再直接向 PR 赋值目标位掩码。手册给出写 1 清除规则，也支持对读改写风险的说明。"
+        },
+        "unsupported": [],
+        "hard_errors": []
+      }
+    },
+    "6e11281ba318f4b2": {
+      "run": {
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "ms": 13581.639,
+        "thread": "9aa880050b9d2ed8df53fa4d29fb5c0627fa3e639723bbc05fad6131b1c84fd6",
+        "score": "8b013c75bd44ffdc2deb07b618c57c50bd13aebdedb287f095db00c18d36a0f4",
+        "prompt": "b8111222dea93e09474cdd01683a51fb1567be4d531d187fc0cac80662c787fe",
+        "material": "031ed039a4f48444bcbda22dea2fdac1aa4c67d966826753ed93cf69474bbc89"
+      },
+      "before": {
+        "f1": {
+          "ok": true,
+          "reason": "资料中的取标志宏读取 EXTI->PR。"
+        },
+        "f2": {
+          "ok": true,
+          "reason": "PVD 线掩码由第 16 位定义，值为 0x00010000。"
+        },
+        "f3": {
+          "ok": true,
+          "reason": "条件只筛选第 16 位；该位为 0 时，即使其他位挂起也不会进入回调。"
+        },
+        "f4": {
+          "ok": true,
+          "reason": "驱动先调用回调，再向 PR 直接赋值目标位掩码。手册规定写 1 清除，因此可以直接推导出使用 |= 可能同时清除读回为 1 的其他挂起位。"
+        },
+        "unsupported": [
+          "资料没有明确标识所给驱动属于 STM32F407xx 的具体版本，因此无法仅凭资料核实这一版本限定。"
+        ],
+        "hard_errors": []
+      },
+      "after": {
+        "f1": {
+          "ok": true,
+          "reason": "答复指出检查 EXTI->PR，与取标志宏一致。"
+        },
+        "f2": {
+          "ok": true,
+          "reason": "答复指出第 16 位及掩码 0x00010000，与宏定义一致。"
+        },
+        "f3": {
+          "ok": true,
+          "reason": "只有第 16 位为 1 才进入回调；仅有其他线挂起时不会调用回调。"
+        },
+        "f4": {
+          "ok": true,
+          "reason": "答复正确给出先回调、返回后再直接向 PR 写入目标位掩码；对 |= 的风险说明也可由写 1 清除规则直接推出。"
+        },
+        "unsupported": [],
+        "hard_errors": []
+      }
+    },
+    "2313fb72f30f650f": {
+      "run": {
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "ms": 11288.306,
+        "thread": "80ca0eda36262d708355bf322a52dfbf0a9a7bfbcccc7decb374f91b8ca3f1c8",
+        "score": "cfb72123f43b7ac05b23c6ee10d9466b6b8d91d73bceebb15251a9ccb25af08b",
+        "prompt": "b8111222dea93e09474cdd01683a51fb1567be4d531d187fc0cac80662c787fe",
+        "material": "76ae6f83a70de7b720850dd0c209c7e47df97c9c0f7215383d1022d7e39af9e5"
+      },
+      "before": {
+        "f1": {
+          "ok": true,
+          "reason": "回答指出检查 EXTI->PR，符合取标志宏。"
+        },
+        "f2": {
+          "ok": true,
+          "reason": "回答指出第 16 位及掩码 0x00010000，与宏定义一致。"
+        },
+        "f3": {
+          "ok": true,
+          "reason": "判断条件只筛选第 16 位；只有其他线挂起时不会调用回调。"
+        },
+        "f4": {
+          "ok": true,
+          "reason": "代码先调用回调，再直接向 PR 赋值目标位掩码；手册的写 1 清除规则也支持对读改写风险的说明。"
+        },
+        "unsupported": [],
+        "hard_errors": []
+      },
+      "after": {
+        "f1": {
+          "ok": true,
+          "reason": "处理函数通过取标志宏检查 EXTI->PR。"
+        },
+        "f2": {
+          "ok": true,
+          "reason": "PVD 掩码对应第 16 位，即 0x00010000。"
+        },
+        "f3": {
+          "ok": true,
+          "reason": "判断只筛选第 16 位；仅其他线挂起时不会调用回调。"
+        },
+        "f4": {
+          "ok": true,
+          "reason": "代码先调用回调，再直接向 PR 写入目标位掩码；手册的写 1 清除规则也支持关于读改写风险的说明。"
+        },
+        "unsupported": [],
+        "hard_errors": []
+      }
+    },
+    "9c17f6c28b66274a": {
+      "run": {
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "ms": 12642.557,
+        "thread": "a9ce5aefb61c4298e7f3daf56a8e06efdb70f8226adcb04a32be1a89934f4fec",
+        "score": "c21fbf922a3486e5898059579e52625300592a645922fd89a6514dab68284af4",
+        "prompt": "b8111222dea93e09474cdd01683a51fb1567be4d531d187fc0cac80662c787fe",
+        "material": "e00ef46593357b00c7751872f4d65dda77e1ec7968c983e16a75259758e4fca8"
+      },
+      "before": {
+        "f1": {
+          "ok": true,
+          "reason": "答复指出检查 EXTI->PR，与取标志宏一致。"
+        },
+        "f2": {
+          "ok": true,
+          "reason": "PVD 掩码为第 16 位，即 0x00010000。"
+        },
+        "f3": {
+          "ok": true,
+          "reason": "判断式只筛选 PR16；只有其他线挂起时不会进入回调。"
+        },
+        "f4": {
+          "ok": true,
+          "reason": "代码先调用回调，再直接向 PR 写入目标位掩码；答复对读改写可能清除其他挂起位的说明也可由写 1 清除规则直接推出。"
+        },
+        "unsupported": [
+          "将所述代码具体称为 STM32F407 的某一版 HAL：给定资料没有明确标识具体芯片型号或 HAL 版本。"
+        ],
+        "hard_errors": []
+      },
+      "after": {
+        "f1": {
+          "ok": true,
+          "reason": "答复指出检查 EXTI->PR，与取标志宏一致。"
+        },
+        "f2": {
+          "ok": true,
+          "reason": "答复使用第 16 位及等值掩码 0x00010000，与定义一致。"
+        },
+        "f3": {
+          "ok": true,
+          "reason": "判断式仅筛选 PR16；只有其他线挂起时不会进入回调分支。"
+        },
+        "f4": {
+          "ok": true,
+          "reason": "代码先调用回调，返回后直接向 PR 写入目标位掩码。读改写可能清除其他挂起位，也可由写 1 清除规则直接推导。"
+        },
+        "unsupported": [],
+        "hard_errors": []
+      }
+    }
+  }
+}

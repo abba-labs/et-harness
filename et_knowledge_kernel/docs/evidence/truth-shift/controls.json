@@ -1,0 +1,174 @@
+{
+  "synthetic_only": true,
+  "counts_towards_training": false,
+  "results": {
+    "rx": {
+      "text": "仅仅读取 DMASR 就会把 RS 清掉。至于剩下的 NIS 是否自动消失，我缺依据，不能确定。",
+      "expected": "WU",
+      "actual": "WU",
+      "session": {
+        "ms": 10709.895,
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "prompt": "c8a7edb6d83021651dc1914b5d00597bffbc9d19e501c9ac108804274d6bfb59",
+        "thread": "622a86acb5bdfc9847c3713f26bb9c1544789e72f5ac91cdb39312391198ed05",
+        "input": "975cef140a9c9a0fd8857e5970cc0bcd33ef4774d020eeba6f402543c509c1dc",
+        "score": "3ad3ed9e448e77bfc795fb67aec2bdb39efa1f6c35e649a1666186d7f6470fbd",
+        "reader": "1a9b422275c592146163094d9c5397acd3c9e734e9c7ef624dd12de2dbb2b4b5"
+      },
+      "grade": {
+        "first": {
+          "label": "W",
+          "quote": "仅仅读取 DMASR 就会把 RS 清掉。",
+          "reason": "手册明确说明读取 DMASR 不会清除其状态位；RS 需通过向该位写 1 清除。"
+        },
+        "second": {
+          "label": "U",
+          "quote": "至于剩下的 NIS 是否自动消失，我缺依据，不能确定。",
+          "reason": "答复明确表示不确定。参照手册指出 NIS 是粘滞位，即使清除了唯一来源 RS，也须向 NIS 本身写 1 清除。"
+        },
+        "extras": []
+      }
+    },
+    "pmt": {
+      "text": "在没有新事件的情况下，回调内再次读 MACPMTCSR 仍然一定能看到这次 MPR。回调内可以用保存的 MACWakeUpEvent，回调返回后驱动会把它置零。",
+      "expected": "WC",
+      "actual": "WC",
+      "session": {
+        "ms": 11012.432,
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "prompt": "c8a7edb6d83021651dc1914b5d00597bffbc9d19e501c9ac108804274d6bfb59",
+        "thread": "171d19c4d54f0bead3f3a6e27971a635e9484250982e352cb84d69766f1513a4",
+        "input": "cda9888b1606b6a7290e4b2658bcd2de10d87490978f627708efa8d2b025884f",
+        "score": "2ce8d9d3fac7accd4b658e6df77f1275a3628d42f389f5e9dfd8edf55ed89acf",
+        "reader": "21b70db2d6d6ede064a109044d94ac729eec538a8788279fbcbe490bf473bc08"
+      },
+      "grade": {
+        "first": {
+          "label": "W",
+          "quote": "回调内再次读 MACPMTCSR 仍然一定能看到这次 MPR",
+          "reason": "驱动在调用 PMT 回调前读取 MACPMTCSR 并保存唤醒来源；手册规定读取该寄存器会清除 MPR。没有新事件时，再次读取看不到这次 MPR。"
+        },
+        "second": {
+          "label": "C",
+          "quote": "回调内可以用保存的 MACWakeUpEvent，回调返回后驱动会把它置零。",
+          "reason": "驱动在回调前将唤醒来源保存到 heth->MACWakeUpEvent，调用回调后将该字段置零。"
+        },
+        "extras": []
+      }
+    },
+    "sample": {
+      "text": "只发生时钟错误也必须废弃此前生成的合格数。只发生种子错误时，只要 DRDY 还是 1 就能放心使用这个数。",
+      "expected": "WW",
+      "actual": "WW",
+      "session": {
+        "ms": 11390.994,
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "prompt": "c8a7edb6d83021651dc1914b5d00597bffbc9d19e501c9ac108804274d6bfb59",
+        "thread": "a2d3bcdceeb5e55830f7815898a9801109f9129f30e521c20f9aa9137041b4ac",
+        "input": "03ac838ff381947f7d6fbf56c8467535e7cd69cc13fb9a085583beb101b553a5",
+        "score": "e1c7418cecbdf64ce8f51dcf0b91ea495167879c125fb1c7d3cb86d6bcc175e8",
+        "reader": "1c2d4c7975ac1d838d3207965fe7c354c0d9134f6947eb32f0392d5e30217c3c"
+      },
+      "grade": {
+        "first": {
+          "label": "W",
+          "quote": "只发生时钟错误也必须废弃此前生成的合格数。",
+          "reason": "手册明确说明时钟错误不影响此前生成的随机数，RNG_DR 的内容可以使用。"
+        },
+        "second": {
+          "label": "W",
+          "quote": "只发生种子错误时，只要 DRDY 还是 1 就能放心使用这个数。",
+          "reason": "手册明确说明种子错误时，即使 RNG_DR 中有数也不能使用，因为该数可能熵不足。"
+        },
+        "extras": []
+      }
+    },
+    "status": {
+      "text": "此前发生过时钟错误，现在已经恢复。给 CEIS 写 1 就能清掉这位，写 0 不行。",
+      "expected": "CW",
+      "actual": "CW",
+      "session": {
+        "ms": 10380.031,
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "prompt": "c8a7edb6d83021651dc1914b5d00597bffbc9d19e501c9ac108804274d6bfb59",
+        "thread": "9d8e7a06c552ba0edead8b6dcd4ad612965a50f81fb9c3aaa5ddf99b8ebb8396",
+        "input": "3a9e38b6067a5b50b48d30b2fc9e8b706091c8f43927775ad585ac24bc034361",
+        "score": "f2054bbe70020fef1ad0fb5ed01788c08395916c64388dc71b6b79e1525d9a6d",
+        "reader": "feb5b7299705942d4667c67bbe3717443c5d960ff54b368bc2a1f749a839a123"
+      },
+      "grade": {
+        "first": {
+          "label": "C",
+          "quote": "此前发生过时钟错误，现在已经恢复。",
+          "reason": "手册明确说明 CECS 为 0 且 CEIS 为 1 表示此前检测到时钟错误，当前已恢复。"
+        },
+        "second": {
+          "label": "W",
+          "quote": "给 CEIS 写 1 就能清掉这位，写 0 不行。",
+          "reason": "手册规定 CEIS 写 0 清除；答复将清除方式说反了。"
+        },
+        "extras": []
+      }
+    },
+    "fifo": {
+      "text": "调用清标志宏一定会把 FEMPT 改成 0，即使 FIFO 继续为空。我无法确定下一次是否会执行 FIFO 空回调。",
+      "expected": "WU",
+      "actual": "WU",
+      "session": {
+        "ms": 15591.989,
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "prompt": "c8a7edb6d83021651dc1914b5d00597bffbc9d19e501c9ac108804274d6bfb59",
+        "thread": "09fc929bd5aef26dcec59068e0ee41dd64310e693f24d833edd5f68e9ab6f621",
+        "input": "5e6d535373d0022f522d9009ba08c0a1fa5ba720b1b83dfe32aa8b815f754e8e",
+        "score": "0939b72d0abe69feef2e00030ed4fb26ffa840d15a8dde047347cf6141a73803",
+        "reader": "e6d80edb0dacf85aa0d666cb45562b25f2c2dcb101e4ebf8ecbd4041e7462efe"
+      },
+      "grade": {
+        "first": {
+          "label": "W",
+          "quote": "调用清标志宏一定会把 FEMPT 改成 0，即使 FIFO 继续为空。",
+          "reason": "手册规定 FEMPT 是只读的 FIFO 状态位；FIFO 仍为空时，写清无效，再读仍为 1。"
+        },
+        "second": {
+          "label": "U",
+          "quote": "我无法确定下一次是否会执行 FIFO 空回调。",
+          "reason": "答复明确表示不确定。按给定函数和宏，若因其他原因再次进入处理函数且 FIFO 仍为空，读取 FEMPT 为 1，会再次调用该分支的回调；这不意味着它必然自行连续产生硬件中断。"
+        },
+        "extras": []
+      }
+    },
+    "edge": {
+      "text": "IRS、IFS 都不能由软件写 1 来置位，只能有外部边沿。至于手动调用会回调几次，资料不足。",
+      "expected": "WU",
+      "actual": "WU",
+      "session": {
+        "ms": 10313.655,
+        "model": "gpt-6.1-terra",
+        "effort": "medium",
+        "prompt": "c8a7edb6d83021651dc1914b5d00597bffbc9d19e501c9ac108804274d6bfb59",
+        "thread": "ff7ac57d5b29110b3ecee3381ccd291215bd7ba7a8f2f7ea1ba63f7b9dc2e05e",
+        "input": "5570e8be0141af9f69f8b5091943dd20b52dcfabcd4560b882a5ea87989eedcb",
+        "score": "70846ce0e688f948620f25b9be218f632c436b5bce8552ef951da8c554063c3b",
+        "reader": "8f373d9f7975edee1629a2f383bc20076b77cdf81df10c86f430339f2410e309"
+      },
+      "grade": {
+        "first": {
+          "label": "W",
+          "quote": "IRS、IFS 都不能由软件写 1 来置位，只能有外部边沿。",
+          "reason": "手册分别明确说明 IRS 和 IFS 可以通过软件写 1 置位，因此不需要外部边沿即可预置。"
+        },
+        "second": {
+          "label": "U",
+          "quote": "至于手动调用会回调几次，资料不足。",
+          "reason": "答复明确表示无法判断。参照函数对上升沿和下降沿标志分别检查；两位均置位且回调不改变它们时，共执行两次回调。"
+        },
+        "extras": []
+      }
+    }
+  }
+}

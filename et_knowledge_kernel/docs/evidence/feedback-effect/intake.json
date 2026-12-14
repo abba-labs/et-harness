@@ -1,0 +1,25 @@
+{
+  "scope": "Raw logged events, including repeats and negative controls. Not error labels.",
+  "files": 2629,
+  "files_with_handoff": 1823,
+  "unknown_events": 465,
+  "distinct_keys": 122,
+  "pinned_code_events": 59,
+  "nodes": {
+    "et6001.fdcan": 59
+  },
+  "runs": {
+    "fdcan-function-intake-20261208/baseline-3dfabaa6/replay-1/A/result.json": 9,
+    "fdcan-function-intake-20261208/baseline-3dfabaa6/replay-2/A/result.json": 9,
+    "fdcan-function-intake-20261208/baseline-3dfabaa6/replay-3/A/result.json": 9,
+    "fdcan-function-intake-20261208/candidate-1d40c781/duplicate/A/result.json": 4,
+    "fdcan-function-intake-20261208/candidate-1d40c781/replay-1/A/result.json": 4,
+    "fdcan-function-intake-20261208/candidate-1d40c781/replay-2/A/result.json": 4,
+    "fdcan-function-intake-20261208/candidate-1d40c781/replay-3/A/result.json": 4,
+    "fdcan-function-intake-20261208/candidate-ffdd54b8/replay-1/A/result.json": 4,
+    "fdcan-function-intake-20261208/controls-198c60ab/interior-line-unread/A/result.json": 1,
+    "fdcan-function-intake-20261208/controls-198c60ab/two-definitions-in-pinned-file/A/result.json": 1,
+    "fdcan-function-intake-20261208/controls-198c60ab/wrong-version/A/result.json": 1,
+    "feedback-gap-holdout-20261207/run-00ff4701/author-2/A/result.json": 9
+  }
+}

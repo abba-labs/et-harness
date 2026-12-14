@@ -1,0 +1,85 @@
+{
+  "origin": "86ca6f0a8d817579a14900c89e66204fc6ed3c564384cecd7d9fe5f999305e78",
+  "script": "c1bc9425316b62a902b1abe425bf9c8ecf7a0391ad0562305633b4fefa7ba47d",
+  "results": {
+    "36ed5d157dd3": {
+      "group": "matrix",
+      "mode": "commands",
+      "examples": 1,
+      "mapping": null,
+      "facts": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null
+      },
+      "ms_per_group": 0.00071
+    },
+    "a8df0ee6eef4": {
+      "group": "other_failures",
+      "mode": "commands",
+      "examples": 5,
+      "mapping": "published_status",
+      "facts": {
+        "1": null
+      },
+      "ms_per_group": 0.00051
+    },
+    "986d20bd1886": {
+      "group": "other_failures",
+      "mode": "report",
+      "examples": 5,
+      "mapping": "published_status",
+      "facts": {},
+      "ms_per_group": 0.00012
+    },
+    "298c0664b131": {
+      "group": "contrast",
+      "mode": "commands",
+      "examples": 6,
+      "mapping": "published_status",
+      "facts": {
+        "1": null,
+        "2": null,
+        "3": null
+      },
+      "ms_per_group": 0.00069
+    },
+    "ffd93ffff563": {
+      "group": "contrast",
+      "mode": "report",
+      "examples": 6,
+      "mapping": "published_status",
+      "facts": {
+        "1": {
+          "observation": "PASS",
+          "origin": "published_record",
+          "seal": "78cafb4290c025e0320fdb5d51833dd0dce808d8163ce827382bb1994faafe14",
+          "credit": false
+        },
+        "2": {
+          "observation": "PASS",
+          "origin": "published_record",
+          "seal": "9d6dff959ef9da73d814a7ed442765debb69692121a73e61b750cace720d0496",
+          "credit": false
+        },
+        "3": {
+          "observation": "SKIP",
+          "origin": "published_record",
+          "seal": "d7332ab45f09d8a53ea29d1689b6c70043545f2b102bb23d0fa4f1bb161814e3",
+          "credit": false
+        }
+      },
+      "ms_per_group": 0.00244
+    },
+    "a0dd9dbc9a6e": {
+      "group": "matrix",
+      "mode": "report",
+      "examples": 1,
+      "mapping": null,
+      "facts": {},
+      "ms_per_group": 0.00025
+    }
+  }
+}

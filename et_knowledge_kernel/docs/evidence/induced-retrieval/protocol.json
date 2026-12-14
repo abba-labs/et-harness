@@ -1,0 +1,93 @@
+{
+  "history": 5019,
+  "history_sha": "b60934980ce4764e4b5f9c34e2200fee0d4591876d365691e8cf0e68406baed5",
+  "cases": {
+    "sd": {
+      "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_sd.c",
+      "sha": "badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483",
+      "node": "stm32f4.sd",
+      "uid": "0b4d54a0",
+      "ref": "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/HAL_SD_GetCardCSD",
+      "points": [
+        {
+          "body_hash": "2173839fc06b583b0cdd122fbcf279c9a1aa20f4da686e5117b6affb8db0ea46",
+          "ref": "code:sha256:badffcda2938eda12a2700f09243c2372fef8ae945a01ec1a825f0ddc437c483#stm32f4.sd/driver/stm32f4xx_hal_sd.c/HAL_SD_GetCardCSD"
+        }
+      ],
+      "task": "请结合这个驱动核对 HAL_SD_GetCardCSD 对不同容量卡的容量解析流程。调试日志里只有卡类型和 CSD 原始字，帮我弄清逻辑块数是怎么得出的。\nE:/SVN/Software/ET5601/FPGA验证/STM32_Project/5601_FPGAVerify/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_sd.c",
+      "span": [
+        2038,
+        2143
+      ],
+      "question": "要在 STM32F407 的 SD 容量巡检脚本里复算 HAL_SD_GetCardCSD 输出的 LogBlockNbr。请给出独立 Python 函数 sd_blocks(card_type, csd1, csd2)，三个参数都是驱动采集的原始 uint32 数值，依次对应 SdCard.CardType、CSD[1] 和 CSD[2]。对这版库支持的两类容量编码，按实际整数位宽返回逻辑块数。需要能直接传日志里的数字，不做外部枚举转换。"
+    }
+  },
+  "questions": {
+    "raw": "要在 STM32F407 的 SD 容量巡检脚本里复算 HAL_SD_GetCardCSD 输出的 LogBlockNbr。请给出独立 Python 函数 sd_blocks(card_type, csd1, csd2)，三个参数都是驱动采集的原始 uint32 数值，依次对应 SdCard.CardType、CSD[1] 和 CSD[2]。对这版库支持的两类容量编码，按实际整数位宽返回逻辑块数。需要能直接传日志里的数字，不做外部枚举转换。",
+    "known": "巡检脚本这批数据已确认全是 STM32F407 SD 驱动中的 SDHC/SDXC 卡。按这版 HAL_SD_GetCardCSD 的计算写一个独立 Python 函数 sd_large(csd1, csd2)，输入是 CSD[1] 和 CSD[2] 的原始 uint32 值，返回和 LogBlockNbr 相同的 uint32 逻辑块数。"
+  },
+  "software": {
+    "scripts/auto_intake_trial/natural_transfer_plan.py": "2a10eb03d77dddf74caac2120ccd9d802e691847d17fb947f8582f0116e7e0d2",
+    "scripts/auto_intake_trial/natural_transfer_run.py": "f3a283c2266e901b93962ab91f27a811f33edc28d9c87c1a16cbe9887e86e81f",
+    "scripts/auto_intake_trial/citation_induction.py": "f283b38104c060994f32ae0e3430a2e12c55269d2db441b09f77b934784c95d3",
+    "scripts/auto_intake_trial/citation_induction_db.py": "eaa467bfc23014b5538eceb01660670990fce6a2cc92110710e9aa49b246daf7",
+    "scripts/auto_intake_trial/citation_induction_trial.py": "5d95de785b1c0fce653d207c9f375ce69e5407c793ee6842775cfc573780c4d4",
+    "scripts/auto_intake_trial/manual_prose_replay.py": "a1886d5f1220ab9151ec636131cb70798a2dc2146db18d8a0598c31cc1096b28",
+    "scripts/auto_intake_trial/isolated_reader.py": "c5a52fe6c20df1f25e72bbea87f4fbd59028da0e76bb3d37dec915cb0b469f3d",
+    "scripts/auto_intake_trial/feedback_transfer_coresc.py": "3253c8bfd317e48f98c3a8ddc96c7fb569afe9369bca9829c99519f390af0bea",
+    "adapters/project/code_dependencies.py": "93e1ec8431917f11e335a53d23712e5e3f3b0be34e959a062845c6a65d092f71",
+    "adapters/project/code_flow_answer.py": "d99debc646e3bda05e35bb73db38038e224a275fc6db7bb3e35186b0b886021a",
+    "adapters/project/code_sources.py": "34ef749e02f01f02ca94066cbd66995d229fedd7adc7e8d6997edac453ac220b",
+    "adapters/project/coverage_answer.py": "0fa01c709d1e0e36a788ac8f58907e4358f86d05cda9fed97b26da41b85c6c81",
+    "adapters/project/fact_answer.py": "01d5353341d6ba998e4868cf61ca655e9abab24ce531ed894aaa6e2d2c70ea9a",
+    "adapters/project/feature_draft.py": "444b0416078b8aa1c68046c106811760c4ad9a4fc24f764bd1bb3f5ca1200b7b",
+    "adapters/project/feedback_attribution.py": "c6e2e21626e26cd941f4555cfc07f148c102f7bad964b1f1ae6a3f153bd6b020",
+    "adapters/project/feedback_credit.py": "05ed6a18bfd86258bfa9e8dd11611615bba6cf473ed8f4891a74e3a48ee13651",
+    "adapters/project/feedback_discovery.py": "8dbaa3a8db832c52270f8449ff414f6224414b95f4be45b6b9c570aab4c44804",
+    "adapters/project/feedback_effect.py": "958a8899a969b4b70bd5e629f026f43a764ed385e351706c1053c637558fd551",
+    "adapters/project/feedback_ledger.py": "0e0ece6fec4c2c53355df5c04858b8126287fe9e85dcc0900db8955c9dd75ab4",
+    "adapters/project/field_evidence.py": "575c68fef4c7ef8d7f4d68fa5c4bb00f903ba2237d92c3cdaff220bb5ef00fee",
+    "adapters/project/field_findings.py": "ed596f51f50a12aecf515466f32e1187292faf4bf3b89b2dd4fc601ae85b804a",
+    "adapters/project/intake_scope.py": "2c63a926360551b0461281e0ca1fed7ef62d885660b2815b2223c10e8b1e5152",
+    "adapters/project/manual_examples.py": "a8a6f4ad449a013a58d1c61baa085c1864b6d504612e33adec78500e1bdba29d",
+    "adapters/project/manual_handoff.py": "b645a4dafd99f49832266ad5a0b285306f132b110340c79895a289ec772da21a",
+    "adapters/project/manual_sections.py": "cb30688fc9a42d115a0e6c53be8d616af7d2e9b6e5a10750875e69ec8f95eee7",
+    "adapters/project/manual_sources.py": "5f61e9dda0e0bde3c8a8aa300891936ad705621a18de3c9c3f9ac8d7ebcab069",
+    "adapters/project/manual_tables.py": "d58f3966388055cfc0231ddac55181c9add95281b10bbee8f9dd988c8711c196",
+    "adapters/project/project_files.py": "c8c09a6abff3ab7ed655e39c036f0ca373dc928bcf9418e86ca62efefaa213a2",
+    "adapters/project/project_plugin.py": "66333c2cf8b70ccc5e63f2c86ce7c58a23ad2c1b795ac179cac79b94e974dd67",
+    "adapters/project/query_delivery.py": "d0dcd03582700a1180f8aa866f892f711448b41a6807f7bddab32f994a65805f",
+    "adapters/project/query_feedback.py": "637aeab613fa74888039c788fb316d21f8c3be1aaf43211f06b3ef0743b15ad6",
+    "adapters/project/query_search_tool.py": "c8492e46c1ee39f4e9cb9ecc2cf9f8d1ec9ac612602aeecf4057487022a17975",
+    "adapters/project/query_session.py": "404401b8637662ff4bf5328b7212be36ccdc4bd9c4d6c8bbb6f4ce517a06264a",
+    "adapters/project/query_timing.py": "0914b04ba4098e4788b7a298713b17e86d0f2e90ebbd2e761b019bcf646df80c",
+    "adapters/project/registered_search.py": "401c90cbc81fbe8c9b4ff6e0c04cc544d28fbd98493d05d365f9a831731a4a23",
+    "adapters/project/retrieval_policy.py": "fbde4fa502ccee03f792e0090cff6fa2565dfbe48a0da22d282ecf740d1c0b93",
+    "adapters/project/run_codex.py": "4f5058d5bbbdae8966160812b0f9b6a59ad3e0c99c5eb2ac76ef5dcebf477038",
+    "adapters/project/svd_read_objects.py": "ea967ae59fca23219e4807506b025fd4d6f8b1e00c01047cd218b3f673e59d25",
+    ".local/tests/feedback-induction/runtime/isolated.sh": "f5a179d39ac414320bb5811b0fcf0e560f046cab2d821e6fc6d5f0c65b005002",
+    ".local/tests/feedback-induction/runtime/target/debug/kernel-cli": "e9eed1e137b45812420d666877a1e3ce9ca23faeeecb8fb606aca3a1de10a8e9",
+    ".local/tests/feedback-induction/runtime/dist/usr/lib/postgresql/14/bin/postgres": "f47940772cf5cad7dcc6f2d941d43fe0d1f245b49a35ea863da5c1870561ca72"
+  },
+  "runner": "69faa1f3555bd9eccc95bac57f3743f0fc606799ad173d8dec90e1384d60f573",
+  "prompt": "8d05381a13f2381892f84ccfe88885e24089d3bab429e587b259e3594fff3e26",
+  "inputs": {
+    "masked": "602894ebe70aa8a49daad0acf31714163e1595bd6c2c0c0d5812068928797851",
+    "trace": "2a1b0b56824bcf173633563db2ed25a97083f6e3cd808af3527d24ac57254cc8"
+  },
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "repeats": 2,
+  "programs_per_condition": 1,
+  "cap": 4000,
+  "items": 48,
+  "controls": [
+    "stock",
+    "previous_write",
+    "all_direct",
+    "masked",
+    "trace",
+    "trace_without_history"
+  ],
+  "protocol": "Seal both generated programs before new A. Never modify generated code or retry on content. Same authoritative stock, budget and query. Merge exactly equal supplements. Two fresh blind readers per distinct view. Evaluate both card types against compiled unedited vendor C; separate known-branch control. A complete algorithm must agree on every vector. Keep missing programs separate. Only claim additional feedback benefit if trace beats matched masked and existing alternatives repeatedly with no regression. No online publication."
+}

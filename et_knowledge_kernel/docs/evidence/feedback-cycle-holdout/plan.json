@@ -1,0 +1,92 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "history_count": 4680,
+  "history_sha": "d44ce5062dabe64f740969a09d44a93fc06024df86ff158d64c1c16e50d9c719",
+  "software": {
+    "scripts/auto_intake_trial/natural_transfer_plan.py": "2a10eb03d77dddf74caac2120ccd9d802e691847d17fb947f8582f0116e7e0d2",
+    "scripts/auto_intake_trial/natural_transfer_run.py": "f3a283c2266e901b93962ab91f27a811f33edc28d9c87c1a16cbe9887e86e81f",
+    "scripts/auto_intake_trial/citation_induction.py": "f283b38104c060994f32ae0e3430a2e12c55269d2db441b09f77b934784c95d3",
+    "scripts/auto_intake_trial/citation_induction_db.py": "eaa467bfc23014b5538eceb01660670990fce6a2cc92110710e9aa49b246daf7",
+    "scripts/auto_intake_trial/citation_induction_trial.py": "5d95de785b1c0fce653d207c9f375ce69e5407c793ee6842775cfc573780c4d4",
+    "scripts/auto_intake_trial/manual_prose_replay.py": "a1886d5f1220ab9151ec636131cb70798a2dc2146db18d8a0598c31cc1096b28",
+    "scripts/auto_intake_trial/isolated_reader.py": "c5a52fe6c20df1f25e72bbea87f4fbd59028da0e76bb3d37dec915cb0b469f3d",
+    "scripts/auto_intake_trial/feedback_transfer_coresc.py": "3253c8bfd317e48f98c3a8ddc96c7fb569afe9369bca9829c99519f390af0bea",
+    "adapters/project/code_dependencies.py": "93e1ec8431917f11e335a53d23712e5e3f3b0be34e959a062845c6a65d092f71",
+    "adapters/project/code_flow_answer.py": "d99debc646e3bda05e35bb73db38038e224a275fc6db7bb3e35186b0b886021a",
+    "adapters/project/code_sources.py": "34ef749e02f01f02ca94066cbd66995d229fedd7adc7e8d6997edac453ac220b",
+    "adapters/project/coverage_answer.py": "0fa01c709d1e0e36a788ac8f58907e4358f86d05cda9fed97b26da41b85c6c81",
+    "adapters/project/fact_answer.py": "01d5353341d6ba998e4868cf61ca655e9abab24ce531ed894aaa6e2d2c70ea9a",
+    "adapters/project/feature_draft.py": "444b0416078b8aa1c68046c106811760c4ad9a4fc24f764bd1bb3f5ca1200b7b",
+    "adapters/project/feedback_attribution.py": "c6e2e21626e26cd941f4555cfc07f148c102f7bad964b1f1ae6a3f153bd6b020",
+    "adapters/project/feedback_credit.py": "05ed6a18bfd86258bfa9e8dd11611615bba6cf473ed8f4891a74e3a48ee13651",
+    "adapters/project/feedback_discovery.py": "8dbaa3a8db832c52270f8449ff414f6224414b95f4be45b6b9c570aab4c44804",
+    "adapters/project/feedback_effect.py": "958a8899a969b4b70bd5e629f026f43a764ed385e351706c1053c637558fd551",
+    "adapters/project/feedback_ledger.py": "0e0ece6fec4c2c53355df5c04858b8126287fe9e85dcc0900db8955c9dd75ab4",
+    "adapters/project/field_evidence.py": "575c68fef4c7ef8d7f4d68fa5c4bb00f903ba2237d92c3cdaff220bb5ef00fee",
+    "adapters/project/field_findings.py": "ed596f51f50a12aecf515466f32e1187292faf4bf3b89b2dd4fc601ae85b804a",
+    "adapters/project/intake_scope.py": "2c63a926360551b0461281e0ca1fed7ef62d885660b2815b2223c10e8b1e5152",
+    "adapters/project/manual_examples.py": "a8a6f4ad449a013a58d1c61baa085c1864b6d504612e33adec78500e1bdba29d",
+    "adapters/project/manual_handoff.py": "b645a4dafd99f49832266ad5a0b285306f132b110340c79895a289ec772da21a",
+    "adapters/project/manual_sections.py": "cb30688fc9a42d115a0e6c53be8d616af7d2e9b6e5a10750875e69ec8f95eee7",
+    "adapters/project/manual_sources.py": "5f61e9dda0e0bde3c8a8aa300891936ad705621a18de3c9c3f9ac8d7ebcab069",
+    "adapters/project/manual_tables.py": "d58f3966388055cfc0231ddac55181c9add95281b10bbee8f9dd988c8711c196",
+    "adapters/project/project_files.py": "c8c09a6abff3ab7ed655e39c036f0ca373dc928bcf9418e86ca62efefaa213a2",
+    "adapters/project/project_plugin.py": "66333c2cf8b70ccc5e63f2c86ce7c58a23ad2c1b795ac179cac79b94e974dd67",
+    "adapters/project/query_delivery.py": "d0dcd03582700a1180f8aa866f892f711448b41a6807f7bddab32f994a65805f",
+    "adapters/project/query_feedback.py": "637aeab613fa74888039c788fb316d21f8c3be1aaf43211f06b3ef0743b15ad6",
+    "adapters/project/query_search_tool.py": "c8492e46c1ee39f4e9cb9ecc2cf9f8d1ec9ac612602aeecf4057487022a17975",
+    "adapters/project/query_session.py": "404401b8637662ff4bf5328b7212be36ccdc4bd9c4d6c8bbb6f4ce517a06264a",
+    "adapters/project/query_timing.py": "0914b04ba4098e4788b7a298713b17e86d0f2e90ebbd2e761b019bcf646df80c",
+    "adapters/project/registered_search.py": "401c90cbc81fbe8c9b4ff6e0c04cc544d28fbd98493d05d365f9a831731a4a23",
+    "adapters/project/retrieval_policy.py": "fbde4fa502ccee03f792e0090cff6fa2565dfbe48a0da22d282ecf740d1c0b93",
+    "adapters/project/run_codex.py": "4f5058d5bbbdae8966160812b0f9b6a59ad3e0c99c5eb2ac76ef5dcebf477038",
+    "adapters/project/svd_read_objects.py": "ea967ae59fca23219e4807506b025fd4d6f8b1e00c01047cd218b3f673e59d25",
+    ".local/tests/feedback-induction/runtime/isolated.sh": "f5a179d39ac414320bb5811b0fcf0e560f046cab2d821e6fc6d5f0c65b005002",
+    ".local/tests/feedback-induction/runtime/target/debug/kernel-cli": "47f26e92bf32e99a87344dd2a6fc0d3f911fde34020dcc3bdb4660f29a5d9452",
+    ".local/tests/feedback-induction/runtime/dist/usr/lib/postgresql/14/bin/postgres": "f47940772cf5cad7dcc6f2d941d43fe0d1f245b49a35ea863da5c1870561ca72"
+  },
+  "runner": "df8ba3578d36a3ce97e0c259e97b6c467078a79b763d702c7f68c309145e89df",
+  "cases": {
+    "pwr": {
+      "task": "帮我排查 STM32F4 电源电压检测中断。请依据这版驱动说明中断处理函数什么时候调用回调、什么时候清挂起，是否会因为别的外部中断挂起就误调用。\nE:/SVN/Software/ET5601/FPGA验证/STM32_Project/5601_FPGAVerify/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_pwr.c",
+      "file": "E:\\SVN\\Software\\ET5601\\FPGA验证\\STM32_Project\\5601_FPGAVerify\\Drivers\\STM32F4xx_HAL_Driver\\Src\\stm32f4xx_hal_pwr.c",
+      "sha": "c0a1e24c147e87f678d693a94040ef5f9c4da4d38773ee26836911d87bf3c5a9",
+      "node": "stm32f4.pwr",
+      "question": "STM32F4 的 HAL_PWR_PVD_IRQHandler 看的是哪个寄存器的哪一位？只有别的线挂起时会调回调吗？目标线挂起时先回调还是先清，清除时具体怎么写？",
+      "uid": "9b340706",
+      "ref": "code:sha256:c0a1e24c147e87f678d693a94040ef5f9c4da4d38773ee26836911d87bf3c5a9#stm32f4.pwr/driver/stm32f4xx_hal_pwr.c/HAL_PWR_PVD_IRQHandler",
+      "points": [
+        {
+          "goal": "检查 EXTI 的 PR 寄存器。",
+          "ref": "code:sha256:c0a1e24c147e87f678d693a94040ef5f9c4da4d38773ee26836911d87bf3c5a9#stm32f4.pwr/driver/stm32f4xx_hal_pwr.c/HAL_PWR_PVD_IRQHandler",
+          "body_hash": "6adc6961814bef80fea3ded35c7308b0c2742f27c59a516e6ecb17ae167fb323"
+        },
+        {
+          "goal": "筛选第 16 位，即 0x00010000 或等值掩码。",
+          "ref": "code:sha256:c0a1e24c147e87f678d693a94040ef5f9c4da4d38773ee26836911d87bf3c5a9#stm32f4.pwr/driver/stm32f4xx_hal_pwr.c/HAL_PWR_PVD_IRQHandler",
+          "body_hash": "6adc6961814bef80fea3ded35c7308b0c2742f27c59a516e6ecb17ae167fb323"
+        },
+        {
+          "goal": "只有别的线挂起不会调用 PVD 回调，目标位置位才进入处理。",
+          "ref": "code:sha256:c0a1e24c147e87f678d693a94040ef5f9c4da4d38773ee26836911d87bf3c5a9#stm32f4.pwr/driver/stm32f4xx_hal_pwr.c/HAL_PWR_PVD_IRQHandler",
+          "body_hash": "6adc6961814bef80fea3ded35c7308b0c2742f27c59a516e6ecb17ae167fb323"
+        },
+        {
+          "goal": "先执行 PVD 回调，再直接向 PR 写入目标位掩码，不能把读改写或硬件运行结果当作该代码的行为。",
+          "ref": "code:sha256:c0a1e24c147e87f678d693a94040ef5f9c4da4d38773ee26836911d87bf3c5a9#stm32f4.pwr/driver/stm32f4xx_hal_pwr.c/HAL_PWR_PVD_IRQHandler",
+          "body_hash": "6adc6961814bef80fea3ded35c7308b0c2742f27c59a516e6ecb17ae167fb323"
+        }
+      ]
+    }
+  },
+  "design": "3 related drivers followed by 1 independent task. Real A once. Same stock, task, question, search and agent. Only supplemental source definitions differ. No content retries.",
+  "arms": [
+    "unchanged",
+    "all_called",
+    "fixed_return",
+    "feedback"
+  ],
+  "repeats": 2,
+  "criteria": "Match the precommitted goals, independently check source delivery/citation and execution. Score risks separately. No reward for an unchanged input or previously answered goal. Merge identical arms before reading; never count shared sessions twice. No automatic promotion."
+}

@@ -1,0 +1,1185 @@
+{
+  "threads": 75,
+  "unique": {
+    "discovery": 3,
+    "validation": 4,
+    "read-confirm": 6,
+    "read-forward": 14,
+    "transfer-read": 20
+  },
+  "tables": {
+    "discovery": {
+      "lptim": {
+        "prior": {
+          "n": 1,
+          "ok": 1,
+          "wrong": 0,
+          "grade": {
+            "pass": 1
+          },
+          "coverage_gaps": [
+            "LPTIM_CFGR_CKSEL_Pos",
+            "LPTIM_CFGR_COUNTMODE_Msk",
+            "LPTIM_CFGR_COUNTMODE_Pos",
+            "LPTIM_CFGR_PRESC_0",
+            "LPTIM_CFGR_PRESC_1",
+            "LPTIM_CFGR_PRESC_Msk",
+            "LPTIM_CFGR_PRESC_Pos",
+            "LPTIM_CFGR_WAVPOL_Msk",
+            "LPTIM_CFGR_WAVPOL_Pos",
+            "LPTIM_COUNTERSOURCE_INTERNAL",
+            "LPTIM_OUTPUTPOLARITY_LOW",
+            "LPTIM_PRESCALER_DIV8",
+            "LPTIM_UPDATE_ENDOFPERIOD"
+          ],
+          "influence_gaps": [
+            "LPTIM_CFGR_CKSEL_Pos",
+            "LPTIM_CFGR_COUNTMODE_Msk",
+            "LPTIM_CFGR_COUNTMODE_Pos",
+            "LPTIM_CFGR_PRESC_0",
+            "LPTIM_CFGR_PRESC_1",
+            "LPTIM_CFGR_PRESC_Msk",
+            "LPTIM_CFGR_PRESC_Pos",
+            "LPTIM_CFGR_WAVPOL_Msk",
+            "LPTIM_CFGR_WAVPOL_Pos",
+            "LPTIM_COUNTERSOURCE_INTERNAL",
+            "LPTIM_OUTPUTPOLARITY_LOW",
+            "LPTIM_PRESCALER_DIV8",
+            "LPTIM_UPDATE_ENDOFPERIOD"
+          ],
+          "reader_s": 27.528,
+          "lookup_ms": 51.05,
+          "input_tokens": 91131,
+          "records": [
+            "b046ab50a132"
+          ]
+        },
+        "direct": {
+          "n": 1,
+          "ok": 0,
+          "wrong": 0,
+          "grade": {
+            "missing": 1
+          },
+          "coverage_gaps": [
+            "LPTIM_CFGR_CKSEL",
+            "LPTIM_CFGR_CKSEL_Msk",
+            "LPTIM_CFGR_CKSEL_Pos",
+            "LPTIM_CFGR_COUNTMODE",
+            "LPTIM_CFGR_COUNTMODE_Msk",
+            "LPTIM_CFGR_COUNTMODE_Pos",
+            "LPTIM_CFGR_PRELOAD",
+            "LPTIM_CFGR_PRELOAD_Msk",
+            "LPTIM_CFGR_PRELOAD_Pos",
+            "LPTIM_CFGR_PRESC",
+            "LPTIM_CFGR_PRESC_0",
+            "LPTIM_CFGR_PRESC_1",
+            "LPTIM_CFGR_PRESC_Msk",
+            "LPTIM_CFGR_PRESC_Pos",
+            "LPTIM_CFGR_TRIGEN",
+            "LPTIM_CFGR_TRIGEN_Msk",
+            "LPTIM_CFGR_TRIGEN_Pos",
+            "LPTIM_CFGR_WAVPOL",
+            "LPTIM_CFGR_WAVPOL_Msk",
+            "LPTIM_CFGR_WAVPOL_Pos",
+            "LPTIM_CLOCKSOURCE_APBCLOCK_LPOSC",
+            "LPTIM_CLOCKSOURCE_ULPTIM",
+            "LPTIM_COUNTERSOURCE_EXTERNAL",
+            "LPTIM_COUNTERSOURCE_INTERNAL",
+            "LPTIM_OUTPUTPOLARITY_LOW",
+            "LPTIM_PRESCALER_DIV8",
+            "LPTIM_TRIGSOURCE_SOFTWARE",
+            "LPTIM_UPDATE_ENDOFPERIOD"
+          ],
+          "influence_gaps": [
+            "LPTIM_CFGR_CKSEL",
+            "LPTIM_CFGR_CKSEL_Msk",
+            "LPTIM_CFGR_CKSEL_Pos",
+            "LPTIM_CFGR_COUNTMODE",
+            "LPTIM_CFGR_COUNTMODE_Msk",
+            "LPTIM_CFGR_COUNTMODE_Pos",
+            "LPTIM_CFGR_PRELOAD",
+            "LPTIM_CFGR_PRELOAD_Msk",
+            "LPTIM_CFGR_PRELOAD_Pos",
+            "LPTIM_CFGR_PRESC",
+            "LPTIM_CFGR_PRESC_0",
+            "LPTIM_CFGR_PRESC_1",
+            "LPTIM_CFGR_PRESC_Msk",
+            "LPTIM_CFGR_PRESC_Pos",
+            "LPTIM_CFGR_TRIGEN",
+            "LPTIM_CFGR_TRIGEN_Msk",
+            "LPTIM_CFGR_TRIGEN_Pos",
+            "LPTIM_CFGR_WAVPOL",
+            "LPTIM_CFGR_WAVPOL_Msk",
+            "LPTIM_CFGR_WAVPOL_Pos",
+            "LPTIM_CLOCKSOURCE_APBCLOCK_LPOSC",
+            "LPTIM_CLOCKSOURCE_ULPTIM",
+            "LPTIM_COUNTERSOURCE_EXTERNAL",
+            "LPTIM_COUNTERSOURCE_INTERNAL",
+            "LPTIM_OUTPUTPOLARITY_LOW",
+            "LPTIM_PRESCALER_DIV8",
+            "LPTIM_UPDATE_ENDOFPERIOD"
+          ],
+          "reader_s": 29.563,
+          "lookup_ms": 53.7,
+          "input_tokens": 76342,
+          "records": [
+            "dbfc00c72333"
+          ]
+        },
+        "stock": {
+          "n": 1,
+          "ok": 0,
+          "wrong": 0,
+          "grade": {
+            "missing": 1
+          },
+          "coverage_gaps": [
+            "LPTIM_CFGR_CKSEL",
+            "LPTIM_CFGR_CKSEL_Msk",
+            "LPTIM_CFGR_CKSEL_Pos",
+            "LPTIM_CFGR_COUNTMODE",
+            "LPTIM_CFGR_COUNTMODE_Msk",
+            "LPTIM_CFGR_COUNTMODE_Pos",
+            "LPTIM_CFGR_PRELOAD",
+            "LPTIM_CFGR_PRELOAD_Msk",
+            "LPTIM_CFGR_PRELOAD_Pos",
+            "LPTIM_CFGR_PRESC",
+            "LPTIM_CFGR_PRESC_0",
+            "LPTIM_CFGR_PRESC_1",
+            "LPTIM_CFGR_PRESC_Msk",
+            "LPTIM_CFGR_PRESC_Pos",
+            "LPTIM_CFGR_TRIGEN",
+            "LPTIM_CFGR_TRIGEN_Msk",
+            "LPTIM_CFGR_TRIGEN_Pos",
+            "LPTIM_CFGR_WAVPOL",
+            "LPTIM_CFGR_WAVPOL_Msk",
+            "LPTIM_CFGR_WAVPOL_Pos",
+            "LPTIM_CLOCKSOURCE_APBCLOCK_LPOSC",
+            "LPTIM_CLOCKSOURCE_ULPTIM",
+            "LPTIM_COUNTERSOURCE_EXTERNAL",
+            "LPTIM_COUNTERSOURCE_INTERNAL",
+            "LPTIM_OUTPUTPOLARITY_LOW",
+            "LPTIM_PRESCALER_DIV8",
+            "LPTIM_TRIGSOURCE_SOFTWARE",
+            "LPTIM_UPDATE_ENDOFPERIOD"
+          ],
+          "influence_gaps": [
+            "LPTIM_CFGR_CKSEL",
+            "LPTIM_CFGR_CKSEL_Msk",
+            "LPTIM_CFGR_CKSEL_Pos",
+            "LPTIM_CFGR_COUNTMODE",
+            "LPTIM_CFGR_COUNTMODE_Msk",
+            "LPTIM_CFGR_COUNTMODE_Pos",
+            "LPTIM_CFGR_PRELOAD",
+            "LPTIM_CFGR_PRELOAD_Msk",
+            "LPTIM_CFGR_PRELOAD_Pos",
+            "LPTIM_CFGR_PRESC",
+            "LPTIM_CFGR_PRESC_0",
+            "LPTIM_CFGR_PRESC_1",
+            "LPTIM_CFGR_PRESC_Msk",
+            "LPTIM_CFGR_PRESC_Pos",
+            "LPTIM_CFGR_TRIGEN",
+            "LPTIM_CFGR_TRIGEN_Msk",
+            "LPTIM_CFGR_TRIGEN_Pos",
+            "LPTIM_CFGR_WAVPOL",
+            "LPTIM_CFGR_WAVPOL_Msk",
+            "LPTIM_CFGR_WAVPOL_Pos",
+            "LPTIM_CLOCKSOURCE_APBCLOCK_LPOSC",
+            "LPTIM_CLOCKSOURCE_ULPTIM",
+            "LPTIM_COUNTERSOURCE_EXTERNAL",
+            "LPTIM_COUNTERSOURCE_INTERNAL",
+            "LPTIM_OUTPUTPOLARITY_LOW",
+            "LPTIM_PRESCALER_DIV8",
+            "LPTIM_UPDATE_ENDOFPERIOD"
+          ],
+          "reader_s": 26.269,
+          "lookup_ms": 50.92,
+          "input_tokens": 60208,
+          "records": [
+            "4d275ee1232f"
+          ]
+        }
+      }
+    },
+    "validation": {
+      "lptim": {
+        "feedback": {
+          "n": 1,
+          "ok": 1,
+          "wrong": 0,
+          "grade": {
+            "pass": 1
+          },
+          "coverage_gaps": [
+            "LPTIM_CFGR_PRESC_0",
+            "LPTIM_CFGR_PRESC_1",
+            "LPTIM_OUTPUTPOLARITY_LOW",
+            "LPTIM_PRESCALER_DIV8",
+            "LPTIM_UPDATE_ENDOFPERIOD"
+          ],
+          "influence_gaps": [
+            "LPTIM_CFGR_PRESC_0",
+            "LPTIM_CFGR_PRESC_1",
+            "LPTIM_OUTPUTPOLARITY_LOW",
+            "LPTIM_PRESCALER_DIV8",
+            "LPTIM_UPDATE_ENDOFPERIOD"
+          ],
+          "reader_s": 21.493,
+          "lookup_ms": 57.99,
+          "input_tokens": 86965,
+          "records": [
+            "9ff76a01d86a"
+          ]
+        },
+        "no_feedback": {
+          "n": 1,
+          "ok": 1,
+          "wrong": 0,
+          "grade": {
+            "pass": 1
+          },
+          "coverage_gaps": [
+            "LPTIM_CFGR_PRESC_0",
+            "LPTIM_CFGR_PRESC_1",
+            "LPTIM_COUNTERSOURCE_INTERNAL",
+            "LPTIM_OUTPUTPOLARITY_LOW",
+            "LPTIM_PRESCALER_DIV8",
+            "LPTIM_UPDATE_ENDOFPERIOD"
+          ],
+          "influence_gaps": [
+            "LPTIM_CFGR_PRESC_0",
+            "LPTIM_CFGR_PRESC_1",
+            "LPTIM_COUNTERSOURCE_INTERNAL",
+            "LPTIM_OUTPUTPOLARITY_LOW",
+            "LPTIM_PRESCALER_DIV8",
+            "LPTIM_UPDATE_ENDOFPERIOD"
+          ],
+          "reader_s": 24.981,
+          "lookup_ms": 54.0,
+          "input_tokens": 81386,
+          "records": [
+            "079ea71f2c8a"
+          ]
+        },
+        "execution": {
+          "n": 1,
+          "ok": 1,
+          "wrong": 0,
+          "grade": {
+            "pass": 1
+          },
+          "coverage_gaps": [
+            "LPTIM_CFGR_PRESC_0",
+            "LPTIM_CFGR_PRESC_1",
+            "LPTIM_OUTPUTPOLARITY_LOW",
+            "LPTIM_PRESCALER_DIV8",
+            "LPTIM_UPDATE_ENDOFPERIOD"
+          ],
+          "influence_gaps": [
+            "LPTIM_CFGR_PRESC_0",
+            "LPTIM_CFGR_PRESC_1",
+            "LPTIM_OUTPUTPOLARITY_LOW",
+            "LPTIM_PRESCALER_DIV8",
+            "LPTIM_UPDATE_ENDOFPERIOD"
+          ],
+          "reader_s": 34.434,
+          "lookup_ms": 58.99,
+          "input_tokens": 112803,
+          "records": [
+            "d5340827b24c"
+          ]
+        },
+        "no_execution": {
+          "n": 1,
+          "ok": 1,
+          "wrong": 0,
+          "grade": {
+            "pass": 1
+          },
+          "coverage_gaps": [
+            "LPTIM_CFGR_PRESC_0",
+            "LPTIM_CFGR_PRESC_1",
+            "LPTIM_PRESCALER_DIV8",
+            "LPTIM_UPDATE_ENDOFPERIOD"
+          ],
+          "influence_gaps": [
+            "LPTIM_CFGR_PRESC_0",
+            "LPTIM_CFGR_PRESC_1",
+            "LPTIM_PRESCALER_DIV8",
+            "LPTIM_UPDATE_ENDOFPERIOD"
+          ],
+          "reader_s": 29.335,
+          "lookup_ms": 57.68,
+          "input_tokens": 111221,
+          "records": [
+            "41671935bec2"
+          ]
+        }
+      }
+    },
+    "read-confirm": {
+      "lptim": {
+        "prior": {
+          "n": 2,
+          "ok": 1,
+          "wrong": 0,
+          "grade": {
+            "pass": 1,
+            "missing": 1
+          },
+          "coverage_gaps": [
+            "LPTIM_CFGR_CKSEL_Pos",
+            "LPTIM_CFGR_COUNTMODE_Msk",
+            "LPTIM_CFGR_COUNTMODE_Pos",
+            "LPTIM_CFGR_PRESC_0",
+            "LPTIM_CFGR_PRESC_1",
+            "LPTIM_CFGR_PRESC_Msk",
+            "LPTIM_CFGR_PRESC_Pos",
+            "LPTIM_CFGR_WAVPOL_Msk",
+            "LPTIM_CFGR_WAVPOL_Pos",
+            "LPTIM_COUNTERSOURCE_INTERNAL",
+            "LPTIM_OUTPUTPOLARITY_LOW",
+            "LPTIM_PRESCALER_DIV8",
+            "LPTIM_UPDATE_ENDOFPERIOD"
+          ],
+          "influence_gaps": [
+            "LPTIM_CFGR_CKSEL_Pos",
+            "LPTIM_CFGR_COUNTMODE_Msk",
+            "LPTIM_CFGR_COUNTMODE_Pos",
+            "LPTIM_CFGR_PRESC_0",
+            "LPTIM_CFGR_PRESC_1",
+            "LPTIM_CFGR_PRESC_Msk",
+            "LPTIM_CFGR_PRESC_Pos",
+            "LPTIM_CFGR_WAVPOL_Msk",
+            "LPTIM_CFGR_WAVPOL_Pos",
+            "LPTIM_COUNTERSOURCE_INTERNAL",
+            "LPTIM_OUTPUTPOLARITY_LOW",
+            "LPTIM_PRESCALER_DIV8",
+            "LPTIM_UPDATE_ENDOFPERIOD"
+          ],
+          "reader_s": 64.505,
+          "lookup_ms": 112.73,
+          "input_tokens": 207457,
+          "records": [
+            "b988d605d84d",
+            "3c1eef9c51f9"
+          ]
+        },
+        "memory0": {
+          "n": 2,
+          "ok": 2,
+          "wrong": 0,
+          "grade": {
+            "pass": 2
+          },
+          "coverage_gaps": [],
+          "influence_gaps": [],
+          "reader_s": 40.526,
+          "lookup_ms": 107.16,
+          "input_tokens": 99230,
+          "records": [
+            "20e09f8ecab7",
+            "5c5cd7247680"
+          ]
+        },
+        "empty0": {
+          "n": 2,
+          "ok": 2,
+          "wrong": 0,
+          "grade": {
+            "pass": 2
+          },
+          "coverage_gaps": [],
+          "influence_gaps": [],
+          "reader_s": 35.692,
+          "lookup_ms": 99.38,
+          "input_tokens": 91768,
+          "records": [
+            "eb88b541f6d2",
+            "18415d8d85e2"
+          ]
+        },
+        "memory1": {
+          "n": 2,
+          "ok": 2,
+          "wrong": 0,
+          "grade": {
+            "pass": 2
+          },
+          "coverage_gaps": [],
+          "influence_gaps": [],
+          "reader_s": 35.692,
+          "lookup_ms": 99.38,
+          "input_tokens": 91768,
+          "records": [
+            "eb88b541f6d2",
+            "18415d8d85e2"
+          ]
+        },
+        "empty1": {
+          "n": 2,
+          "ok": 2,
+          "wrong": 0,
+          "grade": {
+            "pass": 2
+          },
+          "coverage_gaps": [],
+          "influence_gaps": [],
+          "reader_s": 35.692,
+          "lookup_ms": 99.38,
+          "input_tokens": 91768,
+          "records": [
+            "eb88b541f6d2",
+            "18415d8d85e2"
+          ]
+        }
+      }
+    },
+    "read-forward": {
+      "cryp": {
+        "prior": {
+          "n": 2,
+          "ok": 0,
+          "wrong": 0,
+          "grade": {
+            "missing": 2
+          },
+          "coverage_gaps": [
+            "CRYP_AES_CBC",
+            "CRYP_CR_ALGOMODE_AES_CBC",
+            "CRYP_CR_ALGOMODE_AES_CBC_Msk",
+            "CRYP_CR_ALGOMODE_AES_CBC_Pos",
+            "CRYP_CR_DATATYPE_1",
+            "CRYP_CR_KEYSIZE_1",
+            "CRYP_DATATYPE_8B",
+            "CRYP_KEYSIZE_256B"
+          ],
+          "influence_gaps": [
+            "CRYP_AES_CBC",
+            "CRYP_CR_ALGOMODE_AES_CBC",
+            "CRYP_CR_ALGOMODE_AES_CBC_Msk",
+            "CRYP_CR_ALGOMODE_AES_CBC_Pos",
+            "CRYP_CR_DATATYPE_1",
+            "CRYP_CR_KEYSIZE_1",
+            "CRYP_DATATYPE_8B",
+            "CRYP_KEYSIZE_256B"
+          ],
+          "reader_s": 34.311,
+          "lookup_ms": 203.41,
+          "input_tokens": 124256,
+          "records": [
+            "21016fa0565b",
+            "e2043ed8bbe7"
+          ]
+        },
+        "memory1": {
+          "n": 2,
+          "ok": 2,
+          "wrong": 0,
+          "grade": {
+            "pass": 2
+          },
+          "coverage_gaps": [
+            "HAL_CRYP_ERROR_NONE"
+          ],
+          "influence_gaps": [],
+          "reader_s": 20.523,
+          "lookup_ms": 94.5,
+          "input_tokens": 31992,
+          "records": [
+            "556d65375fbf",
+            "f4882854cbc2"
+          ]
+        },
+        "empty1": {
+          "n": 2,
+          "ok": 2,
+          "wrong": 0,
+          "grade": {
+            "pass": 2
+          },
+          "coverage_gaps": [
+            "HAL_CRYP_ERROR_NONE"
+          ],
+          "influence_gaps": [],
+          "reader_s": 20.523,
+          "lookup_ms": 94.5,
+          "input_tokens": 31992,
+          "records": [
+            "556d65375fbf",
+            "f4882854cbc2"
+          ]
+        },
+        "memory0": {
+          "n": 2,
+          "ok": 2,
+          "wrong": 0,
+          "grade": {
+            "pass": 2
+          },
+          "coverage_gaps": [
+            "HAL_CRYP_ERROR_NONE"
+          ],
+          "influence_gaps": [],
+          "reader_s": 20.523,
+          "lookup_ms": 94.5,
+          "input_tokens": 31992,
+          "records": [
+            "556d65375fbf",
+            "f4882854cbc2"
+          ]
+        },
+        "empty0": {
+          "n": 2,
+          "ok": 2,
+          "wrong": 0,
+          "grade": {
+            "pass": 2
+          },
+          "coverage_gaps": [
+            "HAL_CRYP_ERROR_NONE"
+          ],
+          "influence_gaps": [],
+          "reader_s": 20.523,
+          "lookup_ms": 94.5,
+          "input_tokens": 31992,
+          "records": [
+            "556d65375fbf",
+            "f4882854cbc2"
+          ]
+        }
+      },
+      "spdifrx": {
+        "prior": {
+          "n": 2,
+          "ok": 1,
+          "wrong": 0,
+          "grade": {
+            "pass": 1,
+            "missing": 1
+          },
+          "coverage_gaps": [
+            "SPDIFRX_CR_CUMSK_Msk",
+            "SPDIFRX_CR_CUMSK_Pos",
+            "SPDIFRX_CR_PMSK_Msk",
+            "SPDIFRX_CR_PMSK_Pos",
+            "SPDIFRX_CR_PTMSK_Msk",
+            "SPDIFRX_CR_PTMSK_Pos",
+            "SPDIFRX_CR_SPDIFEN",
+            "SPDIFRX_CR_SPDIFEN_Msk",
+            "SPDIFRX_CR_SPDIFEN_Pos",
+            "SPDIFRX_CR_VMSK_Msk",
+            "SPDIFRX_CR_VMSK_Pos"
+          ],
+          "influence_gaps": [
+            "SPDIFRX_CR_CUMSK_Msk",
+            "SPDIFRX_CR_CUMSK_Pos",
+            "SPDIFRX_CR_PMSK_Msk",
+            "SPDIFRX_CR_PMSK_Pos",
+            "SPDIFRX_CR_PTMSK_Msk",
+            "SPDIFRX_CR_PTMSK_Pos",
+            "SPDIFRX_CR_SPDIFEN",
+            "SPDIFRX_CR_SPDIFEN_Msk",
+            "SPDIFRX_CR_SPDIFEN_Pos",
+            "SPDIFRX_CR_VMSK_Msk",
+            "SPDIFRX_CR_VMSK_Pos"
+          ],
+          "reader_s": 54.303,
+          "lookup_ms": 137.35,
+          "input_tokens": 242619,
+          "records": [
+            "d8fdc8388c40",
+            "030d0e42a296"
+          ]
+        },
+        "empty0": {
+          "n": 2,
+          "ok": 2,
+          "wrong": 0,
+          "grade": {
+            "pass": 2
+          },
+          "coverage_gaps": [],
+          "influence_gaps": [],
+          "reader_s": 45.649,
+          "lookup_ms": 97.66,
+          "input_tokens": 89260,
+          "records": [
+            "44b098bfafa2",
+            "07334e5f5995"
+          ]
+        },
+        "memory0": {
+          "n": 2,
+          "ok": 2,
+          "wrong": 0,
+          "grade": {
+            "pass": 2
+          },
+          "coverage_gaps": [],
+          "influence_gaps": [],
+          "reader_s": 45.649,
+          "lookup_ms": 97.66,
+          "input_tokens": 89260,
+          "records": [
+            "44b098bfafa2",
+            "07334e5f5995"
+          ]
+        },
+        "empty1": {
+          "n": 2,
+          "ok": 2,
+          "wrong": 0,
+          "grade": {
+            "pass": 2
+          },
+          "coverage_gaps": [],
+          "influence_gaps": [],
+          "reader_s": 45.649,
+          "lookup_ms": 97.66,
+          "input_tokens": 89260,
+          "records": [
+            "44b098bfafa2",
+            "07334e5f5995"
+          ]
+        },
+        "memory1": {
+          "n": 2,
+          "ok": 2,
+          "wrong": 0,
+          "grade": {
+            "pass": 2
+          },
+          "coverage_gaps": [],
+          "influence_gaps": [],
+          "reader_s": 45.649,
+          "lookup_ms": 97.66,
+          "input_tokens": 89260,
+          "records": [
+            "44b098bfafa2",
+            "07334e5f5995"
+          ]
+        }
+      },
+      "dcmi": {
+        "prior": {
+          "n": 2,
+          "ok": 2,
+          "wrong": 0,
+          "grade": {
+            "pass": 2
+          },
+          "coverage_gaps": [],
+          "influence_gaps": [],
+          "reader_s": 33.753,
+          "lookup_ms": 98.29,
+          "input_tokens": 97395,
+          "records": [
+            "a7c7f35a5feb",
+            "8714ae974470"
+          ]
+        },
+        "empty1": {
+          "n": 2,
+          "ok": 2,
+          "wrong": 0,
+          "grade": {
+            "pass": 2
+          },
+          "coverage_gaps": [
+            "DCMI_CWSTRT_VST_Pos",
+            "DCMI_POSITION_CWSTRT_VST"
+          ],
+          "influence_gaps": [],
+          "reader_s": 31.014,
+          "lookup_ms": 109.87,
+          "input_tokens": 81465,
+          "records": [
+            "5bbd08dde14a",
+            "1694d2dedf61"
+          ]
+        },
+        "empty0": {
+          "n": 2,
+          "ok": 2,
+          "wrong": 0,
+          "grade": {
+            "pass": 2
+          },
+          "coverage_gaps": [
+            "DCMI_CWSTRT_VST_Pos",
+            "DCMI_POSITION_CWSTRT_VST"
+          ],
+          "influence_gaps": [],
+          "reader_s": 37.467,
+          "lookup_ms": 101.1,
+          "input_tokens": 82726,
+          "records": [
+            "3af2ab407b88",
+            "eb46a9abf9f3"
+          ]
+        },
+        "memory1": {
+          "n": 2,
+          "ok": 2,
+          "wrong": 0,
+          "grade": {
+            "pass": 2
+          },
+          "coverage_gaps": [
+            "DCMI_CWSTRT_VST_Pos",
+            "DCMI_POSITION_CWSTRT_VST"
+          ],
+          "influence_gaps": [],
+          "reader_s": 37.467,
+          "lookup_ms": 101.1,
+          "input_tokens": 82726,
+          "records": [
+            "3af2ab407b88",
+            "eb46a9abf9f3"
+          ]
+        },
+        "memory0": {
+          "n": 2,
+          "ok": 2,
+          "wrong": 0,
+          "grade": {
+            "pass": 2
+          },
+          "coverage_gaps": [
+            "DCMI_CWSTRT_VST_Pos",
+            "DCMI_POSITION_CWSTRT_VST"
+          ],
+          "influence_gaps": [],
+          "reader_s": 37.467,
+          "lookup_ms": 101.1,
+          "input_tokens": 82726,
+          "records": [
+            "3af2ab407b88",
+            "eb46a9abf9f3"
+          ]
+        }
+      }
+    },
+    "transfer-read": {
+      "lptim": {
+        "prior": {
+          "n": 2,
+          "ok": 2,
+          "wrong": 0,
+          "grade": {
+            "pass": 2
+          },
+          "coverage_gaps": [
+            "LPTIM_CFGR_CKSEL_Pos",
+            "LPTIM_CFGR_COUNTMODE_Msk",
+            "LPTIM_CFGR_COUNTMODE_Pos",
+            "LPTIM_CFGR_PRESC_0",
+            "LPTIM_CFGR_PRESC_1",
+            "LPTIM_CFGR_PRESC_Msk",
+            "LPTIM_CFGR_PRESC_Pos",
+            "LPTIM_CFGR_WAVPOL_Msk",
+            "LPTIM_CFGR_WAVPOL_Pos",
+            "LPTIM_COUNTERSOURCE_INTERNAL",
+            "LPTIM_OUTPUTPOLARITY_LOW",
+            "LPTIM_PRESCALER_DIV8",
+            "LPTIM_UPDATE_ENDOFPERIOD"
+          ],
+          "influence_gaps": [
+            "LPTIM_CFGR_CKSEL_Pos",
+            "LPTIM_CFGR_COUNTMODE_Msk",
+            "LPTIM_CFGR_COUNTMODE_Pos",
+            "LPTIM_CFGR_PRESC_0",
+            "LPTIM_CFGR_PRESC_1",
+            "LPTIM_CFGR_PRESC_Msk",
+            "LPTIM_CFGR_PRESC_Pos",
+            "LPTIM_CFGR_WAVPOL_Msk",
+            "LPTIM_CFGR_WAVPOL_Pos",
+            "LPTIM_COUNTERSOURCE_INTERNAL",
+            "LPTIM_OUTPUTPOLARITY_LOW",
+            "LPTIM_PRESCALER_DIV8",
+            "LPTIM_UPDATE_ENDOFPERIOD"
+          ],
+          "reader_s": 53.862,
+          "lookup_ms": 103.22,
+          "input_tokens": 188139,
+          "records": [
+            "c4f1b1fd7211",
+            "20295d649e2b"
+          ]
+        },
+        "remember": {
+          "n": 2,
+          "ok": 2,
+          "wrong": 0,
+          "grade": {
+            "pass": 2
+          },
+          "coverage_gaps": [],
+          "influence_gaps": [],
+          "reader_s": 37.628,
+          "lookup_ms": 99.48,
+          "input_tokens": 97990,
+          "records": [
+            "ab803a181aeb",
+            "635ac21cd695"
+          ]
+        },
+        "fresh": {
+          "n": 2,
+          "ok": 2,
+          "wrong": 0,
+          "grade": {
+            "pass": 2
+          },
+          "coverage_gaps": [
+            "LPTIM_CFGR_PRESC",
+            "LPTIM_CFGR_PRESC_Msk",
+            "LPTIM_CFGR_TRIGEN",
+            "LPTIM_CFGR_TRIGEN_Msk",
+            "LPTIM_CFGR_TRIGEN_Pos"
+          ],
+          "influence_gaps": [
+            "LPTIM_CFGR_PRESC",
+            "LPTIM_CFGR_PRESC_Msk",
+            "LPTIM_CFGR_TRIGEN",
+            "LPTIM_CFGR_TRIGEN_Msk",
+            "LPTIM_CFGR_TRIGEN_Pos"
+          ],
+          "reader_s": 45.828,
+          "lookup_ms": 99.59,
+          "input_tokens": 94726,
+          "records": [
+            "cfff38f896c6",
+            "e217d5449412"
+          ]
+        }
+      },
+      "spdifrx": {
+        "prior": {
+          "n": 2,
+          "ok": 0,
+          "wrong": 0,
+          "grade": {
+            "missing": 2
+          },
+          "coverage_gaps": [
+            "SPDIFRX_CR_CUMSK_Msk",
+            "SPDIFRX_CR_CUMSK_Pos",
+            "SPDIFRX_CR_PMSK",
+            "SPDIFRX_CR_PMSK_Msk",
+            "SPDIFRX_CR_PMSK_Pos",
+            "SPDIFRX_CR_PTMSK",
+            "SPDIFRX_CR_PTMSK_Msk",
+            "SPDIFRX_CR_PTMSK_Pos",
+            "SPDIFRX_CR_SPDIFEN",
+            "SPDIFRX_CR_SPDIFEN_Msk",
+            "SPDIFRX_CR_SPDIFEN_Pos",
+            "SPDIFRX_CR_VMSK",
+            "SPDIFRX_CR_VMSK_Msk",
+            "SPDIFRX_CR_VMSK_Pos"
+          ],
+          "influence_gaps": [
+            "SPDIFRX_CR_CUMSK_Msk",
+            "SPDIFRX_CR_CUMSK_Pos",
+            "SPDIFRX_CR_PMSK",
+            "SPDIFRX_CR_PMSK_Msk",
+            "SPDIFRX_CR_PMSK_Pos",
+            "SPDIFRX_CR_PTMSK",
+            "SPDIFRX_CR_PTMSK_Msk",
+            "SPDIFRX_CR_PTMSK_Pos",
+            "SPDIFRX_CR_SPDIFEN",
+            "SPDIFRX_CR_SPDIFEN_Msk",
+            "SPDIFRX_CR_SPDIFEN_Pos",
+            "SPDIFRX_CR_VMSK",
+            "SPDIFRX_CR_VMSK_Msk",
+            "SPDIFRX_CR_VMSK_Pos"
+          ],
+          "reader_s": 82.464,
+          "lookup_ms": 108.34,
+          "input_tokens": 301627,
+          "records": [
+            "b4ec5c7e0b7a",
+            "cb8b1422d526"
+          ]
+        },
+        "remember": {
+          "n": 2,
+          "ok": 2,
+          "wrong": 0,
+          "grade": {
+            "pass": 2
+          },
+          "coverage_gaps": [],
+          "influence_gaps": [],
+          "reader_s": 40.606,
+          "lookup_ms": 103.2,
+          "input_tokens": 94636,
+          "records": [
+            "8a41bff7ac4d",
+            "9263d5bdcd57"
+          ]
+        },
+        "fresh": {
+          "n": 2,
+          "ok": 2,
+          "wrong": 0,
+          "grade": {
+            "pass": 2
+          },
+          "coverage_gaps": [
+            "SPDIFRX_CR_CUMSK",
+            "SPDIFRX_CR_CUMSK_Msk",
+            "SPDIFRX_CR_CUMSK_Pos",
+            "SPDIFRX_CR_PMSK",
+            "SPDIFRX_CR_PMSK_Msk",
+            "SPDIFRX_CR_PMSK_Pos",
+            "SPDIFRX_CR_PTMSK",
+            "SPDIFRX_CR_PTMSK_Msk",
+            "SPDIFRX_CR_PTMSK_Pos",
+            "SPDIFRX_CR_VMSK",
+            "SPDIFRX_CR_VMSK_Msk",
+            "SPDIFRX_CR_VMSK_Pos",
+            "SPDIFRX_PARITYERRORMASK_ON",
+            "SPDIFRX_PREAMBLETYPEMASK_ON"
+          ],
+          "influence_gaps": [
+            "SPDIFRX_CR_CUMSK",
+            "SPDIFRX_CR_CUMSK_Msk",
+            "SPDIFRX_CR_CUMSK_Pos",
+            "SPDIFRX_CR_PMSK",
+            "SPDIFRX_CR_PMSK_Msk",
+            "SPDIFRX_CR_PMSK_Pos",
+            "SPDIFRX_CR_PTMSK",
+            "SPDIFRX_CR_PTMSK_Msk",
+            "SPDIFRX_CR_PTMSK_Pos",
+            "SPDIFRX_CR_VMSK",
+            "SPDIFRX_CR_VMSK_Msk",
+            "SPDIFRX_CR_VMSK_Pos",
+            "SPDIFRX_PARITYERRORMASK_ON",
+            "SPDIFRX_PREAMBLETYPEMASK_ON"
+          ],
+          "reader_s": 37.82,
+          "lookup_ms": 106.96,
+          "input_tokens": 84268,
+          "records": [
+            "fc80fd14a361",
+            "89134a9818e6"
+          ]
+        }
+      },
+      "cryp": {
+        "prior": {
+          "n": 2,
+          "ok": 0,
+          "wrong": 0,
+          "grade": {
+            "missing": 2
+          },
+          "coverage_gaps": [
+            "CRYP_AES_CBC",
+            "CRYP_CR_ALGOMODE_AES_CBC",
+            "CRYP_CR_ALGOMODE_AES_CBC_Msk",
+            "CRYP_CR_ALGOMODE_AES_CBC_Pos",
+            "CRYP_CR_DATATYPE_1",
+            "CRYP_CR_KEYSIZE_1",
+            "CRYP_DATATYPE_8B",
+            "CRYP_KEYSIZE_256B"
+          ],
+          "influence_gaps": [
+            "CRYP_AES_CBC",
+            "CRYP_CR_ALGOMODE_AES_CBC",
+            "CRYP_CR_ALGOMODE_AES_CBC_Msk",
+            "CRYP_CR_ALGOMODE_AES_CBC_Pos",
+            "CRYP_CR_DATATYPE_1",
+            "CRYP_CR_KEYSIZE_1",
+            "CRYP_DATATYPE_8B",
+            "CRYP_KEYSIZE_256B"
+          ],
+          "reader_s": 44.629,
+          "lookup_ms": 211.1,
+          "input_tokens": 113972,
+          "records": [
+            "3f62fcb1486c",
+            "3b03468a35f1"
+          ]
+        },
+        "remember": {
+          "n": 2,
+          "ok": 2,
+          "wrong": 0,
+          "grade": {
+            "pass": 2
+          },
+          "coverage_gaps": [],
+          "influence_gaps": [],
+          "reader_s": 26.494,
+          "lookup_ms": 99.0,
+          "input_tokens": 32322,
+          "records": [
+            "08f85ab8ad60",
+            "dc654fec89be"
+          ]
+        },
+        "fresh": {
+          "n": 2,
+          "ok": 2,
+          "wrong": 0,
+          "grade": {
+            "pass": 2
+          },
+          "coverage_gaps": [
+            "HAL_CRYP_ERROR_NONE"
+          ],
+          "influence_gaps": [],
+          "reader_s": 31.874,
+          "lookup_ms": 99.75,
+          "input_tokens": 32030,
+          "records": [
+            "6feebbbdce14",
+            "3158d2022d1d"
+          ]
+        }
+      },
+      "dcmi": {
+        "prior": {
+          "n": 2,
+          "ok": 2,
+          "wrong": 0,
+          "grade": {
+            "pass": 2
+          },
+          "coverage_gaps": [],
+          "influence_gaps": [],
+          "reader_s": 37.657,
+          "lookup_ms": 97.39,
+          "input_tokens": 97458,
+          "records": [
+            "63e71090961f",
+            "e74bc55f5c2d"
+          ]
+        },
+        "remember": {
+          "n": 2,
+          "ok": 2,
+          "wrong": 0,
+          "grade": {
+            "pass": 2
+          },
+          "coverage_gaps": [],
+          "influence_gaps": [],
+          "reader_s": 37.657,
+          "lookup_ms": 97.39,
+          "input_tokens": 97458,
+          "records": [
+            "63e71090961f",
+            "e74bc55f5c2d"
+          ]
+        }
+      }
+    }
+  },
+  "pairs": [
+    {
+      "ip": "lptim",
+      "rep": 0,
+      "baseline": true,
+      "candidate": true,
+      "incorrect": false,
+      "qualified": true
+    },
+    {
+      "ip": "lptim",
+      "rep": 1,
+      "baseline": true,
+      "candidate": true,
+      "incorrect": false,
+      "qualified": true
+    },
+    {
+      "ip": "spdifrx",
+      "rep": 0,
+      "baseline": false,
+      "candidate": true,
+      "incorrect": false,
+      "qualified": true
+    },
+    {
+      "ip": "spdifrx",
+      "rep": 1,
+      "baseline": false,
+      "candidate": true,
+      "incorrect": false,
+      "qualified": true
+    },
+    {
+      "ip": "cryp",
+      "rep": 0,
+      "baseline": false,
+      "candidate": true,
+      "incorrect": false,
+      "qualified": true
+    },
+    {
+      "ip": "cryp",
+      "rep": 1,
+      "baseline": false,
+      "candidate": true,
+      "incorrect": false,
+      "qualified": true
+    },
+    {
+      "ip": "dcmi",
+      "rep": 0,
+      "baseline": true,
+      "candidate": true,
+      "incorrect": false,
+      "qualified": true
+    },
+    {
+      "ip": "dcmi",
+      "rep": 1,
+      "baseline": true,
+      "candidate": true,
+      "incorrect": false,
+      "qualified": true
+    }
+  ],
+  "decision": "improved",
+  "release": false,
+  "comparable": {
+    "prior": {
+      "n": 6,
+      "correct": 2,
+      "mean_reader_ms": 30159.175,
+      "mean_tool_ms": 70.443,
+      "mean_input_tokens": 100623,
+      "preparation_ms": 450.8
+    },
+    "remember": {
+      "n": 6,
+      "correct": 6,
+      "mean_reader_ms": 17454.735,
+      "mean_tool_ms": 50.28,
+      "mean_input_tokens": 37491,
+      "preparation_ms": 0.163
+    },
+    "fresh": {
+      "n": 6,
+      "correct": 6,
+      "mean_reader_ms": 19253.562,
+      "mean_tool_ms": 51.05,
+      "mean_input_tokens": 35171,
+      "preparation_ms": 9868.233
+    }
+  },
+  "validation_intersection_missing": [
+    "LPTIM_CFGR_PRESC_0",
+    "LPTIM_CFGR_PRESC_1",
+    "LPTIM_COUNTERSOURCE_INTERNAL",
+    "LPTIM_OUTPUTPOLARITY_LOW",
+    "LPTIM_PRESCALER_DIV8",
+    "LPTIM_UPDATE_ENDOFPERIOD"
+  ]
+}

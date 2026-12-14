@@ -1,0 +1,923 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "sessions": 29,
+  "n_readers": 16,
+  "first": {
+    "parent": {
+      "chars": 23871,
+      "missed": {},
+      "failed": [],
+      "tasks": {
+        "uart": {
+          "chars": 3969,
+          "n": 32
+        },
+        "i2c": {
+          "chars": 3994,
+          "n": 29
+        },
+        "smbus": {
+          "chars": 3987,
+          "n": 21
+        },
+        "usart": {
+          "chars": 3977,
+          "n": 30
+        },
+        "raw": {
+          "chars": 3972,
+          "n": 42
+        },
+        "known": {
+          "chars": 3972,
+          "n": 42
+        }
+      }
+    },
+    "trace0": {
+      "chars": 3919,
+      "missed": {
+        "i2c": [
+          "I2C_CCR_CALCULATION",
+          "I2C_CCR_CCR",
+          "I2C_CCR_CCR_Msk",
+          "I2C_CCR_CCR_Pos",
+          "I2C_CCR_DUTY",
+          "I2C_CCR_DUTY_Msk",
+          "I2C_CCR_DUTY_Pos",
+          "I2C_CCR_FS",
+          "I2C_CCR_FS_Msk",
+          "I2C_CCR_FS_Pos",
+          "I2C_DUTYCYCLE_16_9",
+          "I2C_DUTYCYCLE_2",
+          "I2C_SPEED",
+          "I2C_SPEED_FAST",
+          "I2C_SPEED_STANDARD"
+        ],
+        "smbus": [
+          "I2C_CCR_CCR",
+          "I2C_CCR_CCR_Msk",
+          "I2C_CCR_CCR_Pos",
+          "SMBUS_SPEED_STANDARD"
+        ]
+      },
+      "failed": [],
+      "tasks": {
+        "uart": {
+          "chars": 2378,
+          "n": 18
+        },
+        "i2c": {
+          "chars": 0,
+          "n": 0
+        },
+        "smbus": {
+          "chars": 0,
+          "n": 0
+        },
+        "usart": {
+          "chars": 1005,
+          "n": 10
+        },
+        "raw": {
+          "chars": 268,
+          "n": 3
+        },
+        "known": {
+          "chars": 268,
+          "n": 3
+        }
+      }
+    },
+    "control0": {
+      "chars": 3919,
+      "missed": {
+        "i2c": [
+          "I2C_CCR_CALCULATION",
+          "I2C_CCR_CCR",
+          "I2C_CCR_CCR_Msk",
+          "I2C_CCR_CCR_Pos",
+          "I2C_CCR_DUTY",
+          "I2C_CCR_DUTY_Msk",
+          "I2C_CCR_DUTY_Pos",
+          "I2C_CCR_FS",
+          "I2C_CCR_FS_Msk",
+          "I2C_CCR_FS_Pos",
+          "I2C_DUTYCYCLE_16_9",
+          "I2C_DUTYCYCLE_2",
+          "I2C_SPEED",
+          "I2C_SPEED_FAST",
+          "I2C_SPEED_STANDARD"
+        ],
+        "smbus": [
+          "I2C_CCR_CCR",
+          "I2C_CCR_CCR_Msk",
+          "I2C_CCR_CCR_Pos",
+          "SMBUS_SPEED_STANDARD"
+        ]
+      },
+      "failed": [],
+      "tasks": {
+        "uart": {
+          "chars": 2378,
+          "n": 18
+        },
+        "i2c": {
+          "chars": 0,
+          "n": 0
+        },
+        "smbus": {
+          "chars": 0,
+          "n": 0
+        },
+        "usart": {
+          "chars": 1005,
+          "n": 10
+        },
+        "raw": {
+          "chars": 268,
+          "n": 3
+        },
+        "known": {
+          "chars": 268,
+          "n": 3
+        }
+      }
+    },
+    "control1": {
+      "chars": 4501,
+      "missed": {
+        "i2c": [
+          "I2C_CCR_CALCULATION",
+          "I2C_CCR_CCR",
+          "I2C_CCR_CCR_Msk",
+          "I2C_CCR_CCR_Pos",
+          "I2C_CCR_DUTY",
+          "I2C_CCR_DUTY_Msk",
+          "I2C_CCR_DUTY_Pos",
+          "I2C_CCR_FS",
+          "I2C_CCR_FS_Msk",
+          "I2C_CCR_FS_Pos",
+          "I2C_DUTYCYCLE_16_9",
+          "I2C_DUTYCYCLE_2",
+          "I2C_SPEED",
+          "I2C_SPEED_FAST",
+          "I2C_SPEED_STANDARD"
+        ],
+        "smbus": [
+          "I2C_CCR_CCR",
+          "I2C_CCR_CCR_Msk",
+          "I2C_CCR_CCR_Pos",
+          "SMBUS_SPEED_STANDARD"
+        ]
+      },
+      "failed": [],
+      "tasks": {
+        "uart": {
+          "chars": 2378,
+          "n": 18
+        },
+        "i2c": {
+          "chars": 0,
+          "n": 0
+        },
+        "smbus": {
+          "chars": 0,
+          "n": 0
+        },
+        "usart": {
+          "chars": 1005,
+          "n": 10
+        },
+        "raw": {
+          "chars": 559,
+          "n": 5
+        },
+        "known": {
+          "chars": 559,
+          "n": 5
+        }
+      }
+    },
+    "trace1": {
+      "chars": 3919,
+      "missed": {
+        "i2c": [
+          "I2C_CCR_CALCULATION",
+          "I2C_CCR_CCR",
+          "I2C_CCR_CCR_Msk",
+          "I2C_CCR_CCR_Pos",
+          "I2C_CCR_DUTY",
+          "I2C_CCR_DUTY_Msk",
+          "I2C_CCR_DUTY_Pos",
+          "I2C_CCR_FS",
+          "I2C_CCR_FS_Msk",
+          "I2C_CCR_FS_Pos",
+          "I2C_DUTYCYCLE_16_9",
+          "I2C_DUTYCYCLE_2",
+          "I2C_SPEED",
+          "I2C_SPEED_FAST",
+          "I2C_SPEED_STANDARD"
+        ],
+        "smbus": [
+          "I2C_CCR_CCR",
+          "I2C_CCR_CCR_Msk",
+          "I2C_CCR_CCR_Pos",
+          "SMBUS_SPEED_STANDARD"
+        ]
+      },
+      "failed": [],
+      "tasks": {
+        "uart": {
+          "chars": 2378,
+          "n": 18
+        },
+        "i2c": {
+          "chars": 0,
+          "n": 0
+        },
+        "smbus": {
+          "chars": 0,
+          "n": 0
+        },
+        "usart": {
+          "chars": 1005,
+          "n": 10
+        },
+        "raw": {
+          "chars": 268,
+          "n": 3
+        },
+        "known": {
+          "chars": 268,
+          "n": 3
+        }
+      }
+    },
+    "trace2": {
+      "chars": 3590,
+      "missed": {
+        "i2c": [
+          "I2C_CCR_CALCULATION",
+          "I2C_CCR_CCR",
+          "I2C_CCR_CCR_Msk",
+          "I2C_CCR_CCR_Pos",
+          "I2C_CCR_DUTY",
+          "I2C_CCR_DUTY_Msk",
+          "I2C_CCR_DUTY_Pos",
+          "I2C_CCR_FS",
+          "I2C_CCR_FS_Msk",
+          "I2C_CCR_FS_Pos",
+          "I2C_DUTYCYCLE_16_9",
+          "I2C_DUTYCYCLE_2",
+          "I2C_SPEED",
+          "I2C_SPEED_FAST",
+          "I2C_SPEED_STANDARD"
+        ],
+        "smbus": [
+          "I2C_CCR_CCR",
+          "I2C_CCR_CCR_Msk",
+          "I2C_CCR_CCR_Pos",
+          "SMBUS_SPEED_STANDARD"
+        ]
+      },
+      "failed": [],
+      "tasks": {
+        "uart": {
+          "chars": 2174,
+          "n": 16
+        },
+        "i2c": {
+          "chars": 0,
+          "n": 0
+        },
+        "smbus": {
+          "chars": 0,
+          "n": 0
+        },
+        "usart": {
+          "chars": 880,
+          "n": 9
+        },
+        "raw": {
+          "chars": 268,
+          "n": 3
+        },
+        "known": {
+          "chars": 268,
+          "n": 3
+        }
+      }
+    },
+    "control2": {
+      "chars": 4015,
+      "missed": {
+        "i2c": [
+          "I2C_CCR_CALCULATION",
+          "I2C_CCR_CCR",
+          "I2C_CCR_CCR_Msk",
+          "I2C_CCR_CCR_Pos",
+          "I2C_CCR_DUTY",
+          "I2C_CCR_DUTY_Msk",
+          "I2C_CCR_DUTY_Pos",
+          "I2C_CCR_FS",
+          "I2C_CCR_FS_Msk",
+          "I2C_CCR_FS_Pos",
+          "I2C_DUTYCYCLE_16_9",
+          "I2C_DUTYCYCLE_2",
+          "I2C_SPEED",
+          "I2C_SPEED_FAST",
+          "I2C_SPEED_STANDARD"
+        ],
+        "smbus": [
+          "I2C_CCR_CCR",
+          "I2C_CCR_CCR_Msk",
+          "I2C_CCR_CCR_Pos",
+          "SMBUS_SPEED_STANDARD"
+        ]
+      },
+      "failed": [],
+      "tasks": {
+        "uart": {
+          "chars": 2261,
+          "n": 16
+        },
+        "i2c": {
+          "chars": 165,
+          "n": 2
+        },
+        "smbus": {
+          "chars": 165,
+          "n": 2
+        },
+        "usart": {
+          "chars": 888,
+          "n": 8
+        },
+        "raw": {
+          "chars": 268,
+          "n": 3
+        },
+        "known": {
+          "chars": 268,
+          "n": 3
+        }
+      }
+    }
+  },
+  "second": {
+    "parent": {
+      "chars": 23871,
+      "missed": {},
+      "failed": [],
+      "tasks": {
+        "uart": {
+          "chars": 3969,
+          "n": 32
+        },
+        "i2c": {
+          "chars": 3994,
+          "n": 29
+        },
+        "smbus": {
+          "chars": 3987,
+          "n": 21
+        },
+        "usart": {
+          "chars": 3977,
+          "n": 30
+        },
+        "raw": {
+          "chars": 3972,
+          "n": 42
+        },
+        "known": {
+          "chars": 3972,
+          "n": 42
+        }
+      }
+    },
+    "trace0": {
+      "chars": 8517,
+      "missed": {},
+      "failed": [],
+      "tasks": {
+        "uart": {
+          "chars": 2378,
+          "n": 18
+        },
+        "i2c": {
+          "chars": 2688,
+          "n": 20
+        },
+        "smbus": {
+          "chars": 1910,
+          "n": 16
+        },
+        "usart": {
+          "chars": 1005,
+          "n": 10
+        },
+        "raw": {
+          "chars": 268,
+          "n": 3
+        },
+        "known": {
+          "chars": 268,
+          "n": 3
+        }
+      }
+    },
+    "control0": {
+      "chars": 8365,
+      "missed": {},
+      "failed": [],
+      "tasks": {
+        "uart": {
+          "chars": 2174,
+          "n": 16
+        },
+        "i2c": {
+          "chars": 2948,
+          "n": 22
+        },
+        "smbus": {
+          "chars": 1827,
+          "n": 15
+        },
+        "usart": {
+          "chars": 880,
+          "n": 9
+        },
+        "raw": {
+          "chars": 268,
+          "n": 3
+        },
+        "known": {
+          "chars": 268,
+          "n": 3
+        }
+      }
+    },
+    "control1": {
+      "chars": 8365,
+      "missed": {},
+      "failed": [],
+      "tasks": {
+        "uart": {
+          "chars": 2174,
+          "n": 16
+        },
+        "i2c": {
+          "chars": 2948,
+          "n": 22
+        },
+        "smbus": {
+          "chars": 1827,
+          "n": 15
+        },
+        "usart": {
+          "chars": 880,
+          "n": 9
+        },
+        "raw": {
+          "chars": 268,
+          "n": 3
+        },
+        "known": {
+          "chars": 268,
+          "n": 3
+        }
+      }
+    },
+    "trace1": {
+      "chars": 23617,
+      "missed": {
+        "uart": [
+          "UART_DIV_SAMPLING16",
+          "UART_DIV_SAMPLING8"
+        ],
+        "i2c": [
+          "I2C_CCR_CALCULATION",
+          "I2C_CCR_CCR_Pos",
+          "I2C_CCR_DUTY_Pos",
+          "I2C_CCR_FS_Pos",
+          "I2C_DUTYCYCLE_16_9",
+          "I2C_DUTYCYCLE_2"
+        ],
+        "smbus": [
+          "I2C_CCR_CCR_Pos"
+        ]
+      },
+      "failed": [],
+      "tasks": {
+        "uart": {
+          "chars": 3953,
+          "n": 30
+        },
+        "i2c": {
+          "chars": 3991,
+          "n": 31
+        },
+        "smbus": {
+          "chars": 3926,
+          "n": 35
+        },
+        "usart": {
+          "chars": 3927,
+          "n": 37
+        },
+        "raw": {
+          "chars": 3910,
+          "n": 37
+        },
+        "known": {
+          "chars": 3910,
+          "n": 37
+        }
+      }
+    },
+    "trace2": {
+      "chars": 17517,
+      "missed": {
+        "uart": [
+          "UART_DIV_SAMPLING16",
+          "UART_DIV_SAMPLING8"
+        ],
+        "i2c": [
+          "I2C_CCR_CALCULATION",
+          "I2C_CCR_CCR_Pos",
+          "I2C_CCR_DUTY_Pos",
+          "I2C_CCR_FS_Pos",
+          "I2C_DUTYCYCLE_16_9",
+          "I2C_DUTYCYCLE_2"
+        ],
+        "smbus": [
+          "I2C_CCR_CCR_Pos"
+        ]
+      },
+      "failed": [],
+      "tasks": {
+        "uart": {
+          "chars": 3953,
+          "n": 30
+        },
+        "i2c": {
+          "chars": 3991,
+          "n": 31
+        },
+        "smbus": {
+          "chars": 3926,
+          "n": 35
+        },
+        "usart": {
+          "chars": 2865,
+          "n": 25
+        },
+        "raw": {
+          "chars": 1391,
+          "n": 15
+        },
+        "known": {
+          "chars": 1391,
+          "n": 15
+        }
+      }
+    },
+    "control2": {
+      "chars": 17517,
+      "missed": {
+        "uart": [
+          "UART_DIV_SAMPLING16",
+          "UART_DIV_SAMPLING8"
+        ],
+        "i2c": [
+          "I2C_CCR_CALCULATION",
+          "I2C_CCR_CCR_Pos",
+          "I2C_CCR_DUTY_Pos",
+          "I2C_CCR_FS_Pos",
+          "I2C_DUTYCYCLE_16_9",
+          "I2C_DUTYCYCLE_2"
+        ],
+        "smbus": [
+          "I2C_CCR_CCR_Pos"
+        ]
+      },
+      "failed": [],
+      "tasks": {
+        "uart": {
+          "chars": 3953,
+          "n": 30
+        },
+        "i2c": {
+          "chars": 3991,
+          "n": 31
+        },
+        "smbus": {
+          "chars": 3926,
+          "n": 35
+        },
+        "usart": {
+          "chars": 2865,
+          "n": 25
+        },
+        "raw": {
+          "chars": 1391,
+          "n": 15
+        },
+        "known": {
+          "chars": 1391,
+          "n": 15
+        }
+      }
+    }
+  },
+  "first_choices": {
+    "trace": "parent",
+    "control": "parent"
+  },
+  "second_choices": {
+    "trace": "trace0",
+    "control": "control0"
+  },
+  "source_for_second": "trace2",
+  "results": {
+    "general": {
+      "trace": {
+        "supported": 2,
+        "labels": [
+          "pass",
+          "pass"
+        ],
+        "status": [
+          "answered",
+          "answered"
+        ],
+        "chars": 765,
+        "count": 9,
+        "calls": 0,
+        "seen": 2,
+        "cited": 2,
+        "bytes": 8894,
+        "ms": 13185.4,
+        "retrieval_ms": 44.95,
+        "prepare_ms": 137.615,
+        "tags": [
+          "a4eb4fef4916d5",
+          "0c45c00085dfe7"
+        ]
+      },
+      "control": {
+        "supported": 2,
+        "labels": [
+          "pass",
+          "pass"
+        ],
+        "status": [
+          "answered",
+          "answered"
+        ],
+        "chars": 765,
+        "count": 9,
+        "calls": 0,
+        "seen": 2,
+        "cited": 2,
+        "bytes": 8894,
+        "ms": 13185.4,
+        "retrieval_ms": 44.95,
+        "prepare_ms": 118.657,
+        "tags": [
+          "a4eb4fef4916d5",
+          "0c45c00085dfe7"
+        ]
+      },
+      "parent": {
+        "supported": 2,
+        "labels": [
+          "pass",
+          "pass"
+        ],
+        "status": [
+          "answered",
+          "answered"
+        ],
+        "chars": 3946,
+        "count": 33,
+        "calls": 0,
+        "seen": 2,
+        "cited": 2,
+        "bytes": 29254,
+        "ms": 10134.76,
+        "retrieval_ms": 44.955,
+        "prepare_ms": 338.373,
+        "tags": [
+          "93c429d7e0c40e",
+          "6f4bfd0aa380f9"
+        ]
+      },
+      "stock": {
+        "supported": 0,
+        "labels": [
+          "missing",
+          "missing"
+        ],
+        "status": [
+          "insufficient",
+          "insufficient"
+        ],
+        "chars": 0,
+        "count": 0,
+        "calls": 3,
+        "seen": 2,
+        "cited": 2,
+        "bytes": 5955,
+        "ms": 17216.78,
+        "retrieval_ms": 94.41,
+        "prepare_ms": null,
+        "tags": [
+          "871001c127dd90",
+          "34d9dad5682ecd"
+        ]
+      },
+      "trim": {
+        "supported": 2,
+        "labels": [
+          "pass",
+          "pass"
+        ],
+        "status": [
+          "answered",
+          "answered"
+        ],
+        "chars": 701,
+        "count": 9,
+        "calls": 0,
+        "seen": 2,
+        "cited": 2,
+        "bytes": 8806,
+        "ms": 11203.22,
+        "retrieval_ms": 45.295,
+        "prepare_ms": null,
+        "tags": [
+          "33bbc78f29ee46",
+          "78254d8fca3e3f"
+        ]
+      }
+    },
+    "add": {
+      "trace": {
+        "supported": 2,
+        "labels": [
+          "pass",
+          "pass"
+        ],
+        "status": [
+          "answered",
+          "answered"
+        ],
+        "chars": 765,
+        "count": 9,
+        "calls": 0,
+        "seen": 2,
+        "cited": 2,
+        "bytes": 8894,
+        "ms": 10591.33,
+        "retrieval_ms": 48.07,
+        "prepare_ms": 120.795,
+        "tags": [
+          "5e480c69ffefd3",
+          "db856e2ab230a8"
+        ]
+      },
+      "control": {
+        "supported": 2,
+        "labels": [
+          "pass",
+          "pass"
+        ],
+        "status": [
+          "answered",
+          "answered"
+        ],
+        "chars": 765,
+        "count": 9,
+        "calls": 0,
+        "seen": 2,
+        "cited": 2,
+        "bytes": 8894,
+        "ms": 10591.33,
+        "retrieval_ms": 48.07,
+        "prepare_ms": 118.641,
+        "tags": [
+          "5e480c69ffefd3",
+          "db856e2ab230a8"
+        ]
+      },
+      "parent": {
+        "supported": 2,
+        "labels": [
+          "pass",
+          "pass"
+        ],
+        "status": [
+          "answered",
+          "answered"
+        ],
+        "chars": 3946,
+        "count": 33,
+        "calls": 0,
+        "seen": 2,
+        "cited": 2,
+        "bytes": 29254,
+        "ms": 9267.5,
+        "retrieval_ms": 47.545,
+        "prepare_ms": 325.224,
+        "tags": [
+          "3a78044c946065",
+          "c2c63f960648c9"
+        ]
+      },
+      "stock": {
+        "supported": 2,
+        "labels": [
+          "pass",
+          "pass"
+        ],
+        "status": [
+          "answered",
+          "answered"
+        ],
+        "chars": 0,
+        "count": 0,
+        "calls": 0,
+        "seen": 2,
+        "cited": 2,
+        "bytes": 2382,
+        "ms": 9353.97,
+        "retrieval_ms": 51.825,
+        "prepare_ms": null,
+        "tags": [
+          "9477a07eeaec4c",
+          "f520a7baa35eb1"
+        ]
+      },
+      "trim": {
+        "supported": 2,
+        "labels": [
+          "pass",
+          "pass"
+        ],
+        "status": [
+          "answered",
+          "answered"
+        ],
+        "chars": 701,
+        "count": 9,
+        "calls": 0,
+        "seen": 2,
+        "cited": 2,
+        "bytes": 8806,
+        "ms": 10061.99,
+        "retrieval_ms": 44.39,
+        "prepare_ms": null,
+        "tags": [
+          "b54cd14c3223f0",
+          "13369181b24f87"
+        ]
+      }
+    }
+  },
+  "author": {
+    "ms": 23960.448,
+    "thread": "fbe5e4566a49b978bafa5531901fcfd6d53856498a5ca86c92ea5101013a41e6",
+    "post_ms": 40.248,
+    "submission": "19c1d699dc8a0214e0bf795f14e5744d430c11bd8f00b557224ae78477d7fe6e",
+    "shelf": "20b5060ea866879786b0dd1bd29e77cdb15490c2e2a05090d6a5014a36346a2e",
+    "stock": {
+      "code:sha256:c45179bb7b11913fa53dd166f136a0964980ec5750fad9e681735b9d7768f726#stm32f4.cec/driver/stm32f4xx_hal_cec.c/HAL_CEC_SetDeviceAddress": "ebf94cab9d87c1c9bf0d2ee838d28cfe435187ccc83537a031c47ab7520bdc38"
+    },
+    "warnings": [],
+    "release": {
+      "id": "1d9cddd8",
+      "removed": true,
+      "returncode": 0
+    }
+  },
+  "stock_count": 1,
+  "count": 13957,
+  "index_ms": 739.732,
+  "reader_ms": [
+    55200.777,
+    49261.549
+  ],
+  "generation_ms": {
+    "first": 356912.107,
+    "second": 345547.091
+  },
+  "replay_ms": [
+    9299.306,
+    9471.108
+  ],
+  "production": false
+}
